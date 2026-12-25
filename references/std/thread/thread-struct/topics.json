@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/std/thread/thread-struct", "topics": [
+  {"topic": "`std::thread::Thread`: declaration and how to get a handle", "file": "thread-struct.md", "summary": "Open when code needs a handle to the running thread or to one it spawned.", "keywords": ["Thread", "unpark", "id", "os_id", "name", "into_raw", "from_raw"]},
+  {"topic": "`Thread`: `unpark`", "file": "unpark.md", "summary": "Open when using `unpark` on `Thread`: atomically makes the handle's token available if it is not already.", "keywords": []},
+  {"topic": "`Thread`: `id` and `os_id`", "file": "id-and-os-id.md", "summary": "Open when telling threads apart in code, or matching one with the number a debugger or system tool shows.", "keywords": ["id", "os_id"]},
+  {"topic": "`Thread`: `name`", "file": "name.md", "summary": "Open when `Thread` code must get the thread's name.", "keywords": []},
+  {"topic": "`Thread`: `into_raw` and `from_raw`", "file": "into-raw-and-from-raw.md", "summary": "Open when a thread handle must be stored or passed on as a pointer.", "keywords": ["into_raw", "from_raw"]}
+]}

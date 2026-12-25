@@ -1,0 +1,12 @@
+{"schema_version": 1, "owner": "references/alloc/sync/weak-struct", "topics": [
+  {"topic": "`std::sync::Weak` struct", "file": "weak-struct.md", "summary": "Open when reading the declaration and main documentation of `Weak`, a version of `Arc` that holds a non-owning reference to the managed allocation.", "keywords": []},
+  {"topic": "`std::sync::Weak`: a dangling pointer with `new`, `new_in` and `Default`, and its `allocator`", "file": "new-new-in-and-allocator.md", "summary": "Open when a weak field must exist before there is anything to point to, so `upgrade` gives `None`.", "keywords": ["new", "new_in", "allocator", "Default"]},
+  {"topic": "`std::sync::Weak`: taking back a raw pointer with `from_raw` and `from_raw_in`", "file": "from-raw-and-from-raw-in.md", "summary": "Open when a raw pointer that `into_raw` returned is turned back into a weak reference.", "keywords": ["from_raw", "from_raw_in"]},
+  {"topic": "`std::sync::Weak`: handing out a raw pointer with `into_raw` and `into_raw_with_allocator`", "file": "into-raw-and-into-raw-with-allocator.md", "summary": "Open when a weak reference is stored or passed as a plain pointer and keeps its place in the weak count.", "keywords": ["into_raw", "into_raw_with_allocator"]},
+  {"topic": "`std::sync::Weak`: `as_ptr`", "file": "as-ptr.md", "summary": "Open when code needs the address behind a weak pointer, valid only while strong references exist.", "keywords": []},
+  {"topic": "`std::sync::Weak`: `upgrade`", "file": "upgrade.md", "summary": "Open when a weak pointer should be used, if the value is still alive.", "keywords": []},
+  {"topic": "`std::sync::Weak`: counting pointers with `strong_count` and `weak_count`", "file": "strong-count-and-weak-count.md", "summary": "Open when code holding only a weak pointer asks how many owners and weak references remain.", "keywords": ["strong_count", "weak_count"]},
+  {"topic": "`std::sync::Weak`: `ptr_eq`", "file": "ptr-eq.md", "summary": "Open when two weak pointers should be compared by the allocation they point to, dangling ones included.", "keywords": []},
+  {"topic": "`std::sync::Weak`: another weak pointer with `Clone`", "file": "impl-clone.md", "summary": "Open when a second non-owning reference to the same allocation is needed.", "keywords": ["Weak<T, A>"]},
+  {"topic": "`std::sync::Weak`: what `Drop` does", "file": "impl-drop.md", "summary": "Open when it matters what happens to the value and the count when a weak pointer goes away.", "keywords": ["Weak<T, A>"]}
+]}

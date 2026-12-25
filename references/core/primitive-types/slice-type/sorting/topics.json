@@ -1,0 +1,13 @@
+{"schema_version": 1, "owner": "references/core/primitive-types/slice-type/sorting", "topics": [
+  {"topic": "`slice`: `sort_unstable`", "file": "sort-unstable.md", "summary": "Open when sorting a slice in place by `Ord` when the order of equal elements does not matter.", "keywords": []},
+  {"topic": "`slice`: `sort_unstable_by`", "file": "sort-unstable-by.md", "summary": "Open when sorting a slice in place with a comparison closure, for example in descending order or by several fields.", "keywords": []},
+  {"topic": "`slice`: `sort_unstable_by_key`", "file": "sort-unstable-by-key.md", "summary": "Open when sorting a slice in place by a value computed from each element, such as one field.", "keywords": []},
+  {"topic": "`slice`: `partial_sort_unstable`", "file": "partial-sort-unstable.md", "summary": "Open when only an index range of the sorted result is needed, such as the ten smallest elements, ordered by `Ord`.", "keywords": []},
+  {"topic": "`slice`: `partial_sort_unstable_by`", "file": "partial-sort-unstable-by.md", "summary": "Open when only an index range of the sorted result is needed and a comparison closure sets the order.", "keywords": []},
+  {"topic": "`slice`: `partial_sort_unstable_by_key`", "file": "partial-sort-unstable-by-key.md", "summary": "Open when only an index range of the sorted result is needed and a value computed from each element sets the order.", "keywords": []},
+  {"topic": "`slice`: `select_nth_unstable`", "file": "select-nth-unstable.md", "summary": "Open when finding a median or the nth smallest element in linear time without sorting the whole slice.", "keywords": []},
+  {"topic": "`slice`: `select_nth_unstable_by`", "file": "select-nth-unstable-by.md", "summary": "Open when finding the nth element under a comparison closure, such as the nth largest, without a full sort.", "keywords": []},
+  {"topic": "`slice`: `select_nth_unstable_by_key`", "file": "select-nth-unstable-by-key.md", "summary": "Open when finding the nth element by a value computed from each element, without a full sort.", "keywords": []},
+  {"topic": "`slice`: `is_sorted`, `is_sorted_by` and `is_sorted_by_key`", "file": "is-sorted-is-sorted-by-and-is-sorted-by-key.md", "summary": "Open when checking or asserting that elements are already in order, for example before a binary search.", "keywords": ["is_sorted", "is_sorted_by", "is_sorted_by_key"]},
+  {"topic": "`slice`: `sort_floats` on `[f32]` and `[f64]`", "file": "sort-floats-on-f32-and-f64-slices.md", "summary": "Open when sorting a slice of floats that may contain NaN, in the order of `total_cmp`.", "keywords": ["sort_floats"]}
+]}

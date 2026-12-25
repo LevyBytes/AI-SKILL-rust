@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/compiler/platform-support/linux/s390x-unknown-linux-gnu", "topics": [
+  {"topic": "`s390x-unknown-linux-gnu`: maintainers and requirements", "file": "maintainers-and-requirements.md", "summary": "Open when checking the lowest kernel, glibc and architecture level (z10) for s390x.", "keywords": []},
+  {"topic": "`s390x-unknown-linux-gnu`: building the target, building Rust programs and testing", "file": "building-and-testing.md", "summary": "Open when compiling for s390x from another system, or getting access to a mainframe for native tests.", "keywords": []},
+  {"topic": "`s390x-unknown-linux-gnu`: cross-compilation toolchains and C code", "file": "c-code.md", "summary": "Open when installing the s390x GCC, setting it as linker, or running tests in QEMU.", "keywords": []}
+]}

@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/core/byte-str-struct", "topics": [
+  {"topic": "`std::bstr::ByteStr` struct and the `core::bstr` module", "file": "byte-str-struct.md", "summary": "Open when bytes that are conventionally but not always UTF-8 need a string type.", "keywords": ["ByteStr", "new", "as_byte_str", "as_mut_byte_str", "bstr"]},
+  {"topic": "`ByteStr`: `new`", "file": "new.md", "summary": "Open when bytes that are usually text should be wrapped so that they print and compare like a string.", "keywords": []},
+  {"topic": "`ByteStr`: `as_byte_str` and `as_mut_byte_str`", "file": "as-byte-str-and-as-mut-byte-str.md", "summary": "Open when a smart pointer or generic value should be turned explicitly into a plain byte string reference.", "keywords": ["as_byte_str", "as_mut_byte_str"]},
+  {"topic": "Traits implemented by `ByteStr`", "file": "implemented-traits.md", "summary": "Open when a bound, comparison, index or conversion with byte strings, `str`, arrays or byte slices must be checked.", "keywords": ["Index", "IndexMut", "Deref", "DerefMut", "DerefPure", "AsRef", "AsMut", "Borrow", "BorrowMut", "TryFrom", "CloneToUninit", "Ord", "PartialOrd", "PartialEq", "Eq", "Hash", "Default", "Debug", "Display", "SliceIndex"]}
+]}

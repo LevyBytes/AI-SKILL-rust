@@ -1,0 +1,12 @@
+{"schema_version": 1, "owner": "references/book/advanced-features/macros", "topics": [
+  {"topic": "Macros: The Difference Between Macros and Functions", "file": "macros-compared-with-functions.md", "summary": "Open when deciding whether a task needs a variable number of arguments or code generation.", "keywords": []},
+  {"topic": "Declarative Macros for General Metaprogramming: a simplified `vec!` macro definition", "file": "a-simplified-vec-macro-definition.md", "summary": "Open when reading or writing a first `macro_rules!` with `#[macro_export]`.", "keywords": []},
+  {"topic": "How the `vec!` macro pattern matches its arguments", "file": "how-the-vec-macro-pattern-matches-its-arguments.md", "summary": "Open when decoding `$( $x:expr ),*` symbol by symbol.", "keywords": []},
+  {"topic": "Procedural Macros for Generating Code from Attributes", "file": "procedural-macros-for-generating-code.md", "summary": "Open when asking how a function from `TokenStream` to `TokenStream` is declared and why it needs its own crate.", "keywords": []},
+  {"topic": "Custom `derive` Macros: the `HelloMacro` trait and its intended use", "file": "the-hello-macro-trait-and-its-intended-use.md", "summary": "Open when planning what `#[derive(HelloMacro)]` should give a user.", "keywords": []},
+  {"topic": "The procedural macro crate and its function", "file": "the-procedural-macro-crate-and-its-function.md", "summary": "Open when setting `proc-macro = true`, adding `syn` and `quote`, and marking a function with `proc_macro_derive`.", "keywords": []},
+  {"topic": "Parsing the input into a `DeriveInput` with `syn`", "file": "parsing-the-input-into-a-derive-input.md", "summary": "Open when asking what the parsed struct looks like or why the macro may panic.", "keywords": []},
+  {"topic": "Generating the trait implementation with `quote!`", "file": "generating-the-trait-implementation-with-quote.md", "summary": "Open when inserting the type's name into generated code and testing the finished derive.", "keywords": []},
+  {"topic": "Attribute-Like Macros", "file": "attribute-like-macros.md", "summary": "Open when an attribute such as `#[route(GET, \"/\")]` should rewrite the item below it.", "keywords": []},
+  {"topic": "Function-Like Macros", "file": "function-like-macros.md", "summary": "Open when a macro such as `sql!(...)` should parse its own input with Rust code.", "keywords": []}
+]}

@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/compiler-development/analysis/opaque-types/hidden-type-inference", "topics": [
+  {"topic": "Inference of opaque types: the running example", "file": "running-example.md", "summary": "Open when starting on hidden type inference and wanting the `Seq<T>` program the other pages type check.", "keywords": []},
+  {"topic": "Type-checking `main`: a non-defining use of an opaque type", "file": "type-checking-main.md", "summary": "Open when code outside the defining scope loops over an opaque value or checks an auto trait such as `Send`.", "keywords": []},
+  {"topic": "Opaque types within the `type_of` query", "file": "type-of-query.md", "summary": "Open when the final hidden type is collected from every function in the defining scope.", "keywords": []},
+  {"topic": "Relating an opaque type to another type: `handle_opaque_type`", "file": "relating-opaque-types.md", "summary": "Open when a type relation, canonical query response or `nll_relate` registers a hidden type.", "keywords": []},
+  {"topic": "`impl Trait` in return position: backwards compatibility hacks", "file": "backwards-compatibility-hacks.md", "summary": "Open when `replace_opaque_types_with_inference_vars` is involved, or return sites share one inference variable.", "keywords": []}
+]}

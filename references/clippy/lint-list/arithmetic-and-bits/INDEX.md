@@ -1,0 +1,43 @@
+# Integer arithmetic, bit operations and operator precedence
+
+- Open when Clippy reports `clippy::arithmetic_side_effects`, which flags arithmetic such as `+`, `-`, `*`, `/`, `%` or `<<` that can overflow or panic. [`clippy::arithmetic_side_effects` (restriction)](arithmetic-side-effects-lint.md).
+- Open when Clippy reports `clippy::panicking_overflow_checks`, which flags overflow checks in the style of C, such as `a + b < a`, that panic in debug builds. [`clippy::panicking_overflow_checks` (correctness)](panicking-overflow-checks-lint.md).
+- Open when Clippy reports `clippy::manual_checked_ops`, which flags manual zero checks before dividing integers, such as `if x != 0 { y / x }`. [`clippy::manual_checked_ops` (complexity)](manual-checked-ops-lint.md).
+- Open when Clippy reports `clippy::manual_saturating_arithmetic`, which flags `.checked_add(x).unwrap_or(MAX)` and similar calls, where `saturating_add` or `saturating_sub` would do. [`clippy::manual_saturating_arithmetic` (style)](manual-saturating-arithmetic-lint.md).
+- Open when Clippy reports `clippy::implicit_saturating_add`, which flags an addition guarded by a check against the maximum, where `saturating_add` would do. [`clippy::implicit_saturating_add` (style)](implicit-saturating-add-lint.md).
+- Open when Clippy reports `clippy::implicit_saturating_sub`, which flags a subtraction guarded by a check against zero, where `saturating_sub` would do. [`clippy::implicit_saturating_sub` (style)](implicit-saturating-sub-lint.md).
+- Open when Clippy reports `clippy::inverted_saturating_sub`, which flags code that compares two integers and then subtracts the greater one from the lower one. [`clippy::inverted_saturating_sub` (correctness)](inverted-saturating-sub-lint.md).
+- Open when Clippy reports `clippy::manual_abs_diff`, which flags `if a > b { a - b } else { b - a }`, where `a.abs_diff(b)` would do. [`clippy::manual_abs_diff` (complexity)](manual-abs-diff-lint.md).
+- Open when Clippy reports `clippy::integer_division`, which flags `/` between integers, such as `3 / 2`, because it discards the remainder. [`clippy::integer_division` (restriction)](integer-division-lint.md).
+- Open when Clippy reports `clippy::integer_division_remainder_used`, which flags every `/` and `%` on integers, for cryptographic code where their timing could leak a secret. [`clippy::integer_division_remainder_used` (restriction)](integer-division-remainder-used-lint.md).
+- Open when Clippy reports `clippy::manual_div_ceil`, which flags `(x + (y - 1)) / y`, where `x.div_ceil(y)` would do. [`clippy::manual_div_ceil` (complexity)](manual-div-ceil-lint.md).
+- Open when Clippy reports `clippy::manual_is_multiple_of`, which flags `a % b == 0` on unsigned integers, where `a.is_multiple_of(b)` would do. [`clippy::manual_is_multiple_of` (complexity)](manual-is-multiple-of-lint.md).
+- Open when Clippy reports `clippy::manual_rem_euclid`, which flags `((x % 4) + 4) % 4`, where `x.rem_euclid(4)` would do. [`clippy::manual_rem_euclid` (complexity)](manual-rem-euclid-lint.md).
+- Open when Clippy reports `clippy::modulo_arithmetic`, which flags `%`, whose result for negative numbers differs between languages. [`clippy::modulo_arithmetic` (restriction)](modulo-arithmetic-lint.md).
+- Open when Clippy reports `clippy::modulo_one`, which flags the remainder of a division by one or minus one. [`clippy::modulo_one` (correctness)](modulo-one-lint.md).
+- Open when Clippy reports `clippy::manual_midpoint`, which flags `(a + b) / 2`, where `midpoint` would do. [`clippy::manual_midpoint` (pedantic)](manual-midpoint-lint.md).
+- Open when Clippy reports `clippy::erasing_op`, which flags operations whose result is always zero, such as `x * 0`. [`clippy::erasing_op` (correctness)](erasing-op-lint.md).
+- Open when Clippy reports `clippy::identity_op`, which flags identity operations, e.g., `x + 0`. [`clippy::identity_op` (complexity)](identity-op-lint.md).
+- Open when Clippy reports `clippy::neg_multiply`, which flags multiplication by -1, where `-x` would do. [`clippy::neg_multiply` (style)](neg-multiply-lint.md).
+- Open when Clippy reports `clippy::assign_op_pattern`, which flags `a = a op b`, and `a = b op a` for commutative operators, where `a op= b` would do. [`clippy::assign_op_pattern` (style)](assign-op-pattern-lint.md).
+- Open when Clippy reports `clippy::misrefactored_assign_op`, which flags `a op= a op b` or `a op= b op a` patterns. [`clippy::misrefactored_assign_op` (suspicious)](misrefactored-assign-op-lint.md).
+- Open when Clippy reports `clippy::manual_clamp`, which flags a value limited with `if` or with `min` and `max`, where `clamp` would do. [`clippy::manual_clamp` (complexity)](manual-clamp-lint.md).
+- Open when Clippy reports `clippy::min_max`, which flags a clamp made of `min` and `max` in the wrong order, so that the result is constant. [`clippy::min_max` (correctness)](min-max-lint.md).
+- Open when Clippy reports `clippy::unnecessary_min_or_max`, which flags `min()` and `max()` calls whose result is always the same side. [`clippy::unnecessary_min_or_max` (complexity)](unnecessary-min-or-max-lint.md).
+- Open when Clippy reports `clippy::precedence`, which flags mixed arithmetic and bit operations such as `1 << 2 + 3`, and method calls on a closure, where parentheses would show the order. [`clippy::precedence` (complexity)](precedence-lint.md).
+- Open when Clippy reports `clippy::precedence_bits`, which flags shifts mixed with `&`, `|` or `^` without parentheses. [`clippy::precedence_bits` (restriction)](precedence-bits-lint.md).
+- Open when Clippy reports `clippy::suspicious_xor_used_as_pow`, which flags `2 ^ 16` on decimal numbers, where a power was probably meant. [`clippy::suspicious_xor_used_as_pow` (restriction)](suspicious-xor-used-as-pow-lint.md).
+- Open when Clippy reports `clippy::bad_bit_mask`, which flags a comparison with a `&` or `|` bit mask that is always true or always false, such as `x & 2 == 3`. [`clippy::bad_bit_mask` (correctness)](bad-bit-mask-lint.md).
+- Open when Clippy reports `clippy::ineffective_bit_mask`, which flags bit masks in comparisons that do not change the result. [`clippy::ineffective_bit_mask` (correctness)](ineffective-bit-mask-lint.md).
+- Open when Clippy reports `clippy::verbose_bit_mask`, which flags `x & 15 == 0` and similar masks, where `x.trailing_zeros() >= 4` would do. [`clippy::verbose_bit_mask` (pedantic)](verbose-bit-mask-lint.md).
+- Open when Clippy reports `clippy::decimal_bitwise_operands`, which flags decimal literals used as bit masks in bitwise operations. [`clippy::decimal_bitwise_operands` (pedantic)](decimal-bitwise-operands-lint.md).
+- Open when Clippy reports `clippy::manual_bits`, which flags `size_of::<T>() * 8`, where `T::BITS` would do. [`clippy::manual_bits` (style)](manual-bits-lint.md).
+- Open when Clippy reports `clippy::manual_bit_width`, which flags `T::BITS - x.leading_zeros()`, where `x.bit_width()` would do. [`clippy::manual_bit_width` (pedantic)](manual-bit-width-lint.md).
+- Open when Clippy reports `clippy::mismatched_bit_width_type`, which flags `T::BITS - x.leading_zeros()` where `x` is not of type `T`. [`clippy::mismatched_bit_width_type` (suspicious)](mismatched-bit-width-type-lint.md).
+- Open when Clippy reports `clippy::manual_ilog2`, which flags `N - x.leading_zeros()` and `x.ilog(2)`, where `x.ilog2()` would do. [`clippy::manual_ilog2` (pedantic)](manual-ilog2-lint.md).
+- Open when Clippy reports `clippy::manual_is_power_of_two`, which flags `x.count_ones() == 1` and `x & (x - 1) == 0`, where `x.is_power_of_two()` would do. [`clippy::manual_is_power_of_two` (pedantic)](manual-is-power-of-two-lint.md).
+- Open when Clippy reports `clippy::manual_isolate_lowest_one`, which flags bit tricks such as `x & x.wrapping_neg()` that isolate the lowest set bit by hand. [`clippy::manual_isolate_lowest_one` (complexity)](manual-isolate-lowest-one-lint.md).
+- Open when Clippy reports `clippy::manual_rotate`, which flags bits rotated by hand with shifts, where `rotate_left` or `rotate_right` would do. [`clippy::manual_rotate` (style)](manual-rotate-lint.md).
+- Open when Clippy reports `clippy::needless_nonzero_get`, which flags `NonZero::get` calls that are immediately followed by a method or operator which `NonZero` provides itself, with the same return type. [`clippy::needless_nonzero_get` (complexity)](needless-nonzero-get-lint.md).
+- Open when Clippy reports `clippy::useless_nonzero_new_unchecked`, which flags `NonZero::new_unchecked()` in a `const` context, where `new().unwrap()` costs nothing. [`clippy::useless_nonzero_new_unchecked` (complexity)](useless-nonzero-new-unchecked-lint.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

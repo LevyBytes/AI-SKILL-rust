@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/core/primitive-types/integer-types/parsing-and-formatting", "topics": [
+  {"topic": "Integer types: `Binary`, `Octal`, `LowerHex` and `UpperHex` formatting", "file": "binary-octal-and-hexadecimal.md", "summary": "Open when `{:b}`, `{:o}`, `{:x}` or `{:X}` prints an integer and it may be negative.", "keywords": ["Binary", "Octal", "LowerHex", "UpperHex"]},
+  {"topic": "Integer types: decimal text in a caller's `NumBuffer` with `format_into`", "file": "format-into.md", "summary": "Open when turning a number into a string without the dynamic dispatch of `Display`.", "keywords": []},
+  {"topic": "Integer types: examples of `format_into` for `i128` and `u128`", "file": "format-into-examples.md", "summary": "Open when an example of `format_into` with values of `i128` or `u128` is needed.", "keywords": []},
+  {"topic": "Integer types: parsing byte slices with `from_ascii_bytes` and `from_ascii_bytes_radix`", "file": "from-ascii-bytes-and-from-ascii-bytes-radix.md", "summary": "Open when digits arrive as `&[u8]` and become an integer without a `&str` in between.", "keywords": ["from_ascii_bytes", "from_ascii_bytes_radix"]},
+  {"topic": "Integer types: `from_str_radix`", "file": "from-str-radix.md", "summary": "Open when text in decimal or another base becomes an integer, or when checking which signs, spaces and underscores fail: `from_str_radix`.", "keywords": ["from_str_radix", "FromStr"]},
+  {"topic": "Integer types: `FromStr`", "file": "fromstr.md", "summary": "Open when text in decimal or another base becomes an integer, or when checking which signs, spaces and underscores fail: `FromStr`.", "keywords": ["from_str_radix", "FromStr"]}
+]}

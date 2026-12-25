@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/core/primitive-types/pointer-type/casting", "topics": [
+  {"topic": "`pointer`: `cast` and `try_cast_aligned`", "file": "cast-and-try-cast-aligned.md", "summary": "Open when viewing the same address as another type, with or without a check that it is aligned for that type.", "keywords": ["cast", "try_cast_aligned"]},
+  {"topic": "`*const T`: `with_metadata_of`", "file": "with-metadata-of-on-const-pointers.md", "summary": "Open when a `*const` pointer should keep its address but take the length or vtable of another wide pointer.", "keywords": []},
+  {"topic": "`pointer`: `cast_mut` and `cast_const`", "file": "cast-mut-and-cast-const.md", "summary": "Open when converting between `*const T` and `*mut T` without risk of changing the pointee type.", "keywords": ["cast_mut", "cast_const"]},
+  {"topic": "`pointer`: `to_raw_parts` on `*const T` and `*mut T`", "file": "to-raw-parts.md", "summary": "Open when separating a wide pointer into its thin data pointer and its length or vtable.", "keywords": ["to_raw_parts"]},
+  {"topic": "`pointer`: `cast_uninit` and `cast_init`", "file": "cast-uninit-and-cast-init.md", "summary": "Open when converting between a pointer to `T` and a pointer to `MaybeUninit<T>`.", "keywords": ["cast_uninit", "cast_init"]},
+  {"topic": "`*mut T`: `with_metadata_of`", "file": "with-metadata-of-on-mut-pointers.md", "summary": "Open when a `*mut` pointer should keep its address but take the length or vtable of another wide pointer.", "keywords": []}
+]}

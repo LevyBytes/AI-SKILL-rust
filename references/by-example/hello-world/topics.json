@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/by-example/hello-world", "topics": [
+  {"topic": "Hello World", "file": "hello-world.md", "summary": "Open when compiling and running a first `println!` program.", "keywords": []},
+  {"topic": "Comments: line, block and doc comments", "file": "comments.md", "summary": "Open when choosing between `//`, `/* */` and `///`, or switching part of an expression off.", "keywords": []},
+  {"topic": "Formatted print with `format!`, `print!`, `eprintln!` and their arguments", "file": "formatted-print.md", "summary": "Open when placing arguments by position or name, padding numbers, or setting width and precision.", "keywords": []},
+  {"topic": "Printing with `Debug` and `{:?}`", "file": "debug.md", "summary": "Open when a struct should print through `#[derive(Debug)]`, plain or pretty with `{:#?}`.", "keywords": []},
+  {"topic": "Printing with `Display` and `{}`", "file": "display.md", "summary": "Open when a type needs `impl fmt::Display` with `write!`, or asking why `Vec<T>` has none.", "keywords": []},
+  {"topic": "Testcase: List: implementing `Display` for a vector wrapper", "file": "display-for-a-list.md", "summary": "Open when each element is written in turn with `?` after `write!`.", "keywords": []},
+  {"topic": "Formatting with `{}`, `{:X}` and `{:o}`", "file": "format-specifiers.md", "summary": "Open when the same number should print as decimal, hexadecimal or octal, or a color as RGB.", "keywords": []}
+]}

@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/compiler-development/source-code-representation/syntax-and-the-ast/name-resolution", "topics": [
+  {"topic": "Name resolution: early and late passes, and basics", "file": "basics.md", "summary": "Open when asking why imports and macros resolve first and other names after expansion.", "keywords": []},
+  {"topic": "Namespaces, scopes and ribs", "file": "namespaces-scopes-and-ribs.md", "summary": "Open when a type and a variable share a name, or `Rib`s decide which `let` binding is visible.", "keywords": []},
+  {"topic": "Name resolution: overall strategy and open questions", "file": "overall-strategy.md", "summary": "Open when following the top-down traversal, which scans blocks for items first and resolves imports to a fixed point.", "keywords": []},
+  {"topic": "Speculative crate loading for import suggestions", "file": "speculative-crate-loading.md", "summary": "Open when errors from a crate loaded only to suggest a `use` path must stay hidden.", "keywords": []}
+]}

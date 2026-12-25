@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/alloc/string/string-struct/removing-text", "topics": [
+  {"topic": "`String`: `truncate`", "file": "truncate.md", "summary": "Open when text is cut to a maximum length in bytes.", "keywords": []},
+  {"topic": "`String`: `pop`", "file": "pop.md", "summary": "Open when the last character of a string is taken off.", "keywords": []},
+  {"topic": "`String`: `remove`", "file": "remove.md", "summary": "Open when the character at a byte position is taken out of a string.", "keywords": []},
+  {"topic": "`String`: `remove_matches`", "file": "remove-matches.md", "summary": "Open when every match of a pattern is deleted from a string in place.", "keywords": []},
+  {"topic": "`String`: `retain`", "file": "retain.md", "summary": "Open when characters that fail a test should leave a string.", "keywords": []},
+  {"topic": "`String`: `split_off`", "file": "split-off.md", "summary": "Open when a string is divided at a byte position and the tail becomes a `String` of its own.", "keywords": []},
+  {"topic": "`String`: `clear`", "file": "clear.md", "summary": "Open when a string is emptied but its capacity should be used again.", "keywords": []},
+  {"topic": "`String`: `drain`", "file": "drain.md", "summary": "Open when a byte range of text is removed in bulk and its characters are consumed through an iterator.", "keywords": []}
+]}

@@ -1,0 +1,26 @@
+# `std::collections::BinaryHeap` struct, with its methods and its trait implementations
+
+- Open when a priority queue is needed, or the requirements on the items' ordering are in question. [`std::collections::BinaryHeap` struct and its module](binary-heap-struct.md).
+- Open when the smallest item should come out first, or the cost of `push`, `pop` and `peek` matters. [`BinaryHeap`: examples, min-heaps with `Reverse` and time complexity](min-heap-examples-and-time-complexity.md).
+- Open when a priority queue starts without items, with or without room for a known number. [`BinaryHeap`: creating an empty heap with `new`, `with_capacity` and `Default`](new-with-capacity-and-default.md).
+- Open when a priority queue should take its memory from an allocator other than the global one. [`BinaryHeap`: using a custom allocator with `new_in`, `with_capacity_in` and `allocator`](new-in-with-capacity-in-and-allocator.md).
+- Open when a vector already in max-heap order becomes a heap without being rebuilt. [`BinaryHeap`: `from_raw_vec`](from-raw-vec.md).
+- Open when the top of a priority queue is read or changed without removing it. [`BinaryHeap`: looking at the greatest item with `peek` and `peek_mut`](peek-and-peek-mut.md).
+- Open when the next item of a priority queue is taken, always or only when it passes a test. [`BinaryHeap`: removing the greatest item with `pop` and `pop_if`](pop-and-pop-if.md).
+- Open when an item joins a priority queue, or the cost of adding many items matters. [`BinaryHeap`: `push`](push.md).
+- Open when all items are needed at once, in ascending or arbitrary order. [`BinaryHeap`: turning a heap into a vector with `into_vec` and `into_sorted_vec`](into-vec-and-into-sorted-vec.md).
+- Open when all items of one heap move into another. [`BinaryHeap`: `append`](append.md).
+- Open when every item is taken out through an iterator while the heap keeps its allocation. [`BinaryHeap`: emptying a heap with `drain` and `drain_sorted`](drain-and-drain-sorted.md).
+- Open when items that fail a test should leave a heap. [`BinaryHeap`: `retain`](retain.md).
+- Open when a loop over a heap yields items in an unexpected order, or should borrow or consume it. [`BinaryHeap`: iterating with `iter`, `into_iter_sorted` and `IntoIterator`](iter-into-iter-sorted-and-into-iterator.md).
+- Open when code asks how many items a heap can hold before it reallocates. [`BinaryHeap`: `capacity`](capacity.md).
+- Open when a heap should allocate once before many pushes. [`BinaryHeap`: reserving capacity with `reserve` and `reserve_exact`](reserve-and-reserve-exact.md).
+- Open when running out of memory while a heap grows must return a `TryReserveError` instead of aborting. [`BinaryHeap`: fallible reservation with `try_reserve` and `try_reserve_exact`](try-reserve-and-try-reserve-exact.md).
+- Open when a heap holds more memory than its items need and the excess should go. [`BinaryHeap`: releasing capacity with `shrink_to_fit` and `shrink_to`](shrink-to-fit-and-shrink-to.md).
+- Open when code reads or edits the items in their internal order, and edits must keep the heap property. [`BinaryHeap`: the underlying storage with `as_slice` and `as_mut_slice`](as-slice-and-as-mut-slice.md).
+- Open when code asks how many items a heap holds, or whether it holds any. [`BinaryHeap`: counting items with `len` and `is_empty`](len-and-is-empty.md).
+- Open when every item of a heap is dropped at once. [`BinaryHeap`: `clear`](clear.md).
+- Open when a heap takes over another heap's contents and may reuse its own allocation. [`BinaryHeap`: overwriting with `clone_from`](impl-clone.md).
+- Open when existing items should be heapified at once, or a heap becomes a vector without sorting. [`BinaryHeap`: `From` a vector or array, and into a `Vec`](vec-and-array-conversions.md).
+- Open when a bound or conversion depends on which traits `BinaryHeap` implements. [Traits implemented by `BinaryHeap`](implemented-traits.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

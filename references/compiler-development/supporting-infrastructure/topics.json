@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/compiler-development/supporting-infrastructure", "topics": [
+  {"topic": "`rustc_driver` and `rustc_interface`", "file": "rustc-driver-and-rustc-interface/INDEX.md", "summary": "Open when an external program should run the compiler as a library through `rustc_private`.", "keywords": []},
+  {"topic": "Errors and lints", "file": "errors-and-lints/INDEX.md", "summary": "Open when emitting, wording or testing a compiler error, warning, suggestion or lint.", "keywords": []},
+  {"topic": "Command-line arguments: guidelines for new flags", "file": "command-line-arguments.md", "summary": "Open when naming a new `rustc` option, handling its repetition and documenting it.", "keywords": []}
+]}

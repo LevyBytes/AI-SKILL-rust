@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/cargo/cargo-reference/environment-variables", "topics": [
+  {"topic": "Environment variables Cargo reads, such as `CARGO_HOME` and `RUSTFLAGS`", "file": "variables-cargo-reads.md", "summary": "Open when overriding the home directory, target directory, compiler, wrapper or compiler flags from the shell, or turning on `CARGO_LOG`.", "keywords": []},
+  {"topic": "Configuration environment variables: the full `CARGO_*` list for config keys", "file": "configuration-variables.md", "summary": "Open when looking up which variable stands for `build.jobs`, `http.proxy`, a profile setting or a registry token.", "keywords": []},
+  {"topic": "Environment variables Cargo sets for crates", "file": "variables-set-for-crates.md", "summary": "Open when code reads its own version, name, authors or manifest directory at compile time with `env!(\"CARGO_PKG_VERSION\")`.", "keywords": []},
+  {"topic": "How to read build script variables with `std::env::var`", "file": "how-to-read-build-script-variables.md", "summary": "Open when `env!(\"OUT_DIR\")` fails inside `build.rs` because the value only exists while the script runs.", "keywords": []},
+  {"topic": "Variables set while a build script runs", "file": "variables-set-for-build-scripts.md", "summary": "Open when `build.rs` needs `OUT_DIR`, `TARGET`, `HOST`, `PROFILE`, `CARGO_FEATURE_*`, `CARGO_CFG_*` or `DEP_*`.", "keywords": []},
+  {"topic": "Environment variables Cargo sets for `cargo test`", "file": "variables-set-for-cargo-test.md", "summary": "Open when an integration test has to start the package's own binary and needs its path from `CARGO_BIN_EXE_<name>`.", "keywords": []},
+  {"topic": "Environment variables Cargo sets for 3rd party subcommands", "file": "variables-set-for-subcommands.md", "summary": "Open when a program named `cargo-foobar` must call back the same `cargo` or join its jobserver.", "keywords": []}
+]}

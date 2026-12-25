@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/compiler-development/supporting-infrastructure/errors-and-lints/diagnostic-items", "topics": [
+  {"topic": "Diagnostic items: purpose, finding them and related issues", "file": "what-they-are-and-finding-them.md", "summary": "Open when searching for the `rustc_diagnostic_item` name of a library type instead of hard coding its path.", "keywords": []},
+  {"topic": "Adding diagnostic items and naming conventions", "file": "adding-and-naming-diagnostic-items.md", "summary": "Open when a library item has no name for lints yet and needs an attribute and a `sym` entry.", "keywords": []},
+  {"topic": "Using diagnostic items: `is_diagnostic_item` and `get_diagnostic_item`", "file": "using-diagnostic-items.md", "summary": "Open when lint code compares a `DefId` or type with a known item, or checks a trait implementation.", "keywords": []}
+]}

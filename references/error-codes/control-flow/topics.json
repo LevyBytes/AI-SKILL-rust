@@ -1,0 +1,21 @@
+{"schema_version": 1, "owner": "references/error-codes/control-flow", "topics": [
+  {"topic": "E0268", "file": "e0268.md", "summary": "Open when the compiler reports E0268: a loop keyword (`break` or `continue`) was used outside of a loop.", "keywords": []},
+  {"topic": "E0267", "file": "e0267.md", "summary": "Open when the compiler reports E0267: a loop keyword (`break` or `continue`) was used inside a closure but outside of any loop.", "keywords": []},
+  {"topic": "E0571", "file": "e0571.md", "summary": "Open when the compiler reports E0571: a `break` statement with an argument appeared in a non-`loop` loop.", "keywords": []},
+  {"topic": "E0426", "file": "e0426.md", "summary": "Open when the compiler reports E0426: an undeclared label was used.", "keywords": []},
+  {"topic": "E0767", "file": "e0767.md", "summary": "Open when the compiler reports E0767: an unreachable label was used.", "keywords": []},
+  {"topic": "E0695", "file": "e0695.md", "summary": "Open when the compiler reports E0695: a `break` statement without a label appeared inside a labeled block.", "keywords": []},
+  {"topic": "E0696", "file": "e0696.md", "summary": "Open when the compiler reports E0696: a function is using `continue` keyword incorrectly.", "keywords": []},
+  {"topic": "E0590", "file": "e0590.md", "summary": "Open when the compiler reports E0590: `break` or `continue` keywords were used in a condition of a `while` loop without a label.", "keywords": []},
+  {"topic": "E0572", "file": "e0572.md", "summary": "Open when the compiler reports E0572: a return statement was found outside of a function body.", "keywords": []},
+  {"topic": "E0434", "file": "e0434.md", "summary": "Open when the compiler reports E0434: a variable used inside an inner function comes from a dynamic environment.", "keywords": []},
+  {"topic": "E0644", "file": "e0644.md", "summary": "Open when the compiler reports E0644: a closure or generator was constructed that references its own type.", "keywords": []},
+  {"topic": "E0697", "file": "e0697.md", "summary": "Open when the compiler reports E0697: a closure has been used as `static`.", "keywords": []},
+  {"topic": "E0591: A function item transmuted to a function pointer", "file": "e0591.md", "summary": "Open when the compiler reports E0591 for `transmute(foo)` on a function, which is zero-sized until it is cast to a pointer.", "keywords": []},
+  {"topic": "E0728", "file": "e0728.md", "summary": "Open when the compiler reports E0728: `await` has been used outside `async` function or `async` block.", "keywords": []},
+  {"topic": "E0670", "file": "e0670.md", "summary": "Open when the compiler reports E0670: Rust 2015 does not permit the use of `async fn`.", "keywords": []},
+  {"topic": "E0733", "file": "e0733.md", "summary": "Open when the compiler reports E0733: an `async` function used recursion without boxing.", "keywords": []},
+  {"topic": "E0727", "file": "e0727.md", "summary": "Open when the compiler reports E0727: a `yield` clause was used in an `async` context.", "keywords": []},
+  {"topic": "E0627", "file": "e0627.md", "summary": "Open when the compiler reports E0627: a yield expression was used outside of the coroutine literal.", "keywords": []},
+  {"topic": "E0628", "file": "e0628.md", "summary": "Open when the compiler reports E0628: more than one parameter was used for a coroutine.", "keywords": []}
+]}

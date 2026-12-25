@@ -1,0 +1,21 @@
+# Command-line arguments of `rustc`
+
+- Open when asking an installed `rustc` for its flag list, its release number or extra output. [Command-line arguments: `-h`/`--help`, `-V`/`--version` and `-v`/`--verbose`](help-version-and-verbose.md).
+- Open when choosing between `bin`, `lib`, `rlib`, `dylib`, `cdylib`, `staticlib` and `proc-macro`, or when compiling without Cargo and the name or edition must be given. [`--crate-type`, `--crate-name` and `--edition`: describing the crate being built](crate-type-crate-name-and-edition.md).
+- Open when asking the compiler for assembly, LLVM IR, MIR, metadata or dependency files, or when setting the name or folder of the result. [`--emit`, `-o` and `--out-dir`: which output files are written, and where](emit-output-file-and-out-dir.md).
+- Open when `rustc` cannot find a crate, when passing a dependency's path by hand, or when search paths need a kind such as `dependency` or `native`. [`-L`, `--extern` and `--sysroot`: where `rustc` finds crates and libraries](library-search-path-extern-and-sysroot.md).
+- Open when linking a C library from the command line as `static`, `dylib` or `framework`, or when a linking modifier changes which objects end up in the output. [`-l`: link the generated crate to a native library, with the `whole-archive`, `bundle` and `verbatim` modifiers](link-native-library.md).
+- Open when cross-compiling a crate for another platform by calling `rustc`. [`--target`: select a target tuple to build](target-tuple.md).
+- Open when a command uses a short codegen flag and its long form is needed, such as `debuginfo=2` or `opt-level=3`. [`-g`, `-O` and `-C`/`--codegen`: debug information, optimization and other code generation options](debug-info-and-optimization-shorthands.md).
+- Open when setting a `-C` option: optimization, debug information, LTO, target CPU and features, linker, panic strategy, profiling or symbol names. [Codegen Options](codegen-options/INDEX.md).
+- Open when asking `rustc --print` for facts about the compiler, such as its targets, CPU names, `cfg` values, sysroot or linker arguments. [Print Options](print-options/INDEX.md).
+- Open when turning on a `#[cfg]` name or value from the command line, or declaring which ones are expected. [`--cfg` and `--check-cfg`: setting and checking conditional compilation](cfg-and-check-cfg.md).
+- Open when looking up an error code such as `E0308`, or when diagnostics should be short, machine-readable, uncolored or wrapped differently. [`--explain`, `--error-format`, `--color` and `--diagnostic-width`: reading and formatting error messages](error-format-color-width-and-explain.md).
+- Open when compiling `#[test]` functions with `rustc` instead of `cargo test`. [`--test`: build a test harness](test-harness.md).
+- Open when a lint must be allowed, warned about, denied, forbidden or capped from the command line or `RUSTFLAGS`. [`-W`, `--force-warn`, `-A`, `-D`, `-F` and `--cap-lints`: setting lint levels](lint-level-flags.md).
+- Open when a nightly-only flag must be passed or the list of such flags printed. [`-Z`: set unstable options](unstable-options.md).
+- Open when local folder names must not appear in compiler output or object files and only the flag syntax is needed. [`--remap-path-prefix` and `--remap-path-scope`: remap source paths in output](remap-path-prefix-and-remap-path-scope.md).
+- Open when a tool reads compiler output and needs rendered diagnostics, artifact notices, future-incompatibility reports or unused dependency reports. [`--json`: configure json messages printed by the compiler](json-messages.md).
+- Open when a single `rustc` process uses too many or too few threads in its front end, LLVM or the linker. [`-j`/`--jobs`, `--jobs-frontend`, `--jobs-backend`, `--jobs-linker`: limit parallelism](jobs-and-parallelism.md).
+- Open when a command line is too long for the shell and its arguments should come from a file. [`@path`: load command-line flags from a path](argument-files.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

@@ -1,0 +1,12 @@
+{"schema_version": 1, "owner": "references/rustdoc/how-to-write-documentation", "topics": [
+  {"topic": "What to include and exclude", "file": "what-to-include-and-exclude/INDEX.md", "summary": "Open when deciding which items need documentation, how realistic an example should be and what to hide.", "keywords": []},
+  {"topic": "Documentation tests", "file": "documentation-tests/INDEX.md", "summary": "Open when code examples in doc comments should compile, run, fail on purpose or be skipped.", "keywords": []},
+  {"topic": "Intra-doc links", "file": "linking-to-items-by-name/INDEX.md", "summary": "Open when a doc comment should link to another item by its path.", "keywords": []},
+  {"topic": "The `#[doc]` attribute", "file": "the-doc-attribute/INDEX.md", "summary": "Open when a `doc` attribute should include a file, set crate-wide page options, hide, alias or inline an item.", "keywords": []},
+  {"topic": "Documenting re-exports", "file": "re-exports/INDEX.md", "summary": "Open when a `pub use` appears in the wrong place, twice or without its docs.", "keywords": []},
+  {"topic": "Writing good documentation, starting with the crate's front page", "file": "crate-front-page.md", "summary": "Open when a crate needs an introduction with its purpose, an example and links to details.", "keywords": []},
+  {"topic": "Structuring the documentation of an item", "file": "documenting-components.md", "summary": "Open when documenting a function or type with a one-line summary, details, a `Panics` section and an example.", "keywords": []},
+  {"topic": "Markdown in doc comments: CommonMark, strikethrough and smart punctuation", "file": "markdown-text-formatting.md", "summary": "Open when asking which Markdown dialect applies, or why quotes, dashes and dots change in the output.", "keywords": []},
+  {"topic": "Footnotes, tables and task lists in doc comments", "file": "footnotes-tables-and-task-lists.md", "summary": "Open when a comment needs numbered notes, rows and columns or check boxes.", "keywords": []},
+  {"topic": "Adding a warning block to documentation", "file": "adding-a-warning-block.md", "summary": "Open when a note should stand out through `<div class=\"warning\">`, with working Markdown inside.", "keywords": []}
+]}

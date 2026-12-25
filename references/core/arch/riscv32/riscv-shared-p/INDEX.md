@@ -1,0 +1,14 @@
+# RISC-V packed SIMD intrinsics
+
+- Open when adding or subtracting packed lanes where overflow may wrap, or where halving the result avoids it. [RISC-V packed wrapping and halving arithmetic: `add16`, `sub16`, `radd16`, `ursub16` and their 8-bit forms](wrapping-and-halving-add-and-subtract.md).
+- Open when sums or differences of lanes, or of one halfword, should stop at the largest or smallest value. [RISC-V packed saturating arithmetic: `kadd16`, `ukadd16`, `ksub16`, `uksub16`, their 8-bit forms and `kaddh`, `ksubh`, `ukaddh` and `uksubh`](saturating-add-and-subtract.md).
+- Open when one halfword is added and the other subtracted with the operands crossed, as in complex arithmetic. [RISC-V packed cross addition and subtraction: the `cras16` and `crsa16` families](cross-add-and-subtract-cras16-and-crsa16.md).
+- Open when one halfword is added and the other subtracted while each keeps its place. [RISC-V packed straight addition and subtraction: the `stas16` and `stsa16` families](straight-add-and-subtract-stas16-and-stsa16.md).
+- Open when dividing signed or unsigned lanes by a power of two, with or without rounding. [RISC-V packed right shifts: `sra16`, `sra8`, `srl16`, `srl8` and their rounding forms](right-shifts-sra-and-srl.md).
+- Open when shifting lanes left with wrapping or saturation, or in a direction that the sign of the shift amount decides. [RISC-V packed left shifts: `sll16`, `ksll16`, `kslra16` and their 8-bit and rounding forms](left-shifts-sll-ksll-and-kslra.md).
+- Open when lanes should be compared for equality or order, giving a mask of all ones or zeros. [RISC-V packed comparisons: `cmpeq16`, `scmplt16`, `ucmplt16`, `scmple16`, `ucmple16` and their 8-bit forms](comparisons-cmpeq-scmplt-and-scmple.md).
+- Open when clamping lanes to a range, or taking their magnitude. [RISC-V packed minimum, maximum and absolute value: `smin16`, `umin16`, `smax16`, `umax16`, `kabs16` and their 8-bit forms](minimum-maximum-and-absolute-value.md).
+- Open when normalizing lanes by their leading bits, or exchanging neighboring bytes or halfwords. [RISC-V packed bit counts and swaps: `clrs32`, `clrs16`, `clrs8`, `clz32`, `clz16`, `clz8`, `swap16` and `swap8`](bit-counts-and-swaps-clrs-clz-and-swap.md).
+- Open when widening two bytes to halfwords with or without their sign, or building a register from halves of two others. [RISC-V packed unpacking and packing: the `sunpkd8` and `zunpkd8` families, `pkbt16` and `pktb16`](unpack-bytes-and-pack-halfwords.md).
+- Open when comparing image blocks by absolute difference, or multiplying bytes and adding up the products. [RISC-V packed sums over bytes: `pbsad`, `pbsada`, `smaqa`, `umaqa` and `smaqasu`](absolute-difference-sums-and-byte-dot-products.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

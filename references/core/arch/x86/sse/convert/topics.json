@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/arch/x86/sse/convert", "topics": [
+  {"topic": "SSE: lowest float to `i32`, rounding with `_mm_cvtss_si32` and `_mm_cvt_ss2si`, truncating with `_mm_cvttss_si32` and `_mm_cvtt_ss2si`", "file": "cvtss-si32-and-cvttss-si32.md", "summary": "Open when the first lane becomes an integer and the rounding, or the result for values out of range, matters.", "keywords": ["cvtss_si32", "_mm_cvtss_si32", "cvt_ss2si", "_mm_cvt_ss2si", "cvttss_si32", "_mm_cvttss_si32", "cvtt_ss2si", "_mm_cvtt_ss2si"]},
+  {"topic": "SSE: `i32` to the lowest float with `_mm_cvtsi32_ss` and `_mm_cvt_si2ss`", "file": "cvtsi32-ss-and-cvt-si2ss.md", "summary": "Open when an integer is converted into the first lane while the other lanes stay.", "keywords": ["cvtsi32_ss", "_mm_cvtsi32_ss", "cvt_si2ss", "_mm_cvt_si2ss"]},
+  {"topic": "SSE: reading the lowest float with `_mm_cvtss_f32`", "file": "cvtss-f32.md", "summary": "Open when a finished computation returns its first lane as a scalar.", "keywords": []}
+]}

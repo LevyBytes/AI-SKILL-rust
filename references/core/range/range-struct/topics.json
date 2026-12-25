@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/core/range/range-struct", "topics": [
+  {"topic": "`std::range::Range` struct", "file": "range-struct.md", "summary": "Open when working with `Range`, a (half-open) range bounded inclusively below and exclusively above.", "keywords": []},
+  {"topic": "`std::range::Range`: `iter`", "file": "iter.md", "summary": "Open when the newer `start..end` type should be walked through without giving it up.", "keywords": []},
+  {"topic": "`std::range::Range`: `contains`", "file": "contains.md", "summary": "Open when a value is tested against the newer `start..end` type, with integers, floats and `NaN` as examples.", "keywords": []},
+  {"topic": "`std::range::Range`: `is_empty`", "file": "is-empty.md", "summary": "Open when the newer `start..end` type may hold nothing because its limits are reversed or incomparable.", "keywords": []},
+  {"topic": "Traits implemented by `std::range::Range`, with `RangeBounds` for unsized types", "file": "implemented-traits.md", "summary": "Open when a bound or conversion on the newer `start..end` type fails to compile, or its limits are references to an unsized type.", "keywords": ["RangeBounds<T>"]}
+]}

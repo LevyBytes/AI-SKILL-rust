@@ -1,0 +1,13 @@
+{"schema_version": 1, "owner": "references/alloc/rc/unique-rc-struct", "topics": [
+  {"topic": "`std::rc::UniqueRc` struct", "file": "unique-rc-struct.md", "summary": "Open when reading the declaration and main documentation of `UniqueRc`, a uniquely owned `Rc`.", "keywords": []},
+  {"topic": "`UniqueRc`: creating one with `new`, `try_new`, `new_in` and `try_new_in`", "file": "new-try-new-and-allocator-variants.md", "summary": "Open when a value should be mutable while it is set up and shared later, in the global or a given allocator.", "keywords": ["new", "try_new", "new_in", "try_new_in"]},
+  {"topic": "`UniqueRc`: taking the value out with `unwrap` and `unwrap_with_allocator`", "file": "unwrap-and-unwrap-with-allocator.md", "summary": "Open when a uniquely owned value will not be shared after all and is needed by value.", "keywords": ["unwrap_with_allocator", "unwrap"]},
+  {"topic": "`UniqueRc`: transforming the value with `map` and `try_map`", "file": "map-and-try-map.md", "summary": "Open when a closure, possibly fallible, turns the uniquely owned value into another one.", "keywords": ["map", "try_map"]},
+  {"topic": "`UniqueRc`: `downgrade` for weak references and `into_rc` for sharing", "file": "into-rc-and-downgrade.md", "summary": "Open when cyclic data is built: weak pointers come first and upgrade only after conversion to an `Rc`.", "keywords": ["into_rc", "downgrade"]},
+  {"topic": "`UniqueRc`: finishing a `MaybeUninit` value with `write` and `assume_init`", "file": "write-and-assume-init.md", "summary": "Open when uninitialized memory has been filled, or is about to be.", "keywords": ["write", "assume_init"]},
+  {"topic": "`UniqueRc`: equality with `PartialEq`", "file": "impl-partial-eq.md", "summary": "Open when two uniquely owned pointers are compared with `==` or `!=`.", "keywords": ["UniqueRc<T, A>"]},
+  {"topic": "`UniqueRc`: `PartialOrd` and `partial_cmp`", "file": "partial-ord-and-partial-cmp.md", "summary": "Open when two uniquely owned pointers are compared and the result may be `None`.", "keywords": ["PartialOrd"]},
+  {"topic": "`UniqueRc`: the operators `<`, `<=`, `>` and `>=`", "file": "less-and-greater-operators.md", "summary": "Open when two uniquely owned pointers are compared by the order of their inner values.", "keywords": []},
+  {"topic": "`UniqueRc`: total ordering with `Ord`", "file": "impl-ord.md", "summary": "Open when uniquely owned pointers are sorted by their values.", "keywords": ["UniqueRc<T, A>"]},
+  {"topic": "Traits implemented by `UniqueRc`", "file": "implemented-traits.md", "summary": "Open when a bound or conversion depends on which traits `UniqueRc` implements.", "keywords": []}
+]}

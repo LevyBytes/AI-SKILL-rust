@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/core/cmp/ord-trait", "topics": [
+  {"topic": "`std::cmp::Ord` trait and the laws of a total order", "file": "ord-trait-and-corollaries.md", "summary": "Open when a type should be sortable, and `cmp` must agree with the other comparison traits.", "keywords": ["Ord"]},
+  {"topic": "`Ord`: the order that `#[derive]` produces", "file": "deriving-ord.md", "summary": "Open when sorting depends on the declaration order of fields, variants or their discriminants.", "keywords": ["Ord"]},
+  {"topic": "`Ord`: lexicographical comparison", "file": "lexicographical-comparison.md", "summary": "Open when it is unclear how two sequences of different lengths, or an empty one, compare.", "keywords": []},
+  {"topic": "`Ord`: implementing it by hand, and incorrect implementations", "file": "implementing-ord.md", "summary": "Open when a type is ordered by chosen fields, or its order breaks the rules of the trait.", "keywords": []},
+  {"topic": "`Ord`: `cmp`", "file": "cmp.md", "summary": "Open when two values must yield `Less`, `Equal` or `Greater`.", "keywords": []},
+  {"topic": "`Ord`: `max` and `min`", "file": "max-and-min.md", "summary": "Open when the larger or smaller of two values is picked with a method call.", "keywords": ["max", "min"]},
+  {"topic": "`Ord`: `clamp` and `clamp_to`", "file": "clamp-and-clamp-to.md", "summary": "Open when a value must be kept between two limits, given as two arguments or as a range.", "keywords": ["clamp", "clamp_to"]}
+]}

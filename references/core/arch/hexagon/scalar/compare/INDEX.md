@@ -1,0 +1,19 @@
+# Hexagon scalar: integer comparisons, minimum and maximum
+
+- Open when checking whether registers, pairs or an immediate match, with the answer in a predicate or in a general register. [Hexagon scalar: equality tests with `cmp_eq` and `not_cmp_eq`](cmp-eq-and-not-cmp-eq.md).
+- Open when a signed register is compared with another or with an immediate, or one register pair is tested for being greater than another. [Hexagon scalar: signed ordering tests with `cmp_gt`, `cmp_ge`, `cmp_lt` and `not_cmp_gt`](cmp-gt-cmp-ge-cmp-lt-and-not-cmp-gt.md).
+- Open when an unsigned register is compared with another or with an immediate, or one register pair is tested for being greater than another. [Hexagon scalar: unsigned ordering tests with `cmp_gtu`, `cmp_geu`, `cmp_ltu` and `not_cmp_gtu`](cmp-gtu-cmp-geu-cmp-ltu-and-not-cmp-gtu.md).
+- Open when picking between two signed or unsigned 32- or 64-bit integers without a branch. [Hexagon scalar: minimum and maximum of registers with `max`, `maxu`, `min` and `minu`](max-maxu-min-and-minu.md).
+- Open when only a byte or a halfword of two registers, or of a register and an immediate, should match. [Hexagon scalar: equality of one byte or halfword with `cmpb_eq` and `cmph_eq`](cmpb-eq-and-cmph-eq.md).
+- Open when a signed byte or halfword of a register is tested for being greater than another or an immediate. [Hexagon scalar: signed ordering of one byte or halfword with `cmpb_gt` and `cmph_gt`](cmpb-gt-and-cmph-gt.md).
+- Open when an unsigned byte or halfword of a register is tested for being greater than another or an immediate. [Hexagon scalar: unsigned ordering of one byte or halfword with `cmpb_gtu` and `cmph_gtu`](cmpb-gtu-and-cmph-gtu.md).
+- Open when a register must be checked against the bounds held in a register pair, with the answer in a predicate. [Hexagon scalar: testing a value against bounds with `boundscheck`](boundscheck.md).
+- Open when each byte, halfword or word lane of a pair is matched against another pair or an immediate to fill a predicate. [Hexagon scalar: packed equality with `vcmpb_eq`, `vcmph_eq` and `vcmpw_eq`](vcmpb-eq-vcmph-eq-and-vcmpw-eq.md).
+- Open when signed lanes of a pair are tested for being greater than those of another pair or an immediate. [Hexagon scalar: packed signed ordering with `vcmpb_gt`, `vcmph_gt` and `vcmpw_gt`](vcmpb-gt-vcmph-gt-and-vcmpw-gt.md).
+- Open when unsigned lanes of a pair are tested for being greater than those of another pair or an immediate. [Hexagon scalar: packed unsigned ordering with `vcmpb_gtu`, `vcmph_gtu` and `vcmpw_gtu`](vcmpb-gtu-vcmph-gtu-and-vcmpw-gtu.md).
+- Open when one predicate should say whether at least one of the eight bytes of two pairs is equal, or none. [Hexagon scalar: any matching byte with `any8_vcmpb_eq` and `not_any8_vcmpb_eq`](any8-vcmpb-eq-and-not-any8-vcmpb-eq.md).
+- Open when keeping the larger of two signed or unsigned lanes in each position of a register pair. [Hexagon scalar: packed maximum with `vmaxb`, `vmaxub`, `vmaxh`, `vmaxuh`, `vmaxw` and `vmaxuw`](vmaxb-vmaxh-vmaxw-and-unsigned-forms.md).
+- Open when keeping the smaller of two signed or unsigned lanes in each position of a register pair. [Hexagon scalar: packed minimum with `vminb`, `vminub`, `vminh`, `vminuh`, `vminw` and `vminuw`](vminb-vminh-vminw-and-unsigned-forms.md).
+- Open when the largest halfword or word of a pair is folded into a running register pair, with a register as a third operand. [Hexagon scalar: reducing maximum with `vrmaxh`, `vrmaxuh`, `vrmaxw` and `vrmaxuw`](vrmaxh-vrmaxuh-vrmaxw-and-vrmaxuw.md).
+- Open when the smallest halfword or word of a pair is folded into a running register pair, with a register as a third operand. [Hexagon scalar: reducing minimum with `vrminh`, `vrminuh`, `vrminw` and `vrminuw`](vrminh-vrminuh-vrminw-and-vrminuw.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

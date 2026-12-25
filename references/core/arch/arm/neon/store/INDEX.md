@@ -1,0 +1,33 @@
+# NEON: stores to memory
+
+- Open when consecutive floats are written from several 64-bit vectors without interleaving. [NEON `vst1_f16_x2` to `x4` and `vst1_f32_x2` to `x4`: storing two to four D registers](vst1-x2-x3-x4-floats.md).
+- Open when consecutive polynomials are written from several 64-bit vectors without interleaving. [NEON `vst1_p8`, `vst1_p16` and `vst1_p64` as `x2`, `x3` and `x4`: storing two to four D registers](vst1-x2-x3-x4-polynomials.md).
+- Open when consecutive signed bytes, halfwords or words are written from several 64-bit vectors without interleaving. [NEON `vst1_s8`, `vst1_s16` and `vst1_s32` as `x2`, `x3` and `x4`: storing two to four D registers](vst1-x2-x3-x4-signed.md).
+- Open when consecutive unsigned bytes, halfwords or words are written from several 64-bit vectors without interleaving. [NEON `vst1_u8`, `vst1_u16` and `vst1_u32` as `x2`, `x3` and `x4`: storing two to four D registers](vst1-x2-x3-x4-unsigned.md).
+- Open when consecutive 64-bit integers are written from several 64-bit vectors without interleaving. [NEON `vst1_s64` and `vst1_u64` as `x2`, `x3` and `x4`: storing two to four D registers](vst1-x2-x3-x4-s64-and-u64.md).
+- Open when consecutive floats are written from several 128-bit vectors without interleaving. [NEON `vst1q_f16_x2` to `x4` and `vst1q_f32_x2` to `x4`: storing two to four Q registers](vst1q-x2-x3-x4-floats.md).
+- Open when consecutive polynomials are written from several 128-bit vectors without interleaving. [NEON `vst1q_p8`, `vst1q_p16` and `vst1q_p64` as `x2`, `x3` and `x4`: storing two to four Q registers](vst1q-x2-x3-x4-polynomials.md).
+- Open when consecutive signed bytes, halfwords or words are written from several 128-bit vectors without interleaving. [NEON `vst1q_s8`, `vst1q_s16` and `vst1q_s32` as `x2`, `x3` and `x4`: storing two to four Q registers](vst1q-x2-x3-x4-signed.md).
+- Open when consecutive unsigned bytes, halfwords or words are written from several 128-bit vectors without interleaving. [NEON `vst1q_u8`, `vst1q_u16` and `vst1q_u32` as `x2`, `x3` and `x4`: storing two to four Q registers](vst1q-x2-x3-x4-unsigned.md).
+- Open when consecutive 64-bit integers are written from several 128-bit vectors without interleaving. [NEON `vst1q_s64` and `vst1q_u64` as `x2`, `x3` and `x4`: storing two to four Q registers](vst1q-x2-x3-x4-s64-and-u64.md).
+- Open when a single float or integer of a D register is written to memory. [NEON `vst1_lane` for floats and integers: storing one lane](vst1-lane-floats-and-integers.md).
+- Open when a single polynomial of a D register is written to memory. [NEON `vst1_lane` for `p8`, `p16` and `p64`: storing one lane](vst1-lane-polynomials.md).
+- Open when a single float or integer of a Q register is written to memory. [NEON `vst1q_lane` for floats and integers: storing one lane](vst1q-lane-floats-and-integers.md).
+- Open when a single polynomial of a Q register is written to memory. [NEON `vst1q_lane` for `p8`, `p16` and `p64`: storing one lane](vst1q-lane-polynomials.md).
+- Open when two D registers of floats, signed integers or polynomials are interleaved in memory. [NEON `vst2` for floats, signed integers and polynomials: two-element structures](vst2-floats-signed-and-polynomials.md).
+- Open when two D registers of unsigned data are interleaved in memory. [NEON `vst2` for unsigned integers: two-element structures](vst2-unsigned.md).
+- Open when two Q registers of data are interleaved in memory. [NEON `vst2q` for 8- to 32-bit lanes: two-element structures](vst2q-structures.md).
+- Open when two elements are collected from the same lane of two D registers and written in a row. [NEON `vst2_lane` for 8- to 32-bit lanes: one structure from one lane](vst2-lane-structure.md).
+- Open when two elements are collected from the same lane of two Q registers and written in a row. [NEON `vst2q_lane` for 16- and 32-bit lanes: one structure from one lane](vst2q-lane-structure.md).
+- Open when three D registers of floats, signed integers or polynomials are interleaved in memory. [NEON `vst3` for floats, signed integers and polynomials: three-element structures](vst3-floats-signed-and-polynomials.md).
+- Open when three D registers of unsigned data, such as RGB pixels, are interleaved in memory. [NEON `vst3` for unsigned integers: three-element structures](vst3-unsigned.md).
+- Open when three Q registers of data, such as RGB pixels, are interleaved in memory. [NEON `vst3q` for 8- to 32-bit lanes: three-element structures](vst3q-structures.md).
+- Open when three elements are collected from the same lane of three D registers and written in a row. [NEON `vst3_lane` for 8- to 32-bit lanes: one structure from one lane](vst3-lane-structure.md).
+- Open when three elements are collected from the same lane of three Q registers and written in a row. [NEON `vst3q_lane` for 16- and 32-bit lanes: one structure from one lane](vst3q-lane-structure.md).
+- Open when four D registers of floats, signed integers or polynomials are interleaved in memory. [NEON `vst4` for floats, signed integers and polynomials: four-element structures](vst4-floats-signed-and-polynomials.md).
+- Open when four D registers of unsigned data, such as RGBA pixels, are interleaved in memory. [NEON `vst4` for unsigned integers: four-element structures](vst4-unsigned.md).
+- Open when four Q registers of data, such as RGBA pixels, are interleaved in memory. [NEON `vst4q` for 8- to 32-bit lanes: four-element structures](vst4q-structures.md).
+- Open when four elements are collected from the same lane of four D registers and written in a row. [NEON `vst4_lane` for 8- to 32-bit lanes: one structure from one lane](vst4-lane-structure.md).
+- Open when four elements are collected from the same lane of four Q registers and written in a row. [NEON `vst4q_lane` for 16- and 32-bit lanes: one structure from one lane](vst4q-lane-structure.md).
+- Open when a `p128` value must be written to memory. [NEON `vstrq_p128`: storing a 128-bit polynomial](vstrq-p128-store.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

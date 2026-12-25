@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/cargo/cargo-guide/publishing-on-crates-io", "topics": [
+  {"topic": "Publishing on crates.io: before your first publish, account and API token", "file": "account-and-api-token.md", "summary": "Open when someone without a crates.io login needs `cargo login`, or asks whether an upload can be undone.", "keywords": []},
+  {"topic": "Before publishing a new crate: metadata, packaging and uploading it", "file": "preparing-and-uploading-a-new-crate.md", "summary": "Open when choosing a free name, filling in required fields, inspecting the `.crate` file with `cargo publish --dry-run` and running `cargo publish`.", "keywords": []},
+  {"topic": "Publishing a new version of an existing crate", "file": "releasing-a-new-version.md", "summary": "Open when bumping the `version` field and preparing a changelog, a tag and an automated release.", "keywords": []},
+  {"topic": "Managing a crates.io-based crate with `cargo yank` and `cargo owner`", "file": "yanking-versions-and-managing-owners.md", "summary": "Open when a released version is broken and must be withdrawn, or when a user or GitHub team should be allowed to publish.", "keywords": []},
+  {"topic": "GitHub permissions for team owners on crates.io", "file": "github-team-permissions.md", "summary": "Open when `cargo owner --add github:org:team` reports a missing permission, or an organization restricts third-party access.", "keywords": []}
+]}

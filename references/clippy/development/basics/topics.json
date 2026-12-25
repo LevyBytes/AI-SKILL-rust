@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/clippy/development/basics", "topics": [
+  {"topic": "Getting Clippy's code, and what the basics cover", "file": "get-the-code.md", "summary": "Open when cloning a fork for the first time or rebasing an old checkout on upstream.", "keywords": []},
+  {"topic": "Building and testing Clippy", "file": "building-and-testing.md", "summary": "Open when running only the UI or dogfood tests, or updating reference files with `cargo bless`.", "keywords": []},
+  {"topic": "`cargo dev`: Clippy's own development commands", "file": "cargo-dev-commands.md", "summary": "Open when formatting the code base, creating or deprecating a lint, or setting up a git hook or IDE.", "keywords": []},
+  {"topic": "`cargo lintcheck`: trying a lint on real crates", "file": "lintcheck.md", "summary": "Open when a new lint should be audited for false positives on a fixed set of published code.", "keywords": []},
+  {"topic": "Pull request policies: no merge commits, and LLM use", "file": "opening-a-pull-request.md", "summary": "Open when a branch is about to be submitted and may contain merges from upstream.", "keywords": []},
+  {"topic": "Abbreviations used in Clippy development", "file": "common-abbreviations.md", "summary": "Open when a review or issue mentions UB, FP, FN, ICE, AST, MIR, HIR or TCX.", "keywords": []},
+  {"topic": "Installing Clippy from source as a toolchain", "file": "install-from-source.md", "summary": "Open when a locally changed build should run on other projects through `cargo +clippy clippy`, or be removed again.", "keywords": []}
+]}

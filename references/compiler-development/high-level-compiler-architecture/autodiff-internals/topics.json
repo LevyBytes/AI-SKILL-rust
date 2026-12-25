@@ -1,0 +1,13 @@
+{"schema_version": 1, "owner": "references/compiler-development/high-level-compiler-architecture/autodiff-internals", "topics": [
+  {"topic": "Autodiff internals: `std::autodiff` and Enzyme", "file": "how-autodiff-works.md", "summary": "Open when asking what automatic differentiation offers in Rust, where it is used and what it is built on.", "keywords": []},
+  {"topic": "Installation of `std::autodiff` with rustup or Nix", "file": "installation-with-rustup-or-nix.md", "summary": "Open when a nightly toolchain should get the `enzyme` component without building the compiler.", "keywords": []},
+  {"topic": "Build instructions: `rustc` with Enzyme", "file": "building-rustc-with-enzyme.md", "summary": "Open when configuring a checkout with `--enable-llvm-enzyme` and testing the result.", "keywords": []},
+  {"topic": "Build instruction for Enzyme itself", "file": "building-enzyme-itself.md", "summary": "Open when only the LLVM plugin is wanted, built with cmake and without Rust.", "keywords": []},
+  {"topic": "Compiler Explorer and dist builds with Enzyme", "file": "compiler-explorer-and-dist-builds.md", "summary": "Open when a packaged toolchain must be produced in Docker for the online instance.", "keywords": []},
+  {"topic": "Reporting backend crashes: generate, check and minimize an LLVM IR reproducer", "file": "llvm-ir-reproducer-of-a-crash.md", "summary": "Open when Enzyme fails on a function and prints a large amount of LLVM IR.", "keywords": []},
+  {"topic": "Reporting backend crashes: minimize further with `llvm-reduce` and report the bug", "file": "reducing-further-and-reporting.md", "summary": "Open when the extracted module is still thousands of lines long, or an issue for Enzyme should be written.", "keywords": []},
+  {"topic": "Supported `RUSTFLAGS`: values of `-Z autodiff`", "file": "z-autodiff-flags.md", "summary": "Open when printing type analysis or LLVM IR, or switching optimizations off, while debugging differentiated code.", "keywords": []},
+  {"topic": "TypeTrees for Autodiff: structure, purpose and an example", "file": "what-type-trees-are.md", "summary": "Open when asking how Rust memory layouts are described to Enzyme and what it gains from them.", "keywords": []},
+  {"topic": "TypeTree fields and regular offsets (0, 4, 8, etc.)", "file": "type-tree-byte-offsets.md", "summary": "Open when describing the fields of a struct at their byte positions.", "keywords": []},
+  {"topic": "TypeTree offset -1 (special: \"everywhere\") versus offset 0", "file": "type-tree-offset-minus-one.md", "summary": "Open when describing an array or slice whose elements all share one type, or a single value behind a reference.", "keywords": []}
+]}

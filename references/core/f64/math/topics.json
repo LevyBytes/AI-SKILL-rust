@@ -1,0 +1,12 @@
+{"schema_version": 1, "owner": "references/core/f64/math", "topics": [
+  {"topic": "`core::f64::math` module", "file": "math-module.md", "summary": "Open when choosing what to use from `core::f64::math`: experimental implementations of floating point functions in `core`.", "keywords": []},
+  {"topic": "`core::f64::math`: experimental `floor` and `ceil`", "file": "floor-and-ceil-functions.md", "summary": "Open when testing the nightly `core` functions that round a float down or up to an integer value.", "keywords": ["floor", "ceil"]},
+  {"topic": "`core::f64::math`: experimental `round` and `round_ties_even`", "file": "round-and-round-ties-even-functions.md", "summary": "Open when testing the nightly `core` functions that round to the nearest integer and differ for halves.", "keywords": ["round", "round_ties_even"]},
+  {"topic": "`core::f64::math`: experimental `trunc` and `fract`", "file": "trunc-and-fract-functions.md", "summary": "Open when testing the nightly `core` functions that separate the integer part of a float from its fractional part.", "keywords": ["trunc", "fract"]},
+  {"topic": "`core::f64::math::mul_add` function", "file": "mul-add-function.md", "summary": "Open when using `mul_add`: experimental version of `mul_add` in `core`.", "keywords": []},
+  {"topic": "`core::f64::math`: experimental `div_euclid` and `rem_euclid`", "file": "div-euclid-and-rem-euclid-functions.md", "summary": "Open when testing the nightly `core` functions for a division whose remainder is not negative.", "keywords": ["div_euclid", "rem_euclid"]},
+  {"topic": "`core::f64::math::powi` function", "file": "powi-function.md", "summary": "Open when using `powi`: experimental version of `powi` in `core`.", "keywords": []},
+  {"topic": "`core::f64::math::sqrt` function", "file": "sqrt-function.md", "summary": "Open when using `sqrt`: experimental version of `sqrt` in `core`.", "keywords": []},
+  {"topic": "`core::f64::math::abs_sub` function", "file": "abs-sub-function.md", "summary": "Open when using `abs_sub`: experimental version of `abs_sub` in `core`.", "keywords": []},
+  {"topic": "`core::f64::math::cbrt` function", "file": "cbrt-function.md", "summary": "Open when using `cbrt`: experimental version of `cbrt` in `core`.", "keywords": []}
+]}

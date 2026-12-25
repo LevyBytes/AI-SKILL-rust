@@ -1,0 +1,14 @@
+{"schema_version": 1, "owner": "references/core/mem/type-info", "topics": [
+  {"topic": "`std::mem::type_info::FieldId` struct", "file": "field-id-struct.md", "summary": "Open when reflection hands out a value that stands for one field of a struct, tuple or enum variant.", "keywords": []},
+  {"topic": "`FieldId`: `type_id`, `name` and `offset`", "file": "field-id-type-id-name-and-offset.md", "summary": "Open when reflection code asks what a field is called, what it holds or where it sits in its container.", "keywords": ["type_id", "name", "offset"]},
+  {"topic": "`std::mem::type_info` module and its `Type` struct", "file": "type-info-module-and-type.md", "summary": "Open when compile-time reflection starts from a generic type parameter with `Type::of`.", "keywords": ["type_info", "Type", "of"]},
+  {"topic": "`std::mem::type_info::TraitImpl` struct", "file": "trait-impl-struct.md", "summary": "Open when reflection has found that a type implements a trait and its vtable is wanted.", "keywords": ["get_vtable"]},
+  {"topic": "`std::mem::type_info::TypeKind` enum", "file": "type-kind-enum.md", "summary": "Open when reflection matches on whether a type is a tuple, array, struct, integer or another kind.", "keywords": []},
+  {"topic": "`std::mem::type_info`: `DynTrait`, `DynTraitPredicate` and `Trait`", "file": "trait-object-info.md", "summary": "Open when reflection on a `dyn` type must list its traits, their type IDs or auto traits.", "keywords": ["DynTrait", "DynTraitPredicate", "Trait"]},
+  {"topic": "`std::mem::type_info`: `Generic`, `Lifetime`, `GenericType` and `Const`", "file": "generic-argument-info.md", "summary": "Open when reflection reads the lifetimes, types and const values a struct, enum or union was instantiated with.", "keywords": ["Generic", "Lifetime", "GenericType", "Const"]},
+  {"topic": "`std::mem::type_info::Str` struct", "file": "str-struct.md", "summary": "Open when reflection meets the string slice type.", "keywords": []},
+  {"topic": "`std::mem::type_info::FnPtr` struct", "file": "fn-ptr-struct.md", "summary": "Open when reflection reads the arguments, return type, safety or ABI of a function pointer type.", "keywords": ["splatted", "is_variadic", "is_unsafe", "abi", "inputs", "output"]},
+  {"topic": "`std::mem::type_info::Abi` enum", "file": "abi-enum.md", "summary": "Open when reflection asks which calling convention a function pointer uses.", "keywords": []},
+  {"topic": "`std::mem::type_info::VariantId` struct", "file": "variant-id-struct.md", "summary": "Open when reflection asks for the name of an enum variant or whether it is non-exhaustive.", "keywords": ["name", "non_exhaustive"]},
+  {"topic": "`std::mem::type_info::of` function", "file": "of-function.md", "summary": "Open when a `TypeId` is needed for a type that does not outlive `'static`.", "keywords": []}
+]}

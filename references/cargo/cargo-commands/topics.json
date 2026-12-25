@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/cargo/cargo-commands", "topics": [
+  {"topic": "The `cargo` program, `cargo help` and `cargo version`", "file": "general-commands/INDEX.md", "summary": "Open when choosing a subcommand, reading a manual page, or looking for flags and files that all of Cargo shares.", "keywords": []},
+  {"topic": "Cargo build commands", "file": "build-commands/INDEX.md", "summary": "Open when compiling, checking, running, testing, benchmarking, documenting, fixing or cleaning a package from the command line.", "keywords": []},
+  {"topic": "Cargo manifest commands", "file": "manifest-commands/INDEX.md", "summary": "Open when adding, removing, updating, vendoring or inspecting dependencies, or reading `Cargo.toml` and `Cargo.lock` from a script.", "keywords": []},
+  {"topic": "Cargo package commands", "file": "package-commands/INDEX.md", "summary": "Open when creating a package, or finding, installing or uninstalling a program.", "keywords": []},
+  {"topic": "Cargo publishing commands", "file": "publishing-commands/INDEX.md", "summary": "Open when releasing a crate to a registry: credentials, packaging, upload, owners and withdrawing a version.", "keywords": []},
+  {"topic": "Cargo report commands", "file": "report-commands/INDEX.md", "summary": "Open when a build mentions future incompatibilities and the stored report is needed.", "keywords": []},
+  {"topic": "Options shared by Cargo commands", "file": "shared-options/INDEX.md", "summary": "Open when an option such as `--locked`, `--offline`, `--features`, `--jobs`, `--color` or `--config` is used with any Cargo command.", "keywords": []},
+  {"topic": "Deprecated and removed commands: `read-manifest`, `git-checkout` and `verify-project`", "file": "deprecated-and-removed-commands.md", "summary": "Open when an old script calls a Cargo subcommand that no longer works or only gets critical fixes.", "keywords": []}
+]}

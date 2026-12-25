@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/core/alloc/global-alloc-trait", "topics": [
+  {"topic": "`std::alloc::GlobalAlloc` trait, its safety contract and re-entrance, and the `core::alloc` module", "file": "global-alloc-trait.md", "summary": "Open when implementing a program-wide allocator and checking what it must never do, such as unwinding or calling `std` features that allocate.", "keywords": ["GlobalAlloc", "alloc"]},
+  {"topic": "`GlobalAlloc`: the `#[global_allocator]` attribute", "file": "the-global-allocator-attribute.md", "summary": "Open when a static should replace the default allocator of a program.", "keywords": []},
+  {"topic": "`GlobalAlloc`: `alloc` and `alloc_zeroed`", "file": "alloc-and-alloc-zeroed.md", "summary": "Open when a global allocator returns a new block for a layout, uninitialized or zeroed, or null on failure.", "keywords": ["alloc", "alloc_zeroed"]},
+  {"topic": "`GlobalAlloc`: `dealloc`", "file": "dealloc.md", "summary": "Open when a global allocator frees a block and the caller must pass the pointer and layout it was allocated with.", "keywords": []},
+  {"topic": "`GlobalAlloc`: `realloc`", "file": "realloc.md", "summary": "Open when a global allocator resizes an existing block, or when checking which pointer stays valid after success and failure.", "keywords": []}
+]}

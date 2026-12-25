@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/book/smart-pointers/drop", "topics": [
+  {"topic": "Running Code on Cleanup with the `Drop` Trait: implementing it", "file": "implementing-the-drop-trait.md", "summary": "Open when a type should release a resource, or asking in which order variables are dropped.", "keywords": []},
+  {"topic": "Why calling the `drop` method directly fails", "file": "why-calling-the-drop-method-directly-fails.md", "summary": "Open when the compiler reports E0040, explicit use of destructor method.", "keywords": []},
+  {"topic": "Dropping a value early with `std::mem::drop`", "file": "dropping-a-value-early-with-std-mem-drop.md", "summary": "Open when a lock or other resource should be released before the scope ends.", "keywords": []}
+]}

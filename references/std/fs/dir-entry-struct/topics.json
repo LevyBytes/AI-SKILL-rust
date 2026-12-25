@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/std/fs/dir-entry-struct", "topics": [
+  {"topic": "`std::fs::DirEntry` struct", "file": "dir-entry-struct.md", "summary": "Open when directory entries are kept after the loop, which holds a file handle open on Unix.", "keywords": []},
+  {"topic": "`DirEntry`: `path`", "file": "path.md", "summary": "Open when a listing needs each entry's path, made of the path given to `read_dir` and the file name.", "keywords": []},
+  {"topic": "`DirEntry`: `metadata`", "file": "metadata.md", "summary": "Open when a listing needs sizes or times of its entries, without following symbolic links.", "keywords": []},
+  {"topic": "`DirEntry`: `file_type`", "file": "file-type.md", "summary": "Open when a listing must tell files from directories, usually without another system call.", "keywords": []},
+  {"topic": "`DirEntry`: `file_name`", "file": "file-name.md", "summary": "Open when a listing needs only the last component of each entry as an `OsString`.", "keywords": []}
+]}

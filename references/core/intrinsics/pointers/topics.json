@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/core/intrinsics/pointers", "topics": [
+  {"topic": "`std::intrinsics::offset`: in-bounds pointer arithmetic", "file": "offset-function.md", "summary": "Open when tracing `ptr::add` or `ptr::offset`, where leaving the allocation is undefined behavior.", "keywords": []},
+  {"topic": "`std::intrinsics::arith_offset`: wrapping pointer arithmetic", "file": "arith-offset-function.md", "summary": "Open when tracing `wrapping_offset`, where the pointer may leave its allocation as long as it is not read.", "keywords": []},
+  {"topic": "`std::intrinsics::slice_get_unchecked`: element access without a bounds check", "file": "slice-get-unchecked-function.md", "summary": "Open when tracing how `get_unchecked` on a slice reaches one element.", "keywords": []},
+  {"topic": "`std::intrinsics::ptr_mask`: clearing address bits", "file": "ptr-mask-function.md", "summary": "Open when tag bits are stripped from a pointer or it is rounded down, which `pointer::mask` does in ordinary code.", "keywords": []},
+  {"topic": "Pointer distance intrinsics: `ptr_offset_from` and `ptr_offset_from_unsigned`", "file": "ptr-offset-from-and-ptr-offset-from-unsigned.md", "summary": "Open when the intrinsics that count the elements between two pointers turn up behind `offset_from`.", "keywords": ["ptr_offset_from", "ptr_offset_from_unsigned"]},
+  {"topic": "`std::intrinsics::ptr_guaranteed_cmp`: comparing pointers at compile time", "file": "ptr-guaranteed-cmp-function.md", "summary": "Open when a const function compares addresses and must handle equal, unequal and unknown as three results.", "keywords": []},
+  {"topic": "Wide pointer intrinsics: `aggregate_raw_ptr` and `ptr_metadata`", "file": "aggregate-raw-ptr-and-ptr-metadata.md", "summary": "Open when a pointer is assembled from an address and metadata, or its length or vtable is read back, as in `ptr::from_raw_parts`.", "keywords": ["aggregate_raw_ptr", "ptr_metadata"]}
+]}

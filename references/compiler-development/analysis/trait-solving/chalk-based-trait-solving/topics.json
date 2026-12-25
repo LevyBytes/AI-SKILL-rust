@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/compiler-development/analysis/trait-solving/chalk-based-trait-solving", "topics": [
+  {"topic": "Lowering Rust traits to logic", "file": "lowering-to-logic/INDEX.md", "summary": "Open when trait and impl declarations are mapped to Prolog-like inference rules.", "keywords": []},
+  {"topic": "Goals and clauses", "file": "goals-and-clauses/INDEX.md", "summary": "Open when the trait logic's grammar, domain goals or coinductive goals need a definition.", "keywords": []},
+  {"topic": "Canonical queries", "file": "canonical-queries/INDEX.md", "summary": "Open when a trait question is asked as a query and answered with a certainty and inferred values.", "keywords": []},
+  {"topic": "Canonicalization", "file": "canonicalization/INDEX.md", "summary": "Open when inference variables and lifetimes are replaced by canonical variables around a query.", "keywords": []},
+  {"topic": "Chalk-based trait solving: goals and how it works", "file": "chalk-based-trait-solving.md", "summary": "Open when wanting an overview of the experimental logic solver and where its design work happens.", "keywords": []}
+]}

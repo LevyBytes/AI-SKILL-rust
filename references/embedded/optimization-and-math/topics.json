@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/embedded/optimization-and-math", "topics": [
+  {"topic": "Optimizations: the speed size tradeoff: No optimizations", "file": "no-optimizations.md", "summary": "Open when debugging an embedded program built with the `dev` profile, or keeping debuginfo in the release profile.", "keywords": []},
+  {"topic": "Optimizing dependencies with a profile override", "file": "optimizing-dependencies.md", "summary": "Open when the program stays debuggable while its crates shrink.", "keywords": []},
+  {"topic": "Optimize for speed and Optimize for size with `opt-level`", "file": "optimizing-for-speed-or-size.md", "summary": "Open when choosing between `3`, `\"s\"` and `\"z\"`, or loop unrolling and inlining make a binary too big.", "keywords": []},
+  {"topic": "Performing math functionality with `#[no_std]` and `libm`", "file": "performing-math-functionality-with-no-std.md", "summary": "Open when `sin`, `sqrt` or `exp` are missing without the standard library.", "keywords": []}
+]}

@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/error-codes/retired/inline-assembly-and-intrinsics", "topics": [
+  {"topic": "Retired error codes for `llvm_asm!` arguments: E0660, E0661, E0662, E0663 and E0664", "file": "e0660-to-e0664-llvm-asm-arguments.md", "summary": "Open when an old compiler rejected the operands, constraints or clobbers of the removed `llvm_asm!` macro.", "keywords": []},
+  {"topic": "Retired error codes for inline assembly that LLVM rejects: E0668 and E0669", "file": "e0668-and-e0669-llvm-inline-assembly.md", "summary": "Open when an old compiler passed inline assembly to LLVM that was malformed or had an operand of several values.", "keywords": []},
+  {"topic": "Retired error codes for intrinsics: E0092, E0439 and E0622", "file": "e0092-e0439-and-e0622-intrinsics.md", "summary": "Open when an old compiler rejected the declaration of an atomic, a `simd_shuffle` or another intrinsic.", "keywords": []}
+]}

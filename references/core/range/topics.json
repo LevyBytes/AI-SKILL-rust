@@ -1,0 +1,11 @@
+{"schema_version": 1, "owner": "references/core/range", "topics": [
+  {"topic": "`std::range::Range` struct (`start..end`)", "file": "range-struct/INDEX.md", "summary": "Open when the newer, copyable `start..end` type from `std::range` is named, iterated or converted.", "keywords": []},
+  {"topic": "`std::range::RangeInclusive` struct (`start..=last`)", "file": "range-inclusive-struct/INDEX.md", "summary": "Open when the newer, copyable `start..=last` type from `std::range` is named, iterated or converted.", "keywords": []},
+  {"topic": "`std::range::RangeFrom` struct (`start..`)", "file": "range-from-struct/INDEX.md", "summary": "Open when the newer, copyable `start..` type from `std::range` is named, iterated or converted.", "keywords": []},
+  {"topic": "`std::range::RangeToInclusive` struct (`..=last`)", "file": "range-toinclusive-struct/INDEX.md", "summary": "Open when the newer, copyable `..=last` type from `std::range` is named, iterated or converted.", "keywords": []},
+  {"topic": "`std::range` module: the ranges that replace those of `std::ops`", "file": "range-module.md", "summary": "Open when code imports the range types planned for a future edition, or slices with them next to the `..` syntax.", "keywords": []},
+  {"topic": "`std::range::RangeFromIter` struct", "file": "range-from-iter-struct.md", "summary": "Open when working with `RangeFromIter`: by-value `RangeFrom` iterator.", "keywords": ["remainder"]},
+  {"topic": "`std::range::RangeInclusiveIter` struct", "file": "range-inclusive-iter-struct.md", "summary": "Open when working with `RangeInclusiveIter`: by-value `RangeInclusive` iterator.", "keywords": ["remainder"]},
+  {"topic": "`std::range::RangeIter` struct", "file": "range-iter-struct.md", "summary": "Open when working with `RangeIter`: by-value `Range` iterator.", "keywords": ["remainder"]},
+  {"topic": "`std::range::legacy` module", "file": "legacy-module.md", "summary": "Open when a path such as `std::range::legacy::Range` appears in code or messages, or the older types have to be named.", "keywords": []}
+]}

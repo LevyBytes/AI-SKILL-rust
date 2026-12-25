@@ -1,0 +1,22 @@
+# Operator traits implemented by `Wrapping`
+
+- Open when a generic bound needs `Add`, the `+` operator, between `Wrapping` values or references to them. [`Wrapping`: `Add` impls for every integer type](add-impls.md).
+- Open when a generic bound needs `AddAssign`, the `+=` operator, with a `Wrapping` value or a plain integer on the right. [`Wrapping`: `AddAssign` impls for every integer type](add-assign-impls.md).
+- Open when a generic bound needs `Sub`, the `-` operator, between `Wrapping` values or references to them. [`Wrapping`: `Sub` impls for every integer type](sub-impls.md).
+- Open when a generic bound needs `SubAssign`, the `-=` operator, with a `Wrapping` value or a plain integer on the right. [`Wrapping`: `SubAssign` impls for every integer type](sub-assign-impls.md).
+- Open when a generic bound needs `Mul`, the `*` operator, between `Wrapping` values or references to them. [`Wrapping`: `Mul` impls for every integer type](mul-impls.md).
+- Open when a generic bound needs `MulAssign`, the `*=` operator, with a `Wrapping` value or a plain integer on the right. [`Wrapping`: `MulAssign` impls for every integer type](mul-assign-impls.md).
+- Open when a generic bound needs `Div`, the `/` operator, between `Wrapping` values or references to them. [`Wrapping`: `Div` impls for every integer type](div-impls.md).
+- Open when a generic bound needs `DivAssign`, the `/=` operator, with a `Wrapping` value or a plain integer on the right. [`Wrapping`: `DivAssign` impls for every integer type](div-assign-impls.md).
+- Open when a generic bound needs `Rem`, the `%` operator, between `Wrapping` values or references to them. [`Wrapping`: `Rem` impls for every integer type](rem-impls.md).
+- Open when a generic bound needs `RemAssign`, the `%=` operator, with a `Wrapping` value or a plain integer on the right. [`Wrapping`: `RemAssign` impls for every integer type](rem-assign-impls.md).
+- Open when a generic bound needs `BitAnd`, the `&` operator, between `Wrapping` values or references to them. [`Wrapping`: `BitAnd` impls for every integer type](bit-and-impls.md).
+- Open when a generic bound needs `BitAndAssign`, the `&=` operator, with a `Wrapping` value or a plain integer on the right. [`Wrapping`: `BitAndAssign` impls for every integer type](bit-and-assign-impls.md).
+- Open when a generic bound needs `BitOr`, the `|` operator, between `Wrapping` values or references to them. [`Wrapping`: `BitOr` impls for every integer type](bit-or-impls.md).
+- Open when a generic bound needs `BitOrAssign`, the `|=` operator, with a `Wrapping` value or a plain integer on the right. [`Wrapping`: `BitOrAssign` impls for every integer type](bit-or-assign-impls.md).
+- Open when a generic bound needs `BitXor`, the `^` operator, between `Wrapping` values or references to them. [`Wrapping`: `BitXor` impls for every integer type](bit-xor-impls.md).
+- Open when a generic bound needs `BitXorAssign`, the `^=` operator, with a `Wrapping` value or a plain integer on the right. [`Wrapping`: `BitXorAssign` impls for every integer type](bit-xor-assign-impls.md).
+- Open when a generic bound needs the unary `!` or `-` operator on `Wrapping` values or references. [`Wrapping`: `Not` and `Neg` impls](not-and-neg-impls.md).
+- Open when a left shift, `<<`, of a `Wrapping` value does not accept the type of the amount. [`Wrapping`: `Shl` and `ShlAssign` impls with a `usize` amount](shl-and-shl-assign-impls.md).
+- Open when a right shift, `>>`, of a `Wrapping` value does not accept the type of the amount. [`Wrapping`: `Shr` and `ShrAssign` impls with a `usize` amount](shr-and-shr-assign-impls.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

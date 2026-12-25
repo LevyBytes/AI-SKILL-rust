@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/unsafe-rust/ownership-based-resource-management", "topics": [
+  {"topic": "The Perils Of Ownership Based Resource Management (OBRM): Constructors", "file": "constructors.md", "summary": "Open when asking why Rust has no move, copy or default constructors as C++ does.", "keywords": []},
+  {"topic": "Destructors: the `Drop` trait and recursive drop", "file": "the-drop-trait-and-recursive-drop.md", "summary": "Open when asking what happens to the fields after `drop` returns.", "keywords": []},
+  {"topic": "Preventing a double free in a destructor", "file": "preventing-a-double-free-in-a-destructor.md", "summary": "Open when a destructor frees a box that would then be dropped again, and wrapping the field in an `Option` prevents it.", "keywords": []},
+  {"topic": "Leaking and `mem::forget`", "file": "leaking.md", "summary": "Open when unsafe code relies on a destructor running, which safe code may prevent.", "keywords": []},
+  {"topic": "Leaking: `Drain`", "file": "leaking-drain.md", "summary": "Open when a forgotten draining iterator would leave moved-out elements in a vector.", "keywords": []},
+  {"topic": "Leaking: `Rc`", "file": "leaking-rc.md", "summary": "Open when forgotten clones could overflow a reference count.", "keywords": []},
+  {"topic": "Leaking: `thread::scoped::JoinGuard`", "file": "thread-scoped-join-guard.md", "summary": "Open when asking why an old scoped thread API was removed as unsound.", "keywords": []}
+]}

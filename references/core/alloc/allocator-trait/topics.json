@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/core/alloc/allocator-trait", "topics": [
+  {"topic": "`std::alloc::Allocator` trait and its safety contract", "file": "allocator-trait.md", "summary": "Open when writing a custom allocator and checking what an implementation must guarantee about the blocks it returns.", "keywords": ["Allocator"]},
+  {"topic": "`Allocator`: equivalent allocators", "file": "equivalent-allocators.md", "summary": "Open when memory from one allocator value should be freed through another, such as a clone or a reference.", "keywords": []},
+  {"topic": "`Allocator`: currently allocated, invalidated and fitting memory blocks", "file": "allocated-invalidated-and-fitting-blocks.md", "summary": "Open when unsafe code must know when a block stops being usable, or which layout may be passed for it.", "keywords": []},
+  {"topic": "`Allocator`: `allocate` and `allocate_zeroed`", "file": "allocate-and-allocate-zeroed.md", "summary": "Open when a custom allocator hands out a new memory block, uninitialized or filled with zeros.", "keywords": ["allocate", "allocate_zeroed"]},
+  {"topic": "`Allocator`: `deallocate`", "file": "deallocate.md", "summary": "Open when a memory block goes back to the allocator that produced it, with a layout that fits.", "keywords": []},
+  {"topic": "`Allocator`: `grow` and `grow_zeroed`", "file": "grow-and-grow-zeroed.md", "summary": "Open when an existing memory block must become larger, keeping its contents and optionally zeroing the added bytes.", "keywords": ["grow", "grow_zeroed"]},
+  {"topic": "`Allocator`: `shrink`", "file": "shrink.md", "summary": "Open when an existing memory block must become smaller while its remaining contents stay.", "keywords": []}
+]}

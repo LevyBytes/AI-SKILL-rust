@@ -1,0 +1,12 @@
+{"schema_version": 1, "owner": "references/clippy", "topics": [
+  {"topic": "Running Clippy", "file": "usage/INDEX.md", "summary": "Open when running `cargo clippy` or `clippy-driver`, setting lint levels, failing on warnings or applying fixes.", "keywords": []},
+  {"topic": "Configuring Clippy", "file": "configuration/INDEX.md", "summary": "Open when changing how Clippy behaves for a project: `clippy.toml`, lint levels in `Cargo.toml`, the MSRV or one lint's options.", "keywords": []},
+  {"topic": "Every Clippy lint", "file": "lint-list/INDEX.md", "summary": "Open when Clippy prints a lint name and its meaning, default level, example, fix or options are needed", "keywords": []},
+  {"topic": "Clippy in continuous integration", "file": "continuous-integration/INDEX.md", "summary": "Open when running Clippy on GitHub Actions, GitLab CI or Travis CI.", "keywords": []},
+  {"topic": "Developing Clippy", "file": "development/INDEX.md", "summary": "Open when changing Clippy itself: writing, testing and emitting a lint, inspecting types and macros, or maintaining the project.", "keywords": []},
+  {"topic": "Installing Clippy", "file": "installation.md", "summary": "Open when `cargo clippy` is missing from a toolchain, for example after a minimal rustup profile.", "keywords": []},
+  {"topic": "Clippy: lint categories and their default levels", "file": "lint-categories-and-default-levels.md", "summary": "Open when comparing `clippy::all`, `pedantic`, `restriction`, `nursery` and `cargo` in one table, with which ones warn, deny or stay off.", "keywords": []},
+  {"topic": "Lint groups on by default: correctness, suspicious, complexity, perf and style", "file": "lint-groups-on-by-default.md", "summary": "Open when asking what kind of code each default group catches, or whether a default lint should be denied or allowed.", "keywords": []},
+  {"topic": "Opt-in lint groups: pedantic, restriction, cargo and nursery, with deprecated lints", "file": "opt-in-and-deprecated-lint-groups.md", "summary": "Open when deciding whether to enable a group that is off by default, or wondering why an old lint name still compiles.", "keywords": []},
+  {"topic": "`#[clippy::format_args]` and `#[clippy::has_significant_drop]` for crate authors", "file": "attributes-for-crate-authors.md", "summary": "Open when a library's own formatting macro or a type with an important `Drop` should be linted correctly in its users' code.", "keywords": []}
+]}

@@ -1,0 +1,12 @@
+{"schema_version": 1, "owner": "references/std/sync/once-lock-struct", "topics": [
+  {"topic": "`std::sync::OnceLock` struct", "file": "once-lock-struct.md", "summary": "Open when reading the declaration and main documentation of `OnceLock`, a synchronization primitive which can nominally be written to only once.", "keywords": []},
+  {"topic": "`OnceLock`: `new`, `new_init`, `Default` and `From`", "file": "new-new-init-default-and-from.md", "summary": "Open when declaring an empty cell in a `static`, or one that starts with a value.", "keywords": ["new", "new_init", "Default", "From<T>"]},
+  {"topic": "`OnceLock`: `get` and `get_mut`", "file": "get-and-get-mut.md", "summary": "Open when reading the cell when it may still be empty.", "keywords": ["get", "get_mut"]},
+  {"topic": "`OnceLock`: `wait`", "file": "wait.md", "summary": "Open when `OnceLock` code must block the current thread until the cell is initialized.", "keywords": []},
+  {"topic": "`OnceLock`: `set` and `try_insert`", "file": "set-and-try-insert.md", "summary": "Open when storing a value once and handling the case that another thread was first.", "keywords": ["set", "try_insert"]},
+  {"topic": "`OnceLock`: `get_or_init` and `get_mut_or_init`", "file": "get-or-init-and-get-mut-or-init.md", "summary": "Open when computing a global value on first use with a closure that cannot fail.", "keywords": ["get_or_init", "get_mut_or_init"]},
+  {"topic": "`OnceLock`: `get_or_try_init` and `get_mut_or_try_init`", "file": "get-or-try-init-and-get-mut-or-try-init.md", "summary": "Open when computing a global value on first use can return an error and may be retried.", "keywords": ["get_or_try_init", "get_mut_or_try_init"]},
+  {"topic": "`OnceLock`: `into_inner` and `take`", "file": "into-inner-and-take.md", "summary": "Open when moving the stored value out, and the cell is consumed or becomes empty again.", "keywords": ["into_inner", "take"]},
+  {"topic": "`OnceLock`: `get_unchecked` and `get_unchecked_mut`", "file": "get-unchecked-and-get-unchecked-mut.md", "summary": "Open when unsafe code already knows the cell is full and skips the check.", "keywords": ["get_unchecked", "get_unchecked_mut"]},
+  {"topic": "`OnceLock` implementations of `PartialEq`", "file": "impl-partial-eq.md", "summary": "Open when `OnceLock` is used through `PartialEq`: equality for two `OnceLock`s.", "keywords": ["OnceLock<T>"]}
+]}

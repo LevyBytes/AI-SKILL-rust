@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/alloc/boxed", "topics": [
+  {"topic": "`std::boxed::Box` struct, with its methods and its trait implementations", "file": "box-struct/INDEX.md", "summary": "Open when working with `Box`, a pointer type that uniquely owns a heap allocation of type `T`.", "keywords": []},
+  {"topic": "`std::boxed::ThinBox` struct, with its methods and its trait implementations", "file": "thin-box-struct/INDEX.md", "summary": "Open when working with `ThinBox`, a thin pointer for heap allocation, regardless of T.", "keywords": []},
+  {"topic": "`std::boxed` module", "file": "boxed-module.md", "summary": "Open when a value should move to the heap, or a recursive type needs a known size.", "keywords": []},
+  {"topic": "`std::boxed`: memory layout of `Box` and exchange with raw pointers and C", "file": "memory-layout-and-c-compatibility.md", "summary": "Open when a `Box` crosses an FFI boundary, or a box is built from memory that an allocator or C code handed out.", "keywords": []},
+  {"topic": "`std::boxed`: aliasing rules for unsafe code with `Box`", "file": "aliasing-rules-for-unsafe-code.md", "summary": "Open when a raw pointer derived from a box is used after the box was moved, mutated or borrowed.", "keywords": []},
+  {"topic": "`std::boxed`: `into_iter` on boxed slices before and after the 2024 edition", "file": "boxed-slice-into-iter-by-edition.md", "summary": "Open when calling `into_iter()` on a `Box<[T]>` yields references in one edition and values in another.", "keywords": []},
+  {"topic": "`std::boxed::BoxedArrayIntoIter` struct", "file": "boxed-array-into-iter-struct.md", "summary": "Open when working with `BoxedArrayIntoIter`, a by-value `Box<[T; N]>` iterator.", "keywords": ["as_slice", "as_mut_slice"]}
+]}

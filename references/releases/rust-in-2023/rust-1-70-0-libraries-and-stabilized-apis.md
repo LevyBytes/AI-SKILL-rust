@@ -1,0 +1,62 @@
+# Rust 1.70.0 (2023-06-01): Libraries and Stabilized APIs
+
+## Libraries
+
+- [Document NonZeroXxx layout guarantees](https://github.com/rust-lang/rust/pull/94786/)
+- [Windows: make `Command` prefer non-verbatim paths](https://github.com/rust-lang/rust/pull/96391/)
+- [Implement Default for some alloc/core iterators](https://github.com/rust-lang/rust/pull/99929/)
+- [Fix handling of trailing bare CR in str::lines](https://github.com/rust-lang/rust/pull/100311/)
+- [allow negative numeric literals in `concat!`](https://github.com/rust-lang/rust/pull/106844/)
+- [Add documentation about the memory layout of `Cell`](https://github.com/rust-lang/rust/pull/106921/)
+- [Use `partial_cmp` to implement tuple `lt`/`le`/`ge`/`gt`](https://github.com/rust-lang/rust/pull/108157/)
+- [Stabilize `atomic_as_ptr`](https://github.com/rust-lang/rust/pull/108419/)
+- [Stabilize `nonnull_slice_from_raw_parts`](https://github.com/rust-lang/rust/pull/97506/)
+- [Partial stabilization of `once_cell`](https://github.com/rust-lang/rust/pull/105587/)
+- [Stabilize `nonzero_min_max`](https://github.com/rust-lang/rust/pull/106633/)
+- [Flatten/inline format_args!() and (string and int) literal arguments into format_args!()](https://github.com/rust-lang/rust/pull/106824/)
+- [Stabilize movbe target feature](https://github.com/rust-lang/rust/pull/107711/)
+- [don't splice from files into pipes in io::copy](https://github.com/rust-lang/rust/pull/108283/)
+- [Add a builtin unstable `FnPtr` trait that is implemented for all function pointers](https://github.com/rust-lang/rust/pull/108080/)
+  This extends `Debug`, `Pointer`, `Hash`, `PartialEq`, `Eq`, `PartialOrd`, and `Ord`
+  implementations for function pointers with all ABIs.
+
+## Stabilized APIs
+
+- [`NonZero*::MIN/MAX`](https://doc.rust-lang.org/stable/std/num/struct.NonZeroI8.html#associatedconstant.MIN)
+- [`BinaryHeap::retain`](../../alloc/collections/binary-heap/binary-heap-struct/retain.md)
+- [`Default for std::collections::binary_heap::IntoIter`](../../alloc/collections/binary-heap/into-iter-struct.md)
+- [`Default for std::collections::btree_map::{IntoIter, Iter, IterMut}`](../../alloc/collections/btree-map/iterators/into-iter-struct.md)
+- [`Default for std::collections::btree_map::{IntoKeys, Keys}`](../../alloc/collections/btree-map/iterators/into-keys-struct.md)
+- [`Default for std::collections::btree_map::{IntoValues, Values}`](../../alloc/collections/btree-map/iterators/into-values-struct.md)
+- [`Default for std::collections::btree_map::Range`](../../alloc/collections/btree-map/iterators/range-struct.md)
+- [`Default for std::collections::btree_set::{IntoIter, Iter}`](../../alloc/collections/btree-set/iterators/into-iter-struct.md)
+- [`Default for std::collections::btree_set::Range`](../../alloc/collections/btree-set/iterators/range-struct.md)
+- [`Default for std::collections::linked_list::{IntoIter, Iter, IterMut}`](../../alloc/collections/linked-list/into-iter-struct.md)
+- [`Default for std::vec::IntoIter`](../../alloc/vec/into-iter-struct/into-iter-struct.md)
+- [`Default for std::iter::Chain`](../../core/iter/adapter-types/chain-struct.md)
+- [`Default for std::iter::Cloned`](../../core/iter/adapter-types/cloned-struct.md)
+- [`Default for std::iter::Copied`](../../core/iter/adapter-types/copied-struct.md)
+- [`Default for std::iter::Enumerate`](../../core/iter/adapter-types/enumerate-struct/enumerate-struct.md)
+- [`Default for std::iter::Flatten`](../../core/iter/adapter-types/flatten-struct.md)
+- [`Default for std::iter::Fuse`](../../core/iter/adapter-types/fuse-struct.md)
+- [`Default for std::iter::Rev`](../../core/iter/adapter-types/rev-struct.md)
+- [`Default for std::slice::Iter`](../../core/slice/iter-struct/iter-struct.md)
+- [`Default for std::slice::IterMut`](../../core/slice/iter-mut-struct/iter-mut-struct.md)
+- [`Rc::into_inner`](../../alloc/rc/rc-struct/inner-value/into-inner.md)
+- [`Arc::into_inner`](../../alloc/sync/arc-struct/inner-value/into-inner.md)
+- [`std::cell::OnceCell`](../../core/cell/once-cell-struct/once-cell-struct.md)
+- [`Option::is_some_and`](../../core/option/option-enum/predicate-tests-is-some-and-is-none-or.md#is_some_and)
+- [`NonNull::slice_from_raw_parts`](../../core/ptr/non-null-struct/creating-a-slice-pointer.md#slice_from_raw_parts)
+- [`Result::is_ok_and`](../../core/result/result-enum/predicate-tests-is-ok-and-is-err-and.md#is_ok_and)
+- [`Result::is_err_and`](../../core/result/result-enum/predicate-tests-is-ok-and-is-err-and.md#is_err_and)
+- [`std::sync::atomic::Atomic*::as_ptr`](https://doc.rust-lang.org/stable/std/sync/atomic/struct.AtomicU8.html#method.as_ptr)
+- [`std::io::IsTerminal`](../../std/io/is-terminal-trait.md)
+- [`std::os::linux::net::SocketAddrExt`](../../std/os/linux/net/socket-addr-ext-trait.md)
+- [`std::os::unix::net::UnixDatagram::bind_addr`](../../std/os/unix/net/unix-datagram-struct/bind-and-bind-addr.md#bind_addr)
+- [`std::os::unix::net::UnixDatagram::connect_addr`](../../std/os/unix/net/unix-datagram-struct/connect-and-connect-addr.md#connect_addr)
+- [`std::os::unix::net::UnixDatagram::send_to_addr`](../../std/os/unix/net/unix-datagram-struct/send-send-to-and-send-to-addr.md#send_to_addr)
+- [`std::os::unix::net::UnixListener::bind_addr`](../../std/os/unix/net/unix-listener-struct/bind-and-bind-addr.md#bind_addr)
+- [`std::path::Path::as_mut_os_str`](../../std/path/path-struct/conversions/as-os-str-and-as-mut-os-str.md#as_mut_os_str)
+- [`std::sync::OnceLock`](../../std/sync/once-lock-struct/once-lock-struct.md)
+
+Source: [`RELEASES.md`](https://github.com/rust-lang/rust/blob/1.100.1/RELEASES.md).

@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/compiler-development/analysis/the-borrow-checker/drop-check", "topics": [
+  {"topic": "Drop check: borrows that may dangle when a value is dropped", "file": "drop-check.md", "summary": "Open when a value holding a dead reference goes out of scope and the compiler accepts or rejects it.", "keywords": []},
+  {"topic": "How values are dropped, including partially moved locals", "file": "how-values-are-dropped.md", "summary": "Open when following drop glue through owned fields, or predicting the drop order after a partial move.", "keywords": []},
+  {"topic": "`dropck_outlives`: use-live and drop-live values", "file": "dropck-outlives.md", "summary": "Open when computing which regions must still be valid when a place is only dropped later.", "keywords": []}
+]}

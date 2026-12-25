@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/language/appendices/macro-follow-set-ambiguity-formal", "topics": [
+  {"topic": "Macro follow-set ambiguity: purpose, definitions and conventions", "file": "purpose-definitions-and-conventions.md", "summary": "Open when starting on the formal rules for `macro_rules` matchers and terms such as token tree, separator or complex fragment need a definition.", "keywords": []},
+  {"topic": "The matcher invariants a `macro_rules` rule must meet", "file": "the-matcher-invariants.md", "summary": "Open when a matcher is rejected and the three formal conditions on repetitions and following tokens must be checked.", "keywords": []},
+  {"topic": "FIRST and FOLLOW, informally", "file": "first-and-follow-informally.md", "summary": "Open when the idea behind the token sets of a macro matcher is enough and the inductive definitions are too much detail.", "keywords": []},
+  {"topic": "FIRST, LAST: the formal inductive definitions", "file": "first-and-last-definitions.md", "summary": "Open when computing by hand which tokens can begin or end a macro matcher, including matchers with repetitions.", "keywords": []},
+  {"topic": "Examples of FIRST and LAST", "file": "examples-of-first-and-last.md", "summary": "Open when a computed token set for a macro matcher should be compared with worked cases such as `$($d:ident)*`.", "keywords": []},
+  {"topic": "FOLLOW(M): the tokens allowed after each fragment specifier", "file": "follow-m.md", "summary": "Open when the exact set of tokens that may follow `$x:ty`, `$x:expr`, `$x:pat` or `$x:path` in a matcher is needed.", "keywords": []},
+  {"topic": "Examples of valid and invalid matchers", "file": "examples-of-valid-and-invalid-matchers.md", "summary": "Open when a `macro_rules` matcher seems ambiguous and a worked argument for why similar ones pass or fail helps.", "keywords": []}
+]}

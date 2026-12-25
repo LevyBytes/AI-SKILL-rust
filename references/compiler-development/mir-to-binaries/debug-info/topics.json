@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/compiler-development/mir-to-binaries/debug-info", "topics": [
+  {"topic": "Rust codegen of debug info", "file": "rust-codegen/INDEX.md", "summary": "Open when rustc must describe pointers, enums, generics or type names to LLVM's `DIBuilder`.", "keywords": []},
+  {"topic": "Debugger internals: LLDB and GDB", "file": "debugger-internals/INDEX.md", "summary": "Open when tracing how a debugger itself parses debug info and evaluates expressions.", "keywords": []},
+  {"topic": "Debugger visualizers", "file": "debugger-visualizers/INDEX.md", "summary": "Open when pretty printers for Rust types must be written, sped up or loaded.", "keywords": []},
+  {"topic": "Testing debug info", "file": "debug-info-tests/INDEX.md", "summary": "Open when adding, converting or debugging tests of what a debugger prints.", "keywords": []},
+  {"topic": "Lecture notes: debugging support in the Rust compiler", "file": "debugging-support-lecture/INDEX.md", "summary": "Open when background from Tom Tromey's talk on GDB, LLDB, DWARF and changing debug info is wanted.", "keywords": []},
+  {"topic": "Debug info: from rustc through LLVM to the debugger", "file": "debug-info-pipeline.md", "summary": "Open when asking which layer causes wrong debugger output, or how LLVM turns debug records into DWARF or CodeView.", "keywords": []},
+  {"topic": "Debug info formats: DWARF and PDB/CodeView", "file": "dwarf-and-pdb-formats.md", "summary": "Open when inspecting a `*-gnu` or `*-msvc` binary with tools such as gimli, or asking what CodeView can express for Rust types.", "keywords": []},
+  {"topic": "Debuggers: GDB, LLDB and CDB support in Rust", "file": "supported-debuggers.md", "summary": "Open when comparing how much native Rust support, which formats and which visualizer scripts each debugger has.", "keywords": []}
+]}

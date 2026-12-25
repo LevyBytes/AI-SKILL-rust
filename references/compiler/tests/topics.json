@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/compiler/tests", "topics": [
+  {"topic": "Tests: building and running the harness, and test attributes", "file": "test-harness-and-attributes.md", "summary": "Open when learning how `rustc --test` finds test functions, runs them in threads and reports failures, or which of `#[ignore]` and `#[should_panic]` to use.", "keywords": []},
+  {"topic": "CLI arguments: filters, `--list` and the options that select tests", "file": "filters-and-selection-options.md", "summary": "Open when running only some tests, with a name filter, `--exact`, `--skip`, `--ignored` or `--include-ignored`.", "keywords": []},
+  {"topic": "Execution options of the test harness", "file": "execution-options.md", "summary": "Open when tests must run one at a time, stop at the first failure or run in random order: `--test-threads`, `--fail-fast` and `--shuffle`.", "keywords": []},
+  {"topic": "Output options of the test harness", "file": "output-options.md", "summary": "Open when printed text of passing tests should be shown with `--no-capture` or `--show-output`, or results are needed as JSON, in a log file or with times.", "keywords": []},
+  {"topic": "Unstable options, benchmarks and custom test frameworks", "file": "nightly-only-features.md", "summary": "Open when using `-Z unstable-options`, `#[bench]` or another harness, which all need a nightly compiler.", "keywords": []}
+]}

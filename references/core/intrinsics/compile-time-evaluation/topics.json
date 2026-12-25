@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/intrinsics/compile-time-evaluation", "topics": [
+  {"topic": "`std::intrinsics::const_eval_select`: separate compile-time and runtime code", "file": "const-eval-select-function.md", "summary": "Open when a const function needs one implementation during constant evaluation and another at runtime.", "keywords": []},
+  {"topic": "`std::intrinsics::is_val_statically_known`: testing for a known constant", "file": "is-val-statically-known-function.md", "summary": "Open when a faster path is worth taking only if the optimizer already knows an argument's value, and the answer may vary.", "keywords": []},
+  {"topic": "Compile-time heap: `const_allocate`, `const_deallocate` and `const_make_global`", "file": "const-allocate-and-const-deallocate.md", "summary": "Open when constant evaluation needs heap memory, has to free it, or must leave it behind as immutable global data.", "keywords": ["const_allocate", "const_deallocate", "const_make_global"]}
+]}

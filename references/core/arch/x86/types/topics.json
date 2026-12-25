@@ -1,0 +1,15 @@
+{"schema_version": 1, "owner": "references/core/arch/x86/types", "topics": [
+  {"topic": "`__m128i`: 128-bit integer vector", "file": "m128i.md", "summary": "Open when declaring or debugging SSE2 integer data, or asking how its lanes are interpreted.", "keywords": []},
+  {"topic": "`__m128`: four `f32` values", "file": "m128.md", "summary": "Open when declaring or debugging SSE single-precision data.", "keywords": []},
+  {"topic": "`__m128d`: two `f64` values", "file": "m128d.md", "summary": "Open when declaring or debugging SSE2 double-precision data.", "keywords": []},
+  {"topic": "`__m256i`: 256-bit integer vector", "file": "m256i.md", "summary": "Open when declaring or debugging AVX integer data, or asking how its lanes are interpreted.", "keywords": []},
+  {"topic": "`__m256`: eight `f32` values", "file": "m256.md", "summary": "Open when declaring or debugging AVX single-precision data.", "keywords": []},
+  {"topic": "`__m256d`: four `f64` values", "file": "m256d.md", "summary": "Open when declaring or debugging AVX double-precision data.", "keywords": []},
+  {"topic": "`__m512i`: 512-bit integer vector", "file": "m512i.md", "summary": "Open when declaring AVX-512 integer data, or asking how its lanes are interpreted.", "keywords": []},
+  {"topic": "`__m512`: sixteen `f32` values", "file": "m512.md", "summary": "Open when declaring AVX-512 single-precision data.", "keywords": []},
+  {"topic": "`__m512d`: eight `f64` values", "file": "m512d.md", "summary": "Open when declaring AVX-512 double-precision data.", "keywords": []},
+  {"topic": "`__m128bh`, `__m256bh` and `__m512bh` for BF16, and `__m128h` for eight `f16` values", "file": "m128bh-m256bh-m512bh-and-m128h.md", "summary": "Open when declaring vectors for bfloat16 dot products and conversions, or the 128-bit half-precision vector.", "keywords": ["__m128bh", "__m256bh", "__m512bh", "__m128h"]},
+  {"topic": "`__m256h` and `__m512h`: 16 or 32 `f16` values", "file": "m256h-and-m512h.md", "summary": "Open when declaring 256-bit or 512-bit half-precision data.", "keywords": []},
+  {"topic": "`bf16`, the masks `__mmask8` to `__mmask64`, and the aliases `_MM_CMPINT_ENUM`, `_MM_MANTISSA_NORM_ENUM`, `_MM_MANTISSA_SIGN_ENUM` and `_MM_PERM_ENUM`", "file": "bf16-mmask8-to-mmask64-and-mm-enums.md", "summary": "Open when an AVX-512 intrinsic takes a writemask or an enumerated control and its Rust type is needed.", "keywords": ["__mmask8", "_MM_CMPINT_ENUM", "_MM_MANTISSA_NORM_ENUM", "_MM_MANTISSA_SIGN_ENUM", "_MM_PERM_ENUM"]},
+  {"topic": "`CpuidResult`: the `eax`, `ebx`, `ecx` and `edx` registers", "file": "cpuid-result.md", "summary": "Open when reading what `__cpuid` or `__cpuid_count` returned.", "keywords": []}
+]}

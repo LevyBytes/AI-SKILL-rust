@@ -1,0 +1,14 @@
+{"schema_version": 1, "owner": "references/core/primitive-types/char-type/ascii", "topics": [
+  {"topic": "`char`: `is_ascii`, `as_ascii` and `as_ascii_unchecked`", "file": "is-ascii-as-ascii-and-as-ascii-unchecked.md", "summary": "Open when testing whether a character is below 128, or converting it to `ascii::Char`.", "keywords": ["is_ascii", "as_ascii", "as_ascii_unchecked"]},
+  {"topic": "`char`: `to_ascii_uppercase` and `to_ascii_lowercase`", "file": "to-ascii-uppercase-and-to-ascii-lowercase.md", "summary": "Open when getting a copy of a character with only the letters A to Z changed.", "keywords": ["to_ascii_uppercase", "to_ascii_lowercase"]},
+  {"topic": "`char`: `eq_ignore_ascii_case`", "file": "eq-ignore-ascii-case.md", "summary": "Open when comparing two characters without regard to the case of the letters A to Z.", "keywords": []},
+  {"topic": "`char`: `make_ascii_uppercase` and `make_ascii_lowercase`", "file": "make-ascii-uppercase-and-make-ascii-lowercase.md", "summary": "Open when changing the case of a character variable in place.", "keywords": ["make_ascii_uppercase", "make_ascii_lowercase"]},
+  {"topic": "`char`: `is_ascii_alphabetic` and `is_ascii_alphanumeric`", "file": "is-ascii-alphabetic-and-is-ascii-alphanumeric.md", "summary": "Open when accepting only the letters A to Z in either case, or those letters and the digits 0 to 9.", "keywords": ["is_ascii_alphabetic", "is_ascii_alphanumeric"]},
+  {"topic": "`char`: `is_ascii_uppercase` and `is_ascii_lowercase`", "file": "is-ascii-uppercase-and-is-ascii-lowercase.md", "summary": "Open when testing for the ranges 'A' to 'Z' or 'a' to 'z' only.", "keywords": ["is_ascii_uppercase", "is_ascii_lowercase"]},
+  {"topic": "`char`: `is_ascii_digit`", "file": "is-ascii-digit.md", "summary": "Open when accepting only the decimal digits 0 to 9.", "keywords": []},
+  {"topic": "`char`: `is_ascii_octdigit` and `is_ascii_hexdigit`", "file": "is-ascii-octdigit-and-is-ascii-hexdigit.md", "summary": "Open when checking the characters of a base 8 or base 16 number or escape sequence.", "keywords": ["is_ascii_octdigit", "is_ascii_hexdigit"]},
+  {"topic": "`char`: `is_ascii_punctuation`", "file": "is-ascii-punctuation.md", "summary": "Open when testing for punctuation and symbols such as `!`, `/`, `@` or `~`.", "keywords": []},
+  {"topic": "`char`: `is_ascii_graphic`", "file": "is-ascii-graphic.md", "summary": "Open when testing for visible characters from `!` to `~`, without the space.", "keywords": []},
+  {"topic": "`char`: `is_ascii_whitespace`", "file": "is-ascii-whitespace.md", "summary": "Open when testing for space, tab, line feed, form feed or carriage return, or asking which standards define whitespace differently.", "keywords": []},
+  {"topic": "`char`: `is_ascii_control`", "file": "is-ascii-control.md", "summary": "Open when testing for the control characters U+0000 to U+001F and U+007F.", "keywords": []}
+]}

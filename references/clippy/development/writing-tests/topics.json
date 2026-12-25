@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/clippy/development/writing-tests", "topics": [
+  {"topic": "Testing first: why lints start with cases, and what a UI test is", "file": "test-driven-lints-and-ui-tests.md", "summary": "Open when asking how Clippy's output is compared with a `.stderr` file and why cases come before the logic.", "keywords": []},
+  {"topic": "Writing the test cases for a lint", "file": "write-test-cases.md", "summary": "Open when listing code that should and should not trigger, and marking expected lines with `//~`.", "keywords": []},
+  {"topic": "Reading UI test output and saving it with `cargo bless`", "file": "test-output-and-cargo-bless.md", "summary": "Open when a run of `cargo uitest` reports failures and the `.stderr` file has to be created or refreshed.", "keywords": []},
+  {"topic": "Testing a lint's configuration in `tests/ui-toml`", "file": "toml-tests.md", "summary": "Open when a lint reads `clippy.toml` and its behavior under a certain value should be checked.", "keywords": []},
+  {"topic": "Testing Cargo lints with `pass` and `fail` projects", "file": "cargo-lint-tests.md", "summary": "Open when a lint inspects `Cargo.toml` and its cases live under `tests/ui-cargo`.", "keywords": []},
+  {"topic": "Testing suggestions with rustfix", "file": "rustfix-tests.md", "summary": "Open when a lint uses `span_lint_and_sugg`, or a file needs `//@no-rustfix` because a suggestion does not compile.", "keywords": []},
+  {"topic": "Running the local Clippy on one file", "file": "testing-manually.md", "summary": "Open when `println!` output makes the suite hard to read and a single example would do.", "keywords": []}
+]}

@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/std/sync/nonpoison/condvar-struct", "topics": [
+  {"topic": "`std::sync::nonpoison::Condvar` struct", "file": "condvar-struct.md", "summary": "Open when working with `Condvar`, a Condition Variable.", "keywords": []},
+  {"topic": "`nonpoison::Condvar`: `new` and `Default`", "file": "new-and-default.md", "summary": "Open when creating the condition variable that threads will wait on.", "keywords": ["new", "Default"]},
+  {"topic": "`nonpoison::Condvar`: `wait`", "file": "wait.md", "summary": "Open when sleeping until another thread signals a change, inside a loop that rechecks the condition.", "keywords": []},
+  {"topic": "`nonpoison::Condvar`: `wait_while`", "file": "wait-while.md", "summary": "Open when sleeping until a condition on the locked data turns false, without writing the recheck loop.", "keywords": []},
+  {"topic": "`nonpoison::Condvar`: `wait_timeout`", "file": "wait-timeout.md", "summary": "Open when waiting for a signal for at most a `Duration` and checking afterwards whether time ran out.", "keywords": []},
+  {"topic": "`nonpoison::Condvar`: `wait_timeout_while`", "file": "wait-timeout-while.md", "summary": "Open when waiting with a time limit until a closure over the locked data returns false.", "keywords": []},
+  {"topic": "`nonpoison::Condvar`: `notify_one` and `notify_all`", "file": "notify-one-and-notify-all.md", "summary": "Open when waking one or every waiting thread after changing the shared state.", "keywords": ["notify_one", "notify_all"]}
+]}

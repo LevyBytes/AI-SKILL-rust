@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/cargo/appendix-glossary", "topics": [
+  {"topic": "Glossary: artifact, crate and module", "file": "crate-module-and-artifact.md", "summary": "Open when telling apart source units, the files a compilation produces and the namespaces inside them.", "keywords": []},
+  {"topic": "Glossary: Cargo and package manager", "file": "cargo-and-package-manager.md", "summary": "Open when defining what kind of tool Cargo is.", "keywords": []},
+  {"topic": "Glossary: manifest (`Cargo.toml`) and lock file (`Cargo.lock`)", "file": "manifest-and-lock-file.md", "summary": "Open when a text says manifest, virtual manifest or lock file and the file behind it is unclear.", "keywords": []},
+  {"topic": "Glossary: edition", "file": "edition.md", "summary": "Open when a text speaks of a Rust edition and only a short definition is needed.", "keywords": []},
+  {"topic": "Glossary: the meanings of feature", "file": "feature.md", "summary": "Open when it is unclear whether a text means a Cargo feature, an unstable Cargo flag, or a Rust language or target feature.", "keywords": []},
+  {"topic": "Glossary: registry, package registry, index and source", "file": "registry-index-and-source.md", "summary": "Open when naming the places that provide crates, from crates.io to local directories and Git.", "keywords": []},
+  {"topic": "Glossary: package, project, spec, workspace and member", "file": "package-project-workspace-and-member.md", "summary": "Open when telling apart one package from the group it belongs to, or a root package from a virtual workspace.", "keywords": []},
+  {"topic": "Glossary: target and test targets", "file": "target-and-test-targets.md", "summary": "Open when target could mean a library or binary of a package, the output directory, an architecture or a target tuple, or when a unit test and an integration test are compared.", "keywords": []}
+]}

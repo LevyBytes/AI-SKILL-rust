@@ -1,0 +1,31 @@
+# `clippy::print_stderr` (restriction)
+
+Group: `clippy::restriction`. Default level: allow. Added in: 1.50.0.
+
+Message: printing on stderr
+
+## What it does
+
+Checks for printing on *stderr*. The purpose of this lint
+is to catch debugging remnants.
+
+## Why restrict this?
+
+People often print on *stderr* while debugging an
+application and might forget to remove those prints afterward.
+
+## Known problems
+
+Only catches `eprint!` and `eprintln!` calls.
+
+## Example
+
+```rust,no_run
+eprintln!("Hello world!");
+```
+
+## Configuration
+
+- [`allow-print-in-tests`](../../configuration/lint-configuration/exemptions-in-tests-and-constants/debug-print-panic-vec-and-msrv-in-tests.md#allow-print-in-tests): Whether print macros (ex. `println!`) should be allowed in test functions or `#[cfg(test)]` (default: `false`)
+
+Source: [`write/mod.rs`](https://github.com/rust-lang/rust/blob/1.100.1/src/tools/clippy/clippy_lints/src/write/mod.rs#L36).

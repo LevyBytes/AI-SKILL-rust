@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/std/sync/mpsc/sender-struct", "topics": [
+  {"topic": "`std::sync::mpsc::Sender` struct", "file": "sender-struct.md", "summary": "Open when reading the declaration and main documentation of `Sender`, the sending-half of Rust's asynchronous `channel` type.", "keywords": []},
+  {"topic": "`mpsc::Sender`: `send`", "file": "send.md", "summary": "Open when putting a message into an unbounded channel, or getting it back because the receiver is gone.", "keywords": []},
+  {"topic": "`mpsc::Sender`: `is_disconnected`", "file": "is-disconnected.md", "summary": "Open when checking whether the receiver was dropped without sending.", "keywords": []},
+  {"topic": "`mpsc::Sender`: `Clone`", "file": "impl-clone.md", "summary": "Open when several threads should send into the same channel.", "keywords": ["Sender<T>"]}
+]}

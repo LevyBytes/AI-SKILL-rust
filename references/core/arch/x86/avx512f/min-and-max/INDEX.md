@@ -1,0 +1,21 @@
+# AVX-512F: lane-by-lane minimum and maximum
+
+- Open when taking the larger of two `i32` values in each lane, optionally keeping or zeroing lanes by mask. [AVX-512F: maximum of packed signed 32-bit integers with `max_epi32`](max-epi32.md).
+- Open when taking the larger of two `u32` values in each lane, optionally keeping or zeroing lanes by mask. [AVX-512F: maximum of packed unsigned 32-bit integers with `max_epu32`](max-epu32.md).
+- Open when taking the larger of two `i64` values in each lane, optionally keeping or zeroing lanes by mask. [AVX-512F: maximum of packed signed 64-bit integers with `max_epi64`](max-epi64.md).
+- Open when taking the larger of two `u64` values in each lane, optionally keeping or zeroing lanes by mask. [AVX-512F: maximum of packed unsigned 64-bit integers with `max_epu64`](max-epu64.md).
+- Open when taking the larger of two `f32` values in each lane, optionally keeping or zeroing lanes by mask. [AVX-512F: maximum of packed single-precision floats with `max_ps`](max-ps.md).
+- Open when taking the larger of two `f64` values in each lane, optionally keeping or zeroing lanes by mask. [AVX-512F: maximum of packed double-precision floats with `max_pd`](max-pd.md).
+- Open when taking the smaller of two `i32` values in each lane, optionally keeping or zeroing lanes by mask. [AVX-512F: minimum of packed signed 32-bit integers with `min_epi32`](min-epi32.md).
+- Open when taking the smaller of two `u32` values in each lane, optionally keeping or zeroing lanes by mask. [AVX-512F: minimum of packed unsigned 32-bit integers with `min_epu32`](min-epu32.md).
+- Open when taking the smaller of two `i64` values in each lane, optionally keeping or zeroing lanes by mask. [AVX-512F: minimum of packed signed 64-bit integers with `min_epi64`](min-epi64.md).
+- Open when taking the smaller of two `u64` values in each lane, optionally keeping or zeroing lanes by mask. [AVX-512F: minimum of packed unsigned 64-bit integers with `min_epu64`](min-epu64.md).
+- Open when taking the smaller of two `f32` values in each lane, optionally keeping or zeroing lanes by mask. [AVX-512F: minimum of packed single-precision floats with `min_ps`](min-ps.md).
+- Open when taking the smaller of two `f64` values in each lane, optionally keeping or zeroing lanes by mask. [AVX-512F: minimum of packed double-precision floats with `min_pd`](min-pd.md).
+- Open when keeping the larger value per lane of 512-bit vectors with `_MM_FROUND_NO_EXC` passed to suppress floating-point exceptions. [AVX-512F: maximum of packed floats with control over exceptions, `max_round_ps` and `max_round_pd`](max-round-ps-and-max-round-pd.md).
+- Open when keeping the smaller value per lane of 512-bit vectors with `_MM_FROUND_NO_EXC` passed to suppress floating-point exceptions. [AVX-512F: minimum of packed floats with control over exceptions, `min_round_ps` and `min_round_pd`](min-round-ps-and-min-round-pd.md).
+- Open when keeping the larger of two scalar `f32` values in lane 0, under a mask or with exceptions suppressed. [AVX-512F: maximum of the lowest single-precision floats with `max_ss` and `max_round_ss`](max-ss-and-max-round-ss.md).
+- Open when keeping the larger of two scalar `f64` values in lane 0, under a mask or with exceptions suppressed. [AVX-512F: maximum of the lowest double-precision floats with `max_sd` and `max_round_sd`](max-sd-and-max-round-sd.md).
+- Open when keeping the smaller of two scalar `f32` values in lane 0, under a mask or with exceptions suppressed. [AVX-512F: minimum of the lowest single-precision floats with `min_ss` and `min_round_ss`](min-ss-and-min-round-ss.md).
+- Open when keeping the smaller of two scalar `f64` values in lane 0, under a mask or with exceptions suppressed. [AVX-512F: minimum of the lowest double-precision floats with `min_sd` and `min_round_sd`](min-sd-and-min-round-sd.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

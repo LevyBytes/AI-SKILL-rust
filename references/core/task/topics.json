@@ -1,0 +1,11 @@
+{"schema_version": 1, "owner": "references/core/task", "topics": [
+  {"topic": "`std::task::Poll` enum and its methods", "file": "poll-enum/INDEX.md", "summary": "Open when a poll result is tested, or its value or error is converted.", "keywords": []},
+  {"topic": "`std::task::Waker` struct and its methods", "file": "waker-struct/INDEX.md", "summary": "Open when `Waker` is created, stored, compared or woken.", "keywords": []},
+  {"topic": "`std::task::LocalWaker` struct and its methods", "file": "local-waker-struct/INDEX.md", "summary": "Open when `LocalWaker` is created, stored, compared or woken.", "keywords": []},
+  {"topic": "`std::task::ContextBuilder` struct and its methods", "file": "context-builder-struct/INDEX.md", "summary": "Open when a `Context` with a local waker or extension data is built.", "keywords": []},
+  {"topic": "`std::task::Context` struct and the `core::task` module", "file": "context-struct.md", "summary": "Open when a hand-written `poll` reads the waker from its `cx` argument, or an executor creates that argument.", "keywords": ["Context", "from_waker", "waker", "local_waker", "ext", "task"]},
+  {"topic": "`std::task::ready` macro", "file": "ready-macro.md", "summary": "Open when a `poll` function should return early while an inner poll is still pending.", "keywords": []},
+  {"topic": "`std::task::RawWaker` struct", "file": "raw-waker-struct.md", "summary": "Open when an executor builds a waker from a data pointer and a function table.", "keywords": ["new"]},
+  {"topic": "`std::task::RawWakerVTable` struct", "file": "raw-waker-vtable-struct.md", "summary": "Open when an executor defines its own wake behavior and needs the thread-safety rules of the function table.", "keywords": []},
+  {"topic": "`RawWakerVTable`: `new`", "file": "raw-waker-vtable-new.md", "summary": "Open when writing the `clone`, `wake`, `wake_by_ref` and `drop` functions of a custom waker.", "keywords": []}
+]}

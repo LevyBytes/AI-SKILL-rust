@@ -1,0 +1,86 @@
+# `std::arch::is_riscv_feature_detected` macro
+
+```rust
+macro_rules! is_riscv_feature_detected {
+    ("rv32i") => { ... };
+    ("rv32e") => { ... };
+    ("rv64i") => { ... };
+    ("rv128i") => { ... };
+    ("unaligned-scalar-mem") => { ... };
+    ("unaligned-vector-mem") => { ... };
+    ("zicsr") => { ... };
+    ("zicntr") => { ... };
+    ("zihpm") => { ... };
+    ("zifencei") => { ... };
+    ("zihintntl") => { ... };
+    ("zihintpause") => { ... };
+    ("zimop") => { ... };
+    ("zicbom") => { ... };
+    ("zicboz") => { ... };
+    ("zicond") => { ... };
+    ("m") => { ... };
+    ("zmmul") => { ... };
+    ("a") => { ... };
+    ("zalrsc") => { ... };
+    ("zaamo") => { ... };
+    ("zawrs") => { ... };
+    ("zabha") => { ... };
+    ("zacas") => { ... };
+    ("zam") => { ... };
+    ("ztso") => { ... };
+    ("f") => { ... };
+    ("d") => { ... };
+    ("q") => { ... };
+    ("zfh") => { ... };
+    ("zfhmin") => { ... };
+    ("zfa") => { ... };
+    ("zfbfmin") => { ... };
+    ("zfinx") => { ... };
+    ("zdinx") => { ... };
+    ("zhinx") => { ... };
+    ("zhinxmin") => { ... };
+    ("c") => { ... };
+    ("zca") => { ... };
+    ("zcf") => { ... };
+    ("zcd") => { ... };
+    ("zcb") => { ... };
+    ("zcmop") => { ... };
+    ("b") => { ... };
+    ("zba") => { ... };
+    ("zbb") => { ... };
+    ("zbc") => { ... };
+    ("zbs") => { ... };
+    ("zbkb") => { ... };
+    ("zbkc") => { ... };
+    ("zbkx") => { ... };
+    ("zknd") => { ... };
+    ("zkne") => { ... };
+    ("zknh") => { ... };
+    ("zksed") => { ... };
+    ("zksh") => { ... };
+    ("zkr") => { ... };
+    ("zkn") => { ... };
+    ("zks") => { ... };
+    ("zk") => { ... };
+    ("zkt") => { ... };
+    ("v") => { ... };
+    ("zve32x") => { ... };
+    ("zve32f") => { ... };
+    ("zve64x") => { ... };
+    ("zve64f") => { ... };
+    ("zve64d") => { ... };
+    ("zvfh") => { ... };
+    ("zvfhmin") => { ... };
+    ("zvfbfmin") => { ... };
+    ("zvfbfwma") => { ... };
+    ("zvbb") => { ... };
+    ("zvbc") => { ... };
+    ("zvkb") => { ... };
+    ("zvkg") => { ... };
+    ("zvkned") => { ... };
+    ("zvknha") => { ... };
+    ("zvknhb") => { ... };
+    ("zvksed") => { ... };
+```
+
+Source: [`riscv.rs`](https://github.com/rust-lang/rust/blob/1.100.1/library/std_detect/src/detect/arch/riscv.rs#L3).

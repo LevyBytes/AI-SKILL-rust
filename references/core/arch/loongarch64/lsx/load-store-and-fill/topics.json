@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/core/arch/loongarch64/lsx/load-store-and-fill", "topics": [
+  {"topic": "LSX load: `lsx_vld` and `lsx_vldx`", "file": "vld-and-vldx.md", "summary": "Open when a whole vector is read from memory at a constant or a register offset.", "keywords": ["lsx_vld", "lsx_vldx"]},
+  {"topic": "LSX store: `lsx_vst` and `lsx_vstx`", "file": "vst-and-vstx.md", "summary": "Open when a whole vector is written to memory at a constant or a register offset.", "keywords": ["lsx_vst", "lsx_vstx"]},
+  {"topic": "LSX load and broadcast: `lsx_vldrepl`", "file": "vldrepl-load-and-broadcast.md", "summary": "Open when one integer in memory must be copied into every lane.", "keywords": []},
+  {"topic": "LSX store of one lane: `lsx_vstelm`", "file": "vstelm-store-one-lane.md", "summary": "Open when a single element, picked by an immediate, must be written to memory.", "keywords": []},
+  {"topic": "LSX constant vectors: `lsx_vldi` and `lsx_vrepli`", "file": "vldi-and-vrepli.md", "summary": "Open when every lane gets a value known at compile time, without memory or a general register.", "keywords": ["lsx_vldi", "lsx_vrepli", "lsx_vrepli_b", "lsx_vrepli_h", "lsx_vrepli_w", "lsx_vrepli_d"]},
+  {"topic": "LSX broadcast from a general register: `lsx_vreplgr2vr`", "file": "vreplgr2vr-broadcast-scalar.md", "summary": "Open when a scalar integer variable must fill every lane.", "keywords": []}
+]}

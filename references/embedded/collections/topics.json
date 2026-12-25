@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/embedded/collections", "topics": [
+  {"topic": "Collections: Using `alloc` with a global allocator", "file": "using-alloc.md", "summary": "Open when `Vec` should work on a microcontroller through a heap.", "keywords": []},
+  {"topic": "Using `heapless` with fixed capacities", "file": "using-heapless.md", "summary": "Open when a vector should live on the stack or in a static variable.", "keywords": []},
+  {"topic": "Trade-offs between `alloc` and `heapless` collections", "file": "trade-offs.md", "summary": "Open when weighing out of memory handling, memory use and worst case execution time.", "keywords": []}
+]}

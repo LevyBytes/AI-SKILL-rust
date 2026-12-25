@@ -1,0 +1,28 @@
+# `Iterator`: adapters that build a new iterator
+
+- Open when only every `n`th item is wanted. [`Iterator`: `step_by`](step-by.md).
+- Open when a second sequence must follow when the first one ends. [`Iterator`: `chain`](chain.md).
+- Open when items of two sequences are paired up, and the shorter one decides the length. [`Iterator`: `zip`](zip.md).
+- Open when a pairing with `0..`, several nested pairs or the free function `std::iter::zip` should be compared by example. [`Iterator::zip`: infinite iterators, `enumerate` and readable alternatives](zip-examples.md).
+- Open when the same separator is put between items, as in joining strings. [`Iterator`: `intersperse`](intersperse.md).
+- Open when each separator between items is made by a closure. [`Iterator`: `intersperse_with`](intersperse-with.md).
+- Open when every item is converted to another value by a closure. [`Iterator`: `map`](map.md).
+- Open when only items that pass a test should stay, and the closure receives a reference or a double reference. [`Iterator`: `filter`](filter.md).
+- Open when converting an item may fail and failures should be dropped. [`Iterator`: `filter_map`](filter-map.md).
+- Open when a loop needs the index next to each item. [`Iterator`: `enumerate`](enumerate.md).
+- Open when a loop must see the upcoming item before consuming it. [`Iterator`: `peekable`](peekable.md).
+- Open when leading items are left out, by number or for as long as a test holds. [`Iterator`: `skip` and `skip_while`](skip-and-skip-while.md).
+- Open when items are wanted only until a test first fails, and the failing item is lost. [`Iterator`: `take_while`](take-while.md).
+- Open when items are converted until a closure first returns `None`. [`Iterator`: `map_while`](map-while.md).
+- Open when at most the first `n` items are wanted, also to bound an infinite iterator. [`Iterator`: `take`](take.md).
+- Open when running state, such as a cumulative sum, is needed for each output item. [`Iterator`: `scan`](scan.md).
+- Open when each item produces several items that should form one sequence. [`Iterator`: `flat_map`](flat-map.md).
+- Open when one level of nesting, such as `Vec<Vec<T>>` or a list of `Option`s, must go. [`Iterator`: `flatten`](flatten.md).
+- Open when each group of `N` neighboring, overlapping items is needed. [`Iterator`: `map_windows`](map-windows.md).
+- Open when an iterator may yield again after `None` and should end there. [`Iterator`: `fuse`](fuse.md).
+- Open when a chain is debugged by printing items as they pass. [`Iterator`: `inspect`](inspect.md).
+- Open when items should come from last to first. [`Iterator`: `rev`](rev.md).
+- Open when an iterator over `&T` must yield owned `T`. [`Iterator`: `copied` and `cloned`](copied-and-cloned.md).
+- Open when a sequence should start over each time it ends. [`Iterator`: `cycle`](cycle.md).
+- Open when items are processed in separate groups of `N`, with a possible remainder. [`Iterator`: `array_chunks`](array-chunks.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

@@ -1,0 +1,13 @@
+{"schema_version": 1, "owner": "references/alloc/vec/vec-struct/removing-elements", "topics": [
+  {"topic": "`Vec`: `truncate`", "file": "truncate.md", "summary": "Open when a vector should keep only its first elements.", "keywords": []},
+  {"topic": "`Vec`: `swap_remove`", "file": "swap-remove.md", "summary": "Open when one element is removed in constant time and the order of the rest does not matter.", "keywords": []},
+  {"topic": "`Vec`: removing at an index with `remove` and `try_remove`", "file": "remove-and-try-remove.md", "summary": "Open when one element is taken out, the order of the rest must hold, and a bad index should panic or give `None`.", "keywords": ["remove", "try_remove"]},
+  {"topic": "`Vec`: filtering in place with `retain` and `retain_mut`", "file": "retain-and-retain-mut.md", "summary": "Open when elements that fail a test are dropped, and the test may need to change the ones it keeps.", "keywords": ["retain", "retain_mut"]},
+  {"topic": "`Vec`: dropping consecutive duplicates with `dedup` and `dedup_by_key`", "file": "dedup-and-dedup-by-key.md", "summary": "Open when neighbors that are equal, or that share a key, should be reduced to the first one, for example after sorting.", "keywords": ["dedup_by_key", "dedup"]},
+  {"topic": "`Vec`: `dedup_by`", "file": "dedup-by.md", "summary": "Open when neighbors are duplicates by a custom comparison of two elements and only the first should stay.", "keywords": []},
+  {"topic": "`Vec`: removing the last element with `pop` and `pop_if`", "file": "pop-and-pop-if.md", "summary": "Open when a vector is used as a stack, or its end is taken off only when it passes a test.", "keywords": ["pop", "pop_if"]},
+  {"topic": "`Vec`: `drain`", "file": "drain.md", "summary": "Open when a range of elements is removed in bulk and consumed through an iterator.", "keywords": []},
+  {"topic": "`Vec`: `clear`", "file": "clear.md", "summary": "Open when every element of a vector is dropped at once but its capacity should stay.", "keywords": []},
+  {"topic": "`Vec`: `split_off`", "file": "split-off.md", "summary": "Open when a vector is divided at an index and the tail becomes a vector of its own.", "keywords": []},
+  {"topic": "`Vec`: `extract_if`", "file": "extract-if.md", "summary": "Open when the elements of a range that match a closure are removed and handed over by an iterator.", "keywords": []}
+]}

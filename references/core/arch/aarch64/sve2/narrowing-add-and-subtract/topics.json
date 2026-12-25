@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/core/arch/aarch64/sve2/narrowing-add-and-subtract", "topics": [
+  {"topic": "SVE2: high half of a sum into bottom elements with `svaddhnb`", "file": "svaddhnb.md", "summary": "Open when SVE2 code adds wide lanes and writes the upper half of each sum to the even-numbered narrow elements.", "keywords": []},
+  {"topic": "SVE2: high half of a sum into top elements with `svaddhnt`", "file": "svaddhnt.md", "summary": "Open when SVE2 code adds wide lanes and fills the odd-numbered narrow elements of an earlier result.", "keywords": []},
+  {"topic": "SVE2: rounded high half of a sum into bottom elements with `svraddhnb`", "file": "svraddhnb.md", "summary": "Open when SVE2 code adds wide lanes, rounds and writes the upper half to the even-numbered narrow elements.", "keywords": []},
+  {"topic": "SVE2: rounded high half of a sum into top elements with `svraddhnt`", "file": "svraddhnt.md", "summary": "Open when SVE2 code adds wide lanes, rounds and fills the odd-numbered narrow elements of an earlier result.", "keywords": []},
+  {"topic": "SVE2: high half of a difference into bottom elements with `svsubhnb`", "file": "svsubhnb.md", "summary": "Open when SVE2 code subtracts wide lanes and writes the upper half of each result to the even-numbered narrow elements.", "keywords": []},
+  {"topic": "SVE2: high half of a difference into top elements with `svsubhnt`", "file": "svsubhnt.md", "summary": "Open when SVE2 code subtracts wide lanes and fills the odd-numbered narrow elements of an earlier result.", "keywords": []},
+  {"topic": "SVE2: rounded high half of a difference into bottom elements with `svrsubhnb`", "file": "svrsubhnb.md", "summary": "Open when SVE2 code subtracts wide lanes, rounds and writes the upper half to the even-numbered narrow elements.", "keywords": []},
+  {"topic": "SVE2: rounded high half of a difference into top elements with `svrsubhnt`", "file": "svrsubhnt.md", "summary": "Open when SVE2 code subtracts wide lanes, rounds and fills the odd-numbered narrow elements of an earlier result.", "keywords": []}
+]}

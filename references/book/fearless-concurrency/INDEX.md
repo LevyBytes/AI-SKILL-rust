@@ -1,0 +1,21 @@
+# Fearless Concurrency
+
+- Open when asking what concurrent and parallel mean here and which models Rust supports. [Fearless Concurrency: catching concurrency bugs at compile time](fearless-concurrency.md).
+- Open when work should run beside `main`, or spawned output stops when `main` ends. [Using Threads to Run Code Simultaneously: Creating a New Thread with `spawn`](creating-a-new-thread-with-spawn.md).
+- Open when the program must not exit before its threads are done. [Waiting for All Threads to Finish: saving a `JoinHandle` and calling `join`](saving-a-join-handle-and-calling-join.md).
+- Open when output is no longer interleaved after moving the wait before the loop. [How the place of `join` changes thread order](how-the-place-of-join-changes-thread-order.md).
+- Open when the compiler reports E0373, closure may outlive the current function. [Using `move` Closures with Threads: A spawned thread that borrows a vector](a-spawned-thread-that-borrows-a-vector.md).
+- Open when a thread should own the data it uses, and the main thread can no longer drop it. [Moving a vector into a spawned thread with `move`](moving-a-vector-into-a-spawned-thread.md).
+- Open when one thread should hand a value to another through `mpsc::channel` and `send`. [Transfer Data Between Threads with Message Passing: Creating a channel and sending from a thread](creating-a-channel-and-sending-from-a-thread.md).
+- Open when choosing between waiting for a message and checking without blocking. [Receiving with `recv` and `try_recv`](receiving-with-recv-and-try-recv.md).
+- Open when using a value after sending it gives E0382. [Transferring Ownership Through Channels](transferring-ownership-through-channels.md).
+- Open when a producer sends a series and the consumer loops until the channel closes. [Sending Multiple Values and iterating over the receiver](sending-multiple-values.md).
+- Open when several threads should send to one receiver. [Creating Multiple Producers by cloning the transmitter](creating-multiple-producers.md).
+- Open when asking what a lock guards and which two rules its users follow. [Shared-State Concurrency: Controlling Access with Mutexes](controlling-access-with-mutexes.md).
+- Open when calling `lock`, changing the value through the guard, and asking when it unlocks. [The API of `Mutex<T>`](the-api-of-mutex-t.md).
+- Open when ten threads should add to one counter and the mutex is moved into the first. [Shared Access to `Mutex<T>` from several threads](shared-access-to-mutex-t.md).
+- Open when the compiler reports E0277, `Rc<Mutex<i32>>` cannot be sent between threads safely. [Multiple Ownership with Multiple Threads: why `Rc<T>` fails](multiple-ownership-with-multiple-threads.md).
+- Open when sharing a mutex between threads, or asking why not every type is atomic by default. [Atomic Reference Counting with `Arc<T>`](atomic-reference-counting-with-arc-t.md).
+- Open when seeing which single-threaded pair matches which threaded pair, and the risk of deadlocks. [Comparing `RefCell<T>`/`Rc<T>` and `Mutex<T>`/`Arc<T>`](comparing-ref-cell-t-rc-t-and-mutex-t-arc-t.md).
+- Open when asking which types may move to or be shared with another thread, and why implementing the traits by hand is unsafe. [Extensible Concurrency with `Send` and `Sync`](extensible-concurrency-with-send-and-sync.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

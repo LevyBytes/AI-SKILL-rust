@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/language/statements-and-expressions/expressions/match-expressions", "topics": [
+  {"topic": "`match` expressions: how patterns are compared, and attributes on match arms", "file": "scrutinee-and-arms.md", "summary": "Open when it matters whether the scrutinee is a place or a value, or when arms are switched with `#[cfg]`.", "keywords": []},
+  {"topic": "Bindings, or patterns and divergence in `match`", "file": "arm-bindings-type-and-divergence.md", "summary": "Open when arms bind the same name in several alternatives, have different types, or are absent.", "keywords": []},
+  {"topic": "Match guards", "file": "match-guards.md", "summary": "Open when an arm has an `if` after its pattern, and moving, mutation or repeated evaluation in it matters.", "keywords": []},
+  {"topic": "Match guard chains", "file": "match-guard-chains.md", "summary": "Open when a guard joins several conditions or `let` patterns with `&&`.", "keywords": []}
+]}

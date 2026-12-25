@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/compiler-development/contributing-to-rust/about-the-compiler-team", "topics": [
+  {"topic": "The compiler team: who it is, where it talks and who reviews what", "file": "team-discussion-and-reviewers.md", "summary": "Open when looking for the right Zulip stream or for the reviewers listed for a part of the compiler.", "keywords": []},
+  {"topic": "Rust compiler meeting: the weekly triage agenda", "file": "rust-compiler-meeting.md", "summary": "Open when following or attending the meeting on nominations, regressions and MCPs.", "keywords": []},
+  {"topic": "Team membership: r+ rights and reviewer rotation", "file": "team-membership.md", "summary": "Open when a regular contributor wants to approve pull requests or join the team and asks what is expected.", "keywords": []}
+]}

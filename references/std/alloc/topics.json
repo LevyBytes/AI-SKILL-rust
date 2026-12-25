@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/std/alloc", "topics": [
+  {"topic": "`std::alloc` module", "file": "alloc-module.md", "summary": "Open when replacing the allocator of a whole program with `#[global_allocator]`, or asking which one is the default.", "keywords": []},
+  {"topic": "`std::alloc::System` struct", "file": "system-struct.md", "summary": "Open when working with `System`, the default memory allocator provided by the operating system.", "keywords": []},
+  {"topic": "`std::alloc::set_alloc_error_hook` and `take_alloc_error_hook`", "file": "alloc-error-hook.md", "summary": "Open when a program should run its own code when memory runs out, or restore the default handling.", "keywords": ["set_alloc_error_hook", "take_alloc_error_hook"]}
+]}

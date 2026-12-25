@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/std/collections", "topics": [
+  {"topic": "`std::collections::hash_map` module", "file": "hash-map/INDEX.md", "summary": "Open when storing values under keys in a `HashMap`, choosing its hasher, or naming the type of a map's iterator or entry.", "keywords": []},
+  {"topic": "`std::collections::hash_set` module", "file": "hash-set/INDEX.md", "summary": "Open when storing unique values in a `HashSet`, combining sets, or naming the type of a set's iterator or entry.", "keywords": []},
+  {"topic": "`std::collections` module: when to use which collection", "file": "choosing-a-collection.md", "summary": "Open when choosing between `Vec`, `VecDeque`, `LinkedList`, `HashMap`, `BTreeMap`, a set and `BinaryHeap`.", "keywords": ["collections"]},
+  {"topic": "`std::collections`: cost of operations", "file": "performance.md", "summary": "Open when comparing how fast `get`, `insert`, `remove`, `append` and `range` are on lists and maps.", "keywords": []},
+  {"topic": "`std::collections`: capacity management", "file": "capacity-management.md", "summary": "Open when a collection reallocates too often or keeps memory it no longer needs.", "keywords": []},
+  {"topic": "`std::collections`: iterating with `iter`, `iter_mut` and `into_iter`", "file": "iterators.md", "summary": "Open when choosing whether a loop borrows, modifies or consumes a collection, or converting one collection into another.", "keywords": []},
+  {"topic": "`std::collections`: the `entry` API", "file": "entries.md", "summary": "Open when counting occurrences or updating a map only if a key is present or absent, without searching twice.", "keywords": []},
+  {"topic": "`std::collections`: `insert` does not replace an equal key", "file": "insert-and-complex-keys.md", "summary": "Open when a map's key compares equal but carries other data, and that data stays old after `insert`.", "keywords": []}
+]}

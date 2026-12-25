@@ -1,0 +1,14 @@
+{"schema_version": 1, "owner": "references/by-example/functions", "topics": [
+  {"topic": "Functions", "file": "functions.md", "summary": "Open when writing FizzBuzz with several functions in any order.", "keywords": []},
+  {"topic": "Associated functions & Methods", "file": "associated-functions-and-methods.md", "summary": "Open when a `Point` or `Rectangle` needs `origin()`, `new` and calls with `self`.", "keywords": []},
+  {"topic": "Closures", "file": "closures.md", "summary": "Open when writing `|i| i + outer_var` and comparing it with a nested `fn`.", "keywords": []},
+  {"topic": "Capturing by reference, mutable reference or value", "file": "capturing.md", "summary": "Open when a closure borrows a variable longer than expected, or needs `move`.", "keywords": []},
+  {"topic": "Closures as input parameters: `Fn`, `FnMut` and `FnOnce`", "file": "as-input-parameters.md", "summary": "Open when declaring a function that takes a closure and choosing its bound.", "keywords": []},
+  {"topic": "Type anonymity of closures", "file": "type-anonymity.md", "summary": "Open when asking why a parameter that takes a closure must be generic.", "keywords": []},
+  {"topic": "Input functions in place of closures", "file": "input-functions.md", "summary": "Open when a named `fn` should be passed where an `Fn` bound is declared.", "keywords": []},
+  {"topic": "Closures as output parameters", "file": "as-output-parameters.md", "summary": "Open when returning `impl Fn()` and asking why `move` is required.", "keywords": []},
+  {"topic": "Examples in `std`: `Iterator::any`", "file": "iterator-any.md", "summary": "Open when checking whether some element of a vector or array satisfies a condition.", "keywords": []},
+  {"topic": "Searching through iterators with `find` and `position`", "file": "searching-through-iterators.md", "summary": "Open when the first matching element or its index is wanted.", "keywords": []},
+  {"topic": "Higher Order Functions with `map`, `filter` and `sum`", "file": "higher-order-functions.md", "summary": "Open when summing the odd squares below a limit in loop style and in functional style.", "keywords": []},
+  {"topic": "Diverging functions with the `!` type", "file": "diverging-functions.md", "summary": "Open when a function never returns, or one `match` arm uses `continue`.", "keywords": []}
+]}

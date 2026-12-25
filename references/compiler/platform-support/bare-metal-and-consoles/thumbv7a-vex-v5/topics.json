@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/compiler/platform-support/bare-metal-and-consoles/thumbv7a-vex-v5", "topics": [
+  {"topic": "`thumbv7a-vex-v5`: maintainers and requirements", "file": "maintainers-and-requirements.md", "summary": "Open when checking which parts of `std` work on the V5 Brain, such as files, threads and time.", "keywords": []},
+  {"topic": "`thumbv7a-vex-v5`: building the target, building Rust programs and testing", "file": "building-and-testing.md", "summary": "Open when uploading a program with `cargo-v5`, setting its slot and icon in `Cargo.toml`, or emulating it.", "keywords": []},
+  {"topic": "`thumbv7a-vex-v5`: cross-compilation toolchains and C code", "file": "c-code.md", "summary": "Open when linking picolibc or C code built with the Arm Toolchain for Embedded into a V5 program.", "keywords": []}
+]}

@@ -1,0 +1,33 @@
+# AArch64 NEON: conversions, narrowing and rounding
+
+- Open when the second half of a vector changes between `f16`, `f32` and `f64`. [AArch64 NEON `vcvt_high_f16_f32`, `vcvt_high_f32_f16`, `vcvt_high_f32_f64` and `vcvt_high_f64_f32`: float width and the upper half](vcvt-high-float-precision.md).
+- Open when doubles are converted from integers or fixed point, to signed integers, or to and from `f32`. [AArch64 NEON `vcvt_f32_f64`, `vcvt_f64_f32`, `vcvt_f64_s64`, `vcvt_f64_u64`, `vcvt_s64_f64` and their `_n` forms: conversions of `f64` lanes](vcvt-f64-with-f32-integers-and-to-signed.md).
+- Open when `f64` lanes become `u64` integers or unsigned fixed-point numbers. [AArch64 NEON `vcvt_u64_f64`, `vcvtq_u64_f64` and `vcvt_n_u64_f64`: doubles to unsigned integers](vcvt-f64-to-unsigned.md).
+- Open when a scalar double is converted, optionally with a constant count of fractional bits. [AArch64 NEON `vcvtd`: one `f64` to and from 64-bit integers or fixed point](vcvtd-f64-scalar.md).
+- Open when a scalar `f32` is converted, optionally with a constant count of fractional bits. [AArch64 NEON `vcvts`: one `f32` to and from 32-bit integers or fixed point](vcvts-f32-scalar.md).
+- Open when one integer or fixed-point number of 16 to 64 bits becomes half precision. [AArch64 NEON `vcvth_f16_s16` to `vcvth_f16_u64` and `vcvth_n_f16_s16` to `vcvth_n_f16_u64`: an integer to an `f16` scalar](vcvth-integer-to-f16.md).
+- Open when one half-precision number becomes an integer or fixed-point number of 16 to 64 bits, rounded toward zero. [AArch64 NEON `vcvth_s16_f16` to `vcvth_u64_f16` and `vcvth_n_s16_f16` to `vcvth_n_u64_f16`: an `f16` scalar to an integer](vcvth-f16-to-integer.md).
+- Open when float lanes become integers and halves must round to the even neighbour. [AArch64 NEON `vcvtn` and `vcvtnq`: float to integer, nearest, ties to even](vcvtn-nearest-ties-even.md).
+- Open when one float becomes an integer and halves must round to the even neighbour. [AArch64 NEON `vcvtnh`, `vcvtns` and `vcvtnd`: float scalar to integer, nearest, ties to even](vcvtn-scalar-nearest-ties-even.md).
+- Open when float lanes become integers and halves must round away from zero. [AArch64 NEON `vcvta` and `vcvtaq`: float to integer, nearest, ties away from zero](vcvta-nearest-ties-away.md).
+- Open when one float becomes an integer and halves must round away from zero. [AArch64 NEON `vcvtah`, `vcvtas` and `vcvtad`: float scalar to integer, nearest, ties away from zero](vcvta-scalar-nearest-ties-away.md).
+- Open when float lanes become integers that must be rounded down. [AArch64 NEON `vcvtm` and `vcvtmq`: float to integer, toward minus infinity](vcvtm-floor.md).
+- Open when one float becomes an integer that must be rounded down. [AArch64 NEON `vcvtmh`, `vcvtms` and `vcvtmd`: float scalar to integer, toward minus infinity](vcvtm-scalar-floor.md).
+- Open when float lanes become integers that must be rounded up. [AArch64 NEON `vcvtp` and `vcvtpq`: float to integer, toward plus infinity](vcvtp-ceiling.md).
+- Open when one float becomes an integer that must be rounded up. [AArch64 NEON `vcvtph`, `vcvtps` and `vcvtpd`: float scalar to integer, toward plus infinity](vcvtp-scalar-ceiling.md).
+- Open when doubles are narrowed to `f32` and inexact results must round to odd. [AArch64 NEON `vcvtx_f32_f64`, `vcvtx_high_f32_f64` and `vcvtxd_f32_f64`: `f64` to `f32`, rounding to odd](vcvtx-narrow-rounding-to-odd.md).
+- Open when a double must become a signed integer the way JavaScript converts it, rounding toward zero. [AArch64 `__jcvt`: the JavaScript conversion of `f64` to `i32`](jcvt-javascript-to-int32.md).
+- Open when fractions are cut off and the value stays a float. [AArch64 NEON `vrnd`, `vrndq` and `vrndh_f16`: rounding to a whole float, toward zero](vrnd-toward-zero.md).
+- Open when doubles or float scalars lose their fraction, stay floats, and halves go to the even neighbour. [AArch64 NEON `vrndn_f64`, `vrndnq_f64`, `vrndns_f32` and `vrndnh_f16`: rounding to the nearest whole float, ties to even](vrndn-f64-and-scalar-ties-even.md).
+- Open when float lanes lose their fraction, stay floats, and halves go away from zero. [AArch64 NEON `vrnda`, `vrndaq` and `vrndah_f16`: rounding to the nearest whole float, ties away from zero](vrnda-nearest-ties-away.md).
+- Open when float lanes need floor and stay floats. [AArch64 NEON `vrndm`, `vrndmq` and `vrndmh_f16`: rounding to a whole float, toward minus infinity](vrndm-floor.md).
+- Open when float lanes need ceiling and stay floats. [AArch64 NEON `vrndp`, `vrndpq` and `vrndph_f16`: rounding to a whole float, toward plus infinity](vrndp-ceiling.md).
+- Open when the current rounding mode should decide how fractions disappear. [AArch64 NEON `vrndi`, `vrndiq` and `vrndih_f16`: rounding to a whole float in the current mode](vrndi-current-mode.md).
+- Open when the round-to-integral-exact operation is wanted instead of `vrndi`. [AArch64 NEON `vrndx`, `vrndxq` and `vrndxh_f16`: exact rounding to a whole float in the current mode](vrndx-current-mode-exact.md).
+- Open when `f32` or `f64` lanes must hold 32-bit integer values, rounded in the current mode or toward zero, and stay floats. [AArch64 NEON `vrnd32x` and `vrnd32z`: rounding float lanes to 32-bit integers](vrnd32x-and-vrnd32z-within-i32.md).
+- Open when `f32` or `f64` lanes must hold 64-bit integer values, rounded in the current mode or toward zero, and stay floats. [AArch64 NEON `vrnd64x` and `vrnd64z`: rounding float lanes to 64-bit integers](vrnd64x-and-vrnd64z-within-i64.md).
+- Open when the second half of a narrow integer vector is sign- or zero-extended. [AArch64 NEON `vmovl_high`: widening the upper half of a Q register](vmovl-high-widen-upper-half.md).
+- Open when a second wide vector completes a narrow Q register without saturation. [AArch64 NEON `vmovn_high`: narrowing into the upper half of a vector](vmovn-high-narrow-into-upper-half.md).
+- Open when a second wide vector completes a narrow Q register and must clamp. [AArch64 NEON `vqmovn_high` and `vqmovun_high`: saturating narrowing into the upper half of a vector](vqmovn-high-and-vqmovun-high-saturating.md).
+- Open when the loop remainder must clamp one integer to half its width like the vector code. [AArch64 NEON `vqmovnh`, `vqmovns`, `vqmovnd`, `vqmovunh`, `vqmovuns` and `vqmovund`: saturating narrowing of a scalar](vqmovn-and-vqmovun-scalar-saturating.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

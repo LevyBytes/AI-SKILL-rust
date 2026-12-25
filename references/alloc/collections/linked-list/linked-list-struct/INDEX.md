@@ -1,0 +1,23 @@
+# `std::collections::LinkedList` struct, with its methods and its trait implementations
+
+- Open when elements are pushed and popped at both ends in constant time, or choosing between a linked list, `Vec` and `VecDeque`. [`std::collections::LinkedList` struct and its module](linked-list-struct.md).
+- Open when a linked list starts without elements, in the global or a given allocator. [`LinkedList`: creating an empty list with `new`, `new_in` and `Default`](new-new-in-and-default.md).
+- Open when all elements of another list move to the end of this one without new nodes. [`LinkedList`: `append`](append.md).
+- Open when a loop visits elements front to back and borrows, changes or consumes them. [`LinkedList`: iterating with `iter`, `iter_mut` and `IntoIterator`](iter-iter-mut-and-into-iterator.md).
+- Open when a linked list is walked in both directions or edited in the middle, starting from one end. [`LinkedList`: cursors with `cursor_front`, `cursor_back`, `cursor_front_mut` and `cursor_back_mut`](cursor-front-cursor-back-and-mutable-cursors.md).
+- Open when code asks how many elements a list holds, or whether it holds any. [`LinkedList`: counting elements with `len` and `is_empty`](len-and-is-empty.md).
+- Open when every element of a list is dropped at once. [`LinkedList`: `clear`](clear.md).
+- Open when code asks whether a list holds an element equal to a value. [`LinkedList`: `contains`](contains.md).
+- Open when the head of a linked list is read or changed without removing it. [`LinkedList`: the first element with `front` and `front_mut`](front-and-front-mut.md).
+- Open when the tail of a linked list is read or changed without removing it. [`LinkedList`: the last element with `back` and `back_mut`](back-and-back-mut.md).
+- Open when a value goes before all others in a linked list, and code may need a reference to it. [`LinkedList`: adding at the front with `push_front` and `push_front_mut`](push-front-and-push-front-mut.md).
+- Open when a linked list is used as a queue or stack and the next value is taken. [`LinkedList`: removing from the ends with `pop_front` and `pop_back`](pop-front-and-pop-back.md).
+- Open when a value is queued behind all others in a linked list, and code may need a reference to it. [`LinkedList`: adding at the back with `push_back` and `push_back_mut`](push-back-and-push-back-mut.md).
+- Open when a list is divided at an index and the tail becomes a list of its own. [`LinkedList`: `split_off`](split-off.md).
+- Open when the element at a given index is taken out of a list. [`LinkedList`: `remove`](remove.md).
+- Open when elements that fail a test should leave a list. [`LinkedList`: `retain`](retain.md).
+- Open when elements that match a closure are removed and handed over by an iterator. [`LinkedList`: `extract_if`](extract-if.md).
+- Open when a list takes over another list's contents and may reuse its nodes. [`LinkedList`: overwriting with `clone_from`](impl-clone.md).
+- Open when a fixed set of values becomes a linked list. [`LinkedList`: building a list from an array](from-array.md).
+- Open when a bound or conversion depends on which traits `LinkedList` implements. [Traits implemented by `LinkedList`](implemented-traits.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

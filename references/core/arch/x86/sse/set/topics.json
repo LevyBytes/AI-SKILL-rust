@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/core/arch/x86/sse/set", "topics": [
+  {"topic": "SSE: building a `__m128` from given floats with `_mm_set_ps`, `_mm_setr_ps` and `_mm_set_ss`", "file": "set-ps-setr-ps-and-set-ss.md", "summary": "Open when four scalars become one vector and the argument order matters, or when only the lowest lane is given and the rest are zero.", "keywords": ["set_ps", "_mm_set_ps", "setr_ps", "_mm_setr_ps", "set_ss", "_mm_set_ss"]},
+  {"topic": "SSE: broadcasting one float with `_mm_set1_ps` and `_mm_set_ps1`", "file": "set1-ps-and-set-ps1.md", "summary": "Open when a constant or scalar `f32` value fills all lanes of a `__m128`.", "keywords": ["set1_ps", "_mm_set1_ps", "set_ps1", "_mm_set_ps1"]},
+  {"topic": "SSE: an all-zero `__m128` with `_mm_setzero_ps`", "file": "setzero-ps.md", "summary": "Open when an accumulator starts at zero, or a comparison needs a vector of zeros.", "keywords": []},
+  {"topic": "SSE: a `__m128` with indeterminate elements, `_mm_undefined_ps`", "file": "undefined-ps.md", "summary": "Open when a placeholder vector is overwritten before use, or when asking how it differs from `MaybeUninit`.", "keywords": []}
+]}

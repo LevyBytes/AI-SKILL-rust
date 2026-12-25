@@ -1,0 +1,24 @@
+# Packages, Crates, and Modules
+
+- Open when sorting out which part of the module system a question belongs to. [Packages, Crates, and Modules: how they control scope and privacy](the-module-system.md).
+- Open when asking what a crate root is, or how many library and binary crates one package may hold. [Packages and Crates](packages-and-crates.md).
+- Open when needing the rules for `mod`, `pub`, `use` and file locations on one page. [Modules Cheat Sheet](modules-cheat-sheet.md).
+- Open when nesting `mod` blocks in a library and picturing the module tree. [Grouping Related Code in Modules](grouping-related-code-in-modules.md).
+- Open when choosing between a path that starts with `crate` and one that starts at the current module. [Paths for Referring to an Item in the Module Tree: Absolute and relative paths to a function](absolute-and-relative-paths-to-a-function.md).
+- Open when the compiler reports E0603, module is private. [Privacy errors for a private module](privacy-errors-for-a-private-module.md).
+- Open when a module is already `pub` but the function inside it is still private. [Exposing Paths with the `pub` Keyword: Making a module public with `pub`](making-a-module-public-with-pub.md).
+- Open when sibling code should call an item in another module, or a library needs a public API. [Making a function public inside a public module](making-a-function-public-inside-a-public-module.md).
+- Open when code in a module calls an item of its parent module. [Starting Relative Paths with `super`](starting-relative-paths-with-super.md).
+- Open when fields stay private in a `pub struct` while variants of a `pub enum` do not. [Making Structs and Enums Public](making-structs-and-enums-public.md).
+- Open when a long path is repeated and should be brought into scope once. [Bringing Paths into Scope with the `use` Keyword: Creating a shortcut to a module with `use`](creating-a-shortcut-to-a-module-with-use.md).
+- Open when an import at the top of a file does not work inside a child module. [`use` applies only in its own scope](use-applies-only-in-its-own-scope.md).
+- Open when choosing whether to import a function's parent module or a struct itself, or two names collide. [Creating Idiomatic `use` Paths](creating-idiomatic-use-paths.md).
+- Open when two imported types share a name, such as `fmt::Result` and `io::Result`. [Providing New Names with the `as` Keyword](providing-new-names-with-the-as-keyword.md).
+- Open when callers should reach an item by a shorter path than the internal module tree. [Re-exporting Names with `pub use`](re-exporting-names-with-pub-use.md).
+- Open when code needs an item from crates.io or from `std`. [Using External Packages in `Cargo.toml` and `use`](using-external-packages.md).
+- Open when many `use` lines start with the same crate or module. [Using Nested Paths to Clean Up `use` Lists: Nested paths for items with a common prefix](nested-paths-for-items-with-a-common-prefix.md).
+- Open when one import should cover both a module and an item in it, as in `io::{self, Write}`. [Merging a path with its subpath using `self`](merging-a-path-with-its-subpath-using-self.md).
+- Open when all public items of a path should come into scope, as in tests or a prelude. [Importing Items with the Glob Operator `*`](importing-items-with-the-glob-operator.md).
+- Open when an inline module has grown too large for the crate root. [Separating Modules into Different Files: Moving a module into its own file](moving-a-module-into-its-own-file.md).
+- Open when placing a child module's file, or an older project uses `mod.rs`. [Moving a submodule and alternate file paths with `mod.rs`](moving-a-submodule-and-alternate-file-paths.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

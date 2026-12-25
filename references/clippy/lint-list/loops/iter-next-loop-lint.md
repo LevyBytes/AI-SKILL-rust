@@ -1,0 +1,28 @@
+# `clippy::iter_next_loop` (correctness)
+
+Group: `clippy::correctness`. Default level: deny. Added in: pre 1.29.0.
+
+Message: for-looping over `_.next()` which is probably not intended
+
+## What it does
+
+Checks for loops on `x.next()`.
+
+## Why is this bad?
+
+`next()` returns either `Some(value)` if there was a
+value, or `None` otherwise. The insidious thing is that `Option<_>`
+implements `IntoIterator`, so that possibly one value will be iterated,
+leading to some hard to find bugs. No one will want to write such code
+[except to win an Underhanded Rust
+Contest](https://www.reddit.com/r/rust/comments/3hb0wm/underhanded_rust_contest/cu5yuhr).
+
+## Example
+
+```rust,ignore
+for x in y.next() {
+    ..
+}
+```
+
+Source: [`loops/mod.rs`](https://github.com/rust-lang/rust/blob/1.100.1/src/tools/clippy/clippy_lints/src/loops/mod.rs#L310).

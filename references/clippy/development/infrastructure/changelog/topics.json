@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/clippy/development/infrastructure/changelog", "topics": [
+  {"topic": "When to update Clippy's changelog", "file": "when-to-update.md", "summary": "Open when asking in which week before a stable release the entry is written, and whether small fixes are welcome.", "keywords": []},
+  {"topic": "Writing a changelog entry, step by step", "file": "writing-a-release-entry.md", "summary": "Open when collecting the pull requests between two commits, sorting them into sections and checking `clippy::version`.", "keywords": []},
+  {"topic": "Updating the date lines of `CHANGELOG.md` on release day", "file": "release-day-date-lines.md", "summary": "Open when there is no time for a full entry and only the beta and stable headings must change.", "keywords": []}
+]}

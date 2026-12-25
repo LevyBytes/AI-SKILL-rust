@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/std/sync/mpmc/sender-struct", "topics": [
+  {"topic": "`std::sync::mpmc::Sender` struct", "file": "sender-struct.md", "summary": "Open when reading the declaration and main documentation of `Sender`, the sending-half of Rust's synchronous `channel` type.", "keywords": []},
+  {"topic": "`mpmc::Sender`: `try_send`", "file": "try-send.md", "summary": "Open when a producer must not wait when the buffer is full.", "keywords": []},
+  {"topic": "`mpmc::Sender`: `send`", "file": "send.md", "summary": "Open when putting a message into a channel, waiting for room if it is bounded, or getting it back when no receiver is left.", "keywords": []},
+  {"topic": "`mpmc::Sender`: `send_timeout` and `send_deadline`", "file": "send-timeout-and-send-deadline.md", "summary": "Open when a producer may wait for room in the buffer only for a limited time.", "keywords": ["send_timeout", "send_deadline"]},
+  {"topic": "`mpmc::Sender`: `is_empty` and `is_full`", "file": "is-empty-and-is-full.md", "summary": "Open when a producer checks whether its messages were consumed or the buffer has no room left.", "keywords": ["is_empty", "is_full"]},
+  {"topic": "`mpmc::Sender`: `len` and `capacity`", "file": "len-and-capacity.md", "summary": "Open when a producer reports how many messages are queued and how many fit.", "keywords": ["len", "capacity"]},
+  {"topic": "`mpmc::Sender`: `same_channel`", "file": "same-channel.md", "summary": "Open when checking whether two senders were cloned from one another.", "keywords": []},
+  {"topic": "`mpmc::Sender`: `is_disconnected`", "file": "is-disconnected.md", "summary": "Open when checking whether all receivers were dropped without sending.", "keywords": []}
+]}

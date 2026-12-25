@@ -1,0 +1,14 @@
+{"schema_version": 1, "owner": "references/core/cell/cell-struct", "topics": [
+  {"topic": "`std::cell::Cell` struct", "file": "cell-struct.md", "summary": "Open when a field of an immutable struct must change, or its layout compared with the inner type matters.", "keywords": []},
+  {"topic": "`Cell`: creating with `new`, `Default` and `From`", "file": "new-default-and-from.md", "summary": "Open when wrapping a value so that it can change through a shared reference.", "keywords": ["new", "Default", "From<T>"]},
+  {"topic": "`Cell`: `get`, `set` and `update`", "file": "get-set-and-update.md", "summary": "Open when reading a `Copy` value from a shared cell, storing a new one, or changing it with a closure.", "keywords": ["set", "get", "update"]},
+  {"topic": "`Cell`: `swap`", "file": "swap.md", "summary": "Open when two shared cells must exchange contents, and overlapping cells would panic.", "keywords": []},
+  {"topic": "`Cell`: moving the value out with `replace` and `take`", "file": "replace-and-take.md", "summary": "Open when a non-`Copy` value must leave a shared cell while a new or default value takes its place.", "keywords": ["replace", "take"]},
+  {"topic": "`Cell`: `into_inner`", "file": "into-inner.md", "summary": "Open when the wrapper is no longer needed and its contents are wanted by ownership.", "keywords": []},
+  {"topic": "`Cell`: `as_ptr`", "file": "as-ptr.md", "summary": "Open when unsafe code or FFI needs a `*mut T` to the contents.", "keywords": []},
+  {"topic": "`Cell`: `get_mut`", "file": "get-mut.md", "summary": "Open when the cell itself is held by `&mut`, so its contents can be changed directly.", "keywords": []},
+  {"topic": "`Cell`: `from_mut`", "file": "from-mut.md", "summary": "Open when an exclusive reference should become a shared one through which the value can still change.", "keywords": []},
+  {"topic": "`Cell`: `as_slice_of_cells` and `as_array_of_cells`", "file": "as-slice-of-cells-and-as-array-of-cells.md", "summary": "Open when elements of a slice or array inside one cell must be changed separately through shared references.", "keywords": ["as_slice_of_cells", "as_array_of_cells"]},
+  {"topic": "`Cell`: `get_cloned` and the `CloneFromCell` trait", "file": "get-cloned-and-clone-from-cell.md", "summary": "Open when the contents are not `Copy` and it must be shown that cloning them inside the cell is sound.", "keywords": ["get_cloned", "CloneFromCell"]},
+  {"topic": "Traits implemented by `Cell`", "file": "implemented-traits.md", "summary": "Open when a bound, comparison or coercion on a cell must be checked.", "keywords": []}
+]}

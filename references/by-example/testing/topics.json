@@ -1,0 +1,11 @@
+{"schema_version": 1, "owner": "references/by-example/testing", "topics": [
+  {"topic": "Testing: the three styles", "file": "testing.md", "summary": "Open when choosing between unit, doc and integration tests.", "keywords": []},
+  {"topic": "Unit testing with `#[test]` and assertion macros", "file": "unit-testing.md", "summary": "Open when a `tests` module should show one passing and one failing addition.", "keywords": []},
+  {"topic": "Tests and `?`", "file": "tests-that-return-result.md", "summary": "Open when a test function should return `Result<(), String>`.", "keywords": []},
+  {"topic": "Testing panics with `#[should_panic]`", "file": "testing-panics.md", "summary": "Open when a division by zero should be the expected outcome.", "keywords": []},
+  {"topic": "Running specific tests by name", "file": "running-specific-tests.md", "summary": "Open when only tests whose name contains `panic` should run.", "keywords": []},
+  {"topic": "Ignoring tests with `#[ignore]`", "file": "ignoring-tests.md", "summary": "Open when some tests should run only with `-- --ignored`.", "keywords": []},
+  {"topic": "Documentation testing", "file": "documentation-testing.md", "summary": "Open when code blocks in `///` comments should be tested, hide lines with `#`, or use `?`.", "keywords": []},
+  {"topic": "Integration testing in the `tests` directory", "file": "integration-testing.md", "summary": "Open when a crate is used as an outsider would, with shared setup in `tests/common/mod.rs`.", "keywords": []},
+  {"topic": "Development dependencies with `[dev-dependencies]`", "file": "development-dependencies.md", "summary": "Open when a crate such as `pretty_assertions` is needed only for tests.", "keywords": []}
+]}

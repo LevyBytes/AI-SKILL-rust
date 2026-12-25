@@ -1,0 +1,25 @@
+# `Atomic<T>`: methods of `AtomicPtr`, `AtomicBool` and the atomic integers
+
+- Open when checking the size, alignment or thread safety that all atomic types share. [`std::sync::atomic::Atomic<T>`: the generic type behind the aliases](atomic-struct.md).
+- Open when an `AtomicPtr` starts from a pointer or as null, or when the pointer is taken out after sharing ends. [`AtomicPtr`: creating and unwrapping with `new`, `null` and `into_inner`](new-null-and-into-inner.md).
+- Open when the pointer is only read or replaced, and an `Ordering` must be chosen that the call accepts without a panic. [`AtomicPtr`: reading and writing with `load` and `store`](load-and-store.md).
+- Open when a new value is stored and the old one is needed, as a single step. [`AtomicPtr`: replacing the pointer with `swap`](swap.md).
+- Open when a value may be stored only while the current one equals an expected value, and the caller must know whether it was. [`AtomicPtr`: conditional store with `compare_exchange`](compare-exchange.md).
+- Open when the code retries anyway, since this call may fail even though the comparison succeeds. [`AtomicPtr`: conditional store in a loop with `compare_exchange_weak`](compare-exchange-weak.md).
+- Open when old code calls it and its ordering must be split into a success and a failure ordering. [`AtomicPtr`: deprecated `compare_and_swap` and its replacement](compare-and-swap.md).
+- Open when threads advance a shared pointer in units of `T` and each needs the previous address. [`AtomicPtr`: moving the pointer by elements with `fetch_ptr_add` and `fetch_ptr_sub`](fetch-ptr-add-and-fetch-ptr-sub.md).
+- Open when a shared pointer's address changes by a number of bytes, whatever the size of `T`. [`AtomicPtr`: moving the pointer by bytes with `fetch_byte_add` and `fetch_byte_sub`](fetch-byte-add-and-fetch-byte-sub.md).
+- Open when tag bits kept in a shared pointer's address are set and its provenance must stay. [`AtomicPtr`: changing address bits with `fetch_or`](fetch-or.md).
+- Open when tag bits kept in a shared pointer's address are cleared and its provenance must stay. [`AtomicPtr`: changing address bits with `fetch_and`](fetch-and.md).
+- Open when tag bits kept in a shared pointer's address are toggled and its provenance must stay. [`AtomicPtr`: changing address bits with `fetch_xor`](fetch-xor.md).
+- Open when every new value is computed from the current one and the closure always returns one. [`AtomicPtr`: updating through a closure with `update`](update.md).
+- Open when a read, compute and compare-exchange loop should stop when the closure returns `None`. [`AtomicPtr`: updating through a closure that may decline with `try_update` and its old name `fetch_update`](try-update-and-fetch-update.md).
+- Open when calling a method of `AtomicBool`, the alias of `Atomic<bool>`, such as `load`, `fetch_or` or `compare_exchange`. [`AtomicBool` methods](atomic-bool/INDEX.md).
+- Open when calling a method of an atomic integer, from `AtomicI8` to `AtomicUsize`, such as `load`, `fetch_add` or `compare_exchange`. [Atomic integers: methods](atomic-integers/INDEX.md).
+- Open when memory behind a raw pointer must be read or written atomically, and its alignment, validity and other accesses need checking. [`AtomicPtr`: atomic access through a raw pointer with `from_ptr` and `from_ptr_raw`](from-ptr-and-from-ptr-raw.md).
+- Open when an exclusive reference exists, so plain access needs no ordering, or a plain variable should be shared atomically for a while. [`AtomicPtr`: switching between atomic and plain access with `get_mut` and `from_mut`](get-mut-and-from-mut.md).
+- Open when threads fill a buffer atomically that is a plain slice before or after. [`AtomicPtr`: switching a slice between atomic and plain access with `get_mut_slice` and `from_mut_slice`](get-mut-slice-and-from-mut-slice.md).
+- Open when reading I/O memory or a device register, where the access must not be removed or reordered. [`AtomicPtr`: volatile read with `load_volatile`](load-volatile.md).
+- Open when writing I/O memory or a device register, where the access must not be removed or reordered. [`AtomicPtr`: volatile write with `store_volatile`](store-volatile.md).
+- Open when a foreign function takes a pointer to the plain type instead of a reference to the atomic. [`AtomicPtr`: raw pointer to the value with `as_ptr`](as-ptr.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

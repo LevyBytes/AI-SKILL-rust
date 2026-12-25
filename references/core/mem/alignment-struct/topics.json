@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/core/mem/alignment-struct", "topics": [
+  {"topic": "`std::mem::Alignment` struct and its deprecated alias `std::ptr::Alignment`", "file": "alignment-struct.md", "summary": "Open when an alignment should be stored in a type that can only hold powers of two.", "keywords": ["Alignment", "MIN", "of", "of_val", "of_val_raw", "new", "new_unchecked", "as_usize", "as_nonzero", "as_nonzero_usize", "log2", "mask"]},
+  {"topic": "`Alignment`: `MIN` and `Default`", "file": "min-and-default.md", "summary": "Open when code starts from the smallest alignment, one byte.", "keywords": ["MIN", "Default"]},
+  {"topic": "`Alignment`: `of` and `of_val`", "file": "of-and-of-val.md", "summary": "Open when the alignment of a type or of a borrowed value is wanted as a typed power of two.", "keywords": ["of", "of_val"]},
+  {"topic": "`Alignment`: `of_val_raw`", "file": "of-val-raw.md", "summary": "Open when the value is known only through a raw pointer that may be a slice or trait object.", "keywords": []},
+  {"topic": "`Alignment`: `new` and `new_unchecked`", "file": "new-and-new-unchecked.md", "summary": "Open when a `usize` must be checked for being a power of two or is promised to be one.", "keywords": ["new", "new_unchecked"]},
+  {"topic": "`Alignment`: `as_usize`, `as_nonzero_usize` and deprecated `as_nonzero`", "file": "as-usize-and-as-nonzero.md", "summary": "Open when the byte count is needed as an ordinary or non-zero integer.", "keywords": ["as_usize", "as_nonzero", "as_nonzero_usize"]},
+  {"topic": "`Alignment`: `log2`", "file": "log2.md", "summary": "Open when the exponent of the power of two is wanted instead of the byte count.", "keywords": []},
+  {"topic": "`Alignment`: `mask`", "file": "mask.md", "summary": "Open when an address or size must be rounded down with a bitwise operation.", "keywords": []}
+]}

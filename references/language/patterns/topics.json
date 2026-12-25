@@ -1,0 +1,22 @@
+{"schema_version": 1, "owner": "references/language/patterns", "topics": [
+  {"topic": "Patterns: overview of kinds and places where they are used", "file": "patterns.md", "summary": "Open when asking which pattern forms exist, and in which statements and expressions they are accepted.", "keywords": []},
+  {"topic": "Destructuring structs, enums and tuples", "file": "destructuring.md", "summary": "Open when taking a value apart into variables, with `_` and `..` for the parts that do not matter.", "keywords": []},
+  {"topic": "Refutability", "file": "refutability.md", "summary": "Open when `let` rejects a pattern because it might not match.", "keywords": []},
+  {"topic": "Literal patterns", "file": "literal-patterns.md", "summary": "Open when matching on numbers, strings or `true`, including negative numbers.", "keywords": []},
+  {"topic": "Identifier patterns: bindings and subpatterns with `@`", "file": "identifier-pattern-bindings-and-subpatterns.md", "summary": "Open when binding a value to a name while also testing it, as in `n @ 1..=5`.", "keywords": []},
+  {"topic": "Identifier patterns: copying, moving and `ref`", "file": "ref-and-moves-in-identifier-patterns.md", "summary": "Open when matching moves a field out by accident, or when a constant and a new variable are confused.", "keywords": []},
+  {"topic": "Binding modes and match ergonomics", "file": "binding-modes.md", "summary": "Open when a pattern without `&` matches a reference, and bindings become references by default.", "keywords": []},
+  {"topic": "Wildcard pattern `_`", "file": "wildcard-pattern.md", "summary": "Open when a value should be ignored, and it matters that it is not moved or bound.", "keywords": []},
+  {"topic": "Rest pattern `..`", "file": "rest-pattern.md", "summary": "Open when a tuple or slice pattern should skip any number of elements, or bind them with `@`.", "keywords": []},
+  {"topic": "Kinds of range patterns and their bounds", "file": "range-pattern-forms-and-bounds.md", "summary": "Open when matching `a..=b`, `a..`, `..b` or `..=b`, or when an empty range is an error.", "keywords": []},
+  {"topic": "Range patterns: constants as bounds, types and full ranges", "file": "range-pattern-types-paths-and-irrefutability.md", "summary": "Open when a range uses a path, a float or a `char` as its bound, or covers every value of its type.", "keywords": []},
+  {"topic": "Patterns: reference patterns", "file": "reference-patterns.md", "summary": "Open when writing `&x` or `&mut x` in a pattern to look through a reference.", "keywords": []},
+  {"topic": "Struct patterns: fields and `..`", "file": "struct-pattern-fields-and-shorthand.md", "summary": "Open when matching named fields, tuple indexes or `..` in braces.", "keywords": []},
+  {"topic": "Struct patterns: patterns without `..`, and for unions", "file": "struct-patterns-without-rest-and-for-unions.md", "summary": "Open when a pattern must name every field, or exactly one field of a `union`, or uses `ref` and `mut` shorthand.", "keywords": []},
+  {"topic": "Tuple struct patterns", "file": "tuple-struct-patterns.md", "summary": "Open when matching `Some(x)` or another constructor with parentheses.", "keywords": []},
+  {"topic": "Tuple patterns", "file": "tuple-patterns.md", "summary": "Open when matching several values at once as `(a, b)`.", "keywords": []},
+  {"topic": "Grouped patterns", "file": "grouped-patterns.md", "summary": "Open when parentheses are needed, as in `&(1..=5)`, to control precedence.", "keywords": []},
+  {"topic": "Slice patterns", "file": "slice-patterns.md", "summary": "Open when matching arrays or slices as `[first, .., last]`.", "keywords": []},
+  {"topic": "Path patterns: constants, unit structs and unit variants", "file": "path-patterns.md", "summary": "Open when a plain name in a pattern refers to an existing item, and the type of a constant must support structural equality.", "keywords": []},
+  {"topic": "Or-patterns", "file": "or-patterns.md", "summary": "Open when alternatives are joined with a vertical bar and every one of them must bind the same names.", "keywords": []}
+]}

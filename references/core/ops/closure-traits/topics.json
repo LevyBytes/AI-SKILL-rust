@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/core/ops/closure-traits", "topics": [
+  {"topic": "`std::ops::Fn` trait", "file": "fn-trait.md", "summary": "Open when implementing, calling or bounding on `Fn`, the version of the call operator that takes an immutable receiver.", "keywords": ["call"]},
+  {"topic": "`std::ops::FnMut` trait", "file": "fn-mut-trait.md", "summary": "Open when implementing, calling or bounding on `FnMut`, the version of the call operator that takes a mutable receiver.", "keywords": ["call_mut"]},
+  {"topic": "`std::ops::FnOnce` trait", "file": "fn-once-trait.md", "summary": "Open when implementing, calling or bounding on `FnOnce`, the version of the call operator that takes a by-value receiver.", "keywords": ["Output", "call_once"]},
+  {"topic": "`std::ops`: passing `FnMut` and `FnOnce` closures as parameters", "file": "passing-fn-mut-and-fn-once-closures.md", "summary": "Open when a function accepts a closure that changes captured state or may run only once.", "keywords": []},
+  {"topic": "`std::ops::AsyncFn` trait", "file": "async-fn-trait.md", "summary": "Open when implementing, calling or bounding on `AsyncFn`, an async-aware version of the `Fn` trait.", "keywords": ["async_call"]},
+  {"topic": "`std::ops::AsyncFnMut` trait", "file": "async-fnmut-trait.md", "summary": "Open when implementing, calling or bounding on `AsyncFnMut`, an async-aware version of the `FnMut` trait.", "keywords": ["CallRefFuture", "async_call_mut"]},
+  {"topic": "`std::ops::AsyncFnOnce` trait", "file": "async-fnonce-trait.md", "summary": "Open when implementing, calling or bounding on `AsyncFnOnce`, an async-aware version of the `FnOnce` trait.", "keywords": ["CallOnceFuture", "Output", "async_call_once"]},
+  {"topic": "`std::ops::FnPtr` trait and the `Code` type", "file": "fn-ptr-trait-and-code-type.md", "summary": "Open when generic code takes any `fn` pointer and needs its address, or builds one from a raw pointer.", "keywords": ["FnPtr", "addr", "as_ptr", "from_ptr", "Code"]}
+]}

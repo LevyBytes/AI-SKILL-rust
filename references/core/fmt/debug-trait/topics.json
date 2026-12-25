@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/fmt/debug-trait", "topics": [
+  {"topic": "`std::fmt::Debug` trait, its derive macro and format stability", "file": "debug-trait.md", "summary": "Open when a type should support `{:?}`, or a test compares debug text that may change between Rust versions.", "keywords": ["Debug"]},
+  {"topic": "`Debug`: deriving and implementing by hand", "file": "deriving-or-implementing-debug.md", "summary": "Open when a type needs `{:?}` output and sample code for the derive, the builders or the `{:#?}` pretty form helps.", "keywords": []},
+  {"topic": "`Debug`: `fmt`", "file": "fmt.md", "summary": "Open when writing the one required method behind `{:?}` output.", "keywords": []}
+]}

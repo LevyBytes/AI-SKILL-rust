@@ -1,0 +1,11 @@
+{"schema_version": 1, "owner": "references/language/names/paths", "topics": [
+  {"topic": "Paths: segments and simple paths", "file": "simple-paths.md", "summary": "Open when a path in an attribute, `pub(in ...)` or `use` may not contain generic arguments.", "keywords": []},
+  {"topic": "Paths in expressions: generic arguments and turbofish", "file": "paths-in-expressions.md", "summary": "Open when writing `Vec::<u8>::new`, or when the order of lifetime, type and const arguments matters.", "keywords": []},
+  {"topic": "Qualified paths: `<T as Trait>::name`", "file": "qualified-paths.md", "summary": "Open when several traits offer the same associated item, or a path must name a type without a simple name.", "keywords": []},
+  {"topic": "Path qualifiers: `::` for global paths", "file": "global-paths.md", "summary": "Open when a path must start from an external crate and not from a local module of the same name.", "keywords": []},
+  {"topic": "Path qualifiers: `self`", "file": "self-module.md", "summary": "Open when a path should start at the current module, or ends in `::self`.", "keywords": []},
+  {"topic": "Path qualifiers: `Self` for the implementing type", "file": "self-type.md", "summary": "Open when referring to the current type inside a trait, `impl`, struct or enum definition.", "keywords": []},
+  {"topic": "Path qualifiers: `super`", "file": "super-module.md", "summary": "Open when a path climbs to a parent module, possibly several levels.", "keywords": []},
+  {"topic": "Path qualifiers: `crate` and `$crate`", "file": "crate-and-dollar-crate.md", "summary": "Open when a path should start at the crate root, also from inside an exported macro.", "keywords": []},
+  {"topic": "Canonical paths", "file": "canonical-paths.md", "summary": "Open when a tool or macro needs the one full name of an item, or asks which items have none.", "keywords": []}
+]}

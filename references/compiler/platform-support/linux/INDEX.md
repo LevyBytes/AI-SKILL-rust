@@ -1,0 +1,35 @@
+# Linux targets
+
+- Open when building for Linux on MIPS Release 6, such as `mipsisa64r6el-unknown-linux-gnuabi64`. [`mipsisa*r6*-unknown-linux-gnu*`](mipsisa-r6-unknown-linux-gnu/INDEX.md).
+- Open when testing Arm Pointer Authentication (PAC) in Rust on AArch64 Linux. [`aarch64-unknown-linux-pauthtest`](aarch64-unknown-linux-pauthtest/INDEX.md).
+- Open when building for Linux on a 32-bit Arm processor: `arm-`, `armv5te-`, `armv7-`, `thumbv7neon-` or `armeb-` with a glibc, musl or uClibc ABI. [32-bit Arm Linux](arm-linux/INDEX.md).
+- Open when building for 64-bit RISC-V Linux with glibc. [`riscv64gc-unknown-linux-gnu`](riscv64gc-unknown-linux-gnu/INDEX.md).
+- Open when building for Linux on IBM Z and LinuxONE mainframes with glibc. [`s390x-unknown-linux-gnu`](s390x-unknown-linux-gnu/INDEX.md).
+- Open when building for 64-bit Arm Linux with glibc 2.17 or later. [`aarch64-unknown-linux-gnu`](aarch64-unknown-linux-gnu.md).
+- Open when building for 64-bit Arm Linux with the musl C library. [`aarch64-unknown-linux-musl`](aarch64-unknown-linux-musl.md).
+- Open when building for big-endian 64-bit Arm Linux with the musl C library. [`aarch64_be-unknown-linux-musl`](aarch64-be-unknown-linux-musl.md).
+- Open when building for Linux on C-SKY processors with ABI v2. [`csky-unknown-linux-gnuabiv2`](csky-unknown-linux-gnuabiv2.md).
+- Open when running Hexagon Linux binaries in QEMU user emulation, or choosing the linker of the Hexagon toolchain. [`hexagon-unknown-linux-musl`: maintainers, requirements and linking](hexagon-unknown-linux-musl-maintainers-and-requirements.md).
+- Open when configuring `bootstrap.toml` or Cargo to compile Linux programs for the Hexagon DSP. [`hexagon-unknown-linux-musl`: building and testing](hexagon-unknown-linux-musl-building-and-testing.md).
+- Open when checking the kernel, libc, GCC and CPU features that LoongArch Linux needs. [`loongarch*-unknown-linux-*`: maintainers and requirements](loongarch-unknown-linux-maintainers-and-requirements.md).
+- Open when installing the LoongArch target with `rustup`, or cross-building it with a C toolchain. [`loongarch*-unknown-linux-*`: building and testing](loongarch-unknown-linux-building-and-testing.md).
+- Open when building for Linux on Motorola 68020 or later processors, for example Debian's m68k port. [`m68k-unknown-linux-gnu`](m68k-unknown-linux-gnu.md).
+- Open when building for MIPS64 devices that run OpenWrt. [`mips64-openwrt-linux-musl`](mips64-openwrt-linux-musl.md).
+- Open when building for big-endian 64-bit MIPS Linux with musl and the N64 ABI. [`mips64-unknown-linux-muslabi64`](mips64-unknown-linux-muslabi64.md).
+- Open when building for little-endian 32-bit MIPS Linux with glibc. [`mipsel-unknown-linux-gnu`](mipsel-unknown-linux-gnu.md).
+- Open when building for embedded Linux images made with OpenEmbedded or Yocto. [`*-oe-linux-gnu`](oe-linux-gnu.md).
+- Open when building for Linux on 32-bit PowerPC e500 processors with the Signal Processing Engine and glibc. [`powerpc-unknown-linux-gnuspe`](powerpc-unknown-linux-gnuspe.md).
+- Open when building for Linux on PowerPC processors with the Signal Processing Engine and musl. [`powerpc-unknown-linux-muslspe`](powerpc-unknown-linux-muslspe.md).
+- Open when building for big-endian 64-bit PowerPC Linux with glibc and the ELFv2 ABI. [`powerpc64-unknown-linux-gnuelfv2`](powerpc64-unknown-linux-gnuelfv2.md).
+- Open when building for big-endian 64-bit PowerPC Linux with the musl C library. [`powerpc64-unknown-linux-musl`](powerpc64-unknown-linux-musl.md).
+- Open when building for little-endian 64-bit PowerPC Linux with glibc. [`powerpc64le-unknown-linux-gnu`](powerpc64le-unknown-linux-gnu.md).
+- Open when building for little-endian 64-bit PowerPC Linux with the musl C library. [`powerpc64le-unknown-linux-musl`](powerpc64le-unknown-linux-musl.md).
+- Open when building for 64-bit RISC-V Linux with the musl C library. [`riscv64gc-unknown-linux-musl`](riscv64gc-unknown-linux-musl.md).
+- Open when building for RISC-V Linux on processors that implement the RVA23 profile. [`riscv64a23-unknown-linux-gnu`](riscv64a23-unknown-linux-gnu.md).
+- Open when building for Linux on IBM Z and LinuxONE mainframes with the musl C library. [`s390x-unknown-linux-musl`](s390x-unknown-linux-musl.md).
+- Open when building applications into Unikraft unikernels. [`*-unikraft-linux-musl`](unikraft-linux-musl.md).
+- Open when building a freestanding x86-64 Linux program that does not link a libc. [`x86_64-unknown-linux-none`](x86-64-unknown-linux-none.md).
+- Open when building x86-64 Linux programs with AddressSanitizer on by default, without rebuilding `std`. [`x86_64-unknown-linux-gnuasan`](x86-64-unknown-linux-gnuasan.md).
+- Open when building x86-64 Linux programs with MemorySanitizer on by default, without rebuilding `std`. [`x86_64-unknown-linux-gnumsan`](x86-64-unknown-linux-gnumsan.md).
+- Open when building x86-64 Linux programs with ThreadSanitizer on by default, without rebuilding `std`. [`x86_64-unknown-linux-gnutsan`](x86-64-unknown-linux-gnutsan.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

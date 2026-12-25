@@ -1,0 +1,12 @@
+{"schema_version": 1, "owner": "references/embedded/concurrency", "topics": [
+  {"topic": "Concurrency: No Concurrency", "file": "a-main-loop-without-concurrency.md", "summary": "Open when a single loop polls its inputs, and asking when that suffices.", "keywords": []},
+  {"topic": "Global Mutable Data in `static mut`", "file": "global-mutable-data.md", "summary": "Open when a counter is changed by both an interrupt handler and the main loop.", "keywords": []},
+  {"topic": "Critical Sections with `interrupt::free`", "file": "critical-sections.md", "summary": "Open when a read and a write must not be separated by an interrupt.", "keywords": []},
+  {"topic": "Atomic Access with `AtomicUsize`", "file": "atomic-access.md", "summary": "Open when a counter should be updated without disabling interrupts, or the core lacks compare-and-swap.", "keywords": []},
+  {"topic": "Abstractions, Send, and Sync: a safe counter type", "file": "abstractions-send-and-sync.md", "summary": "Open when unsafe access to a shared counter should live in one type that asks for a `CriticalSection`.", "keywords": []},
+  {"topic": "Mutexes: `Mutex<Cell<T>>` from `cortex-m`", "file": "mutexes.md", "summary": "Open when any shared value, not only a counter, needs protection from interrupts.", "keywords": []},
+  {"topic": "Sharing Peripherals: Sharing a peripheral through a `Mutex`", "file": "sharing-a-peripheral-through-a-mutex.md", "summary": "Open when `main` should configure a GPIO port and then hand it to a handler.", "keywords": []},
+  {"topic": "Using the shared peripheral in an interrupt", "file": "using-the-shared-peripheral-in-an-interrupt.md", "summary": "Open when taking the value out of `Mutex<RefCell<Option<T>>>` with `borrow` and `as_ref`.", "keywords": []},
+  {"topic": "RTIC, Embassy and Real Time Operating Systems", "file": "rtic-embassy-and-real-time-operating-systems.md", "summary": "Open when a framework or RTOS should replace hand-written locks.", "keywords": []},
+  {"topic": "Multiple Cores", "file": "multiple-cores.md", "summary": "Open when disabling interrupts no longer protects data because a second core runs.", "keywords": []}
+]}

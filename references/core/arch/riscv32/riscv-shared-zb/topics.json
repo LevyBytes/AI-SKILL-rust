@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/core/arch/riscv32/riscv-shared-zb", "topics": [
+  {"topic": "RISC-V OR-combine within bytes: `orc_b`", "file": "orc-b-or-combine-bytes.md", "summary": "Open when each byte must become all ones if any of its bits is set and stay zero otherwise.", "keywords": []},
+  {"topic": "RISC-V carry-less multiply: `clmul`, `clmulh` and `clmulr`", "file": "clmul-clmulh-and-clmulr.md", "summary": "Open when the low, high or reversed part of a product without carries is needed.", "keywords": ["clmul", "clmulh", "clmulr"]},
+  {"topic": "RISC-V lookup inside a register: `xperm8` and `xperm4`", "file": "xperm8-and-xperm4.md", "summary": "Open when bytes or nibbles in one register select entries of a table held in another.", "keywords": ["xperm8", "xperm4"]},
+  {"topic": "RV32 bit interleaving: `zip` and `unzip`", "file": "zip-and-unzip.md", "summary": "Open when the two halves of a 32-bit word must alternate bit by bit, or be separated again.", "keywords": ["zip", "unzip"]}
+]}

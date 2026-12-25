@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/language/constant-evaluation", "topics": [
+  {"topic": "Constant evaluation: which expressions are constant expressions", "file": "constant-expressions.md", "summary": "Open when an initializer is rejected as not constant, or when reading a `static` from a constant.", "keywords": []},
+  {"topic": "Constant operators, borrows with extended scope, loops and matches", "file": "constant-operators-and-control-flow.md", "summary": "Open when a `const` uses arithmetic, `loop`, `if` or `match`, or borrows a temporary mutably in its final value.", "keywords": []},
+  {"topic": "Constant borrows: transient, indirect and static places, with dereferences, casts and calls", "file": "transient-borrows-dereferences-casts-and-calls.md", "summary": "Open when a mutable or interior mutable borrow inside a `const` fails with E0764, or when casting pointers there.", "keywords": []},
+  {"topic": "Const context: where evaluation at compile time is required", "file": "const-context.md", "summary": "Open when asking whether an array length, enum discriminant or const generic argument must be constant and may use generic parameters.", "keywords": []},
+  {"topic": "Const functions", "file": "const-functions.md", "summary": "Open when declaring a `const fn` and its allowed body, or its behavior when called at run time, is in question.", "keywords": []}
+]}

@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/compiler-development/source-code-representation/the-hir-high-level-ir", "topics": [
+  {"topic": "The HIR: desugared syntax, out-of-band storage and `Crate`", "file": "the-hir-and-the-crate-type.md", "summary": "Open when asking how the HIR differs from the AST and where items and bodies are stored.", "keywords": []},
+  {"topic": "HIR identifiers, operations and bodies: `DefId`, `HirId` and `BodyId`", "file": "identifiers-operations-and-bodies.md", "summary": "Open when converting between ids through `TyCtxt`, or fetching the node or body of a definition.", "keywords": []},
+  {"topic": "AST lowering: from AST to HIR", "file": "ast-lowering.md", "summary": "Open when a syntax form such as a `for` loop is desugared, or new node ids must follow the lowering rules.", "keywords": []},
+  {"topic": "Attribute parsing: adding a parser in `rustc_attr_parsing`", "file": "attribute-parsing.md", "summary": "Open when a builtin attribute needs a parsed form that later passes read with `find_attr!`.", "keywords": []},
+  {"topic": "HIR debugging: `-Z unpretty=hir` and `hir-tree`", "file": "hir-debugging.md", "summary": "Open when printing how code was desugared, or matching a `DefId` to source text.", "keywords": []}
+]}

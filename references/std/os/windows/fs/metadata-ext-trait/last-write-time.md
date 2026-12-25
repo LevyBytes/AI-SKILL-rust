@@ -1,0 +1,34 @@
+# `std::os::windows::fs::MetadataExt`: `last_write_time`
+
+```rust
+fn last_write_time(&self) -> u64
+```
+
+Required. Stable since 1.1.0.
+
+Returns the value of the `ftLastWriteTime` field of this metadata.
+
+[The value counts 100-nanosecond intervals since 1601, as in `FILETIME`](creation-time.md).
+
+For a file, the value specifies the last time that a file was written
+to. For a directory, the structure specifies when the directory was
+created.
+
+If the underlying filesystem does not support the last write time,
+the returned value is 0.
+
+## Examples
+
+```rust,no_run
+use std::io;
+use std::fs;
+use std::os::windows::prelude::*;
+
+fn main() -> io::Result<()> {
+    let metadata = fs::metadata("foo.txt")?;
+    let last_write_time = metadata.last_write_time();
+    Ok(())
+}
+```
+
+Source: [`fs.rs`](https://github.com/rust-lang/rust/blob/1.100.1/library/std/src/os/windows/fs.rs#L687).

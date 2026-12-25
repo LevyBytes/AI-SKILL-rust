@@ -1,0 +1,85 @@
+# Error codes: traits, implementations and trait objects
+
+- Open when the compiler reports E0277: you tried to use a type which doesn't implement some trait in a place which expected that trait. [E0277](e0277.md).
+- Open when the compiler reports E0405: the code refers to a trait that is not in scope. [E0405](e0405.md).
+- Open when the compiler reports E0404: a type that is not a trait was used in a trait position, such as a bound or `impl`. [E0404](e0404.md).
+- Open when the compiler reports E0271: a type mismatched an associated type of a trait. [E0271](e0271.md).
+- Open when the compiler reports E0275: an evaluation of a trait requirement overflowed. [E0275](e0275.md).
+- Open when the compiler reports E0525: a closure was used but didn't implement the expected trait. [E0525](e0525.md).
+- Open when the compiler reports E0790: you need to specify a specific implementation of the trait in order to call the method. [E0790](e0790.md).
+- Open when the compiler reports E0220: the associated type used was not defined in the trait. [E0220](e0220.md).
+- Open when the compiler reports E0221 for `Self::A` when the trait and its supertrait both declare `A`. [E0221: An associated type name shared with a supertrait](e0221.md).
+- Open when the compiler reports E0223 for `Trait::X`, which must name the implementing type as in `<Struct as Trait>::X`. [E0223: An associated type without a concrete type](e0223.md).
+- Open when the compiler reports E0222 for `dyn BoxCar<Color=X>` when two supertraits both have `Color`. [E0222: A constraint on a name that two supertraits declare](e0222.md).
+- Open when the compiler reports E0229: an associated item constraint was written in an unexpected context. [E0229](e0229.md).
+- Open when the compiler reports E0576: an associated item wasn't found in the given type. [E0576](e0576.md).
+- Open when the compiler reports E0719: an associated item was specified more than once in a trait object. [E0719](e0719.md).
+- Open when the compiler reports E0203: having duplicate relaxed default bounds is unsupported. [E0203](e0203.md).
+- Open when the compiler reports E0038 for `dyn Trait`, and what makes a trait dyn-compatible, starting with a `Self: Sized` bound. [E0038: A trait that cannot be used as `dyn Trait`](e0038.md).
+- Open when E0038 names a method that returns `Self`, or when a generic method makes the trait incompatible with `dyn`. [E0038: methods that return `Self` or have type parameters](e0038-methods-with-self-or-type-parameters.md).
+- Open when fixing E0038 for a method with type parameters or without `self`, by a `where Self: Sized` bound or a trait object parameter. [E0038: generic methods and methods without a receiver](e0038-generic-methods-and-missing-receivers.md).
+- Open when E0038 comes from an associated constant, or from a supertrait that takes `Self` as its type parameter. [E0038: associated constants and `Self` in supertraits](e0038-associated-constants-and-self-in-supertraits.md).
+- Open when the compiler reports E0782: trait objects must include the `dyn` keyword. [E0782](e0782.md).
+- Open when the compiler reports E0191: an associated type wasn't specified for a trait object. [E0191](e0191.md).
+- Open when the compiler reports E0225: multiple types were used as bounds for a closure or trait object. [E0225](e0225.md).
+- Open when the compiler reports E0224: a trait object was declared with no traits. [E0224](e0224.md).
+- Open when the compiler reports E0804: an auto trait cannot be added to the bounds of a `dyn Trait` type via a pointer cast. [E0804](e0804.md).
+- Open when the compiler reports E0046: items are missing in a trait implementation. [E0046](e0046.md).
+- Open when the compiler reports E0407: a definition of a method not in the implemented trait was given in a trait implementation. [E0407](e0407.md).
+- Open when the compiler reports E0437: an associated type whose name does not match any of the associated types in the trait was used when implementing the trait. [E0437](e0437.md).
+- Open when the compiler reports E0438: an associated constant whose name does not match any of the associated constants in the trait was used when implementing the trait. [E0438](e0438.md).
+- Open when the compiler reports E0053: the parameters of any trait method must match between a trait implementation and the trait definition. [E0053](e0053.md).
+- Open when the compiler reports E0050: an attempted implementation of a trait method has the wrong number of function parameters. [E0050](e0050.md).
+- Open when the compiler reports E0049: an attempted implementation of a trait method has the wrong number of type or const parameters. [E0049](e0049.md).
+- Open when the compiler reports E0185: an associated function for a trait was defined to be static, but an implementation of the trait declared the same function to be a method. [E0185](e0185.md).
+- Open when the compiler reports E0186: an associated function for a trait was defined to be a method (i.e., to take a `self` parameter). [E0186](e0186.md).
+- Open when the compiler reports E0276: a trait implementation has stricter requirements than the trait definition. [E0276](e0276.md).
+- Open when the compiler reports E0323: an associated const was implemented when another trait item was expected. [E0323](e0323.md).
+- Open when the compiler reports E0324: a method was implemented when another trait item was expected. [E0324](e0324.md).
+- Open when the compiler reports E0325: an associated type was implemented when another trait item was expected. [E0325](e0325.md).
+- Open when the compiler reports E0326 for a `const` in an impl whose type differs from the one in the trait. [E0326: An associated constant of another type than the trait declares](e0326.md).
+- Open when the compiler reports E0201: two associated items (like methods, associated types, associated functions, etc.) were defined with the same identifier. [E0201](e0201.md).
+- Open when the compiler reports E0379: a trait method was declared const. [E0379](e0379.md).
+- Open when the compiler reports E0119: there are conflicting trait implementations for the same type. [E0119](e0119.md).
+- Open when the compiler reports E0117: only traits defined in the current crate can be implemented for arbitrary types. [E0117](e0117.md).
+- Open when the compiler reports E0210: violation of one of Rust's orphan rules for trait implementations. [E0210](e0210.md).
+- Open when the compiler reports E0116: an inherent implementation was defined for a type outside the current crate. [E0116](e0116.md).
+- Open when the compiler reports E0118: an inherent implementation was defined for something which isn't a struct, enum, union, or trait object. [E0118](e0118.md).
+- Open when the compiler reports E0390: a method or constant was implemented on a primitive type. [E0390](e0390.md).
+- Open when the compiler reports E0207: a type, const or lifetime parameter that is specified for `impl` is not constrained. [E0207](e0207.md).
+- Open when fixing E0207 for an associated type that uses the parameter, or for an unconstrained const parameter. [E0207: `PhantomData`, trait parameters and const parameters](e0207-phantom-data-trait-and-const-parameters.md).
+- Open when E0207 names a lifetime that only an associated type uses. [E0207: unconstrained lifetime parameters](e0207-unconstrained-lifetime-parameters.md).
+- Open when the compiler reports E0592: you defined methods or associated functions with same name. [E0592](e0592.md).
+- Open when the compiler reports E0371: a trait was implemented on another which already automatically implemented it. [E0371](e0371.md).
+- Open when the compiler reports E0520: a non-default implementation was already made on this type so it cannot be specialized further. [E0520](e0520.md).
+- Open when the compiler reports E0199: a trait implementation was marked as unsafe while the trait is safe. [E0199](e0199.md).
+- Open when the compiler reports E0200: an unsafe trait was implemented without an unsafe implementation. [E0200](e0200.md).
+- Open when the compiler reports E0197: an inherent implementation was marked unsafe. [E0197](e0197.md).
+- Open when the compiler reports E0198: a negative implementation was marked as unsafe. [E0198](e0198.md).
+- Open when the compiler reports E0204: the `Copy` trait was implemented on a type which contains a field that doesn't implement the `Copy` trait. [E0204](e0204.md).
+- Open when the compiler reports E0184: the `Copy` trait was implemented on a type with a `Drop` implementation. [E0184](e0184.md).
+- Open when the compiler reports E0206: the `Copy` trait was implemented on a type which is neither a struct, an enum, nor a union. [E0206](e0206.md).
+- Open when the compiler reports E0120: `Drop` was implemented on a trait object or reference, which is not allowed; only structs, enums, and unions can implement Drop. [E0120](e0120.md).
+- Open when the compiler reports E0366 for `impl Drop for Foo<u32>` when the type is `Foo<T>`. [E0366: `Drop` for one concrete version of a generic type](e0366.md).
+- Open when the compiler reports E0367 for `impl<T: Foo> Drop` when the struct has no `T: Foo` bound. [E0367: `Drop` with a bound that the type lacks](e0367.md).
+- Open when the compiler reports E0320: recursion limit reached while creating drop-check rules. [E0320](e0320.md).
+- Open when the compiler reports E0569: if an impl has a generic parameter with the `#[may_dangle]` attribute, then that impl must be declared as an `unsafe impl`. [E0569](e0569.md).
+- Open when the compiler reports E0183: manual implementation of a `Fn*` trait. [E0183](e0183.md).
+- Open when the compiler reports E0322: a built-in trait was implemented explicitly. [E0322](e0322.md).
+- Open when the compiler reports E0328: the Unsize trait should not be implemented directly. [E0328](e0328.md).
+- Open when the compiler reports E0374: `CoerceUnsized` or `DispatchFromDyn` was implemented on a struct which does not contain a field that is being unsized. [E0374](e0374.md).
+- Open when the compiler reports E0375: `CoerceUnsized` or `DispatchFromDyn` was implemented on a struct which contains more than one field that is being unsized. [E0375](e0375.md).
+- Open when the compiler reports E0377: `CoerceUnsized` or `DispatchFromDyn` may only be implemented between structs of the same type. [E0377](e0377.md).
+- Open when the compiler reports E0378: the `DispatchFromDyn` trait was implemented on something which is not a pointer or a newtype wrapper around a pointer. [E0378](e0378.md).
+- Open when the compiler reports E0802: the target of `derive(CoercePointee)` macro has inadmissible specification for a meaningful use. [E0802](e0802.md).
+- Open when the compiler reports E0321: a cross-crate opt-out trait was implemented on something which wasn't a struct or enum type. [E0321](e0321.md).
+- Open when the compiler reports E0380: an auto trait was declared with a method or an associated item. [E0380](e0380.md).
+- Open when the compiler reports E0567: generics have been used on an auto trait. [E0567](e0567.md).
+- Open when the compiler reports E0568: a super trait has been added to an auto trait. [E0568](e0568.md).
+- Open when the compiler reports E0785: an inherent `impl` was written on a dyn auto trait. [E0785](e0785.md).
+- Open when the compiler reports E0751: there are both a positive and negative trait implementation for the same type. [E0751](e0751.md).
+- Open when the compiler reports E0749: an item was added on a negative impl. [E0749](e0749.md).
+- Open when the compiler reports E0750: a negative impl was made default impl. [E0750](e0750.md).
+- Open when the compiler reports E0714: a `#[marker]` trait contained an associated item. [E0714](e0714.md).
+- Open when the compiler reports E0715: an `impl` for a `#[marker]` trait tried to override an associated item. [E0715](e0715.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

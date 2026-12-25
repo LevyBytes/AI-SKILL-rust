@@ -1,0 +1,11 @@
+{"schema_version": 1, "owner": "references/core/primitive-types/slice-type/maybe-uninit", "topics": [
+  {"topic": "`[MaybeUninit<T>]`: `write_copy_of_slice`", "file": "write-copy-of-slice.md", "summary": "Open when initializing an uninitialized buffer from a slice of `Copy` elements.", "keywords": []},
+  {"topic": "`[MaybeUninit<T>]`: `write_clone_of_slice`", "file": "write-clone-of-slice.md", "summary": "Open when initializing an uninitialized buffer by cloning elements that are not `Copy`, or asking what is dropped when a clone panics.", "keywords": []},
+  {"topic": "`[MaybeUninit<T>]`: `write_filled`", "file": "write-filled.md", "summary": "Open when initializing every element of a buffer with clones of one value.", "keywords": []},
+  {"topic": "`[MaybeUninit<T>]`: `write_with`", "file": "write-with.md", "summary": "Open when initializing a buffer with values that a closure computes from the index.", "keywords": []},
+  {"topic": "`[MaybeUninit<T>]`: `write_default`", "file": "write-default.md", "summary": "Open when initializing every element of a buffer with `Default::default()`.", "keywords": []},
+  {"topic": "`[MaybeUninit<T>]`: `write_iter`", "file": "write-iter.md", "summary": "Open when initializing a buffer from an iterator that may end early, and getting the initialized part and the rest.", "keywords": []},
+  {"topic": "`[MaybeUninit<T>]`: `as_bytes` and `as_bytes_mut`", "file": "as-bytes-and-as-bytes-mut.md", "summary": "Open when viewing a buffer as possibly uninitialized bytes, padding included.", "keywords": ["as_bytes", "as_bytes_mut"]},
+  {"topic": "`[MaybeUninit<T>]`: `assume_init_ref`, `assume_init_mut` and `assume_init_drop`", "file": "assume-init-ref-mut-and-drop.md", "summary": "Open when a buffer is fully initialized and unsafe code reads, changes or drops its values.", "keywords": ["assume_init_drop", "assume_init_ref", "assume_init_mut"]},
+  {"topic": "`[MaybeUninit<T>]`: `align_to_uninit_mut`", "file": "align-to-uninit-mut.md", "summary": "Open when carving aligned memory of another type out of an uninitialized buffer, as a bump allocator does.", "keywords": []}
+]}

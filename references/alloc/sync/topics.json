@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/alloc/sync", "topics": [
+  {"topic": "`std::sync::Arc` struct, with its methods and its trait implementations", "file": "arc-struct/INDEX.md", "summary": "Open when calling a method of `Arc`, sharing a value between threads, or choosing between `Arc` and `Rc`.", "keywords": []},
+  {"topic": "`std::sync::Weak` struct, with its methods and its trait implementations", "file": "weak-struct/INDEX.md", "summary": "Open when working with `Weak`, a version of `Arc` that holds a non-owning reference to the managed allocation.", "keywords": []},
+  {"topic": "`std::sync::UniqueArc` struct, with its methods and its trait implementations", "file": "unique-arc-struct/INDEX.md", "summary": "Open when working with `UniqueArc`, a uniquely owned `Arc`.", "keywords": []},
+  {"topic": "`alloc::sync` module and platforms without atomic pointers", "file": "sync-module.md", "summary": "Open when `Arc` is missing on a target, or its use should depend on `target_has_atomic`.", "keywords": []}
+]}

@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/alloc/io/buf-writer-struct", "topics": [
+  {"topic": "`std::io::BufWriter` struct", "file": "buf-writer-struct.md", "summary": "Open when reading the declaration and main documentation of `BufWriter`, which wraps a writer and buffers its output.", "keywords": []},
+  {"topic": "`BufWriter`: creating one with `new` and `with_capacity`", "file": "new-and-with-capacity.md", "summary": "Open when a writer is wrapped for buffering, with the default or a chosen buffer size.", "keywords": ["new", "with_capacity"]},
+  {"topic": "`BufWriter`: getting the writer back with `into_inner` and `into_parts`", "file": "into-inner-and-into-parts.md", "summary": "Open when buffering ends, and pending data should be written out or returned.", "keywords": ["into_inner", "into_parts"]},
+  {"topic": "`BufWriter`: reaching the underlying writer with `get_ref` and `get_mut`", "file": "get-ref-and-get-mut.md", "summary": "Open when a method of the wrapped writer is called while output is buffered.", "keywords": ["get_ref", "get_mut"]},
+  {"topic": "`BufWriter`: inspecting the internal buffer with `buffer` and `capacity`", "file": "buffer-and-capacity.md", "summary": "Open when code looks at data not written yet, or at how much fits before a flush.", "keywords": ["buffer", "capacity"]},
+  {"topic": "`BufWriter` implementations of `Seek`", "file": "impl-seek.md", "summary": "Open when the write position moves and pending output must be written first.", "keywords": ["BufWriter<W>"]}
+]}

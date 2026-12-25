@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/core/primitive-types/str-type/utf8-and-bytes", "topics": [
+  {"topic": "`str`: `from_utf8`", "file": "from-utf8.md", "summary": "Open when checking received bytes and borrowing them as text, or handling the error for invalid UTF-8.", "keywords": []},
+  {"topic": "`str`: `from_utf8_mut`", "file": "from-utf8-mut.md", "summary": "Open when checking a mutable byte buffer and changing it in place as text.", "keywords": []},
+  {"topic": "`str`: `from_utf8_unchecked` and `from_utf8_unchecked_mut`", "file": "from-utf8-unchecked-and-from-utf8-unchecked-mut.md", "summary": "Open when unsafe code treats bytes as text without a check because they are already known to be UTF-8.", "keywords": ["from_utf8_unchecked", "from_utf8_unchecked_mut"]},
+  {"topic": "`str`: `as_bytes` and `as_bytes_mut`", "file": "as-bytes-and-as-bytes-mut.md", "summary": "Open when reading the UTF-8 bytes of a string, or changing them in place in unsafe code.", "keywords": ["as_bytes", "as_bytes_mut"]},
+  {"topic": "`str`: `as_ptr` and `as_mut_ptr`", "file": "as-ptr-and-as-mut-ptr.md", "summary": "Open when passing the first byte of a text to unsafe code or C, or asking whether the pointer may be written through.", "keywords": ["as_ptr", "as_mut_ptr"]},
+  {"topic": "`str`: `encode_utf16`", "file": "encode-utf16.md", "summary": "Open when passing text to an interface that expects 16-bit units.", "keywords": []}
+]}

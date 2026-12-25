@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/book/advanced-features", "topics": [
+  {"topic": "Unsafe Rust", "file": "unsafe-rust/INDEX.md", "summary": "Open when writing an `unsafe` block, function, trait or `extern` declaration, or checking one with Miri.", "keywords": []},
+  {"topic": "Advanced Traits", "file": "advanced-traits/INDEX.md", "summary": "Open when using associated types, overloading operators, resolving methods with one name, requiring another trait or wrapping foreign types.", "keywords": []},
+  {"topic": "Advanced Types", "file": "advanced-types/INDEX.md", "summary": "Open when using newtypes, type aliases, the never type `!` or dynamically sized types.", "keywords": []},
+  {"topic": "Advanced Functions and Closures", "file": "advanced-functions-and-closures/INDEX.md", "summary": "Open when passing functions as values or returning closures from functions.", "keywords": []},
+  {"topic": "Macros", "file": "macros/INDEX.md", "summary": "Open when writing `macro_rules!`, a custom `derive`, an attribute-like or a function-like macro.", "keywords": []},
+  {"topic": "Advanced Features: what this chapter covers", "file": "advanced-features.md", "summary": "Open when deciding which of the rarely used language features solves a problem.", "keywords": []}
+]}

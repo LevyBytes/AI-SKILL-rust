@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/clippy/development/infrastructure", "topics": [
+  {"topic": "Syncing with the Rust repository", "file": "rust-repository-sync/INDEX.md", "summary": "Open when moving changes between `rust-clippy` and its copy in `rust-lang/rust` with `git subtree`.", "keywords": []},
+  {"topic": "Backporting to beta", "file": "backports/INDEX.md", "summary": "Open when an important fix must reach the beta release before it becomes stable.", "keywords": []},
+  {"topic": "Clippy's changelog", "file": "changelog/INDEX.md", "summary": "Open when `CHANGELOG.md` needs an entry for a Rust release.", "keywords": []},
+  {"topic": "Releasing Clippy", "file": "releases/INDEX.md", "summary": "Open when a new version has to be numbered, branched, tagged or published.", "keywords": []},
+  {"topic": "Infrastructure overview: syncs, releases and the changelog", "file": "overview.md", "summary": "Open when asking how often Clippy is synced and released, and which chapter covers each process.", "keywords": []},
+  {"topic": "Editing and building the Clippy book", "file": "the-clippy-book.md", "summary": "Open when changing a page of this guide, running mdBook locally or asking when the change goes online.", "keywords": []},
+  {"topic": "Benchmarking Clippy with `lintcheck --perf`", "file": "benchmarking-clippy.md", "summary": "Open when comparing instruction counts of a branch before and after a change with the `perf` tool.", "keywords": []}
+]}

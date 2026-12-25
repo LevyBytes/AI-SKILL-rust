@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/rustdoc/how-to-read-rustdoc-output", "topics": [
+  {"topic": "How a rustdoc page is laid out", "file": "page-layout-and-navigation.md", "summary": "Open when asking what the sidebar, item sections, `source` link, theme picker or keyboard shortcuts do.", "keywords": []},
+  {"topic": "The settings menu of generated docs", "file": "in-doc-settings.md", "summary": "Open when a reader wants another theme, collapsed items, line numbers on examples or no keyboard shortcuts.", "keywords": []},
+  {"topic": "Searching by name or path", "file": "search-by-name.md", "summary": "Open when looking for `vec new`, limiting results to one crate, or turning off typo correction with quotes.", "keywords": []},
+  {"topic": "Searching by type signature", "file": "search-by-type-signature.md", "summary": "Open when looking for a function that turns one type into another with a query like `usize -> vec`, or for a field or constant by type.", "keywords": []},
+  {"topic": "How type-based search matches a query", "file": "how-type-based-search-works.md", "summary": "Open when a signature query finds too much or nothing, and generics, nesting or skipped wrappers such as `Option` explain it.", "keywords": []},
+  {"topic": "Slices, references, tuples and functions in search queries", "file": "primitives-with-special-syntax.md", "summary": "Open when writing `[u8]`, `&mut`, `()`, `!` or a closure type in the search field.", "keywords": []},
+  {"topic": "Limitations and quirks of type-based search", "file": "limitations-of-type-based-search.md", "summary": "Open when a query with trait bounds, supertraits, aliases, lifetimes or `impl Trait` gives unexpected results.", "keywords": []},
+  {"topic": "Item filters such as `mod:` and `macro:`, and the full query grammar", "file": "item-filters-and-query-syntax.md", "summary": "Open when results should be limited to one kind of item, or a tool has to parse search queries.", "keywords": []}
+]}

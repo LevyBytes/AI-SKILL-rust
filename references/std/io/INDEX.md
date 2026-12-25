@@ -1,0 +1,29 @@
+# `std::io` module
+
+- Open when a first example is needed of reading bytes from a file, or the terms reader and writer need their meaning. [`std::io` module: readers and writers](readers-and-writers.md).
+- Open when a short example is needed of jumping to a place in a file before reading. [`std::io` module: `Seek` and `BufRead`](seek-and-buf-read.md).
+- Open when many small reads or writes make a program slow, or lines should be read from a file. [`std::io` module: buffering with `BufReader` and `BufWriter`](buf-reader-and-buf-writer.md).
+- Open when a first example is needed of reading a typed line, with `?` or with `unwrap`, and of writing bytes to the terminal. [`std::io` module: reading standard input and writing standard output](standard-input-and-output.md).
+- Open when a short example is needed of looping over a file's lines. [`std::io` module: iterator types such as `Lines`](iterating-over-lines.md).
+- Open when everything from standard input should go to standard output. [`std::io` module: functions such as `io::copy`](copying-input-to-output.md).
+- Open when a function that does input or output should return its errors with `?`, or `io::Result<()>` appears as a return type. [`std::io` module: `io::Result`](io-result.md).
+- Open when it is unclear who may use or close a file descriptor or handle, or whether a function that takes a raw descriptor number is sound. [`std::io` module: I/O safety](io-safety.md).
+- Open when a page names the system call behind a function and says that this may change in the future. [`std::io` module: platform-specific behavior](platform-specific-behavior.md).
+- Open when input from the terminal or a pipe must be read, or reading fails on a Windows console. [`std::io::stdin` function](stdin-function.md).
+- Open when lines or bytes are read through the value that `io::stdin` returns. [`std::io::Stdin` struct and its methods](stdin-struct/INDEX.md).
+- Open when using the `BufRead` methods on standard input through its guard. [`std::io::StdinLock` struct](stdin-lock-struct.md).
+- Open when output should be written without `println!`, does not appear before a newline, or fails on a Windows console. [`std::io::stdout` function](stdout-function.md).
+- Open when the value that `io::stdout` returns must be locked or passed on to a child. [`std::io::Stdout` struct and its methods](stdout-struct/INDEX.md).
+- Open when naming or storing the guard that locks standard output. [`std::io::StdoutLock` struct](stdout-lock-struct.md).
+- Open when diagnostics must go to the error stream, or writing there fails on a Windows console. [`std::io::stderr` function](stderr-function.md).
+- Open when the value that `io::stderr` returns must be locked or passed on to a child. [`std::io::Stderr` struct and its methods](stderr-struct/INDEX.md).
+- Open when naming or storing the guard that locks the error stream. [`std::io::StderrLock` struct](stderr-lock-struct.md).
+- Open when a program should prompt for input only when it runs at a terminal and not in a pipe. [`std::io::IsTerminal` trait](is-terminal-trait.md).
+- Open when data should pass one way between processes, or a read hangs because a copy of the write end is still open. [`std::io::pipe` function](pipe-function.md).
+- Open when reading from an anonymous pipe, or sharing its read end between child processes. [`std::io::PipeReader` struct and `try_clone`](pipe-reader-struct.md).
+- Open when a child's output and errors should go into one pipe, which needs a second copy of the write end. [`std::io::PipeWriter` struct and `try_clone`](pipe-writer-struct.md).
+- Open when an item of `std::io` is not listed here because `alloc` defines it, such as `std::io::Read`, `std::io::Bytes` and `io::Error`. [`alloc::io`](../../alloc/io/INDEX.md).
+- Open when an item of `std::io` is not listed here because `core` defines it, such as `std::io::Write`, `std::io::IoSliceMut` and `Chain`. [`core::io`](../../core/io/INDEX.md).
+- Open when methods such as `read_line` or `write_all` are not found and one import should bring in the I/O traits. [`std::io::prelude` module](prelude-module.md).
+- Open when a failed C or system call left an `errno` or `GetLastError` code that must become a Rust error. [`io::Error`: `last_os_error` and `from_raw_os_error`](last-os-error-and-from-raw-os-error.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

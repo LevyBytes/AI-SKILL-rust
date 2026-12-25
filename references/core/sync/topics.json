@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/sync", "topics": [
+  {"topic": "`std::sync::SyncView` struct, with its methods and trait implementations", "file": "sync-view-struct/INDEX.md", "summary": "Open when a type must be `Sync` although it holds a value that is not, such as a `Future`, and only exclusive access is needed.", "keywords": []},
+  {"topic": "`std::sync::atomic` module: atomic types, memory orderings and fences", "file": "atomic/INDEX.md", "summary": "Open when threads share a flag, counter or pointer through atomic operations, or when choosing an `Ordering` or a fence.", "keywords": []},
+  {"topic": "`core::sync` module", "file": "sync-module.md", "summary": "Open when choosing what to use from `core::sync`: synchronization primitives.", "keywords": []}
+]}

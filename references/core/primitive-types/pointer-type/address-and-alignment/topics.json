@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/core/primitive-types/pointer-type/address-and-alignment", "topics": [
+  {"topic": "`pointer`: `addr` on `*const T` and `*mut T`", "file": "addr.md", "summary": "Open when comparing, hashing or printing an address as `usize` without exposing the provenance.", "keywords": ["addr"]},
+  {"topic": "`pointer`: `expose_provenance` on `*const T` and `*mut T`", "file": "expose-provenance.md", "summary": "Open when an address goes through an integer and must become a usable pointer again through `with_exposed_provenance`.", "keywords": ["expose_provenance"]},
+  {"topic": "`pointer`: `with_addr` and `map_addr`", "file": "with-addr-and-map-addr.md", "summary": "Open when changing the address of a pointer, for example to tag it, while it stays valid under strict provenance.", "keywords": ["with_addr", "map_addr"]},
+  {"topic": "`pointer`: `mask` on `*const T` and `*mut T`", "file": "mask.md", "summary": "Open when clearing tag bits that are stored in the low bits of a pointer.", "keywords": ["mask"]},
+  {"topic": "`*const T`: `align_offset`", "file": "align-offset-on-const-pointers.md", "summary": "Open when computing how many elements a `*const T` must advance to reach a given alignment.", "keywords": []},
+  {"topic": "`pointer`: `is_aligned` on `*const T` and `*mut T`", "file": "is-aligned.md", "summary": "Open when asserting that a pointer meets the alignment of its own type before a dereference.", "keywords": ["is_aligned"]},
+  {"topic": "`pointer`: `is_aligned_to` on `*const T` and `*mut T`", "file": "is-aligned-to.md", "summary": "Open when testing a pointer against an alignment chosen at run time instead of that of its type.", "keywords": ["is_aligned_to"]},
+  {"topic": "`*mut T`: `align_offset`", "file": "align-offset-on-mut-pointers.md", "summary": "Open when computing how many elements a `*mut T` must advance to reach a given alignment.", "keywords": []}
+]}

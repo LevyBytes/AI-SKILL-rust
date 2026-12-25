@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/compiler-development/source-code-representation", "topics": [
+  {"topic": "Syntax and the AST", "file": "syntax-and-the-ast/INDEX.md", "summary": "Open when work concerns parsing, macros, name resolution, attributes, `#[test]`, `panic!` or feature gates.", "keywords": []},
+  {"topic": "The HIR (high-level IR)", "file": "the-hir-high-level-ir/INDEX.md", "summary": "Open when compiler code reads HIR nodes, lowers syntax to them or parses builtin attributes.", "keywords": []},
+  {"topic": "The MIR (mid-level IR)", "file": "the-mir-mid-level-ir/INDEX.md", "summary": "Open when reading, building, visiting or transforming MIR bodies.", "keywords": []},
+  {"topic": "Inline assembly", "file": "inline-assembly/INDEX.md", "summary": "Open when the compiler's handling of `asm!` must be changed or extended to an architecture.", "keywords": []},
+  {"topic": "Source code representation: from command line to IRs", "file": "source-code-representation.md", "summary": "Open when wanting an overview of how user input turns into a series of IRs.", "keywords": []},
+  {"topic": "Ambiguous type and const arguments: positions and paths", "file": "type-or-const-generic-arguments.md", "summary": "Open when an unbraced argument such as `N` in `Foo<N>` parses as a type but resolves to a const.", "keywords": []},
+  {"topic": "Inferred arguments (`_`): `AmbigArg` in HIR", "file": "inferred-generic-arguments.md", "summary": "Open when `Foo<_>` may stand for a type or a const, and a HIR visitor or lowering must handle both.", "keywords": []},
+  {"topic": "The THIR: typed bodies between HIR and MIR", "file": "the-thir.md", "summary": "Open when working on MIR building or exhaustiveness checks, or printing the tree with `-Zunpretty=thir-flat`.", "keywords": []}
+]}

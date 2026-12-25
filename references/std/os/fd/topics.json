@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/std/os/fd", "topics": [
+  {"topic": "`std::os::fd::OwnedFd` struct and its methods", "file": "owned-fd-struct/INDEX.md", "summary": "Open when code owns a Unix descriptor and must duplicate, convert or close it.", "keywords": []},
+  {"topic": "`std::os::fd` module", "file": "fd-module.md", "summary": "Open when asking on which platforms file descriptor types are available.", "keywords": []},
+  {"topic": "`std::os::fd::BorrowedFd` struct", "file": "borrowed-fd-struct.md", "summary": "Open when a descriptor is used for a limited lifetime without being closed, or a borrowed one must be duplicated with `try_clone_to_owned`.", "keywords": ["borrow_raw", "try_clone_to_owned"]},
+  {"topic": "`std::os::fd::AsFd` trait", "file": "as-fd-trait.md", "summary": "Open when a function should accept anything that holds an open descriptor and borrow it safely.", "keywords": ["as_fd"]},
+  {"topic": "`std::os::fd::AsRawFd` trait and the `RawFd` type alias", "file": "as-raw-fd-trait.md", "summary": "Open when passing a file's or socket's descriptor number to a C call without giving up ownership.", "keywords": ["AsRawFd", "as_raw_fd", "RawFd"]},
+  {"topic": "`std::os::fd::FromRawFd` trait", "file": "from-raw-fd-trait.md", "summary": "Open when a descriptor number from C or a parent process must become a `File`, socket or other owning type.", "keywords": ["from_raw_fd"]},
+  {"topic": "`std::os::fd::IntoRawFd` trait", "file": "into-raw-fd-trait.md", "summary": "Open when handing a descriptor over to C code that will close it, so that Rust no longer does.", "keywords": ["into_raw_fd"]},
+  {"topic": "`std::os::fd`: the `STDIN`, `STDOUT` and `STDERR` constants", "file": "stdin-stdout-and-stderr-constants.md", "summary": "Open when a signal handler, allocator or `pre_exec` closure needs the standard stream descriptors without the locks and buffers of `std::io`.", "keywords": ["STDIN", "STDOUT", "STDERR"]}
+]}

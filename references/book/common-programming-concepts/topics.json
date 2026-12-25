@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/book/common-programming-concepts", "topics": [
+  {"topic": "Variables, constants and shadowing", "file": "variables/INDEX.md", "summary": "Open when declaring a variable or constant, making it mutable or reusing its name.", "keywords": []},
+  {"topic": "Data types", "file": "data-types/INDEX.md", "summary": "Open when choosing or annotating an integer, float, boolean, character, tuple or array type.", "keywords": []},
+  {"topic": "Functions", "file": "functions/INDEX.md", "summary": "Open when declaring functions, parameters and return values, or telling statements from expressions.", "keywords": []},
+  {"topic": "Control flow", "file": "control-flow/INDEX.md", "summary": "Open when writing `if`, `else if`, `loop`, `while` or `for`.", "keywords": []},
+  {"topic": "Comments with `//`", "file": "comments.md", "summary": "Open when leaving notes for readers in source code.", "keywords": []}
+]}

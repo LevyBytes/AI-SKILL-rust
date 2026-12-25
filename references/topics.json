@@ -1,0 +1,22 @@
+{"schema_version": 1, "owner": "references", "topics": [
+  {"topic": "The Rust Programming Language", "file": "book/INDEX.md", "summary": "Open when learning a Rust concept from its explanation: ownership, traits, lifetimes, closures, async, modules, testing or the book's projects.", "keywords": []},
+  {"topic": "Rust by Example", "file": "by-example/INDEX.md", "summary": "Open when a short runnable program shows the answer faster than prose: formatting, matching, conversions, error handling or macros.", "keywords": []},
+  {"topic": "The Rust Reference", "file": "language/INDEX.md", "summary": "Open when exact language rules decide the question: syntax, grammar, type layout, temporaries and drop order, name resolution, attributes or const evaluation.", "keywords": []},
+  {"topic": "The Rustonomicon", "file": "unsafe-rust/INDEX.md", "summary": "Open when writing or reviewing `unsafe` code: aliasing, variance, drop check, uninitialized memory, `Send` and `Sync`, FFI or a hand-written `Vec` and `Arc`.", "keywords": []},
+  {"topic": "The Rust Edition Guide", "file": "editions/INDEX.md", "summary": "Open when choosing an edition or migrating a crate to 2018, 2021 or 2024.", "keywords": []},
+  {"topic": "The Rust Style Guide", "file": "style/INDEX.md", "summary": "Open when formatting Rust source or `Cargo.toml` by hand, or when checking what `rustfmt` produces and why.", "keywords": []},
+  {"topic": "Standard library (`std`)", "file": "std/INDEX.md", "summary": "Open when calling APIs that need an operating system: files, sockets, processes, threads, environment, time, `HashMap` or `Mutex`, or when looking up a keyword or attribute.", "keywords": []},
+  {"topic": "Core library (`core`)", "file": "core/INDEX.md", "summary": "Open when using primitives, slices, strings, `Option`, `Result`, iterators, formatting, pointers, atomics, SIMD or vendor intrinsics, with or without `std`.", "keywords": []},
+  {"topic": "Allocation library (`alloc`)", "file": "alloc/INDEX.md", "summary": "Open when using `Vec`, `String`, `Box`, `Rc`, `Arc`, `Cow`, `BTreeMap`, `VecDeque` or `format!`.", "keywords": []},
+  {"topic": "`proc_macro` and `test` crates", "file": "compiler-crates/INDEX.md", "summary": "Open when a procedural macro handles `TokenStream`, `Span` or `Literal`, or when nightly benchmarks use `Bencher`.", "keywords": []},
+  {"topic": "The Cargo Book", "file": "cargo/INDEX.md", "summary": "Open when a `Cargo.toml`, dependency, feature, workspace, profile, build script, registry or `cargo` subcommand is involved.", "keywords": []},
+  {"topic": "Clippy documentation", "file": "clippy/INDEX.md", "summary": "Open when running or configuring Clippy, or when writing a Clippy lint.", "keywords": []},
+  {"topic": "The rustdoc Book", "file": "rustdoc/INDEX.md", "summary": "Open when writing doc comments, doctests or intra-doc links, or when running `rustdoc`.", "keywords": []},
+  {"topic": "The rustc Book", "file": "compiler/INDEX.md", "summary": "Open when a `rustc` option, warning, lint name, target triple, platform requirement, PGO, LTO or coverage setup is in question.", "keywords": []},
+  {"topic": "Compiler error codes", "file": "error-codes/INDEX.md", "summary": "Open when a diagnostic carries a code such as E0382 or E0277 and needs its cause, example and fix.", "keywords": []},
+  {"topic": "The Rust Unstable Book", "file": "unstable-features/INDEX.md", "summary": "Open when nightly code names a `#![feature(...)]` gate or a `-Z` flag.", "keywords": []},
+  {"topic": "Rust release notes", "file": "releases/INDEX.md", "summary": "Open when finding the version that stabilized, changed or removed something, from 0.1 to 1.100.1.", "keywords": []},
+  {"topic": "The Embedded Rust Book", "file": "embedded/INDEX.md", "summary": "Open when programming a microcontroller with `no_std`: peripherals, HALs, interrupts, static guarantees or C interoperability.", "keywords": []},
+  {"topic": "Rust Compiler Development Guide", "file": "compiler-development/INDEX.md", "summary": "Open when building, testing, debugging or contributing to `rustc` itself: queries, HIR, MIR, the trait solver, borrow checker or bootstrap.", "keywords": []},
+  {"topic": "Source provenance", "file": "source-provenance.md", "summary": "Open when checking which upstream files, commits and licenses the pages come from.", "keywords": []}
+]}

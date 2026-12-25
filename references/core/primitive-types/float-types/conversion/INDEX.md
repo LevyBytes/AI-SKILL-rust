@@ -1,0 +1,32 @@
+# Float conversions
+
+- Open when narrowing or widening a float through a method instead of `as`, including overflow to infinity. [Float types: `cast` to another float type](cast.md).
+- Open when an example of `cast` with values of `f16`, `f32` or `f128` is needed. [Float types: examples of `cast` for `f16`, `f32` and `f128`](cast-examples.md).
+- Open when reading a float from a byte array in big-endian, little-endian or native order: `from_be_bytes`. [Float types: `from_be_bytes`](from-be-bytes.md).
+- Open when an example of `from_be_bytes` with values of `f16`, `f32` or `f128` is needed. [Float types: examples of `from_be_bytes` for `f16`, `f32` and `f128`](from-be-bytes-examples.md).
+- Open when reading a float from a byte array in big-endian, little-endian or native order: `from_le_bytes`. [Float types: `from_le_bytes`](from-le-bytes.md).
+- Open when an example of `from_le_bytes` with values of `f16`, `f32` or `f128` is needed. [Float types: examples of `from_le_bytes` for `f16`, `f32` and `f128`](from-le-bytes-examples.md).
+- Open when reading a float from a byte array in big-endian, little-endian or native order: `from_ne_bytes`. [Float types: `from_ne_bytes`](from-ne-bytes.md).
+- Open when an example of `from_ne_bytes` with values of `f16`, `f32` or `f128` is needed. [Float types: examples of `from_ne_bytes` for `f16`, `f32` and `f128`](from-ne-bytes-examples.md).
+- Open when calling `parse` for a float, or asking which text forms such as `inf`, `5.` or `2.5E10` are accepted. [Float types: parsing with `FromStr`](impl-from-str.md).
+- Open when writing a float into a file, packet or buffer in a chosen byte order: `to_be_bytes`. [Float types: `to_be_bytes`](to-be-bytes.md).
+- Open when an example of `to_be_bytes` with values of `f16`, `f32` or `f128` is needed. [Float types: examples of `to_be_bytes` for `f16`, `f32` and `f128`](to-be-bytes-examples.md).
+- Open when writing a float into a file, packet or buffer in a chosen byte order: `to_le_bytes`. [Float types: `to_le_bytes`](to-le-bytes.md).
+- Open when an example of `to_le_bytes` with values of `f16`, `f32` or `f128` is needed. [Float types: examples of `to_le_bytes` for `f16`, `f32` and `f128`](to-le-bytes-examples.md).
+- Open when writing a float into a file, packet or buffer in a chosen byte order: `to_ne_bytes`. [Float types: `to_ne_bytes`](to-ne-bytes.md).
+- Open when an example of `to_ne_bytes` with values of `f16`, `f32` or `f128` is needed. [Float types: examples of `to_ne_bytes` for `f16`, `f32` and `f128`](to-ne-bytes-examples.md).
+- Open when reading or building a float as a raw integer bit pattern, or asking whether NaN bits survive the round trip: `to_bits`, on `f16`, `f32` or `f64`. [Float types: `to_bits`, on `f16`, `f32` and `f64`](to-bits-f16-to-f64.md).
+- Open when reading or building a float as a raw integer bit pattern, or asking whether NaN bits survive the round trip: `to_bits`, on `f128`. [Float types: `to_bits`, on `f128`](to-bits-f128.md).
+- Open when reading or building a float as a raw integer bit pattern, or asking whether NaN bits survive the round trip: `from_bits`, on `f16` or `f32`. [Float types: `from_bits`, on `f16` and `f32`](from-bits-f16-to-f32.md).
+- Open when reading or building a float as a raw integer bit pattern, or asking whether NaN bits survive the round trip: `from_bits`, on `f64` or `f128`. [Float types: `from_bits`, on `f64` and `f128`](from-bits-f64-to-f128.md).
+- Open when a float becomes an integer and the code must choose between `None`, the nearest limit and a panic for values out of range: `to_int_saturating` or `to_int_checked`. [Float types: `to_int_saturating` and `to_int_checked`](to-int-saturating-and-to-int-checked.md).
+- Open when a float becomes an integer and the code must choose between `None`, the nearest limit and a panic for values out of range: `to_int_strict`. [Float types: `to_int_strict`](to-int-strict.md).
+- Open when an unsafe conversion from a float to an integer skips the range check, or when reviewing the conditions that make it sound. [Float types: `to_int_unchecked`](to-int-unchecked.md).
+- Open when widening an `f32` without loss, or turning a `bool` into 0.0 or 1.0. [`f32`: `From<bool>`, and `From<f32>` for `f64` and `f128`](from-bool-and-widening-from-f32.md).
+- Open when calling `f32::from` on a small integer or a half-precision float, or checking which integers convert without `as`. [`f32`: lossless `From` conversions from `i8`, `i16`, `u8`, `u16` and `f16`](from-i8-i16-u8-u16-and-f16.md).
+- Open when widening a smaller float to `f64` or an `f64` to `f128`, or turning a `bool` into 0.0 or 1.0. [`f64`: `From<f16>`, `From<f32>` and `From<bool>`, and `From<f64>` for `f128`](from-f16-f32-and-bool-and-widening-from-f64.md).
+- Open when calling `f64::from` on an integer, or checking which integer types convert without `as`. [`f64`: lossless `From` conversions from the signed types `i8` through `i32` and the unsigned types `u8` through `u32`](from-i8-i16-i32-u8-u16-and-u32.md).
+- Open when calling `f16::from` or widening an `f16` without loss. [`f16`: lossless `From` conversions from `i8`, `u8` and `bool`, and from `f16` to `f32`, `f64` and `f128`](from-i8-u8-and-bool-and-widening-from-f16.md).
+- Open when calling `f128::from` on a signed integer of up to 64 bits or an unsigned one of up to 32 bits. [`f128`: lossless `From` conversions from the signed types `i8` through `i64` and the unsigned types `u8` through `u32`](from-signed-integers-and-u8-u16-and-u32.md).
+- Open when calling `f128::from` on a smaller float, a `u64` or a condition. [`f128`: lossless `From` conversions from `u64`, `f16`, `f32`, `f64` and `bool`](from-u64-f16-f32-f64-and-bool.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

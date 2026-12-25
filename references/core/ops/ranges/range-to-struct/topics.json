@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/ops/ranges/range-to-struct", "topics": [
+  {"topic": "`std::ops::RangeTo` struct", "file": "range-to-struct.md", "summary": "Open when working with `RangeTo`, a range only bounded exclusively above (`..end`).", "keywords": []},
+  {"topic": "`RangeTo`: `contains` and its `RangeBounds` implementation", "file": "contains-and-range-bounds-impl.md", "summary": "Open when a value is compared with the excluded end `..end`, also for an unsized type such as `str`.", "keywords": ["contains", "RangeBounds<T>"]},
+  {"topic": "`RangeTo`: indexing slices and `str` with `[..end]`", "file": "slice-index-for-slices-and-str.md", "summary": "Open when slicing panics because the end is out of bounds, or a string is cut inside a character.", "keywords": ["RangeTo<usize>"]}
+]}

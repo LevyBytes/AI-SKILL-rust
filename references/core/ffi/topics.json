@@ -1,0 +1,12 @@
+{"schema_version": 1, "owner": "references/core/ffi", "topics": [
+  {"topic": "`std::ffi::CStr` struct, its methods and its errors", "file": "cstr-struct/INDEX.md", "summary": "Open when a string passes between Rust and C and must be wrapped, converted or printed.", "keywords": []},
+  {"topic": "`std::ffi::VaList` struct and its methods", "file": "va-list-struct/INDEX.md", "summary": "Open when a variadic C function is written in Rust and reads its arguments.", "keywords": []},
+  {"topic": "`core::ffi` module", "file": "ffi-module.md", "summary": "Open when a binding to C code needs Rust types that match the C ones on every platform.", "keywords": []},
+  {"topic": "`core::ffi`: `c_char`, `c_schar` and `c_uchar`", "file": "c-char-c-schar-and-c-uchar.md", "summary": "Open when a foreign function takes C characters and it matters whether they are `i8` or `u8`.", "keywords": ["c_char", "c_schar", "c_uchar"]},
+  {"topic": "`core::ffi`: `c_short`, `c_ushort`, `c_int` and `c_uint`", "file": "c-short-and-c-int-types.md", "summary": "Open when a binding declares a C `short` or `int` argument, field or return value.", "keywords": ["c_short", "c_ushort", "c_int", "c_uint"]},
+  {"topic": "`core::ffi`: `c_long`, `c_ulong`, `c_longlong` and `c_ulonglong`", "file": "c-long-and-c-longlong-types.md", "summary": "Open when a binding declares a C `long`, which many Linux systems and Windows size differently, or a `long long`.", "keywords": ["c_long", "c_ulong", "c_longlong", "c_ulonglong"]},
+  {"topic": "`core::ffi`: `c_float` and `c_double`", "file": "c-float-and-c-double.md", "summary": "Open when a binding passes C floating-point values.", "keywords": ["c_float", "c_double"]},
+  {"topic": "`core::ffi`: `c_size_t`, `c_ssize_t` and `c_ptrdiff_t`", "file": "c-size-t-c-ssize-t-and-c-ptrdiff-t.md", "summary": "Open when a binding passes a C buffer length, a signed byte count or a pointer difference.", "keywords": ["c_size_t", "c_ssize_t", "c_ptrdiff_t"]},
+  {"topic": "`std::ffi::c_void` enum", "file": "c-void-enum.md", "summary": "Open when a binding takes or returns `void*`, or models a pointer to an opaque C type.", "keywords": []},
+  {"topic": "`std::ffi::VaArgSafe` trait", "file": "va-arg-safe-trait.md", "summary": "Open when reading a variadic argument fails to compile, or checking which types C promotes before the call.", "keywords": []}
+]}

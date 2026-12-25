@@ -1,0 +1,23 @@
+# `std::path::PathBuf` struct and its methods
+
+- Open when choosing between `push`, `collect` and `from` to build a path, or `push` receives text with separators or `..`. [`std::path::PathBuf` struct](path-buf-struct.md).
+- Open when starting from an empty path that will be built up piece by piece. [`PathBuf`: `new` and `with_capacity`](new-and-with-capacity.md).
+- Open when adding a component in place, and an absolute path or a Windows drive would replace what is there. [`PathBuf`: `push`](push.md).
+- Open when going up one directory in place, or emptying a path to reuse its buffer. [`PathBuf`: `pop` and `clear`](pop-and-clear.md).
+- Open when replacing the last component of a path in place. [`PathBuf`: `set_file_name`](set-file-name.md).
+- Open when replacing or removing what follows the last dot of a file name in place. [`PathBuf`: `set_extension`](set-extension.md).
+- Open when a further suffix such as `.gz` or `.bak` must follow the existing one. [`PathBuf`: `add_extension`](add-extension.md).
+- Open when a function wants a `&Path` and automatic borrowing is not enough. [`PathBuf`: `as_path`](as-path.md).
+- Open when a path must live for the rest of the program as a `'static` reference. [`PathBuf`: `leak`](leak.md).
+- Open when a flag decides whether a path should end in a slash. [`PathBuf`: `set_trailing_sep`](set-trailing-sep.md).
+- Open when a slash at the end of a path must be added or taken away in place. [`PathBuf`: `push_trailing_sep` and `pop_trailing_sep`](push-trailing-sep-and-pop-trailing-sep.md).
+- Open when editing the text of a path directly. [`PathBuf`: `as_mut_os_string`](as-mut-os-string.md).
+- Open when a finished path must become an owned string without copying, or non-Unicode names must be handled. [`PathBuf`: `into_os_string` and `into_string`](into-os-string-and-into-string.md).
+- Open when a finished path should be stored as a `Box<Path>`. [`PathBuf`: `into_boxed_path`](into-boxed-path.md).
+- Open when code manages how much memory a path buffer allocates. [`PathBuf`: `capacity`, `reserve`, `try_reserve`, their exact forms, `shrink_to_fit` and `shrink_to`](capacity-reserve-and-shrink.md).
+- Open when one path must be overwritten with a copy of another without a new allocation. [`PathBuf`: `clone_from`](clone-from.md).
+- Open when a `String`, `&str` or boxed path must become a `PathBuf`, and whether the conversion allocates matters. [`PathBuf`: conversions with strings, `OsString` and `Box<Path>`](conversions-from-strings-and-boxed-paths.md).
+- Open when a path should be shared between owners or threads, or be either borrowed or owned. [`PathBuf`: conversions with `Cow<Path>`, `Arc<Path>` and `Rc<Path>`](conversions-with-cow-arc-and-rc.md).
+- Open when joining several components at once with `collect` or `extend`. [`PathBuf`: `FromIterator` and `Extend`](from-iterator-and-extend.md).
+- Open when a bound such as `AsRef<Path>`, `Borrow`, `Deref`, `Hash` or a comparison with `OsStr` depends on this type. [Traits implemented by `PathBuf`](implemented-traits.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

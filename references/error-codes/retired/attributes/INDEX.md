@@ -1,0 +1,32 @@
+# Retired error codes: attributes
+
+- Open when older compiler output shows E0517 for `#[repr(C)]`, `#[repr(u8)]` or `#[repr(packed)]` on the wrong kind of item. [Retired error code E0517: `#[repr]` on an item that cannot have it](e0517.md).
+- Open when older compiler output shows E0552 for a hint such as `#[repr(D)]`, reported as E0539 today. [Retired error code E0552: an unknown `#[repr]` hint](e0552.md).
+- Open when older compiler output shows E0693 for `#[repr(align=8)]`, reported as E0539 today. [Retired error code E0693: a malformed `align` hint](e0693.md).
+- Open when older compiler output shows E0691 for `repr(transparent)` with a zero-sized field that needs alignment. [Retired error code E0691: an aligned zero-sized field in a transparent type](e0691.md).
+- Open when older compiler output shows E0588 for a `#[repr(packed)]` struct that holds a `#[repr(align)]` field. [Retired error code E0588: an `align` type inside a `packed` type](e0588.md).
+- Open when older compiler output shows E0518 for `#[inline]` on a struct, impl block or other item. [Retired error code E0518: `#[inline]` on something other than a function](e0518.md).
+- Open when older compiler output shows E0534 for empty parentheses in `#[inline()]`, reported as E0805 today. [Retired error code E0534: `#[inline()]` without an argument](e0534.md).
+- Open when older compiler output shows E0535 for a word other than `always` or `never`, reported as E0539 today. [Retired error code E0535: an unknown `#[inline]` argument](e0535.md).
+- Open when older compiler output shows E0536 for `cfg(not())` with no predicate inside. [Retired error code E0536: a malformed `not` in `cfg`](e0536.md).
+- Open when older compiler output shows E0537 for a word other than `any`, `all` or `not` before parentheses in `cfg`. [Retired error code E0537: an unknown `cfg` predicate](e0537.md).
+- Open when older compiler output shows E0541 for a key such as `reason` in `#[deprecated]`. [Retired error code E0541: an unknown key in an attribute](e0541.md).
+- Open when older compiler output shows E0551 for `#[deprecated(note)]`. [Retired error code E0551: an attribute key without a value](e0551.md).
+- Open when older compiler output shows E0550 for one item marked `#[deprecated]` twice. [Retired error code E0550: two `deprecated` attributes](e0550.md).
+- Open when older compiler output shows E0556 for `#![feature]` with a string, a value or no name. [Retired error code E0556: a malformed `#![feature]`](e0556.md).
+- Open when older compiler output shows E0636 for a name repeated in `#![feature]`. [Retired error code E0636: one feature enabled twice](e0636.md).
+- Open when older compiler output shows E0705 for `#![feature]` with a feature that is stable in the edition in use. [Retired error code E0705: a feature gate the edition already includes](e0705.md).
+- Open when older compiler output shows E0701 for `#[non_exhaustive]` on an item such as a trait. [Retired error code E0701: `#[non_exhaustive]` on the wrong item](e0701.md).
+- Open when older compiler output shows E0739 for `#[track_caller]` on a struct. [Retired error code E0739: `#[track_caller]` on something other than a function](e0739.md).
+- Open when older compiler output shows E0778 for `#[instruction_set]` without one argument. [Retired error code E0778: a malformed `#[instruction_set]`](e0778.md).
+- Open when older compiler output shows E0779 for a name other than `arm::a32` or `arm::t32`. [Retired error code E0779: an unknown `#[instruction_set]` argument](e0779.md).
+- Open when older compiler output shows E0788 for `#[coverage(off)]` on an item it cannot apply to, such as a foreign function. [Retired error code E0788: `#[coverage]` where it is not allowed](e0788.md).
+- Open when older compiler output shows E0633 for `#[unwind]` without `aborts` or `allowed`. [Retired error code E0633: a malformed `#[unwind]`](e0633.md).
+- Open when older compiler output shows E0722 for a word other than `size` or `speed`, reported as E0539 today. [Retired error code E0722: a malformed `#[optimize]`](e0722.md).
+- Open when older compiler output shows E0230 for a misused `#[rustc_on_unimplemented]`, which is a warning now. [Retired error code E0230: misuse of `#[rustc_on_unimplemented]`](e0230.md).
+- Open when older compiler output shows E0232 for a filter that the `malformed_diagnostic_filters` lint now reports. [Retired error code E0232: an invalid `rustc_on_unimplemented` filter](e0232.md).
+- Open when older compiler output shows E0718 for a `#[lang = "..."]` name placed on an item of another kind. [Retired error code E0718: `#[lang]` on the wrong kind of item](e0718.md).
+- Open when older compiler output shows E0773 for two definitions of one built-in macro, which is no longer an error. [Retired error code E0773: a repeated `#[rustc_builtin_macro]`](e0773.md).
+- Open when older compiler output shows E0497 for `#[stable]`, `#[unstable]` or a deprecation message in an ordinary crate. [Retired error code E0497: a stability attribute outside the standard library](e0497.md).
+- Open when older compiler output shows E0734 for `#[stable]` or `#[unstable]` outside the standard library, reported as E0658 today. [Retired error code E0734: a stability attribute in your own crate](e0734.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/core/arch/wasm32/simd128/compare", "topics": [
+  {"topic": "WebAssembly SIMD equality: `i8x16_eq` to `f64x2_eq`", "file": "eq-lane-equality.md", "summary": "Open when each integer or float lane should become all ones where two vectors match.", "keywords": []},
+  {"topic": "WebAssembly SIMD inequality: `i8x16_ne` to `f64x2_ne`", "file": "ne-lane-inequality.md", "summary": "Open when each integer or float lane should become all ones where two vectors differ.", "keywords": []},
+  {"topic": "WebAssembly SIMD less-than: `i8x16_lt` to `f64x2_lt`", "file": "lt-lane-less-than.md", "summary": "Open when a mask must mark signed, unsigned or float lanes strictly below those of another vector.", "keywords": []},
+  {"topic": "WebAssembly SIMD greater-than: `i8x16_gt` to `f64x2_gt`", "file": "gt-lane-greater-than.md", "summary": "Open when a mask must mark signed, unsigned or float lanes strictly above those of another vector.", "keywords": []},
+  {"topic": "WebAssembly SIMD less-than-or-equal: `i8x16_le` to `f64x2_le`", "file": "le-lane-less-or-equal.md", "summary": "Open when a mask must mark signed, unsigned or float lanes at or below those of another vector.", "keywords": []},
+  {"topic": "WebAssembly SIMD greater-than-or-equal: `i8x16_ge` to `f64x2_ge`", "file": "ge-lane-greater-or-equal.md", "summary": "Open when a mask must mark signed, unsigned or float lanes at or above those of another vector.", "keywords": []},
+  {"topic": "WebAssembly SIMD branch tests: `v128_any_true` and `i8x16_all_true` to `i64x2_all_true`", "file": "any-true-and-all-true.md", "summary": "Open when scalar code asks whether some bit is set, or whether no lane is zero.", "keywords": ["any_true", "v128_any_true", "all_true", "i8x16_all_true", "i16x8_all_true", "i32x4_all_true", "i64x2_all_true"]},
+  {"topic": "WebAssembly SIMD scalar mask from lanes: `i8x16_bitmask` to `i64x2_bitmask`", "file": "bitmask-of-lane-signs.md", "summary": "Open when a comparison result must become an integer with one bit per lane, for example to find the first match.", "keywords": []}
+]}

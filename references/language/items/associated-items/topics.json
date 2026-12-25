@@ -1,0 +1,11 @@
+{"schema_version": 1, "owner": "references/language/items/associated-items", "topics": [
+  {"topic": "Associated items: declarations in traits and definitions in implementations", "file": "associated-items.md", "summary": "Open when asking which kinds of items a trait or `impl` block can hold, or what a definition without a body means.", "keywords": []},
+  {"topic": "Associated functions and methods", "file": "associated-functions-and-methods.md", "summary": "Open when declaring a function such as `new` on a type or trait and calling it through a path.", "keywords": []},
+  {"topic": "Methods and the type of `self`", "file": "methods-and-the-type-of-self.md", "summary": "Open when choosing a receiver such as `&self`, `self: Box<Self>` or `self: Pin<&mut Self>`.", "keywords": []},
+  {"topic": "Mutable `self`, trait methods and attributes on method parameters", "file": "mutable-self-and-trait-methods.md", "summary": "Open when a method takes `mut self`, is called through a trait in scope, or carries attributes on its arguments.", "keywords": []},
+  {"topic": "Associated types: declarations and definitions", "file": "associated-type-declarations-and-definitions.md", "summary": "Open when a trait has `type Item;` and its bounds, generics or definition in an `impl` are in question.", "keywords": []},
+  {"topic": "Associated types with generics and where clauses, and how `Bounds` relate to `WhereBounds`", "file": "associated-types-with-generics-and-bounds.md", "summary": "Open when a generic associated type such as `type Item<'a>` has conditions before or after its `where`.", "keywords": []},
+  {"topic": "Associated types container example", "file": "associated-types-container-example.md", "summary": "Open when a short worked trait with an element type and its `Vec` implementation helps.", "keywords": []},
+  {"topic": "Required where clauses on generic associated types", "file": "required-where-clauses-on-gats.md", "summary": "Open when the compiler demands `where Self: 'a` on a lending iterator or a similar trait.", "keywords": []},
+  {"topic": "Associated constants", "file": "associated-constants.md", "summary": "Open when a trait or type defines `const NAME`, has a default value for it, or when evaluation of that value fails.", "keywords": []}
+]}

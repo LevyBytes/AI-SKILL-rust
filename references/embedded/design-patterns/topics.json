@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/embedded/design-patterns", "topics": [
+  {"topic": "HAL Design Patterns Checklist and Naming (C-CRATE-NAME)", "file": "checklist-and-crate-naming.md", "summary": "Open when reviewing a HAL crate against all recommendations, or choosing its name.", "keywords": []},
+  {"topic": "Interoperability of HAL crates (C-FREE, C-REEXPORT-PAC, C-HAL-TRAITS)", "file": "interoperability.md", "summary": "Open when a wrapper should give its raw peripheral back, or the crate should expose its PAC and `embedded-hal` traits.", "keywords": []},
+  {"topic": "Predictability of HAL crates (C-CTOR, C-INLINE)", "file": "predictability.md", "summary": "Open when choosing between constructors and extension traits, or when to add `#[inline]`.", "keywords": []},
+  {"topic": "Recommendations for GPIO Interfaces: Pin types are zero-sized by default (C-ZST-PIN)", "file": "pin-types-are-zero-sized.md", "summary": "Open when designing one type per pin and a `split` method for each port.", "keywords": []},
+  {"topic": "Pin types provide methods to erase pin and port (C-ERASED-PIN)", "file": "erased-pin-types.md", "summary": "Open when code should handle pins of different numbers or ports as one type at run time.", "keywords": []},
+  {"topic": "Pin state should be encoded as type parameters (C-PIN-STATE)", "file": "pin-state-as-type-parameters.md", "summary": "Open when reading an output pin or driving an input pin should not compile.", "keywords": []}
+]}

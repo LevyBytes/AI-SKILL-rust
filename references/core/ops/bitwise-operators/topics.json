@@ -1,0 +1,17 @@
+{"schema_version": 1, "owner": "references/core/ops/bitwise-operators", "topics": [
+  {"topic": "`std::ops::BitAnd` trait", "file": "bit-and-trait.md", "summary": "Open when the operator `&` should intersect flags or sets of a custom type.", "keywords": []},
+  {"topic": "`BitAnd`: `Output` and `bitand`", "file": "bit-and-output-and-bitand-method.md", "summary": "Open when the type that AND returns must be named, or its results on `bool` and integers checked.", "keywords": ["Output", "bitand"]},
+  {"topic": "`std::ops::BitOr` trait", "file": "bit-or-trait.md", "summary": "Open when the operator `|` should unite flags or sets of a custom type.", "keywords": []},
+  {"topic": "`BitOr`: `Output` and `bitor`", "file": "bit-or-output-and-bitor-method.md", "summary": "Open when the type that OR returns must be named, or its results on `bool` and integers checked.", "keywords": ["Output", "bitor"]},
+  {"topic": "`std::ops::BitXor` trait", "file": "bit-xor-trait.md", "summary": "Open when the operator `^` should toggle flags or take the symmetric difference of a custom type.", "keywords": []},
+  {"topic": "`BitXor`: `Output` and `bitxor`", "file": "bit-xor-output-and-bitxor-method.md", "summary": "Open when the type that XOR returns must be named, or its results on `bool` and integers checked.", "keywords": ["Output", "bitxor"]},
+  {"topic": "`std::ops::Not` trait", "file": "not-trait.md", "summary": "Open when implementing, calling or bounding on `Not`, the unary logical negation operator `!`.", "keywords": ["Output", "not"]},
+  {"topic": "`std::ops::Shl` trait", "file": "shl-trait.md", "summary": "Open when implementing, calling or bounding on `Shl`, the left shift operator `<<`.", "keywords": ["Output", "shl"]},
+  {"topic": "`std::ops::Shr` trait", "file": "shr-trait.md", "summary": "Open when implementing, calling or bounding on `Shr`, the right shift operator `>>`.", "keywords": ["Output", "shr"]},
+  {"topic": "`std::ops::BitAndAssign` trait", "file": "bit-and-assign-trait.md", "summary": "Open when implementing, calling or bounding on `BitAndAssign`, the bitwise AND assignment operator `&=`.", "keywords": []},
+  {"topic": "`BitAndAssign`: the `bitand_assign` method", "file": "bit-and-assign-method.md", "summary": "Open when the results of `&=` on `bool` and integers should be checked by example.", "keywords": []},
+  {"topic": "`std::ops::BitOrAssign` trait", "file": "bit-orassign-trait.md", "summary": "Open when implementing, calling or bounding on `BitOrAssign`, the bitwise OR assignment operator `|=`.", "keywords": ["bitor_assign"]},
+  {"topic": "`std::ops::BitXorAssign` trait", "file": "bit-xor-assign-trait.md", "summary": "Open when implementing, calling or bounding on `BitXorAssign`, the bitwise XOR assignment operator `^=`.", "keywords": ["bitxor_assign"]},
+  {"topic": "`std::ops::ShlAssign` trait", "file": "shl-assign-trait.md", "summary": "Open when implementing, calling or bounding on `ShlAssign`, the left shift assignment operator `<<=`.", "keywords": ["shl_assign"]},
+  {"topic": "`std::ops::ShrAssign` trait", "file": "shr-assign-trait.md", "summary": "Open when implementing, calling or bounding on `ShrAssign`, the right shift assignment operator `>>=`.", "keywords": ["shr_assign"]}
+]}

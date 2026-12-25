@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/core/arch/loongarch64/lasx/load-store-and-fill", "topics": [
+  {"topic": "LASX load: `lasx_xvld` and `lasx_xvldx`", "file": "xvld-and-xvldx.md", "summary": "Open when a whole vector is read from memory at a constant or a register offset.", "keywords": ["lasx_xvld", "lasx_xvldx"]},
+  {"topic": "LASX store: `lasx_xvst` and `lasx_xvstx`", "file": "xvst-and-xvstx.md", "summary": "Open when a whole vector is written to memory at a constant or a register offset.", "keywords": ["lasx_xvst", "lasx_xvstx"]},
+  {"topic": "LASX load and broadcast: `lasx_xvldrepl`", "file": "xvldrepl-load-and-broadcast.md", "summary": "Open when one integer in memory must be copied into every lane.", "keywords": []},
+  {"topic": "LASX store of one lane: `lasx_xvstelm`", "file": "xvstelm-store-one-lane.md", "summary": "Open when a single element, picked by an immediate, must be written to memory.", "keywords": []},
+  {"topic": "LASX constant vectors: `lasx_xvldi` and `lasx_xvrepli`", "file": "xvldi-and-xvrepli.md", "summary": "Open when every lane gets a value known at compile time, without memory or a general register.", "keywords": ["lasx_xvldi", "lasx_xvrepli", "lasx_xvrepli_b", "lasx_xvrepli_h", "lasx_xvrepli_w", "lasx_xvrepli_d"]},
+  {"topic": "LASX broadcast from a general register: `lasx_xvreplgr2vr`", "file": "xvreplgr2vr-broadcast-scalar.md", "summary": "Open when a scalar integer variable must fill every lane.", "keywords": []}
+]}

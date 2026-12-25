@@ -1,0 +1,40 @@
+# `std::mem` module
+
+- Open when looking for the function that swaps, measures, forgets or reinterprets a value. [`std::mem` module](mem-module.md).
+- Open when a value or a `RefCell` borrow must end before its scope does. [`std::mem::drop` function](drop-function.md).
+- Open when two variables or fields should exchange values in safe code. [`std::mem::swap` function](swap-function.md).
+- Open when a field behind `&mut` must be moved out while an empty value stays, or error E0507 appears. [`std::mem::take` function](take-function.md).
+- Open when a field behind `&mut` gets a new value and the old one is still needed. [`std::mem::replace` function](replace-function.md).
+- Open when a value's destructor must not run, or when judging whether leaking memory is safe. [`std::mem`: `forget` and `forget_unsized`](forget-and-forget-unsized.md).
+- Open when unsafe code hands a value's memory to another owner and a panic in between could free it twice. [`std::mem::forget`: why `ManuallyDrop` is often safer](forget-compared-with-manually-drop.md).
+- Open when a value's destructor must be skipped, delayed or called by hand. [`std::mem::ManuallyDrop` struct and its methods](manually-drop-struct/INDEX.md).
+- Open when a closure should run when a value goes out of scope, without defining a type that implements `Drop`. [`std::mem::DropGuard` struct](drop-guard-struct.md).
+- Open when a collection could skip its destructor loop for types without drop glue. [`std::mem::needs_drop` function](needs-drop-function.md).
+- Open when a type's byte count is needed, or expected sizes of arrays, pointers and options should be checked. [`std::mem::size_of` function, with a table of primitive sizes](size-of-function.md).
+- Open when computing by hand how padding and alignment add up for a type shared with C. [`std::mem::size_of`: size of `#[repr(C)]` structs, enums and unions](size-of-repr-c-items.md).
+- Open when the byte count of a slice, string slice or trait object behind a reference is needed. [`std::mem::size_of_val` function](size-of-val-function.md).
+- Open when a raw pointer to a slice or trait object must be measured without creating a reference. [`std::mem::size_of_val_raw` function](size-of-val-raw-function.md).
+- Open when code needs the minimum alignment of a type or of the value behind a reference. [`std::mem`: `align_of` and `align_of_val`](align-of-and-align-of-val.md).
+- Open when the alignment behind a raw pointer to a slice or trait object is needed without creating a reference. [`std::mem::align_of_val_raw` function](align-of-val-raw-function.md).
+- Open when old code calls the former names and needs their replacements. [`std::mem`: deprecated `min_align_of` and `min_align_of_val`](min-align-of-and-min-align-of-val.md).
+- Open when an alignment is computed, checked or converted as a typed power of two. [`std::mem::Alignment` struct and its methods](alignment-struct/INDEX.md).
+- Open when the position of a struct field in bytes is needed, including nested fields and enum variants. [`std::mem::offset_of` macro, with examples and unstable extensions](offset-of-macro.md).
+- Open when the container is unsized, or the macro rejects a field because its own type is unsized. [`std::mem::offset_of`: fields in dynamically sized types](offset-of-in-dynamically-sized-types.md).
+- Open when code relies on an offset staying equal between compilations or between similar generic types. [`std::mem::offset_of`: layout is subject to change](offset-of-and-layout-stability.md).
+- Open when two enum values should be compared by variant alone, or the numeric tag of an enum is wanted. [`std::mem::discriminant` function](discriminant-function.md).
+- Open when the opaque result of `mem::discriminant` is stored, hashed or compared. [`std::mem::Discriminant` struct](discriminant-struct.md).
+- Open when an array or table needs one slot per enum variant. [`std::mem::variant_count` function](variant-count-function.md).
+- Open when memory is declared first and given a value later, by Rust or by foreign code. [`std::mem::MaybeUninit` union, its guarantees and its methods](maybe-uninit-union/INDEX.md).
+- Open when a value for FFI should start as all zero bytes and that pattern must be valid for its type. [`std::mem::zeroed` function](zeroed-function.md).
+- Open when old code calls this deprecated function and should move to `MaybeUninit`. [`std::mem::uninitialized` function](uninitialized-function.md).
+- Open when bits must be reinterpreted as another type through a reference, even where the sizes differ. [`std::mem::transmute_copy` function](transmute-copy-function.md).
+- Open when a value is reinterpreted as a type of a different size that shares its leading bytes. [`std::mem::transmute_prefix` function](transmute-prefix-function.md).
+- Open when standard library code tries the experimental form that checks sizes with a const assertion. [`std::mem::transmute_neo` function](transmute-neo-function.md).
+- Open when the compiler should check that one type's bits may be reinterpreted as another. [`std::mem::TransmuteFrom` trait](transmute-from-trait.md).
+- Open when calling the checked conversion and working out what the caller still has to guarantee for each assumption. [`TransmuteFrom`: `transmute`](transmute-from-transmute.md).
+- Open when a `TransmuteFrom` conversion needs one of its safety checks switched off. [`std::mem::Assume` struct, its fields and constants](assume-struct/INDEX.md).
+- Open when a reference or box is allowed to point to freed memory. [`std::mem::MaybeDangling` struct and its methods](maybe-dangling-struct/INDEX.md).
+- Open when code inspects the fields, variants or generics of a type at compile time through unstable reflection. [`std::mem::type_info` module: compile-time reflection](type-info/INDEX.md).
+- Open when a combinator needs a function pointer that turns `&T` into `T` instead of a closure. [`std::mem::copy` function](copy-function.md).
+- Open when generic unsafe code needs a value of a zero-sized type without a `Default` bound. [`std::mem::conjure_zst` function](conjure-zst-function.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

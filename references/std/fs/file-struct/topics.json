@@ -1,0 +1,19 @@
+{"schema_version": 1, "owner": "references/std/fs/file-struct", "topics": [
+  {"topic": "`File` locking", "file": "locking/INDEX.md", "summary": "Open when several processes use one file and must take turns with exclusive or shared locks.", "keywords": []},
+  {"topic": "`std::fs::File` struct", "file": "file-struct.md", "summary": "Open when a first example of reading or writing a file is wanted, or asking whether `File` buffers and what happens when it is dropped.", "keywords": []},
+  {"topic": "`File`: `open` and `open_buffered`", "file": "open-and-open-buffered.md", "summary": "Open when an existing file should be read, directly or through a `BufReader`.", "keywords": ["open", "open_buffered"]},
+  {"topic": "`File`: `create` and `create_buffered`", "file": "create-and-create-buffered.md", "summary": "Open when a file should be written from the start, truncating what is there, directly or through a `BufWriter`.", "keywords": ["create", "create_buffered"]},
+  {"topic": "`File`: `create_new`", "file": "create-new.md", "summary": "Open when a file must be created only when nothing exists at the path, without a race.", "keywords": []},
+  {"topic": "`File`: `options`", "file": "options.md", "summary": "Open when opening a file needs append, truncate or read and write access without importing `OpenOptions`.", "keywords": []},
+  {"topic": "`File`: `sync_all` and `sync_data`", "file": "sync-all-and-sync-data.md", "summary": "Open when written data must reach the disk before going on, or errors that dropping a `File` would hide must be seen.", "keywords": ["sync_all", "sync_data"]},
+  {"topic": "`File`: `set_len`", "file": "set-len.md", "summary": "Open when cutting a file short or extending it with zeros.", "keywords": []},
+  {"topic": "`File`: `metadata`", "file": "metadata.md", "summary": "Open when asking for the size, times or permissions of a file that is already open.", "keywords": []},
+  {"topic": "`File`: `try_clone`", "file": "try-clone.md", "summary": "Open when a second handle to an open file is needed, and both share one cursor position.", "keywords": []},
+  {"topic": "`File`: `set_permissions`", "file": "set-permissions.md", "summary": "Open when changing permissions of a file that is already open, for example to make it read-only.", "keywords": []},
+  {"topic": "`File`: `set_times` and `set_modified`", "file": "set-times-and-set-modified.md", "summary": "Open when writing the access or modification time of a file that is already open.", "keywords": ["set_times", "set_modified"]},
+  {"topic": "`File`: its implementation of `Read`", "file": "read-implementation.md", "summary": "Open when asking which system call a read uses, or whether vectored reads are efficient on Unix and Windows.", "keywords": ["&File"]},
+  {"topic": "`File`: its implementation of `Write`", "file": "write-implementation.md", "summary": "Open when asking which system call a write uses, or whether `flush` does anything for an unbuffered file.", "keywords": ["&File"]},
+  {"topic": "`File`: its implementation of `Seek`", "file": "seek-implementation.md", "summary": "Open when moving to an offset in a file, or reading its length with `stream_len`.", "keywords": ["&File"]},
+  {"topic": "`File`: conversions with `OwnedHandle`, `OwnedFd` and `Stdio`", "file": "conversions-with-handles-and-descriptors.md", "summary": "Open when an open file must become a child's output, or be turned into or built from an owned handle or descriptor.", "keywords": ["OwnedHandle", "OwnedFd", "Stdio"]},
+  {"topic": "Traits implemented by `File`", "file": "implemented-traits.md", "summary": "Open when asking whether `&File` can read and write, or a bound such as `AsFd`, `AsHandle` or `IsTerminal` depends on this type.", "keywords": []}
+]}

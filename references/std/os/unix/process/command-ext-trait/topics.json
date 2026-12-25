@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/std/os/unix/process/command-ext-trait", "topics": [
+  {"topic": "`std::os::unix::process::CommandExt` trait", "file": "command-ext-trait.md", "summary": "Open when `exec` or a sister method is not found because its trait is not in scope, or the trait's stability is in question.", "keywords": []},
+  {"topic": "`std::os::unix::process::CommandExt`: `uid`, `gid` and `groups`", "file": "uid-gid-and-groups.md", "summary": "Open when a child must run as another user or group, for example when dropping root privileges.", "keywords": ["uid", "gid", "groups"]},
+  {"topic": "`std::os::unix::process::CommandExt`: `pre_exec` and `before_exec`", "file": "pre-exec-and-before-exec.md", "summary": "Open when a closure must run in the child between `fork` and `exec`, where only async-signal-safe calls are allowed.", "keywords": ["pre_exec", "before_exec"]},
+  {"topic": "`std::os::unix::process::CommandExt`: `exec`", "file": "exec.md", "summary": "Open when the current process should be replaced by another program and never return on success.", "keywords": []},
+  {"topic": "`std::os::unix::process::CommandExt`: `arg0`", "file": "arg0.md", "summary": "Open when a program must see another `argv[0]` than its path.", "keywords": []},
+  {"topic": "`std::os::unix::process::CommandExt`: `process_group` and `setsid`", "file": "process-group-and-setsid.md", "summary": "Open when a child must leave the parent's process group or session, so that Ctrl+C in the terminal does not reach it.", "keywords": ["process_group", "setsid"]},
+  {"topic": "`std::os::unix::process::CommandExt`: `chroot`", "file": "chroot.md", "summary": "Open when a child must run with another root directory, and its working directory depends on that root.", "keywords": []}
+]}

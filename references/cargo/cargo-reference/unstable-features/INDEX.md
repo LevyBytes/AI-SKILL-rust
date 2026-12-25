@@ -1,0 +1,21 @@
+# Unstable features
+
+- Open when a command says an option needs the nightly channel or `-Z unstable-options`. [Unstable features: enabling them with `cargo-features`, `-Z` flags or the `[unstable]` table](enabling-unstable-features.md).
+- Open when searching for a nightly option by purpose, from resolver flags to rustdoc and manifest extensions. [List of unstable features by area](list-of-unstable-features.md).
+- Open when an organization or CI job should permit only a fixed set of `-Z` flags and `cargo-features`. [`-Z allow-features`: restricting which unstable features may be used](allow-features.md).
+- Open when a nightly flag should change which dependency versions, features or artifacts are used. [Unstable: dependencies, resolution and features](dependencies-and-features/INDEX.md).
+- Open when nightly Cargo should copy or rename artifacts, print configuration or internal data, or record how builds ran. [Unstable: output, reports and build information](output-and-reports/INDEX.md).
+- Open when build scripts are declared differently or need other flags than the code for the target. [Unstable: build scripts and host targets](build-scripts-and-host/INDEX.md).
+- Open when nightly Cargo should build the standard library, use a custom target, backend or panic strategy, or remove paths from binaries. [Unstable: compiler and profile settings](compiler-and-profile-settings/INDEX.md).
+- Open when nightly `cargo doc` should emit JSON, link to hosted docs, show scraped examples or rebuild less. [Unstable: rustdoc options](rustdoc/INDEX.md).
+- Open when an old nightly flag or `cargo-features` entry is no longer needed, and the release and replacement are wanted. [Stabilized and removed features](stabilized-and-removed/INDEX.md).
+- Open when publishing stops with a timeout, or should not wait at all. [`publish.timeout`: how long `cargo publish` waits for the index](publish-timeout.md).
+- Open when choosing `gitoxide` instead of `git2`, or when the index and Git dependencies should be cloned without full history. [`-Z gitoxide` and `-Z git`: another Git implementation and shallow fetches](gitoxide-and-shallow-fetches.md).
+- Open when running a lone `.rs` file with its dependencies in frontmatter, also through a `#!` line. [`-Z script`: single-file packages with an embedded manifest](script-and-single-file-packages.md).
+- Open when asking how `cargo foo.rs` is told apart from an alias or subcommand. [Manifest-commands: passing `foo.rs` or `Cargo.toml` as the command](manifest-commands.md).
+- Open when related crates should appear under one shared name, enabled by a `cargo-features` entry. [`open-namespaces`: several packages in one API namespace](open-namespaces.md).
+- Open when setting up tab completion on nightly for Bash, Zsh, Fish, Elvish or PowerShell. [`native-completions`: shell completion from Cargo itself](native-completions.md).
+- Open when setting `edition = "future"`, or testing an edition migration with crater. [`unstable-editions` and `-Z fix-edition`: trying an edition before release](unstable-editions-and-fix-edition.md).
+- Open when files with unreliable modification times cause needless or missed rebuilds, a changed toolchain library should trigger one, or unused artifacts should be recognizable by their time stamp. [Unstable Cargo rebuild detection: `-Z checksum-freshness`, `-Z binary-dep-depinfo` and `-Z mtime-on-use`](checksum-freshness-and-dependency-tracking.md).
+- Open when old downloads in Cargo's home directory should be deleted by age or size, or several Cargo processes should share one build directory. [`-Z gc` for the global cache and `fine-grain-locking` of the build cache](cache-garbage-collection-and-fine-grain-locking.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

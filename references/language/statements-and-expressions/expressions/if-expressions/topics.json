@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/language/statements-and-expressions/expressions/if-expressions", "topics": [
+  {"topic": "`if` expressions: if conditions and branches", "file": "if-conditions-and-branches.md", "summary": "Open when writing `if`, `else if` and `else`, and the condition is refused.", "keywords": []},
+  {"topic": "The type of an if expression and divergence", "file": "the-type-of-an-if-expression-and-divergence.md", "summary": "Open when branches have different types, or an `if` without `else` yields a value.", "keywords": []},
+  {"topic": "`if let` patterns", "file": "if-let-patterns.md", "summary": "Open when testing one pattern and using its bindings, optionally with several alternatives.", "keywords": []},
+  {"topic": "Chains of conditions: `if` with `&&` and `let`", "file": "chains-of-conditions.md", "summary": "Open when combining boolean tests and `let` patterns in one `if`, and where parentheses are not allowed.", "keywords": []}
+]}

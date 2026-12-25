@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/compiler-development/high-level-compiler-architecture/overview-of-the-compiler", "topics": [
+  {"topic": "Overview of the compiler: invocation, lexing and parsing", "file": "invocation-lexing-and-parsing.md", "summary": "Open when asking how command-line options and source text become tokens, an expanded `AST` and early errors.", "keywords": []},
+  {"topic": "What the compiler does to your code: `AST` lowering, `MIR` lowering and code generation", "file": "lowering-and-code-generation.md", "summary": "Open when asking where type checking, borrow checking, optimization and monomorphization happen after parsing.", "keywords": []},
+  {"topic": "How the compiler does it: goals, `ty::Ty`, parallelism and bootstrapping", "file": "design-goals-and-choices.md", "summary": "Open when asking which constraints on speed, memory and correctness shaped the compiler's design.", "keywords": []},
+  {"topic": "Intermediate representations: tokens, `AST`, `HIR`, `THIR`, `MIR` and LLVM IR", "file": "intermediate-representations.md", "summary": "Open when choosing the form of the program on which an analysis or lint should work.", "keywords": []},
+  {"topic": "Queries instead of passes: how compilation is organized", "file": "queries-and-incremental-compilation.md", "summary": "Open when asking why `rustc` computes types or MIR on demand and what `TyCtxt` and `tcx` are.", "keywords": []},
+  {"topic": "Overview of the compiler: references to definitions and entry points", "file": "definitions-and-entry-points.md", "summary": "Open when looking for the crate, main function and guide chapter of a compilation phase.", "keywords": []}
+]}

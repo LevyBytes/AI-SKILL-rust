@@ -1,0 +1,31 @@
+# `std::collections::hash_map::HashMap` struct
+
+- Open when asking how the standard map hashes its keys, resists collision attacks or what it requires of a key type. [`HashMap` struct and the `hash_map` module](hash-map-struct.md).
+- Open when initializing a map from known pairs or using a struct as a key by deriving `Eq` and `Hash`. [`HashMap`: examples of arrays, the entry API and custom key types](examples.md).
+- Open when a global map fails to compile because `HashMap::new` is not const, or needs `LazyLock` or a fixed hasher. [`HashMap` in `const` and `static`](usage-in-const-and-static.md).
+- Open when creating an empty map, optionally with room for a known number of pairs. [`HashMap`: `new` and `with_capacity`](new-and-with-capacity.md).
+- Open when a map should take its memory from a custom allocator. [`HashMap`: `new_in` and `with_capacity_in`](new-in-and-with-capacity-in.md).
+- Open when a map should use a faster or fixed hash function instead of the randomly seeded default. [`HashMap`: `with_hasher`, `with_capacity_and_hasher` and `hasher`](with-hasher-with-capacity-and-hasher-and-hasher.md).
+- Open when a map needs both its own hash function and a custom allocator. [`HashMap`: `with_hasher_in` and `with_capacity_and_hasher_in`](with-hasher-in-and-with-capacity-and-hasher-in.md).
+- Open when many pairs will be added and rehashing or an allocation failure should be avoided. [`HashMap`: `capacity`, `reserve` and `try_reserve`](capacity-reserve-and-try-reserve.md).
+- Open when looping over or collecting only a map's keys. [`HashMap`: `keys` and `into_keys`](keys-and-into-keys.md).
+- Open when looping over or collecting only a map's values. [`HashMap`: `values` and `into_values`](values-and-into-values.md).
+- Open when using `values_mut` on `HashMap`: an iterator visiting all values mutably in arbitrary order. [`HashMap`: `values_mut`](values-mut.md).
+- Open when looping over borrowed keys and values, optionally changing the values. [`HashMap`: `iter` and `iter_mut`](iter-and-iter-mut.md).
+- Open when counting the pairs in a map or testing for none. [`HashMap`: `len` and `is_empty`](len-and-is-empty.md).
+- Open when emptying a map but keeping its memory for reuse, with or without taking the pairs out. [`HashMap`: `clear` and `drain`](clear-and-drain.md).
+- Open when removing the pairs that match a condition, either dropping them or getting them back. [`HashMap`: `retain` and `extract_if`](retain-and-extract-if.md).
+- Open when a map that was once large should give memory back. [`HashMap`: `shrink_to_fit` and `shrink_to`](shrink-to-fit-and-shrink-to.md).
+- Open when a value should be updated or inserted depending on whether its key exists, with one lookup. [`HashMap`: `entry`](entry.md).
+- Open when looking a value up by key to read or change it. [`HashMap`: `get` and `get_mut`](get-and-get-mut.md).
+- Open when the stored key itself is needed because it can differ from an equal lookup key. [`HashMap`: `get_key_value`](get-key-value.md).
+- Open when two or more values of one map must be mutable at the same time. [`HashMap`: `get_disjoint_mut`](get-disjoint-mut.md).
+- Open when unsafe code borrows several values mutably and guarantees that the keys do not overlap. [`HashMap`: `get_disjoint_unchecked_mut`](get-disjoint-unchecked-mut.md).
+- Open when `HashMap` code must return `true` if the map contains a value for the specified key. [`HashMap`: `contains_key`](contains-key.md).
+- Open when adding a pair, and an existing value should be replaced and returned or reported as an error. [`HashMap`: `insert` and `try_insert`](insert-and-try-insert.md).
+- Open when deleting a key and getting back its value, or the stored key as well. [`HashMap`: `remove` and `remove_entry`](remove-and-remove-entry.md).
+- Open when building a map from an array or with `collect`, or adding all pairs of an iterator. [`HashMap`: filling through `Default`, `From`, `FromIterator` and `Extend`](impl-default-from-from-iterator-and-extend.md).
+- Open when `map[&key]` reads a value, or panics on a missing key. [`HashMap`: `Index` with square brackets](impl-index.md).
+- Open when a `for` loop consumes a map and takes ownership of its keys and values. [`HashMap`: `IntoIterator` by value](impl-into-iterator.md).
+- Open when a bound or conversion depends on which traits `HashMap` implements. [Traits implemented by `HashMap`](implemented-traits.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

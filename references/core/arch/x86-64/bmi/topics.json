@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/core/arch/x86-64/bmi", "topics": [
+  {"topic": "BMI1: extracting a bit field with `_bextr_u64` and `_bextr2_u64`", "file": "bextr-and-bextr2-u64.md", "summary": "Open when a range of bits is read by start and length, given separately or packed in one control word.", "keywords": ["bextr_u64", "_bextr_u64", "bextr2_u64", "_bextr2_u64"]},
+  {"topic": "BMI1: AND with an inverted operand, `_andn_u64`", "file": "andn-u64.md", "summary": "Open when bits listed in one mask must be cleared from another value.", "keywords": []},
+  {"topic": "BMI1: the lowest set bit with `_blsi_u64`, `_blsmsk_u64` and `_blsr_u64`", "file": "blsi-blsmsk-and-blsr-u64.md", "summary": "Open when looping over set bits by isolating, masking up to, or clearing the lowest one.", "keywords": ["blsi_u64", "_blsi_u64", "blsmsk_u64", "_blsmsk_u64", "blsr_u64", "_blsr_u64"]},
+  {"topic": "BMI1: counting trailing zeros with `_tzcnt_u64` and `_mm_tzcnt_64`", "file": "tzcnt-u64.md", "summary": "Open when finding the index of the first set bit, or the result for an input of zero.", "keywords": ["tzcnt_u64", "_tzcnt_u64", "tzcnt_64", "_mm_tzcnt_64"]}
+]}

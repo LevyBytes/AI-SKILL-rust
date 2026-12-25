@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/clippy/configuration/lint-configuration/exemptions-in-tests-and-constants", "topics": [
+  {"topic": "Test code exemptions: `dbg!`, printing, `panic!`, `vec!` and MSRV checks", "file": "debug-print-panic-vec-and-msrv-in-tests.md", "summary": "Open when `dbg_macro`, `print_stdout`, `print_stderr`, `panic`, `useless_vec` or `incompatible_msrv` should skip `#[test]` and `#[cfg(test)]` code.", "keywords": []},
+  {"topic": "Allowing `unwrap` and `expect`: in tests, in constants and for chosen types", "file": "unwrap-and-expect.md", "summary": "Open when `unwrap_used` or `expect_used` is on and some calls should still pass, through `allow-unwrap-in-tests`, `allow-expect-in-consts` or `allow-unwrap-types`.", "keywords": []},
+  {"topic": "`allow-indexing-slicing-in-tests` and `suppress-restriction-lint-in-const`", "file": "indexing-and-slicing.md", "summary": "Open when deciding whether `indexing_slicing` applies to tests, and to constant code where its suggested replacement is unavailable.", "keywords": []}
+]}

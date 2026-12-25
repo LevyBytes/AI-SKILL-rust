@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/compiler-development/contributing-to-rust/procedures-for-breaking-changes", "topics": [
+  {"topic": "Procedures for breaking changes: motivation, steps and tracking issue", "file": "when-and-how-to-break-code.md", "summary": "Open when deciding whether a change counts as a bug fix and what must happen before it becomes an error.", "keywords": []},
+  {"topic": "Issuing future compatibility warnings", "file": "issuing-future-compatibility-warnings.md", "summary": "Open when declaring a `@future_incompatible` lint, limiting its reach or asking whether an immediate error is acceptable.", "keywords": []},
+  {"topic": "Stabilization of a breaking change: convert to error, revert or defer", "file": "deciding-the-fate-of-the-warning.md", "summary": "Open when a future-compatibility warning has shipped for a cycle and its final comment period begins.", "keywords": []},
+  {"topic": "Removing a lint: its definition and the list of removed lints", "file": "removing-the-lint-definition.md", "summary": "Open when a future-compatibility warning becomes a hard error and its name must be unregistered.", "keywords": []},
+  {"topic": "Removing a lint: update the places that issue it, and the tests", "file": "turning-lint-sites-into-errors.md", "summary": "Open when calls such as `add_lint` must now report an ordinary error with its own code.", "keywords": []}
+]}

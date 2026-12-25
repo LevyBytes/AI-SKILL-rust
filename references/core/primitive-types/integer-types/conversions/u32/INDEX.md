@@ -1,0 +1,9 @@
+# `u32` conversion traits
+
+- Open when checking whether a conversion between `u32` and another type exists at all. [`u32`: list of `From`, `TryFrom`, `FromStr` and cast trait impls](conversion-impls.md).
+- Open when a value of `bool`, `u8` or `u16` becomes `u32`, or a `u32` becomes `u64`, `u128`, `i64` or `i128` with `from` or `into`, which cannot fail. [`u32`: lossless `From` conversions from `bool`, `u8` and `u16` and into `u64`, `u128`, `i64` and `i128`](from-bool-u8-u16-and-into-u64-u128-i64-i128.md).
+- Open when a value of `char` or `Ipv4Addr` becomes `u32`, or a `u32` becomes `f64`, `f128`, `Ipv4Addr` or `AtomicU32` with `from` or `into`, which cannot fail. [`u32`: lossless `From` conversions from `char` and `Ipv4Addr` and into `f64`, `f128`, `Ipv4Addr` and `AtomicU32`](from-char-ipv4-addr-and-into-f64-f128-ipv4-addr-atomic-u32.md).
+- Open when a value of `i128`, `usize` or `isize` becomes `u32`, or a `u32` becomes `usize`, `isize` or `NonZero<u32>` with `try_from` or `try_into` and may not fit. [`u32`: fallible `TryFrom` conversions from `i128`, `usize` and `isize` and into `usize`, `isize` and `NonZero<u32>`](try-from-i128-usize-isize-and-into-usize-isize-non-zero.md).
+- Open when a value of `i8`, `i16`, `i32` or `i64` becomes `u32`, or a `u32` becomes `i16` or `i32` with `try_from` or `try_into` and may not fit. [`u32`: fallible `TryFrom` conversions from the signed types `i8` through `i64` and into `i16` and `i32`](try-from-i8-i16-i32-i64-and-into-i16-i32.md).
+- Open when a value of `u64` or `u128` becomes `u32`, or a `u32` becomes `bool`, `u8`, `u16` or `i8` with `try_from` or `try_into` and may not fit. [`u32`: fallible `TryFrom` conversions from `u64` and `u128` and into `bool`, `u8`, `u16` and `i8`](try-from-u64-u128-and-into-bool-u8-u16-i8.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

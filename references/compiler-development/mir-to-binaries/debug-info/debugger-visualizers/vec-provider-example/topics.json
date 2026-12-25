@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/compiler-development/mir-to-binaries/debug-info/debugger-visualizers/vec-provider-example", "topics": [
+  {"topic": "`Vec<T>` provider: reading pointer, length and element type", "file": "reading-vec-fields.md", "summary": "Open when an example of `__init__` and `update` for DWARF and MSVC targets is wanted.", "keywords": []},
+  {"topic": "`Vec<T>` provider: children, indexing and the type name", "file": "children-indexing-and-type-name.md", "summary": "Open when an example that turns `[0]` into an element address or shortens the displayed name is wanted.", "keywords": []},
+  {"topic": "`Vec<T>` provider: summary and enabling the providers", "file": "summary-and-enabling.md", "summary": "Open when the finished classes must be registered through CLI commands or `__lldb_init_module`.", "keywords": []},
+  {"topic": "`Vec<T>` provider: output with and without providers", "file": "output.md", "summary": "Open when checking what LLDB should print once the scripts are loaded.", "keywords": []}
+]}

@@ -1,0 +1,31 @@
+# Keyword `dyn`
+
+`dyn` is a prefix of a [trait object](../../book/object-oriented-programming-features/using-trait-objects-to-abstract-over-shared.md)'s type.
+
+The `dyn` keyword is used to highlight that calls to methods on the associated `Trait`
+are [dynamically dispatched](https://en.wikipedia.org/wiki/Dynamic_dispatch). To use the trait this way, it must be *dyn compatible*[^1].
+
+Unlike generic parameters or `impl Trait`, the compiler does not know the concrete type that
+is being passed. That is, the type has been [erased](https://en.wikipedia.org/wiki/Type_erasure).
+As such, a `dyn Trait` reference contains _two_ pointers.
+One pointer goes to the data (e.g., an instance of a struct).
+Another pointer goes to a map of method call names to function pointers
+(known as a virtual method table or vtable).
+
+At run-time, when a method needs to be called on the `dyn Trait`, the vtable is consulted to get
+the function pointer and then that function pointer is called.
+
+See the Reference for more information on [trait objects](../../language/type-system/types/trait-objects.md)
+and [dyn compatibility](../../language/items/traits/which-traits-are-dyn-compatible.md).
+
+## Trade-offs
+
+The above indirection is the additional runtime cost of calling a function on a `dyn Trait`.
+Methods called by dynamic dispatch generally cannot be inlined by the compiler.
+
+However, `dyn Trait` is likely to produce smaller code than `impl Trait` / generic parameters as
+the method won't be duplicated for each concrete type.
+
+[^1]: Formerly known as *object safe*.
+
+Source: [`keyword_docs.rs`](https://github.com/rust-lang/rust/blob/1.100.1/library/core/src/keyword_docs.rs#L2652).

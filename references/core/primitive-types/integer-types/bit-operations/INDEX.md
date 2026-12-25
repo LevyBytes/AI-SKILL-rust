@@ -1,0 +1,32 @@
+# Integer bit operations
+
+- Open when code needs the population count of an integer, the number of set or clear bits: `count_ones`. [Integer types: `count_ones`](count-ones.md).
+- Open when an example of `count_ones` with values of `u8`, `u16`, `u32`, `u64`, `u128` or `usize` is needed. [Integer types: examples of `count_ones` for `u8`, `u16`, `u32`, `u64`, `u128` and `usize`](count-ones-examples.md).
+- Open when code needs the population count of an integer, the number of set or clear bits: `count_zeros`, on a signed type. [Integer types: `count_zeros`, signed types](count-zeros-signed.md).
+- Open when code needs the population count of an integer, the number of set or clear bits: `count_zeros`, on an unsigned type. [Integer types: `count_zeros`, unsigned types](count-zeros-unsigned.md).
+- Open when an example of `count_zeros` with values of `u8`, `u16`, `u32` or `u128` is needed. [Integer types: examples of `count_zeros` for `u8`, `u16`, `u32` and `u128`](count-zeros-unsigned-examples.md).
+- Open when code needs the position of the first or last set bit, with `None` for zero. [Integer types: index of the outermost set bits with `highest_one` and `lowest_one`](highest-one-and-lowest-one.md).
+- Open when a mask should hold only the most or least significant set bit and clear the rest. [Integer types: keeping one outermost set bit with `isolate_highest_one` and `isolate_lowest_one`](isolate-highest-one-and-isolate-lowest-one.md).
+- Open when measuring how many equal bits start at the most significant end. [Integer types: runs at the top with `leading_zeros` and `leading_ones`](leading-zeros-and-leading-ones.md).
+- Open when an example of `leading_ones` with values of `i8`, `i16`, `i32` or `i128` is needed. [Integer types: examples of `leading_ones` for `i8`, `i16`, `i32` and `i128`](leading-zeros-and-leading-ones-examples-i8-to-i128.md).
+- Open when an example of `leading_zeros` or `leading_ones` with values of `u8`, `u16` or `u32` is needed. [Integer types: examples of `leading_zeros` and `leading_ones` for `u8`, `u16` and `u32`](leading-zeros-and-leading-ones-examples-u8-to-u32.md).
+- Open when an example of `leading_zeros` or `leading_ones` with values of `u64`, `u128` or `usize` is needed. [Integer types: examples of `leading_zeros` and `leading_ones` for `u64`, `u128` and `usize`](leading-zeros-and-leading-ones-examples-u64-to-usize.md).
+- Open when a trait bound needs `&`, `|`, `^` or `!` on integers or references to them, or bitwise assignment into `Saturating` or `Wrapping`. [Integer types: `Not`, `BitAnd`, `BitOr`, `BitXor` and their assigning forms](not-bit-and-bit-or-and-bit-xor-impls.md).
+- Open when the least significant bit should become the most significant one, and so on through the whole value. [Integer types: `reverse_bits`](reverse-bits.md).
+- Open when an example of `reverse_bits` with values of `i8`, `i16`, `i32`, `i128`, `u8`, `u16`, `u32` or `u128` is needed. [Integer types: examples of `reverse_bits` for `i8`, `i16`, `i32`, `i128`, `u8`, `u16`, `u32` and `u128`](reverse-bits-examples.md).
+- Open when bits shifted out at one end must come back in at the other. [Integer types: rotation with `rotate_left` and `rotate_right`](rotate-left-and-rotate-right.md).
+- Open when an example of `rotate_left` or `rotate_right` with values of `i8`, `i16`, `i32`, `i128`, `u32` or `u128` is needed. [Integer types: examples of `rotate_left` and `rotate_right` for `i8`, `i16`, `i32`, `i128`, `u32` and `u128`](rotate-left-and-rotate-right-examples-i8-to-u128.md).
+- Open when an example of `rotate_right` with values of `isize` is needed. [Integer types: examples of `rotate_right` for `isize`](rotate-left-and-rotate-right-examples-isize.md).
+- Open when an example of `rotate_left` or `rotate_right` with values of `u8`, `u16`, `u64` or `usize` is needed. [Integer types: examples of `rotate_left` and `rotate_right` for `u8`, `u16`, `u64` and `usize`](rotate-left-and-rotate-right-examples-u8-to-usize.md).
+- Open when measuring how many equal bits start at the least significant end. [Integer types: runs at the bottom with `trailing_zeros` and `trailing_ones`](trailing-zeros-and-trailing-ones.md).
+- Open when an example of `trailing_zeros` or `trailing_ones` with values of `u8`, `u16` or `u32` is needed. [Integer types: examples of `trailing_zeros` and `trailing_ones` for `u8`, `u16` and `u32`](trailing-zeros-and-trailing-ones-examples-u8-to-u32.md).
+- Open when an example of `trailing_zeros` or `trailing_ones` with values of `u64`, `u128` or `usize` is needed. [Integer types: examples of `trailing_zeros` and `trailing_ones` for `u64`, `u128` and `usize`](trailing-zeros-and-trailing-ones-examples-u64-to-usize.md).
+- Open when code needs the fewest bits that can hold a value, with zero for zero. [Unsigned integer types: `bit_width`](bit-width.md).
+- Open when an example of `bit_width` with values of `u8`, `u16`, `u32` or `u128` is needed. [Unsigned integer types: examples of `bit_width` for `u8`, `u16`, `u32` and `u128`](bit-width-examples.md).
+- Open when unsigned integer code must perform a carry-less multiplication, returning the lower bits. [Unsigned integer types: `carryless_mul`](carryless-mul.md).
+- Open when an example of `carryless_mul` with values of `u8`, `u16`, `u32`, `u128` or `usize` is needed. [Unsigned integer types: examples of `carryless_mul` for `u8`, `u16`, `u32`, `u128` and `usize`](carryless-mul-examples.md).
+- Open when scattered bit fields are gathered into the low bits, or low bits are spread out to the places a mask names. [Unsigned integer types: moving bits by mask with `extract_bits` and `deposit_bits`](extract-bits-and-deposit-bits.md).
+- Open when using `unchecked_disjoint_bitor` on unsigned integers: same value as `self | other`, but UB if any bit position is set in both inputs. [Unsigned integer types: `unchecked_disjoint_bitor`](unchecked-disjoint-bitor.md).
+- Open when a carry-less product must keep its high bits, as one wider integer or as two halves. [Unsigned integer types: full-width carry-less products with `widening_carryless_mul` and `carrying_carryless_mul`](widening-and-carrying-carryless-mul.md).
+- Open when an example of `widening_carryless_mul` with values of `u8`, `u16` or `u32` is needed. [Unsigned integer types: examples of `widening_carryless_mul` for `u8`, `u16` and `u32`](widening-and-carrying-carryless-mul-examples.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

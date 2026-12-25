@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/compiler/platform-support/bare-metal-and-consoles/armv6k-nintendo-3ds", "topics": [
+  {"topic": "`armv6k-nintendo-3ds`: maintainers and requirements", "file": "maintainers-and-requirements.md", "summary": "Open when checking how much of `std` works on the 3DS and which `libc` and helper crates a program must link.", "keywords": []},
+  {"topic": "`armv6k-nintendo-3ds`: building the target, Rust programs and C code", "file": "building.md", "summary": "Open when creating a project with `cargo 3ds new`, enabling the target in `bootstrap.toml`, or compiling C with devkitARM.", "keywords": []},
+  {"topic": "`armv6k-nintendo-3ds`: testing", "file": "testing.md", "summary": "Open when running a program in the Citra emulator or sending it to a device with `3dslink`.", "keywords": []}
+]}

@@ -1,0 +1,22 @@
+# `std::sync::Arc` struct, with its methods and its trait implementations
+
+- Open when immutable data or an atomic counter should be shared between threads. [`std::sync::Arc` struct: overview and examples with threads](arc-struct.md).
+- Open when an `Arc<T>` is not `Send` because of its `T`, or the cost of atomic counting matters. [`Arc`: thread safety and the choice between `Arc` and `Rc`](thread-safety.md).
+- Open when choosing between `a.clone()` and `Arc::clone(&a)`, or calling `Arc::downgrade(&a)` as a function because methods reach the inner value. [`Arc`: cloning references and `Deref` behavior](cloning-references-and-deref.md).
+- Open when values that point to each other, such as a tree with parent pointers, are never freed. [`std::sync::Arc` struct: Breaking cycles with `Weak`](breaking-cycles-with-weak.md).
+- Open when a new shared pointer is created: from a value, pinned, self-referencing, collected, or in a custom allocator. [`Arc`: construction](construction/INDEX.md).
+- Open when code needs mutable access to a shared value, or wants to move or map it out. [`Arc`: changing or taking the inner value](inner-value/INDEX.md).
+- Open when a shared pointer is made from strings, boxes, vectors or arrays, or changes its type. [`Arc`: conversions](conversions/INDEX.md).
+- Open when a shared pointer becomes a raw pointer or comes back from one, or its count is changed by hand. [`Arc`: raw pointers](raw-pointers/INDEX.md).
+- Open when shared memory is allocated first and filled later, for one value or a slice. [`Arc`: uninitialized and zeroed memory](uninitialized-memory/INDEX.md).
+- Open when a reference to a shared value should not keep that value alive. [`Arc`: `downgrade`](downgrade.md).
+- Open when code asks how many owners and weak references an allocation has. [`Arc`: counting pointers with `strong_count` and `weak_count`](strong-count-and-weak-count.md).
+- Open when two pointers should be compared by identity, not by the values they hold. [`Arc`: `ptr_eq`](ptr-eq.md).
+- Open when code must know that no other `Arc` or `Weak` exists without invalidating pointers into the value. [`Arc`: `is_unique`](is-unique.md).
+- Open when a second pointer to the same allocation is needed, without copying the value. [`Arc`: another owner with `Clone`](impl-clone.md).
+- Open when it matters when the inner value is dropped as owners go out of scope. [`Arc`: what `Drop` does](impl-drop.md).
+- Open when two shared pointers are compared with `==`, which looks at the inner values. [`Arc`: equality with `PartialEq`](impl-partial-eq.md).
+- Open when two shared pointers are compared by the order of their inner values. [`Arc`: `partial_cmp`, `<`, `<=`, `>` and `>=` with `PartialOrd`](impl-partial-ord.md).
+- Open when shared pointers are sorted or used as ordered keys, by their inner values. [`Arc`: total ordering with `Ord`](impl-ord.md).
+- Open when a bound or conversion depends on whether `Arc` implements a trait such as `Send`, `CoerceUnsized`, `Borrow`, `Hash` or `Unpin`. [Traits implemented by `Arc`](implemented-traits.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/cargo/cargo-commands/publishing-commands/cargo-publish", "topics": [
+  {"topic": "`cargo publish` command: synopsis, description and examples", "file": "cargo-publish-description.md", "summary": "Open when uploading a crate to crates.io or another registry, or explaining a timeout while waiting for the index.", "keywords": []},
+  {"topic": "`cargo publish`: publish options `--dry-run`, `--no-verify`, `--allow-dirty`, `--registry` and `-p`", "file": "cargo-publish-dry-run-and-registry-options.md", "summary": "Open when rehearsing an upload, skipping the verification build, ignoring uncommitted changes, or choosing which crate goes to which registry.", "keywords": ["--dry-run", "--no-verify", "--allow-dirty", "--registry", "-p", "--package", "--workspace"]},
+  {"topic": "`cargo publish`: compilation options `--target` and `--keep-going`", "file": "cargo-publish-compilation-options.md", "summary": "Open when checking that the package builds for another architecture or building the rest after one crate fails with `cargo publish`.", "keywords": ["--target", "--keep-going"]}
+]}

@@ -1,0 +1,24 @@
+# `std::marker` module: `Copy`, `Send`, `Sync`, `Sized` and `PhantomData`
+
+- Open when learning what the traits of this module stand for: properties by which types are classified. [`std::marker` module](marker-module.md).
+- Open when an assignment should duplicate a value instead of moving it, or a type cannot have that. [`std::marker::Copy` trait](copy-trait/INDEX.md).
+- Open when an error says a value cannot be sent between threads safely, or an unsafe implementation is considered. [`std::marker::Send` trait](send-trait.md).
+- Open when an error says a value cannot be shared between threads safely, or interior mutability is involved. [`std::marker::Sync` trait](sync-trait.md).
+- Open when a generic must accept or reject dynamically sized types, or an error says the size is not known at compile time. [`std::marker::Sized`, `MetaSized` and `PointeeSized` traits](sized-meta-sized-and-pointee-sized-traits.md).
+- Open when a pinned value must be moved or borrowed mutably, or a future is reported as not `Unpin`. [`std::marker::Unpin` trait](unpin-trait.md).
+- Open when working with `PhantomPinned`, a marker type which does not implement `Unpin`. [`std::marker::PhantomPinned` struct](phantom-pinned-struct.md).
+- Open when a struct has a type or lifetime parameter that no field uses. [`std::marker::PhantomData` struct](phantom-data-struct/INDEX.md).
+- Open when an unused parameter must be covariant, contravariant or invariant by an explicit marker. [Variance markers for type and lifetime parameters](variance/INDEX.md).
+- Open when implementing, calling or bounding on `Unsize`: types that can be "unsized" to a dynamically-sized type. [`std::marker::Unsize` trait](unsize-trait.md).
+- Open when implementing, calling or bounding on `StructuralPartialEq`: required trait for constants used in pattern matches. [`std::marker::StructuralPartialEq` trait](structural-partial-eq-trait.md).
+- Open when implementing, calling or bounding on `DiscriminantKind`: compiler-internal trait used to indicate the type of enum discriminants. [`std::marker::DiscriminantKind` trait](discriminant-kind-trait.md).
+- Open when a generic constant is placed behind a reference and must hold no interior mutability. [`std::marker::Freeze` trait](freeze-trait.md).
+- Open when unsafe code asks whether a type directly contains `UnsafePinned` data that may be aliased. [`std::marker::UnsafeUnpin` trait](unsafe-unpin-trait.md).
+- Open when implementing, calling or bounding on `Destruct`, a marker for types that can be dropped. [`std::marker::Destruct` trait](destruct-trait.md).
+- Open when implementing, calling or bounding on `Tuple`, a marker for tuple types. [`std::marker::Tuple` trait](tuple-trait.md).
+- Open when a struct or enum should be allowed as a const generic parameter. [`ConstParamTy_` trait and the `ConstParamTy` derive macro](const-param-ty-trait-and-derive.md).
+- Open when a custom reference-like type should be reborrowed automatically, as `&mut T` is. [`Reborrow` and `CoerceShared` traits and derive macros](reborrow-and-coerce-shared.md).
+- Open when a user-defined smart pointer should hold `dyn Trait`, or the derive rejects the struct. [`CoercePointee` derive macro: purpose, requirements and an example](coerce-pointee-macro-and-requirements.md).
+- Open when `MyBox<T>` must convert to `MyBox<dyn Trait>` or to a slice pointer. [`CoercePointee`: unsizing the pointee](coerce-pointee-unsizing-coercions.md).
+- Open when `self: MyPointer<Self>` must keep a trait usable as `dyn`. [`CoercePointee`: calling trait methods through the pointer](coerce-pointee-dyn-compatibility.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

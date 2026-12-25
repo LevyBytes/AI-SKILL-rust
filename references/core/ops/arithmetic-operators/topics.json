@@ -1,0 +1,15 @@
+{"schema_version": 1, "owner": "references/core/ops/arithmetic-operators", "topics": [
+  {"topic": "`std::ops::Add` trait", "file": "add-trait.md", "summary": "Open when the addition operator `+` should work on a custom type, also on generic structs or mixed operand types.", "keywords": []},
+  {"topic": "`Add`: `Output` and `add`", "file": "add-output-and-add-method.md", "summary": "Open when the result type of `+` must be named, or the method called directly.", "keywords": ["Output", "add"]},
+  {"topic": "`std::ops::Sub` trait", "file": "sub-trait.md", "summary": "Open when the subtraction operator `-` should work on a custom type, also on generic structs or mixed operand types.", "keywords": []},
+  {"topic": "`Sub`: `Output` and `sub`", "file": "sub-output-and-sub-method.md", "summary": "Open when the result type of binary `-` must be named, or the method called directly.", "keywords": ["Output", "sub"]},
+  {"topic": "`std::ops::Mul` trait", "file": "mul-trait.md", "summary": "Open when implementing, calling or bounding on `Mul`, the multiplication operator `*`.", "keywords": ["Output", "mul"]},
+  {"topic": "`std::ops::Div` trait", "file": "div-trait.md", "summary": "Open when implementing, calling or bounding on `Div`, the division operator `/`.", "keywords": ["Output", "div"]},
+  {"topic": "`std::ops::Rem` trait", "file": "rem-trait.md", "summary": "Open when implementing, calling or bounding on `Rem`, the remainder operator `%`.", "keywords": ["Output", "rem"]},
+  {"topic": "`std::ops::Neg` trait", "file": "neg-trait.md", "summary": "Open when implementing, calling or bounding on `Neg`, the unary negation operator `-`.", "keywords": ["Output", "neg"]},
+  {"topic": "`std::ops::AddAssign` trait", "file": "add-assign-trait.md", "summary": "Open when implementing, calling or bounding on `AddAssign`, the addition assignment operator `+=`.", "keywords": ["add_assign"]},
+  {"topic": "`std::ops::SubAssign` trait", "file": "sub-assign-trait.md", "summary": "Open when implementing, calling or bounding on `SubAssign`, the subtraction assignment operator `-=`.", "keywords": ["sub_assign"]},
+  {"topic": "`std::ops::MulAssign` trait", "file": "mul-assign-trait.md", "summary": "Open when implementing, calling or bounding on `MulAssign`, the multiplication assignment operator `*=`.", "keywords": ["mul_assign"]},
+  {"topic": "`std::ops::DivAssign` trait", "file": "div-assign-trait.md", "summary": "Open when implementing, calling or bounding on `DivAssign`, the division assignment operator `/=`.", "keywords": ["div_assign"]},
+  {"topic": "`std::ops::RemAssign` trait", "file": "rem-assign-trait.md", "summary": "Open when implementing, calling or bounding on `RemAssign`, the remainder assignment operator `%=`.", "keywords": ["rem_assign"]}
+]}

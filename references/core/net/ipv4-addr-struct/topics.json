@@ -1,0 +1,21 @@
+{"schema_version": 1, "owner": "references/core/net/ipv4-addr-struct", "topics": [
+  {"topic": "`std::net::Ipv4Addr` struct", "file": "ipv4-addr-struct.md", "summary": "Open when parsing or printing dot-decimal text, or checking why octal or hexadecimal parts are rejected.", "keywords": []},
+  {"topic": "`Ipv4Addr`: `new`", "file": "new.md", "summary": "Open when an address is written as four numbers in code.", "keywords": []},
+  {"topic": "`Ipv4Addr`: `BITS`, `to_bits` and `from_bits`", "file": "bits-to-bits-and-from-bits.md", "summary": "Open when an address is masked, counted or stored as a `u32`.", "keywords": ["BITS", "to_bits", "from_bits"]},
+  {"topic": "`Ipv4Addr`: `LOCALHOST` and `is_loopback`", "file": "localhost-and-is-loopback.md", "summary": "Open when code needs `127.0.0.1` as a value, or must recognize any address in `127.0.0.0/8`.", "keywords": ["LOCALHOST", "is_loopback"]},
+  {"topic": "`Ipv4Addr`: `UNSPECIFIED` and `is_unspecified`", "file": "unspecified-and-is-unspecified.md", "summary": "Open when code needs `0.0.0.0` as a value or must recognize it.", "keywords": ["UNSPECIFIED", "is_unspecified"]},
+  {"topic": "`Ipv4Addr`: `BROADCAST` and `is_broadcast`", "file": "broadcast-and-is-broadcast.md", "summary": "Open when code needs `255.255.255.255` as a value or must recognize it.", "keywords": ["BROADCAST", "is_broadcast"]},
+  {"topic": "`Ipv4Addr`: `octets`, `from_octets` and `as_octets`", "file": "octets-from-octets-and-as-octets.md", "summary": "Open when the four bytes of an address are read, borrowed or used to build one.", "keywords": ["octets", "from_octets", "as_octets"]},
+  {"topic": "`Ipv4Addr`: `is_private`", "file": "is-private.md", "summary": "Open when a host in `10.0.0.0/8`, `172.16.0.0/12` or `192.168.0.0/16` should be recognized.", "keywords": []},
+  {"topic": "`Ipv4Addr`: `is_link_local`", "file": "is-link-local.md", "summary": "Open when an address in `169.254.0.0/16` should be recognized.", "keywords": []},
+  {"topic": "`Ipv4Addr`: `is_global`", "file": "is-global.md", "summary": "Open when code must tell public internet addresses from private, shared, test and reserved ranges.", "keywords": []},
+  {"topic": "`Ipv4Addr`: `is_shared`", "file": "is-shared.md", "summary": "Open when an address in the shared range `100.64.0.0/10` should be recognized.", "keywords": []},
+  {"topic": "`Ipv4Addr`: `is_benchmarking`", "file": "is-benchmarking.md", "summary": "Open when a network device test address in `198.18.0.0/15` should be recognized.", "keywords": []},
+  {"topic": "`Ipv4Addr`: `is_reserved`", "file": "is-reserved.md", "summary": "Open when an address in `240.0.0.0/4`, except the broadcast one, should be recognized.", "keywords": []},
+  {"topic": "`Ipv4Addr`: `is_multicast`", "file": "is-multicast.md", "summary": "Open when a group address in `224.0.0.0/4` should be recognized.", "keywords": []},
+  {"topic": "`Ipv4Addr`: `is_documentation`", "file": "is-documentation.md", "summary": "Open when an example address in `192.0.2.0/24`, `198.51.100.0/24` or `203.0.113.0/24` should be recognized.", "keywords": []},
+  {"topic": "`Ipv4Addr`: `to_ipv6_compatible` and `to_ipv6_mapped`", "file": "to-ipv6-compatible-and-to-ipv6-mapped.md", "summary": "Open when an address must be written as an IPv6 address and the prefix of the result matters.", "keywords": ["to_ipv6_compatible", "to_ipv6_mapped"]},
+  {"topic": "`Ipv4Addr`: `parse_ascii`", "file": "parse-ascii.md", "summary": "Open when dotted decimal text is read from bytes without converting them to `str` first.", "keywords": []},
+  {"topic": "`Ipv4Addr`: `From` conversions with `u32`, `[u8; 4]` and `IpAddr`", "file": "from-u32-octets-and-into-ip-addr.md", "summary": "Open when an address is converted with `from` or `into`.", "keywords": ["IpAddr", "u32"]},
+  {"topic": "Traits implemented by `Ipv4Addr`", "file": "implemented-traits.md", "summary": "Open when a bound, parse, comparison or bitwise operator on addresses must be checked.", "keywords": ["Not", "BitAndAssign", "BitAnd", "BitOrAssign", "BitOr", "From", "FromStr", "Clone", "StructuralPartialEq", "PartialEq", "Eq", "Copy", "Hash", "PartialOrd", "Ord", "Display", "Debug", "TrustedStep", "Step"]}
+]}

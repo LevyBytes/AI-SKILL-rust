@@ -1,0 +1,33 @@
+# `std::collections::BTreeMap` struct, with its methods and its trait implementations
+
+- Open when a map sorted by key is needed, or the requirements on the keys' ordering are in question. [`std::collections::BTreeMap` struct and its module](btree-map-struct.md).
+- Open when writing the usual insert, lookup, remove and iterate calls, or updating a value in place by key. [`BTreeMap`: examples of basic use and the entry API](examples-and-entry-api.md).
+- Open when comparing a sorted map with a binary search tree for cache use, allocations and comparisons. [`BTreeMap`: why a B-tree, its node layout and search cost](b-tree-background-and-performance.md).
+- Open when an ordered map starts without entries, in the global or a given allocator. [`BTreeMap`: creating an empty map with `new`, `new_in` and `Default`](new-new-in-and-default.md).
+- Open when every entry of a map is dropped at once. [`BTreeMap`: `clear`](clear.md).
+- Open when a value is read or changed by its key, and a missing key should give `None` or panic. [`BTreeMap`: looking up a value with `get`, `get_mut` and `map[&key]`](get-get-mut-and-index.md).
+- Open when the key stored in the map is needed along with its value, for example when equal keys differ. [`BTreeMap`: `get_key_value`](get-key-value.md).
+- Open when the minimum or maximum key is read without removing it. [`BTreeMap`: the smallest and largest entries with `first_key_value` and `last_key_value`](first-key-value-and-last-key-value.md).
+- Open when the value at the minimum or maximum key is changed or removed in place. [`BTreeMap`: editing the smallest and largest entries with `first_entry` and `last_entry`](first-entry-and-last-entry.md).
+- Open when the entry with the minimum or maximum key is taken out of a map. [`BTreeMap`: removing the smallest and largest entries with `pop_first` and `pop_last`](pop-first-and-pop-last.md).
+- Open when code asks only whether a key is present, not for its value. [`BTreeMap`: `contains_key`](contains-key.md).
+- Open when a value is stored under a key, and an existing one should be replaced or reported. [`BTreeMap`: adding an entry with `insert` and `try_insert`](insert-and-try-insert.md).
+- Open when an entry should go and its value, or the stored key too, is needed. [`BTreeMap`: deleting by key with `remove` and `remove_entry`](remove-and-remove-entry.md).
+- Open when entries that fail a test on key and value should leave a map. [`BTreeMap`: `retain`](retain.md).
+- Open when two maps are joined and values from the other map win when keys collide. [`BTreeMap`: `append`](append.md).
+- Open when two maps are joined and a closure decides the value when keys collide. [`BTreeMap`: `merge`](merge.md).
+- Open when only entries between two bounds are read or changed, in key order. [`BTreeMap`: iterating over part of the keys with `range` and `range_mut`](range-and-range-mut.md).
+- Open when a value should be inserted if missing and changed if present, as when counting occurrences. [`BTreeMap`: updating in place with `entry`](entry.md).
+- Open when the entries from a given key onward move into a map of their own. [`BTreeMap`: `split_off`](split-off.md).
+- Open when entries in a key range that match a closure are removed and handed over by an iterator. [`BTreeMap`: `extract_if`](extract-if.md).
+- Open when sorted keys are listed without their values, borrowed or by value. [`BTreeMap`: iterating over keys with `keys` and `into_keys`](keys-and-into-keys.md).
+- Open when every value is read, changed or taken in the order of its key. [`BTreeMap`: iterating over values with `values`, `values_mut` and `into_values`](values-values-mut-and-into-values.md).
+- Open when a loop visits pairs in key order and borrows, changes or consumes them. [`BTreeMap`: iterating over entries with `iter`, `iter_mut` and `IntoIterator`](iter-iter-mut-and-into-iterator.md).
+- Open when code asks how many entries a map holds, or whether it holds any. [`BTreeMap`: counting entries with `len` and `is_empty`](len-and-is-empty.md).
+- Open when a read-only cursor should start just before the first key that meets a lower bound. [`BTreeMap`: `lower_bound`](lower-bound.md).
+- Open when an editing cursor should start just before the first key that meets a lower bound. [`BTreeMap`: `lower_bound_mut`](lower-bound-mut.md).
+- Open when a read-only cursor should start just after the last key that meets an upper bound. [`BTreeMap`: `upper_bound`](upper-bound.md).
+- Open when an editing cursor should start just after the last key that meets an upper bound. [`BTreeMap`: `upper_bound_mut`](upper-bound-mut.md).
+- Open when `collect` or `from` makes a map and the same key may occur in several pairs. [`BTreeMap`: building a map from an array or iterator of pairs](from-array-and-from-iterator.md).
+- Open when a bound or conversion depends on which traits `BTreeMap` implements. [Traits implemented by `BTreeMap`](implemented-traits.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

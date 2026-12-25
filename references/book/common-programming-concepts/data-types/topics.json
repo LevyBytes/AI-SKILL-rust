@@ -1,0 +1,11 @@
+{"schema_version": 1, "owner": "references/book/common-programming-concepts/data-types", "topics": [
+  {"topic": "Data Types: type annotations and Scalar Types", "file": "type-annotations-and-scalar-types.md", "summary": "Open when the compiler asks for a type annotation, such as for the result of `parse`.", "keywords": []},
+  {"topic": "Integer Types, literals and overflow", "file": "integer-types.md", "summary": "Open when choosing between `i32`, `u8` or `usize`, writing hex or binary literals, or asking what overflow does in debug and release.", "keywords": []},
+  {"topic": "Floating-Point Types: `f64` and `f32`", "file": "floating-point-types.md", "summary": "Open when a number needs a fractional part.", "keywords": []},
+  {"topic": "Numeric Operations: `+`, `-`, `*`, `/` and `%`", "file": "numeric-operations.md", "summary": "Open when asking whether integer division truncates or how the remainder is written.", "keywords": []},
+  {"topic": "The Boolean Type: `bool`", "file": "the-boolean-type.md", "summary": "Open when storing a true or false value.", "keywords": []},
+  {"topic": "The Character Type: `char`", "file": "the-character-type.md", "summary": "Open when storing one letter, accented character or emoji, and asking how many bytes it takes.", "keywords": []},
+  {"topic": "Compound Types: The Tuple Type", "file": "the-tuple-type.md", "summary": "Open when grouping values of different types, reading them by position, or meeting the unit value `()`.", "keywords": []},
+  {"topic": "The Array Type: `[T; N]`", "file": "the-array-type.md", "summary": "Open when writing a fixed-length list on the stack, or choosing between an array and a vector.", "keywords": []},
+  {"topic": "Array Element Access and Invalid Array Element Access", "file": "array-element-access.md", "summary": "Open when indexing an array, or a program panics with index out of bounds.", "keywords": []}
+]}

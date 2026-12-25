@@ -1,0 +1,16 @@
+# `core::simd` vector types by element type
+
+- Open when portable SIMD code works on half-precision floats and needs the alias for a lane count from one to 64. [SIMD vectors of `f16`: `f16x1`, `f16x2`, `f16x4`, `f16x8`, `f16x16`, `f16x32` and `f16x64`](f16-vectors-f16x1-to-f16x64.md).
+- Open when portable SIMD code works on single-precision floats and needs the alias for a lane count from one to 64. [SIMD vectors of `f32`: `f32x1`, `f32x2`, `f32x4`, `f32x8`, `f32x16`, `f32x32` and `f32x64`](f32-vectors-f32x1-to-f32x64.md).
+- Open when portable SIMD code works on double-precision floats and needs the alias for a lane count from one to 64. [SIMD vectors of `f64`: `f64x1`, `f64x2`, `f64x4`, `f64x8`, `f64x16`, `f64x32` and `f64x64`](f64-vectors-f64x1-to-f64x64.md).
+- Open when portable SIMD code works on signed bytes and needs the alias for a lane count from one to 64. [SIMD vectors of `i8`: `i8x1`, `i8x2`, `i8x4`, `i8x8`, `i8x16`, `i8x32` and `i8x64`](i8-vectors-i8x1-to-i8x64.md).
+- Open when portable SIMD code works on signed 16-bit integers and needs the alias for a lane count from one to 64. [SIMD vectors of `i16`: `i16x1`, `i16x2`, `i16x4`, `i16x8`, `i16x16`, `i16x32` and `i16x64`](i16-vectors-i16x1-to-i16x64.md).
+- Open when portable SIMD code works on signed 32-bit integers and needs the alias for a lane count from one to 64. [SIMD vectors of `i32`: `i32x1`, `i32x2`, `i32x4`, `i32x8`, `i32x16`, `i32x32` and `i32x64`](i32-vectors-i32x1-to-i32x64.md).
+- Open when portable SIMD code works on signed 64-bit integers and needs the alias for a lane count from one to 64. [SIMD vectors of `i64`: `i64x1`, `i64x2`, `i64x4`, `i64x8`, `i64x16`, `i64x32` and `i64x64`](i64-vectors-i64x1-to-i64x64.md).
+- Open when portable SIMD code works on signed pointer-sized integers and needs the alias for a lane count from one to 64. [SIMD vectors of `isize`: `isizex1`, `isizex2`, `isizex4`, `isizex8`, `isizex16`, `isizex32` and `isizex64`](isize-vectors-isizex1-to-isizex64.md).
+- Open when portable SIMD code works on unsigned bytes and needs the alias for a lane count from one to 64. [SIMD vectors of `u8`: `u8x1`, `u8x2`, `u8x4`, `u8x8`, `u8x16`, `u8x32` and `u8x64`](u8-vectors-u8x1-to-u8x64.md).
+- Open when portable SIMD code works on unsigned 16-bit integers and needs the alias for a lane count from one to 64. [SIMD vectors of `u16`: `u16x1`, `u16x2`, `u16x4`, `u16x8`, `u16x16`, `u16x32` and `u16x64`](u16-vectors-u16x1-to-u16x64.md).
+- Open when portable SIMD code works on unsigned 32-bit integers and needs the alias for a lane count from one to 64. [SIMD vectors of `u32`: `u32x1`, `u32x2`, `u32x4`, `u32x8`, `u32x16`, `u32x32` and `u32x64`](u32-vectors-u32x1-to-u32x64.md).
+- Open when portable SIMD code works on unsigned 64-bit integers and needs the alias for a lane count from one to 64. [SIMD vectors of `u64`: `u64x1`, `u64x2`, `u64x4`, `u64x8`, `u64x16`, `u64x32` and `u64x64`](u64-vectors-u64x1-to-u64x64.md).
+- Open when portable SIMD code works on unsigned pointer-sized integers and needs the alias for a lane count from one to 64. [SIMD vectors of `usize`: `usizex1`, `usizex2`, `usizex4`, `usizex8`, `usizex16`, `usizex32` and `usizex64`](usize-vectors-usizex1-to-usizex64.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

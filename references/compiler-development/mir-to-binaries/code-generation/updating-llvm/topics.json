@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/compiler-development/mir-to-binaries/code-generation/updating-llvm", "topics": [
+  {"topic": "Updating LLVM: supported versions and kinds of update", "file": "supported-versions-and-kinds-of-update.md", "summary": "Open when asking which upstream LLVM versions rustc must build with, and when cherry-picking is not enough.", "keywords": []},
+  {"topic": "Backporting LLVM bugfixes, with and without upstream support", "file": "backporting-llvm-fixes.md", "summary": "Open when a fix that is already in upstream LLVM must reach the branch rustc currently pins.", "keywords": []},
+  {"topic": "Preparing the LLVM update pull request", "file": "preparing-the-update-pull-request.md", "summary": "Open when a new `release/$N.x` branch exists and the submodule, wrapper and tests must follow.", "keywords": []},
+  {"topic": "New LLVM release updates: moving to the final release, and caveats", "file": "final-release-and-caveats.md", "summary": "Open when LLVM has announced its official release and the fork needs a rebased branch, or an update bug needs bisecting.", "keywords": []}
+]}

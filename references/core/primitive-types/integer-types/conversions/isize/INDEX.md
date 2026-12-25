@@ -1,0 +1,8 @@
+# `isize` conversion traits
+
+- Open when checking whether a conversion between `isize` and another type exists at all. [`isize`: list of `From`, `TryFrom`, `FromStr` and cast trait impls](conversion-impls.md).
+- Open when a value of `bool`, `i8`, `u8` or `i16` becomes `isize`, or an `isize` becomes `AtomicIsize` with `from` or `into`, which cannot fail. [`isize`: lossless `From` conversions from `bool`, `i8`, `u8` and `i16` and into `AtomicIsize`](from-bool-i8-u8-i16-and-into-atomic-isize.md).
+- Open when a value of `u16` becomes `isize`, or an `isize` becomes `u128`, `i8`, `i16`, `i32`, `i64` or `i128` with `try_from` or `try_into` and may not fit. [`isize`: fallible `TryFrom` conversions from `u16` and into `u128` and the signed types `i8` through `i128`](try-from-u16-and-into-u128-i8-i16-i32-i64-i128.md).
+- Open when a value of `u32`, `u64`, `u128`, `i32`, `i64` or `i128` becomes `isize`, or an `isize` becomes `NonZero<isize>` with `try_from` or `try_into` and may not fit. [`isize`: fallible `TryFrom` conversions from the unsigned types `u32` through `u128` and the signed types `i32` through `i128` and into `NonZero<isize>`](try-from-u32-u64-u128-i32-i64-i128-and-into-non-zero.md).
+- Open when a value of `usize` becomes `isize`, or an `isize` becomes `usize`, `u8`, `u16`, `u32` or `u64` with `try_from` or `try_into` and may not fit. [`isize`: fallible `TryFrom` conversions from `usize` and into `usize` and the unsigned types `u8` through `u64`](try-from-usize-and-into-usize-u8-u16-u32-u64.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

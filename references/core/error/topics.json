@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/core/error", "topics": [
+  {"topic": "`std::error::Error` trait and its methods", "file": "error-trait/INDEX.md", "summary": "Open when a custom error type is written, its causes are followed or a boxed error is turned back into its type.", "keywords": []},
+  {"topic": "`std::error::Request` struct and its methods", "file": "request-struct/INDEX.md", "summary": "Open when an error's `provide` method answers a request for typed context.", "keywords": []},
+  {"topic": "`core::error` module: panics, `Result` and converting between them", "file": "error-module.md", "summary": "Open when deciding whether a failure is a bug that should panic or an expected error to return.", "keywords": ["error"]},
+  {"topic": "`core::error`: wording `expect` messages", "file": "expect-message-styles.md", "summary": "Open when writing the text passed to `expect` and choosing between describing the error and stating the precondition.", "keywords": []},
+  {"topic": "`std::error`: `request_value` and `request_ref`", "file": "request-value-and-request-ref.md", "summary": "Open when a reporter asks an error for a value or reference of a given type.", "keywords": ["request_value", "request_ref"]}
+]}

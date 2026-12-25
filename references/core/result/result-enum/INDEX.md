@@ -1,0 +1,29 @@
+# `std::result::Result` enum: every method and trait
+
+- Open when checking the declaration and the two variants. [`std::result::Result` enum](result-enum.md).
+- Open when code only asks whether an operation succeeded. [`Result`: `is_ok` and `is_err`](is-ok-and-is-err.md).
+- Open when a condition should hold for the success value or for the error, such as its kind. [`Result`: testing the value with `is_ok_and` and `is_err_and`](predicate-tests-is-ok-and-is-err-and.md).
+- Open when the error, or the success value, should be dropped and only the other side kept. [`Result`: turning it into an `Option` with `ok` and `err`](ok-and-err.md).
+- Open when both sides should be borrowed so that the original stays usable. [`Result`: `as_ref` and `as_mut`](as-ref-and-as-mut.md).
+- Open when the success value should be converted while an error passes through unchanged. [`Result`: `map`](map.md).
+- Open when success is transformed and failure replaced by a fallback of the same type. [`Result`: `map_or`, `map_or_else` and `map_or_default`](map-or-map-or-else-and-map-or-default.md).
+- Open when a low-level error should be converted to the function's own error type while success passes through. [`Result`: `map_err`](map-err.md).
+- Open when a value or error should be logged in the middle of a method chain without changing it. [`Result`: `inspect` and `inspect_err`](inspect-and-inspect-err.md).
+- Open when a `Result<String, E>` must be seen as `Result<&str, &E>`. [`Result`: `as_deref` and `as_deref_mut`](as-deref-and-as-deref-mut.md).
+- Open when a success value goes into a `for` loop or an iterator chain and an error counts as empty. [`Result`: `iter`, `iter_mut` and `IntoIterator`](iter-iter-mut-and-into-iterator.md).
+- Open when a failure is a bug and the panic should say why success was assumed. [`Result`: `expect`](expect.md).
+- Open when a failure should panic and show the error, or when choosing a safer alternative. [`Result`: `unwrap`](unwrap.md).
+- Open when a failure should be replaced by a constant, a value computed from the error or the type's default. [`Result`: `unwrap_or`, `unwrap_or_else` and `unwrap_or_default`](unwrap-with-a-default.md).
+- Open when a test expects a call to fail and needs the error value. [`Result`: `expect_err` and `unwrap_err`](expect-err-and-unwrap-err.md).
+- Open when one side has the never type `!`, so the other can be taken without any panic path. [`Result`: `into_ok` and `into_err`](into-ok-and-into-err.md).
+- Open when a second fallible step runs only if the first succeeded. [`Result`: `and` and `and_then`](and-and-and-then.md).
+- Open when another attempt or a recovery step should run after a failure. [`Result`: `or` and `or_else`](or-and-or-else.md).
+- Open when unsafe code already knows the variant and skips the test. [`Result`: `unwrap_unchecked` and `unwrap_err_unchecked`](unwrap-unchecked-and-unwrap-err-unchecked.md).
+- Open when the success side is a reference and a `Copy` value is wanted. [`Result`: `copied` for `Result<&T, E>` and `Result<&mut T, E>`](copied.md).
+- Open when the success side is a reference and an owned `Clone` value is wanted. [`Result`: `cloned` for `Result<&T, E>` and `Result<&mut T, E>`](cloned.md).
+- Open when a fallible lookup that may find nothing should switch between `Result<Option<T>, E>` and `Option<Result<T, E>>`. [`Result`: `transpose`](transpose.md).
+- Open when a nested `Result<Result<T, E>, E>` should lose one level. [`Result`: `flatten`](flatten.md).
+- Open when adding or multiplying an iterator of parsed numbers should stop at the first error. [`Result`: `Sum` and `Product` implementations](sum-and-product.md).
+- Open when `collect` should turn an iterator of fallible items into one collection or the first error. [`Result`: collecting with `FromIterator`](from-iterator.md).
+- Open when a bound or conversion depends on which traits `Result` implements. [Traits implemented by `Result`](implemented-traits.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

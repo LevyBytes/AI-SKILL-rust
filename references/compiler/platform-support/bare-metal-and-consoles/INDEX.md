@@ -1,0 +1,40 @@
+# Bare-metal, embedded, real-time, enclave, GPU and console targets
+
+- Open when building for a Cortex-M, Cortex-R, Cortex-A or older 32-bit Arm processor without an operating system, such as `thumbv7em-none-eabihf` or `thumbv6m-none-eabi`. [Bare-metal 32-bit Arm: `{arm,thumb}*-none-eabi(hf)`](arm-none-eabi/INDEX.md).
+- Open when building homebrew for the Nintendo 3DS with devkitARM and `cargo-3ds`. [`armv6k-nintendo-3ds`](armv6k-nintendo-3ds/INDEX.md).
+- Open when compiling eBPF programs in Rust for `bpfel-unknown-none` or `bpfeb-unknown-none`. [`bpf*-unknown-none`](bpf-unknown-none/INDEX.md).
+- Open when building bare-metal code for Qualcomm Hexagon DSPs. [`hexagon-unknown-none-elf`](hexagon-unknown-none-elf/INDEX.md).
+- Open when building programs with `std` for the QuRT real-time system on Hexagon. [`hexagon-unknown-qurt`](hexagon-unknown-qurt/INDEX.md).
+- Open when building for bare-metal 32-bit SPARC, such as the Gaisler LEON3. [`sparc-unknown-none-elf`](sparc-unknown-none-elf/INDEX.md).
+- Open when building robot programs for the VEX V5 Brain. [`thumbv7a-vex-v5`](thumbv7a-vex-v5/INDEX.md).
+- Open when building for the Nintendo Switch with a pure-Rust toolchain. [`aarch64-nintendo-switch-freestanding`](aarch64-nintendo-switch-freestanding.md).
+- Open when building bare-metal code for a 64-bit Armv8-A processor such as the Cortex-A53, with or without its FPU. [`aarch64-unknown-none` and `aarch64-unknown-none-softfloat`](aarch64-unknown-none-and-softfloat.md).
+- Open when building bare-metal code for an Armv8-R processor in 64-bit mode, such as the Cortex-R82. [`aarch64v8r-unknown-none` and `aarch64v8r-unknown-none-softfloat`](aarch64v8r-unknown-none-and-softfloat.md).
+- Open when building firmware or kernels for big-endian 64-bit Arm without floating-point registers. [`aarch64_be-unknown-none-softfloat`](aarch64-be-unknown-none-softfloat.md).
+- Open when building compute kernels for AMD GPUs and choosing `-Ctarget-cpu` for a graphics chip. [`amdgcn-amd-amdhsa`](amdgcn-amd-amdhsa.md).
+- Open when building applications for the RTEMS real-time operating system on Arm. [`armv7-rtems-eabihf`](armv7-rtems-eabihf.md).
+- Open when building for the PlayStation Vita with the Vita SDK. [`armv7-sony-vita-newlibeabihf`](armv7-sony-vita-newlibeabihf.md).
+- Open when writing trusted applications for TEEOS in Arm TrustZone and wrapping Clang from the OpenHarmony SDK. [`aarch64-unknown-teeos`: maintainers, terms and SDK setup](aarch64-unknown-teeos-maintainers-and-requirements.md).
+- Open when writing the `bootstrap.toml` and linker configuration for a TEEOS toolchain. [`aarch64-unknown-teeos`: building the target, building Rust programs and testing](aarch64-unknown-teeos-building-and-testing.md).
+- Open when building for Atmel AVR microcontrollers such as the ATmega328p. [`avr-none`](avr-none.md).
+- Open when building for Espressif chips with `std` on top of the ESP-IDF framework. [`*-espidf`](espidf.md).
+- Open when building programs for the L4Re system, or a cross toolchain for it on Linux. [`*-l4re-uclibc`](l4re-uclibc.md).
+- Open when building Rust static libraries for the SOLID embedded platform, such as `aarch64-kmc-solid_asp3` or `armv7a-kmc-solid_asp3-eabi`. [`*-kmc-solid_*`](kmc-solid.md).
+- Open when writing LoongArch kernels or firmware and choosing between the hard-float and `-softfloat` targets. [`loongarch*-unknown-none*`: maintainers and requirements](loongarch-unknown-none-maintainers-and-requirements.md).
+- Open when a freestanding LoongArch program needs `rustup`, a self-built compiler or a C cross toolchain. [`loongarch*-unknown-none*`: building, testing and C code](loongarch-unknown-none-building-and-testing.md).
+- Open when building bare-metal code for Motorola 680x0 processors. [`m68k-unknown-none-elf`](m68k-unknown-none-elf.md).
+- Open when building for the original Sony PlayStation with the `psx` crate and `cargo-psx`. [`mipsel-sony-psx`](mipsel-sony-psx.md).
+- Open when building bare-metal code for MIPS32r2 processors without floating point. [`mips*-mti-none-elf`](mips-mti-none-elf.md).
+- Open when compiling Rust kernels for NVIDIA GPUs, choosing the PTX and SM version, or meeting the target's restrictions on code. [`nvptx64-nvidia-cuda`](nvptx64-nvidia-cuda.md).
+- Open when building for the main processor of the Sony PlayStation 3. [`powerpc64-sony-ps3`](powerpc64-sony-ps3.md).
+- Open when building for a small RISC-V CPU with the RV32E instruction set: `riscv32e-unknown-none-elf`, `riscv32em-unknown-none-elf` or `riscv32emc-unknown-none-elf`. [`riscv32{e,em,emc}-unknown-none-elf`](riscv32e-em-emc-unknown-none-elf.md).
+- Open when building for a bare-metal 32-bit RISC-V chip, such as `riscv32i-unknown-none-elf`, `riscv32imc-unknown-none-elf`, `riscv32imac-unknown-none-elf` or `riscv32imafc-unknown-none-elf`. [`riscv32{i,im,ima,imc,imfc,imac,imafc}-unknown-none-elf`](riscv32i-im-ima-imc-imfc-imac-imafc-unknown-none-elf.md).
+- Open when building guest programs for the RISC Zero zero-knowledge virtual machine. [`riscv32im-risc0-zkvm-elf`](riscv32im-risc0-zkvm-elf.md).
+- Open when building for the Xous microkernel system of devices such as Precursor and Betrusted. [`riscv32imac-unknown-xous-elf`](riscv32imac-unknown-xous-elf.md).
+- Open when building bare-metal code for 64-bit RISC-V processors that only have the I and M instruction sets. [`riscv64im-unknown-none-elf`](riscv64im-unknown-none-elf.md).
+- Open when building kernels for IBM Z (s390x) without floating-point registers. [`s390x-unknown-none-softfloat`](s390x-unknown-none-softfloat.md).
+- Open when building secure enclaves for Intel SGX with the Fortanix Enclave Development Platform. [`x86_64-fortanix-unknown-sgx`](x86-64-fortanix-unknown-sgx.md).
+- Open when building a kernel, boot loader or firmware for 64-bit x86. [`x86_64-unknown-none`](x86-64-unknown-none.md).
+- Open when building bare-metal programs for Xtensa chips such as `xtensa-esp32-none-elf`. [`xtensa-*-none-elf`](xtensa-none-elf.md).
+- Open when building applications for the Apache NuttX real-time operating system. [`*-nuttx-elf`](nuttx-elf.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/alloc/io/buf-reader-struct", "topics": [
+  {"topic": "`std::io::BufReader` struct", "file": "buf-reader-struct.md", "summary": "Open when reading the declaration and main documentation of `BufReader`, the `BufReader<R>` struct adds buffering to any reader.", "keywords": []},
+  {"topic": "`BufReader`: creating one with `new` and `with_capacity`", "file": "new-and-with-capacity.md", "summary": "Open when a reader is wrapped for buffering, with the default or a chosen buffer size.", "keywords": ["new", "with_capacity"]},
+  {"topic": "`BufReader`: `peek`", "file": "peek.md", "summary": "Open when the next bytes of an input are examined before they are consumed.", "keywords": []},
+  {"topic": "`BufReader`: reaching the underlying reader with `get_ref` and `get_mut`", "file": "get-ref-and-get-mut.md", "summary": "Open when a method of the wrapped reader is called without giving up the buffer.", "keywords": ["get_ref", "get_mut"]},
+  {"topic": "`BufReader`: inspecting the internal buffer with `buffer` and `capacity`", "file": "buffer-and-capacity.md", "summary": "Open when code looks at bytes already read ahead, or at how many fit.", "keywords": ["buffer", "capacity"]},
+  {"topic": "`BufReader`: `into_inner`", "file": "into-inner.md", "summary": "Open when the wrapped reader is needed back, and bytes left in the buffer are lost.", "keywords": []},
+  {"topic": "`BufReader`: seeking with `Seek` and `seek_relative`", "file": "seek-and-seek-relative.md", "summary": "Open when the read position moves and the buffered data should survive short jumps.", "keywords": ["seek_relative", "Seek"]}
+]}

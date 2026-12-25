@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/std/sync/nonpoison/mutex-struct", "topics": [
+  {"topic": "`std::sync::nonpoison::Mutex` struct", "file": "mutex-struct.md", "summary": "Open when reading the declaration and main documentation of `Mutex`, a mutual exclusion primitive useful for protecting shared data that does not keep track of lock poisoning.", "keywords": []},
+  {"topic": "`nonpoison::Mutex`: `new`, `Default` and `From`", "file": "new-default-and-from.md", "summary": "Open when creating a mutex, including one in a `static`.", "keywords": ["new", "From<T>", "Default"]},
+  {"topic": "`nonpoison::Mutex`: `get_cloned`, `set` and `replace`", "file": "get-cloned-set-and-replace.md", "summary": "Open when copying out, overwriting or swapping the whole value behind a mutex without keeping a guard.", "keywords": ["get_cloned", "set", "replace"]},
+  {"topic": "`nonpoison::Mutex`: `lock` and `try_lock`", "file": "lock-and-try-lock.md", "summary": "Open when entering a critical section, and a busy lock should be waited for or skipped.", "keywords": ["lock", "try_lock"]},
+  {"topic": "`nonpoison::Mutex`: `into_inner`, `get_mut` and `data_ptr`", "file": "into-inner-get-mut-and-data-ptr.md", "summary": "Open when reaching the data in a mutex without locking, through ownership, `&mut` or a raw pointer.", "keywords": ["into_inner", "get_mut", "data_ptr"]},
+  {"topic": "`nonpoison::Mutex`: `with_mut`", "file": "with-mut.md", "summary": "Open when changing the protected data inside a closure so that the lock is released right after it.", "keywords": []},
+  {"topic": "`nonpoison::Mutex`: `Send` and `Sync`", "file": "impl-send-and-sync.md", "summary": "Open when the compiler rejects sharing a mutex between threads because of the type inside it.", "keywords": ["Send", "Sync"]}
+]}

@@ -1,0 +1,11 @@
+{"schema_version": 1, "owner": "references/std/os/unix/net/unix-listener-struct", "topics": [
+  {"topic": "`std::os::unix::net::UnixListener` struct", "file": "unix-listener-struct.md", "summary": "Open when a first example of a Unix domain socket server on Unix is wanted.", "keywords": []},
+  {"topic": "`std::os::unix::net::UnixListener`: `bind` and `bind_addr`", "file": "bind-and-bind-addr.md", "summary": "Open when starting a Unix domain socket server on Unix at a path or a prepared `SocketAddr`.", "keywords": ["bind", "bind_addr"]},
+  {"topic": "`std::os::unix::net::UnixListener`: `accept`", "file": "accept.md", "summary": "Open when a server on Unix waits for one client and needs its stream and address.", "keywords": []},
+  {"topic": "`std::os::unix::net::UnixListener`: `try_clone`", "file": "try-clone.md", "summary": "Open when several threads on Unix should accept from one listening socket.", "keywords": []},
+  {"topic": "`std::os::unix::net::UnixListener`: `local_addr`", "file": "local-addr.md", "summary": "Open when a server on Unix must report the address it listens on.", "keywords": []},
+  {"topic": "`std::os::unix::net::UnixListener`: `set_nonblocking`", "file": "set-nonblocking.md", "summary": "Open when accepting clients on Unix must return at once with `WouldBlock` when none is waiting.", "keywords": []},
+  {"topic": "`std::os::unix::net::UnixListener`: `take_error`", "file": "take-error.md", "summary": "Open when checking the pending `SO_ERROR` of a listening socket on Unix.", "keywords": []},
+  {"topic": "`std::os::unix::net::UnixListener`: `incoming`", "file": "incoming.md", "summary": "Open when a server on Unix handles clients in a `for` loop, for example one thread per connection.", "keywords": []},
+  {"topic": "`std::os::unix::net::UnixListener`: conversion into `OwnedFd`", "file": "into-owned-fd.md", "summary": "Open when the listening socket's descriptor must be handed to other code as an owned value.", "keywords": ["OwnedFd"]}
+]}

@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/compiler/profile-guided-optimization", "topics": [
+  {"topic": "What is profile-guided optimization, and how instrumentation and sampling differ", "file": "what-it-does-and-which-method-to-choose.md", "summary": "Open when deciding whether PGO is worth it and whether to collect profiles with an instrumented binary or with `perf`.", "keywords": []},
+  {"topic": "Profiling with instrumentation, and troubleshooting", "file": "profiling-with-instrumentation.md", "summary": "Open when running the steps `-Cprofile-generate`, `llvm-profdata merge` and `-Cprofile-use`, or when functions lack profile data.", "keywords": []},
+  {"topic": "A complete Cargo workflow for profile-guided optimization", "file": "cargo-workflow.md", "summary": "Open when a Cargo project needs the shell commands that build, run, merge and rebuild through `RUSTFLAGS`.", "keywords": []},
+  {"topic": "Profiling with Sampling: building with line tables and collecting samples with Linux `perf`", "file": "building-for-sampling-and-collecting-with-perf.md", "summary": "Open when starting the sampling cycle: the debug information a build needs, and `perf record -b`.", "keywords": []},
+  {"topic": "Profiling with Sampling: collecting with Intel SEP, converting samples and using the profile", "file": "collecting-with-sep-converting-and-using-samples.md", "summary": "Open when turning `perf` or SEP data into a profile with `llvm-profgen` or `create_llvm_prof` and passing it to `-Cprofile-sample-use`.", "keywords": []},
+  {"topic": "Community maintained tools: `cargo-pgo`", "file": "cargo-pgo.md", "summary": "Open when one command should replace the manual instrumentation steps.", "keywords": []}
+]}

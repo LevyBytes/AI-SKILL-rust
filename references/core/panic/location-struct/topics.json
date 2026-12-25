@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/core/panic/location-struct", "topics": [
+  {"topic": "`std::panic::Location` struct", "file": "location-struct.md", "summary": "Open when a panic hook reports where a panic came from, or two source positions are compared.", "keywords": []},
+  {"topic": "`Location`: `caller`", "file": "caller.md", "summary": "Open when a `#[track_caller]` function wants to report where it was called from.", "keywords": []},
+  {"topic": "`Location`: `file` and `file_as_c_str`", "file": "file-and-file-as-c-str.md", "summary": "Open when a log or panic handler prints the source file name, or passes it to C.", "keywords": ["file", "file_as_c_str"]},
+  {"topic": "`Location`: `line` and `column`", "file": "line-and-column.md", "summary": "Open when a log or panic handler prints the exact position in the source file.", "keywords": ["line", "column"]}
+]}

@@ -1,0 +1,11 @@
+{"schema_version": 1, "owner": "references/core/net", "topics": [
+  {"topic": "`std::net::IpAddr` enum and its methods", "file": "ip-addr-enum/INDEX.md", "summary": "Open when an address may be IPv4 or IPv6 and is tested, converted or parsed.", "keywords": []},
+  {"topic": "`std::net::Ipv4Addr` struct and its methods", "file": "ipv4-addr-struct/INDEX.md", "summary": "Open when an IPv4 address is built, taken apart, classified or parsed.", "keywords": []},
+  {"topic": "`std::net::Ipv6Addr` struct and its methods", "file": "ipv6-addr-struct/INDEX.md", "summary": "Open when an IPv6 address is built, taken apart, classified, parsed or turned into IPv4.", "keywords": []},
+  {"topic": "`std::net::SocketAddr` enum and its methods", "file": "socket-addr-enum/INDEX.md", "summary": "Open when an IP address with a port, of either version, is built, changed or parsed.", "keywords": []},
+  {"topic": "`std::net::SocketAddrV4` struct and its methods", "file": "socket-addrv4-struct/INDEX.md", "summary": "Open when an IPv4 address with a port is built, changed or parsed.", "keywords": []},
+  {"topic": "`std::net::SocketAddrV6` struct and its methods", "file": "socket-addrv6-struct/INDEX.md", "summary": "Open when an IPv6 address with port, flow information and scope is built, changed or parsed.", "keywords": []},
+  {"topic": "`core::net` module and `AddrParseError`", "file": "net-module-and-addr-parse-error.md", "summary": "Open when choosing between IP and socket address types, or parsing an address string fails because of a port.", "keywords": []},
+  {"topic": "`std::net::Ipv6MulticastScope` enum", "file": "ipv6-multicast-scope-enum.md", "summary": "Open when matching on how far a multicast address reaches, from one interface to global.", "keywords": []},
+  {"topic": "Traits implemented by `Ipv6MulticastScope`", "file": "ipv6-multicast-scope-implemented-traits.md", "summary": "Open when a bound or conversion depends on which traits `Ipv6MulticastScope` implements.", "keywords": []}
+]}

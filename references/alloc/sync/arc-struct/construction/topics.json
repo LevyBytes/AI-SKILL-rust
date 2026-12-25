@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/alloc/sync/arc-struct/construction", "topics": [
+  {"topic": "`Arc`: allocating a value with `new` and `try_new`", "file": "new-and-try-new.md", "summary": "Open when a value needs several owners, and a failed allocation should abort or come back as an error.", "keywords": ["new", "try_new"]},
+  {"topic": "`Arc`: `new_cyclic`", "file": "new-cyclic.md", "summary": "Open when a shared value must hold a `Weak` pointer to itself from the start.", "keywords": []},
+  {"topic": "`Arc`: pinned pointers with `pin`, `try_pin`, `pin_in` and `try_pin_in`", "file": "pin-and-pin-in.md", "summary": "Open when a shared value must not move in memory, so it needs a `Pin<Arc<T>>`.", "keywords": ["pin", "try_pin", "pin_in", "try_pin_in"]},
+  {"topic": "`Arc`: using a custom allocator with `new_in`, `try_new_in` and `allocator`", "file": "new-in-try-new-in-and-allocator.md", "summary": "Open when a shared value should live in an allocator other than the global one, or code needs the allocator it was made with.", "keywords": ["new_in", "try_new_in", "allocator"]},
+  {"topic": "`Arc`: `new_cyclic_in`", "file": "new-cyclic-in.md", "summary": "Open when a shared value that holds a `Weak` pointer to itself is created in a custom allocator.", "keywords": []},
+  {"topic": "`Arc`: cloning a borrowed value with `clone_from_ref`, `try_clone_from_ref`, `clone_from_ref_in` and `try_clone_from_ref_in`", "file": "clone-from-ref-and-variants.md", "summary": "Open when a reference, possibly to a slice or another unsized type, should become a shared pointer.", "keywords": ["clone_from_ref", "try_clone_from_ref", "clone_from_ref_in", "try_clone_from_ref_in"]},
+  {"topic": "`Arc`: default values with `Default`", "file": "impl-default.md", "summary": "Open when a shared pointer should hold the default value of its type, an empty `str`, `CStr` or slice.", "keywords": ["Arc<T>", "Arc<str>", "Arc<CStr>"]},
+  {"topic": "`Arc`: collecting an iterator into `Arc<[T]>`", "file": "impl-from-iterator.md", "summary": "Open when `collect` should build a shared slice and the number of allocations matters.", "keywords": ["Arc<[T]>"]}
+]}

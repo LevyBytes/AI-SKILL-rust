@@ -1,0 +1,16 @@
+{"schema_version": 1, "owner": "references/unsafe-rust", "topics": [
+  {"topic": "Meet Safe and Unsafe", "file": "meet-safe-and-unsafe/INDEX.md", "summary": "Open when asking what `unsafe` means, which actions count as undefined behavior, or how a module keeps unsafe code sound.", "keywords": []},
+  {"topic": "Data Representation in Rust", "file": "data-layout/INDEX.md", "summary": "Open when needing a type's size, alignment, padding or enum layout, or choosing a `repr` attribute.", "keywords": []},
+  {"topic": "Ownership and Lifetimes", "file": "ownership/INDEX.md", "summary": "Open when needing the exact rules of aliasing, lifetimes, variance, drop checking or `PhantomData`.", "keywords": []},
+  {"topic": "Type Conversions", "file": "type-conversions/INDEX.md", "summary": "Open when converting types by coercion, the dot operator, `as` or `transmute`.", "keywords": []},
+  {"topic": "Working With Uninitialized Memory", "file": "uninitialized-memory/INDEX.md", "summary": "Open when initializing variables late, writing arrays through `MaybeUninit`, or asking when a value is dropped.", "keywords": []},
+  {"topic": "Ownership Based Resource Management (OBRM)", "file": "ownership-based-resource-management/INDEX.md", "summary": "Open when writing constructors, destructors or proxy types, or a leaked value must stay harmless.", "keywords": []},
+  {"topic": "Unwinding", "file": "unwinding/INDEX.md", "summary": "Open when unsafe code may panic halfway, or asking what a panic leaves behind.", "keywords": []},
+  {"topic": "Concurrency and Parallelism", "file": "concurrency/INDEX.md", "summary": "Open when implementing `Send` and `Sync` by hand, choosing atomic orderings, or telling data races from race conditions.", "keywords": []},
+  {"topic": "Example: Implementing Vec", "file": "implementing-vec/INDEX.md", "summary": "Open when writing a growable array from raw allocation, with iterators, `Drain` and zero-sized types.", "keywords": []},
+  {"topic": "Implementing Arc and Mutex", "file": "implementing-arc-and-mutex/INDEX.md", "summary": "Open when writing an atomically reference-counted pointer, with its clone, drop and memory orderings.", "keywords": []},
+  {"topic": "Foreign Function Interface", "file": "ffi/INDEX.md", "summary": "Open when calling C from Rust or Rust from C, handling callbacks, linking, nullable pointers, unwinding or opaque types.", "keywords": []},
+  {"topic": "The Rustonomicon: scope and prerequisites", "file": "the-rustonomicon.md", "summary": "Open when asking what the unsafe Rust book covers and which text wins where it disagrees with the Reference.", "keywords": []},
+  {"topic": "Beneath `std`: `#![no_std]` executables with `libc`", "file": "beneath-std.md", "summary": "Open when building a binary without the standard library, with its own entry point, `eh_personality` and compiler builtins.", "keywords": []},
+  {"topic": "`#[panic_handler]`", "file": "panic-handler.md", "summary": "Open when a `#![no_std]` program does not link until it says what a panic does.", "keywords": []}
+]}

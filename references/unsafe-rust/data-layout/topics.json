@@ -1,0 +1,14 @@
+{"schema_version": 1, "owner": "references/unsafe-rust/data-layout", "topics": [
+  {"topic": "Data Representation in Rust", "file": "data-representation-in-rust.md", "summary": "Open when asking why layout matters to unsafe code before looking up one kind of type.", "keywords": []},
+  {"topic": "`repr(Rust)`: Size, alignment and padding of types", "file": "size-alignment-and-padding-of-types.md", "summary": "Open when computing where padding goes in a struct or how large it is.", "keywords": []},
+  {"topic": "Field reordering and enum layout", "file": "field-reordering-and-enum-layout.md", "summary": "Open when asking whether two generic structs have equal layout, or why `Option<&T>` is no larger than a pointer.", "keywords": []},
+  {"topic": "Exotically Sized Types: Dynamically Sized Types (DSTs)", "file": "dynamically-sized-types-dsts.md", "summary": "Open when working with `str`, slices, trait objects or a struct whose last field is unsized.", "keywords": []},
+  {"topic": "Zero Sized Types (ZSTs)", "file": "zero-sized-types-zsts.md", "summary": "Open when a type has no fields, and allocation or pointer offsets with size 0 need care.", "keywords": []},
+  {"topic": "Empty Types such as `Void`", "file": "empty-types.md", "summary": "Open when an enum without variants marks a case as impossible, or stands in wrongly for C's `void*`.", "keywords": []},
+  {"topic": "Extern Types", "file": "extern-types.md", "summary": "Open when an opaque C type of unknown size should be modeled.", "keywords": []},
+  {"topic": "Alternative representations: `repr(C)`", "file": "repr-c.md", "summary": "Open when a struct crosses FFI or needs a predictable field order.", "keywords": []},
+  {"topic": "`repr(transparent)`", "file": "repr-transparent.md", "summary": "Open when a wrapper with one field must have the ABI of that field.", "keywords": []},
+  {"topic": "`repr(u*)`, `repr(i*)`: integer types for enums", "file": "repr-u-repr-i.md", "summary": "Open when an enum needs a chosen discriminant size, or loses the null pointer optimization.", "keywords": []},
+  {"topic": "`repr(packed)`, `repr(packed(n))`", "file": "repr-packed.md", "summary": "Open when padding between fields should disappear, and asking what references to such fields risk.", "keywords": []},
+  {"topic": "`repr(align(n))`", "file": "repr-align.md", "summary": "Open when a type needs a larger alignment, for example so that array elements never share a cache line.", "keywords": []}
+]}

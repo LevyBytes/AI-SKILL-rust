@@ -1,0 +1,27 @@
+# `std::ascii::Char` enum: a character type for ASCII only
+
+- Open when looking up the type itself or the variant name for a character up to M. [`std::ascii::Char` enum: declaration from `Null` to `CapitalM`](char-enum.md).
+- Open when deciding between `ascii::Char`, `u8` and `char` for ASCII-only output. [`std::ascii::Char` enum: when to use it, and its size and alignment](when-to-use-this-and-layout.md).
+- Open when working out the variant name of a control character, letter or digit from its Unicode name. [`std::ascii::Char` enum: how the variants are named](names-of-the-variants.md).
+- Open when looking up the variant name for a character from N to DEL. [`std::ascii::Char` enum: declaration from `CapitalN` to `Delete`](declaration-capital-n-to-delete.md).
+- Open when matching a control character, digit, capital letter or sign to its variant name. [`std::ascii::Char` enum: code points U+0000 to U+005D, `Null` to `RightSquareBracket`](code-points-of-null-to-right-square-bracket.md).
+- Open when matching a small letter or one of the signs around it to its variant name. [`std::ascii::Char` enum: code points U+005E to U+007F, `CircumflexAccent` to `Delete`](code-points-of-circumflex-accent-to-delete.md).
+- Open when iterating over all ASCII characters or testing the limits of the range. [`Char`: `MIN` and `MAX`](min-and-max.md).
+- Open when converting a byte that may be 128 or larger into an ASCII character. [`Char`: `from_u8` and `from_u8_unchecked`](from-u8-and-from-u8-unchecked.md).
+- Open when turning a number from 0 to 9 into its character. [`Char`: `digit` and `digit_unchecked`](digit-and-digit-unchecked.md).
+- Open when passing an ASCII character to code that wants a byte, a Unicode character or a string slice. [`Char`: `to_u8`, `to_char` and `as_str`](to-u8-to-char-and-as-str.md).
+- Open when getting a copy of an ASCII character in the other case. [`Char`: `to_uppercase` and `to_lowercase`](to-uppercase-and-to-lowercase.md).
+- Open when comparing two ASCII characters without regard to case. [`Char`: `eq_ignore_case`](eq-ignore-case.md).
+- Open when changing the case of an ASCII character variable in place. [`Char`: `make_uppercase` and `make_lowercase`](make-uppercase-and-make-lowercase.md).
+- Open when accepting only letters, or letters and digits. [`Char`: `is_alphabetic` and `is_alphanumeric`](is-alphabetic-and-is-alphanumeric.md).
+- Open when testing for a capital or a small letter. [`Char`: `is_uppercase` and `is_lowercase`](is-uppercase-and-is-lowercase.md).
+- Open when accepting only the decimal digits 0 to 9. [`Char`: `is_digit`](is-digit.md).
+- Open when checking the characters of a base 8 or base 16 number. [`Char`: `is_octdigit` and `is_hexdigit`](is-octdigit-and-is-hexdigit.md).
+- Open when testing for a punctuation mark or symbol. [`Char`: `is_punctuation`](is-punctuation.md).
+- Open when testing for a visible character, which excludes the space. [`Char`: `is_graphic`](is-graphic.md).
+- Open when testing for a space, tab or line end, or asking which standards define whitespace differently. [`Char`: `is_whitespace`](is-whitespace.md).
+- Open when testing for a control character. [`Char`: `is_control`](is-control.md).
+- Open when printing an ASCII character with escapes such as `\n`. [`Char`: `escape_ascii`](escape-ascii.md).
+- Open when a generic or derived default gives this type its starting value. [`Char`: `Default` is `Null`](impl-default.md).
+- Open when a bound or conversion depends on which traits `Char` implements. [Traits implemented by `std::ascii::Char`](implemented-traits.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

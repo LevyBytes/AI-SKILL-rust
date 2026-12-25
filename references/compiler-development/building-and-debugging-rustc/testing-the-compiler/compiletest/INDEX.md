@@ -1,0 +1,24 @@
+# Compiletest
+
+- Open when writing tests in `tests/ui` that check compiler messages: snapshots, normalization, error annotations and pass or fail modes. [UI tests](ui-tests/INDEX.md).
+- Open when looking up a `//@` comment that tells compiletest how to build, run, ignore or check a test, or adding a new one. [Test directives](test-directives/INDEX.md).
+- Open when learning how the harness finds and runs test files with comment annotations, or macOS makes test runs slow. [Compiletest: introduction](what-compiletest-does.md).
+- Open when choosing the directory for a compiler or `rustdoc` test by what it checks. [Test suites under `tests/` and their purpose](test-suites.md).
+- Open when testing the output of `-Zunpretty` with `pretty-mode`, `pretty-compare-only` or `pp-exact`. [Pretty-printer tests in `tests/pretty`](pretty-printer-tests.md).
+- Open when simulating source changes between compiler sessions with `cpass`, `bfail`, `bpass` and `rpass` revisions. [Incremental tests in `tests/incremental`](incremental-tests.md).
+- Open when checking what GDB, LLDB or CDB prints for a variable through `-command`, `-check` or `-repr` directives. [Debuginfo tests: debugger commands, breakpoints and check lines](debuginfo-tests.md).
+- Open when blessing the JSON input for a variable, skipping a test for some GDB, LLDB or CDB versions, or LLDB tests crash on Windows. [Debuginfo tests: the `repr` command, debugger versions and Windows setup](debuginfo-repr-and-debugger-versions.md).
+- Open when checking emitted LLVM IR with FileCheck `// CHECK` comments. [Codegen tests in `tests/codegen-llvm`](codegen-tests.md).
+- Open when checking emitted machine instructions with FileCheck and `//@ assembly-output`. [Assembly tests in `tests/assembly-llvm`](assembly-tests.md).
+- Open when checking which items are monomorphized and how they are partitioned into CGUs. [Codegen-units tests and `MONO_ITEM` comments](codegen-units-tests.md).
+- Open when comparing generated or optimized MIR, or the diff made by one pass, with expected files. [Mir-opt tests and `EMIT_MIR` comments](mir-opt-tests.md).
+- Open when a test needs arbitrary Rust code and several `rustc` invocations through `run_make_support`. [`run-make` tests and `build-std` tests: recipes in `rmake.rs`](run-make-and-build-std-tests.md).
+- Open when testing instrumentation for `-C instrument-coverage` or blessing its reports. [Coverage tests: `coverage-map`, `coverage-run` and `coverage-run-rustdoc`](coverage-tests.md).
+- Open when recording an unfixed ICE from the issue tracker, or a fix makes such a test stop crashing. [Crash tests in `tests/crashes`](crash-tests.md).
+- Open when a test depends on a second crate placed in an `auxiliary` directory. [Building auxiliary crates: `aux-build`, `aux-crate`, `aux-bin` and `aux-codegen-backend`](building-auxiliary-crates.md).
+- Open when a test must use a procedural macro that it defines in a helper file. [Auxiliary proc-macro crates with the `proc-macro` directive](auxiliary-proc-macro.md).
+- Open when the same source should be compiled with different flags, `cfg` values or expected errors. [Revisions: one test file, several configurations](revisions.md).
+- Open when all tests should run with other compiler flags, such as the next solver or Polonius, to see what changes. [Compare modes: `--compare-mode` for whole suites](compare-modes.md).
+- Open when looking for non-deterministic output or bugs by repeating tests with a multi-threaded compiler. [Parallel frontend mode: `--parallel-frontend-threads`](parallel-frontend-mode.md).
+- Open when a cross-compiled codegen or assembly test needs `core` items without building the library. [`minicore` test auxiliary: using `core` stubs](minicore-core-stubs.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

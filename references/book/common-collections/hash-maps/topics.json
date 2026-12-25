@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/book/common-collections/hash-maps", "topics": [
+  {"topic": "Storing Keys with Associated Values in Hash Maps: Creating a New Hash Map", "file": "creating-a-new-hash-map.md", "summary": "Open when mapping team names to scores with `HashMap::new` and `insert`.", "keywords": []},
+  {"topic": "Accessing Values in a Hash Map with `get` and `for`", "file": "accessing-values-in-a-hash-map.md", "summary": "Open when reading one value with a default, or walking all pairs.", "keywords": []},
+  {"topic": "Managing Ownership in Hash Maps", "file": "managing-ownership-in-hash-maps.md", "summary": "Open when a `String` can no longer be used after it was inserted.", "keywords": []},
+  {"topic": "Updating a Hash Map: Overwriting a Value", "file": "overwriting-a-value.md", "summary": "Open when inserting the same key twice and asking which value remains.", "keywords": []},
+  {"topic": "Adding a Key and Value Only If a Key Isn’t Present with `entry` and `or_insert`", "file": "adding-a-key-only-if-absent.md", "summary": "Open when a default should be stored without replacing an existing value.", "keywords": []},
+  {"topic": "Updating a Value Based on the Old Value", "file": "updating-a-value-based-on-the-old-value.md", "summary": "Open when counting words or adding to a stored number.", "keywords": []},
+  {"topic": "Hashing Functions: SipHash and other hashers", "file": "hashing-functions.md", "summary": "Open when lookups are too slow or an attacker may choose the keys.", "keywords": []}
+]}

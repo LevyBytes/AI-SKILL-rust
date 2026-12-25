@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/by-example/cargo", "topics": [
+  {"topic": "Cargo: what the package manager does", "file": "cargo.md", "summary": "Open when asking which tasks Cargo takes over, and which its chapter here leaves out.", "keywords": []},
+  {"topic": "Dependencies in `Cargo.toml`", "file": "dependencies.md", "summary": "Open when adding a crate from crates.io, a Git repository or a local path.", "keywords": []},
+  {"topic": "Conventions: several binaries in `src/bin`", "file": "several-binaries-in-one-project.md", "summary": "Open when a second executable should be built from the same package.", "keywords": []},
+  {"topic": "Testing: Running unit and integration tests", "file": "running-unit-and-integration-tests.md", "summary": "Open when placing test files under `tests` and running all tests or those matching a pattern.", "keywords": []},
+  {"topic": "Tests that conflict when they run concurrently", "file": "tests-that-conflict-when-they-run-concurrently.md", "summary": "Open when two tests write to one file and their output mixes.", "keywords": []},
+  {"topic": "Build Scripts with `build.rs`", "file": "build-scripts.md", "summary": "Open when code generation or native compilation must happen before the crate builds.", "keywords": []}
+]}

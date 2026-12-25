@@ -1,0 +1,13 @@
+{"schema_version": 1, "owner": "references/compiler-crates/test-harness/test", "topics": [
+  {"topic": "`test::test::TestOpts` struct", "file": "test-opts-struct.md", "summary": "Open when setting filters, thread count, output format, shuffling or fail-fast behavior of a test run in code.", "keywords": ["use_color"]},
+  {"topic": "`test::test::Metric` struct", "file": "metric-struct.md", "summary": "Open when recording one measured value together with its noise.", "keywords": ["new"]},
+  {"topic": "`test::test::MetricMap` struct", "file": "metric-map-struct.md", "summary": "Open when collecting named measurements and telling an improvement from a regression.", "keywords": ["new", "insert_metric", "fmt_metrics"]},
+  {"topic": "`test::test::Options` struct", "file": "options-struct.md", "summary": "Open when working with `Options`: options for the test run defined by the caller (instead of CLI arguments).", "keywords": ["new", "display_output", "panic_abort"]},
+  {"topic": "`test::test::RunIgnored` enum", "file": "run-ignored-enum.md", "summary": "Open when working with `RunIgnored`: whether ignored test should be run or not.", "keywords": []},
+  {"topic": "`test::test::RunStrategy` enum", "file": "run-strategy-enum.md", "summary": "Open when choosing whether a test runs in the current process or in a spawned subprocess.", "keywords": []},
+  {"topic": "`test::test::ShouldPanic` enum", "file": "should-panic-enum.md", "summary": "Open when working with `ShouldPanic`: whether test is expected to panic or not.", "keywords": []},
+  {"topic": "`test::test::TestResult` enum", "file": "test-result-enum.md", "summary": "Open when matching on whether a finished test passed, failed, was ignored, timed out or was a benchmark.", "keywords": []},
+  {"topic": "`test::test::TestExecTime` struct", "file": "test-exec-time-struct.md", "summary": "Open when working with `TestExecTime`, the measured execution time of a unit test.", "keywords": []},
+  {"topic": "`test::test::TestTimeOptions` struct", "file": "test-time-options-struct.md", "summary": "Open when working with `TestTimeOptions`: structure with parameters for calculating test execution time.", "keywords": ["new_from_env", "is_warn", "is_critical"]},
+  {"topic": "`test::test::parse_opts` function", "file": "parse-opts-function.md", "summary": "Open when code must parse command line arguments into test options.", "keywords": []}
+]}

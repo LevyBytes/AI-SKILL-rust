@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/language/attributes/code-generation/target-features", "topics": [
+  {"topic": "The `target_feature` attribute", "file": "the-target-feature-attribute.md", "summary": "Open when calling or defining a function with `enable = \"...\"` and safety, inlining or function pointer coercion is in question.", "keywords": []},
+  {"topic": "Available features on `x86` or `x86_64`", "file": "x86-and-x86-64-features.md", "summary": "Open when enabling SSE, AVX, AVX-512, AES or BMI code and the exact name or its implied features are needed.", "keywords": []},
+  {"topic": "Available features on `aarch64`", "file": "aarch64.md", "summary": "Open when enabling NEON, SVE, crypto or atomics code for 64-bit ARM and the exact feature name is needed.", "keywords": []},
+  {"topic": "Available features on `loongarch`", "file": "loongarch.md", "summary": "Open when enabling LSX, LASX or other extensions for LoongArch processors.", "keywords": []},
+  {"topic": "Available features on `riscv32` or `riscv64`", "file": "riscv32-and-riscv64.md", "summary": "Open when enabling a RISC-V extension such as the bit-manipulation or crypto sets by its feature name.", "keywords": []},
+  {"topic": "Available features on `wasm32` or `wasm64`", "file": "wasm32-and-wasm64.md", "summary": "Open when enabling SIMD or other WebAssembly proposals, where such functions can be called safely.", "keywords": []},
+  {"topic": "Available features on `s390x`", "file": "s390x.md", "summary": "Open when enabling vector or other z/Architecture facilities and the exact feature name is needed.", "keywords": []},
+  {"topic": "Additional information: detecting enabled features at compile time and run time", "file": "detecting-enabled-features.md", "summary": "Open when code must test whether the CPU supports a feature, or when features are set for a whole crate with `-C target-feature`.", "keywords": []}
+]}

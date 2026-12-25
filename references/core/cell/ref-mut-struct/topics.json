@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/core/cell/ref-mut-struct", "topics": [
+  {"topic": "`std::cell::RefMut` struct", "file": "ref-mut-struct.md", "summary": "Open when naming the guard type that `RefCell::borrow_mut` returns.", "keywords": []},
+  {"topic": "`RefMut`: `map`", "file": "map.md", "summary": "Open when a function should return a mutable guard for one field or enum payload instead of the whole borrowed value.", "keywords": []},
+  {"topic": "`RefMut`: `filter_map` and `try_map`", "file": "filter-map-and-try-map.md", "summary": "Open when the mutably borrowed part may be missing, and the closure answers with `None` or an error.", "keywords": ["filter_map", "try_map"]},
+  {"topic": "`RefMut`: `map_split`", "file": "map-split.md", "summary": "Open when two disjoint parts of one mutably borrowed value need their own guards at the same time.", "keywords": []},
+  {"topic": "`RefMut`: `leak`", "file": "leak.md", "summary": "Open when a plain `&mut` must outlive its guard and the cell may stay mutably borrowed for good.", "keywords": []}
+]}

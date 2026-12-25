@@ -1,0 +1,55 @@
+# AArch64 NEON `vcmla_rot90_lane_f32` and `vcmla_rot90_laneq_f32` with their `q` forms: complex multiply-accumulate by a lane, rotated by 90 degrees
+
+AArch64 NEON intrinsics, `std::arch::aarch64`. Stable since 1.59.0 unless an entry says otherwise.
+
+## `vcmla_rot90`
+
+```rust
+/// Floating-point complex multiply accumulate
+/// [Arm's documentation](https://developer.arm.com/architectures/instruction-sets/intrinsics/vcmla_rot90_lane_f32)
+// Nightly-only: `stdarch_neon_fcma`
+#[target_feature(enable = "neon,fcma")]
+pub fn vcmla_rot90_lane_f32(
+    a: float32x2_t,
+    b: float32x2_t,
+    c: float32x2_t,
+    const LANE: i32,
+) -> float32x2_t;
+
+/// Floating-point complex multiply accumulate
+/// [Arm's documentation](https://developer.arm.com/architectures/instruction-sets/intrinsics/vcmlaq_rot90_lane_f32)
+// Nightly-only: `stdarch_neon_fcma`
+#[target_feature(enable = "neon,fcma")]
+pub fn vcmlaq_rot90_lane_f32(
+    a: float32x4_t,
+    b: float32x4_t,
+    c: float32x2_t,
+    const LANE: i32,
+) -> float32x4_t;
+
+/// Floating-point complex multiply accumulate
+/// [Arm's documentation](https://developer.arm.com/architectures/instruction-sets/intrinsics/vcmla_rot90_laneq_f32)
+// Nightly-only: `stdarch_neon_fcma`
+#[target_feature(enable = "neon,fcma")]
+pub fn vcmla_rot90_laneq_f32(
+    a: float32x2_t,
+    b: float32x2_t,
+    c: float32x4_t,
+    const LANE: i32,
+) -> float32x2_t;
+```
+
+```rust
+/// Floating-point complex multiply accumulate
+/// [Arm's documentation](https://developer.arm.com/architectures/instruction-sets/intrinsics/vcmlaq_rot90_laneq_f32)
+// Nightly-only: `stdarch_neon_fcma`
+#[target_feature(enable = "neon,fcma")]
+pub fn vcmlaq_rot90_laneq_f32(
+    a: float32x4_t,
+    b: float32x4_t,
+    c: float32x4_t,
+    const LANE: i32,
+) -> float32x4_t;
+```
+
+Source: [`generated.rs`](https://github.com/rust-lang/rust/blob/1.100.1/library/stdarch/crates/core_arch/src/aarch64/neon/generated.rs#L4478).

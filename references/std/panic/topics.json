@@ -1,0 +1,12 @@
+{"schema_version": 1, "owner": "references/std/panic", "topics": [
+  {"topic": "`std::panic::PanicHookInfo` struct, with its methods", "file": "panic-hook-info-struct/INDEX.md", "summary": "Open when working with `PanicHookInfo`, a struct providing information about a panic.", "keywords": []},
+  {"topic": "`std::panic::panic_any` function", "file": "panic-any-function.md", "summary": "Open when panicking with a value of any type instead of a message.", "keywords": []},
+  {"topic": "`std::panic::catch_unwind` function", "file": "catch-unwind-function.md", "summary": "Open when a panic must be stopped at a boundary, such as a foreign function interface, and turned into a `Result`.", "keywords": []},
+  {"topic": "`std::panic::resume_unwind` function", "file": "resume-unwind-function.md", "summary": "Open when passing on a panic that was caught before, without printing its message again.", "keywords": []},
+  {"topic": "`std::panic::set_hook` and `take_hook`", "file": "set-hook-and-take-hook.md", "summary": "Open when logging or silencing panic messages, or restoring the default output afterwards.", "keywords": ["set_hook", "take_hook"]},
+  {"topic": "`std::panic::update_hook` function", "file": "update-hook-function.md", "summary": "Open when adding behavior to panic output while still calling the previous hook.", "keywords": []},
+  {"topic": "`std::panic::BacktraceStyle`, `set_backtrace_style` and `get_backtrace_style`", "file": "backtrace-style.md", "summary": "Open when a program should turn the stack trace of its panics on, off or to full without `RUST_BACKTRACE`.", "keywords": ["BacktraceStyle", "set_backtrace_style", "get_backtrace_style"]},
+  {"topic": "`std::panic::always_abort` function", "file": "always-abort-function.md", "summary": "Open when a child process after `fork` must neither unwind nor allocate when it panics.", "keywords": []},
+  {"topic": "`std::panic` module", "file": "panic-module.md", "summary": "Open when choosing what to use from `std::panic`: panic support in the standard library.", "keywords": []},
+  {"topic": "`std::panic::PanicInfo` type alias", "file": "panic-info-alias.md", "summary": "Open when old hook code names `PanicInfo` and the compiler reports it as deprecated.", "keywords": []}
+]}

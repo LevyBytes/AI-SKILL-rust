@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/core/mem/manually-drop-struct", "topics": [
+  {"topic": "`std::mem::ManuallyDrop` struct", "file": "manually-drop-struct.md", "summary": "Open when a value's destructor should not run by itself, or a wrapped value that was already dropped must stay out of safe APIs.", "keywords": []},
+  {"topic": "`ManuallyDrop`: controlling the drop order of fields", "file": "drop-order.md", "summary": "Open when one field must be dropped after the others and reordering the declarations may be enough.", "keywords": []},
+  {"topic": "`ManuallyDrop`: hazards when it is a field of a struct or enum", "file": "safety-hazards-in-structs-and-enums.md", "summary": "Open when deriving `Debug`, `Clone` or comparison traits on a public type whose field may already have been dropped.", "keywords": []},
+  {"topic": "`ManuallyDrop`: undefined behavior with `Box` before Rust 1.96", "file": "pre-1-96-interaction-with-box.md", "summary": "Open when code supports older compilers and moves the wrapper after its contents were dropped.", "keywords": []},
+  {"topic": "`ManuallyDrop`: `new`", "file": "new.md", "summary": "Open when wrapping a value whose destructor will be called by hand or never.", "keywords": []},
+  {"topic": "`ManuallyDrop`: taking the value out with `into_inner` and `take`", "file": "into-inner-and-take.md", "summary": "Open when the wrapped value should get its normal destructor back, or must be moved out inside a `drop` method.", "keywords": ["into_inner", "take"]},
+  {"topic": "`ManuallyDrop`: `drop`", "file": "drop.md", "summary": "Open when the destructor of the wrapped value must run exactly once and the value must not be used again.", "keywords": []},
+  {"topic": "Traits implemented by `ManuallyDrop`", "file": "implemented-traits.md", "summary": "Open when a bound or conversion depends on which traits `ManuallyDrop` implements.", "keywords": []}
+]}

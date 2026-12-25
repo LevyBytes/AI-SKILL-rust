@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/core/cell/lazy-cell-struct", "topics": [
+  {"topic": "`std::cell::LazyCell` struct and how it relates to `OnceCell`", "file": "lazy-cell-struct.md", "summary": "Open when a value should be computed by one fixed closure when it is first dereferenced.", "keywords": ["LazyCell", "new", "into_inner", "force", "force_mut", "get_mut", "get"]},
+  {"topic": "`LazyCell`: creating with `new`, `Default` and `From`", "file": "new-default-and-from.md", "summary": "Open when a value should be computed on first use, or start out already initialized.", "keywords": ["new", "Default", "From<T>"]},
+  {"topic": "`LazyCell`: `into_inner`", "file": "into-inner.md", "summary": "Open when the cell is no longer needed and either the computed value or the unused closure should be recovered.", "keywords": []},
+  {"topic": "`LazyCell`: forcing initialization with `force`, `force_mut` and dereferencing", "file": "force-and-force-mut.md", "summary": "Open when the closure must run now, or when checking what a panic inside it does to later accesses.", "keywords": ["force", "force_mut", "Deref", "DerefMut"]},
+  {"topic": "`LazyCell`: `get` and `get_mut`", "file": "get-and-get-mut.md", "summary": "Open when code wants the value only if it was already computed, without running the closure.", "keywords": ["get_mut", "get"]}
+]}

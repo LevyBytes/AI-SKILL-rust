@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/std/os/windows/io/owned-handle-struct", "topics": [
+  {"topic": "`std::os::windows::io::OwnedHandle` struct and `try_clone`", "file": "owned-handle-struct.md", "summary": "Open when code owns a Windows handle that must close on drop, or needs a second one for the same object.", "keywords": ["OwnedHandle", "try_clone"]},
+  {"topic": "`OwnedHandle`: conversions with `File`, and from `ChildStdin`, `ChildStdout` and `ChildStderr`", "file": "conversions-with-files-and-child-pipes.md", "summary": "Open when taking the handle out of a file or a child's pipe, or turning a handle into a `File`.", "keywords": ["From<ChildStderr>", "File"]},
+  {"topic": "`OwnedHandle`: conversions into `Stdio` and the child pipe types, and from `Child`", "file": "conversions-into-stdio-and-from-child.md", "summary": "Open when giving a handle to a child process as a standard stream, or taking the process handle out of a `Child`.", "keywords": ["Stdio", "ChildStdin", "ChildStdout"]},
+  {"topic": "Traits implemented by `OwnedHandle`", "file": "implemented-traits.md", "summary": "Open when asking which types convert to and from an owned handle, such as `JoinHandle` or the pipe types.", "keywords": []}
+]}

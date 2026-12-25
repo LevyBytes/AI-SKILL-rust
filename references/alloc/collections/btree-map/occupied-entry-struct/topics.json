@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/alloc/collections/btree-map/occupied-entry-struct", "topics": [
+  {"topic": "`std::collections::btree_map::OccupiedEntry` struct", "file": "occupied-entry-struct.md", "summary": "Open when reading the declaration and main documentation of `OccupiedEntry`, a view into an occupied entry in a `BTreeMap`.", "keywords": []},
+  {"topic": "`std::collections::btree_map::OccupiedEntry`: `key`", "file": "key.md", "summary": "Open when the key of a found map entry is read.", "keywords": []},
+  {"topic": "`std::collections::btree_map::OccupiedEntry`: deleting with `remove` and `remove_entry`", "file": "remove-and-remove-entry.md", "summary": "Open when a found map entry should go and its value, or key and value, is needed.", "keywords": ["remove_entry", "remove"]},
+  {"topic": "`std::collections::btree_map::OccupiedEntry`: the value with `get`, `get_mut` and `into_mut`", "file": "get-get-mut-and-into-mut.md", "summary": "Open when a found map value is read or changed, or its reference must outlive the entry.", "keywords": ["get", "get_mut", "into_mut"]},
+  {"topic": "`std::collections::btree_map::OccupiedEntry`: `insert`", "file": "insert.md", "summary": "Open when the value of a found map entry is replaced and the old one returned.", "keywords": []}
+]}

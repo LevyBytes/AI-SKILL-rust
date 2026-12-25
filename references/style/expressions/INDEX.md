@@ -1,0 +1,22 @@
+# Formatting expressions
+
+- Open when placing braces, attributes and keywords such as `unsafe` around several statements. [Blocks: newlines and braces in block expressions](multi-line-blocks.md).
+- Open when a block could be `{}` or fit on one line. [Single-line and empty block expressions](single-line-and-empty-blocks.md).
+- Open when deciding whether a closure body needs braces, and how to space its parameters. [Closures](closures.md).
+- Open when building a value with fields on one line or several, or with `..base`. [Struct literals, tuple struct literals and enum literals](struct-and-enum-literals.md).
+- Open when choosing spaces, line breaks and the final comma of `(a, b, c)`, or writing an empty `()`. [Unit literals and tuple literals](tuple-and-unit-literals.md).
+- Open when breaking a long list of elements, or writing `[expr; n]`. [Array literals](array-literals.md).
+- Open when an index expression in square brackets is long. [Array accesses, indexing, and slicing](array-accesses-indexing-and-slicing.md).
+- Open when spacing operators, or breaking a long condition before `&&`. [Unary operations and binary operations](unary-and-binary-operations.md).
+- Open when writing a simple condition, or a short choice such as `let y = if x { 0 } else { 1 };`. [Control flow without extra parentheses, and single line `if else`](if-and-while-conditions-and-single-line-if-else.md).
+- Open when arguments fit on one line, or need a line each. [Function calls and method calls](function-and-method-calls.md).
+- Open when laying out `println!` or another macro call with many arguments. [Macro uses and format strings](macro-uses.md).
+- Open when a sequence of `.method()` calls and `?` is broken over lines. [Chains of fields and method calls](chains-of-fields-and-method-calls.md).
+- Open when a long condition pushes the opening brace onto its own line. [Control flow expressions: breaking `if`, `while`, `for` and let-chains](control-flow-expressions.md).
+- Open when deciding on trailing commas, leading vertical bars and blocks in a `match`. [Formatting match arms, and patterns](match-arms-and-patterns.md).
+- Open when the code after `=>` stays on the line or moves into a block. [Formatting match arm bodies](match-arm-bodies.md).
+- Open when the part before `=>` does not fit on one line. [Match arms: line-breaking of long patterns and guards](line-breaking-in-match-arms.md).
+- Open when the only or last argument of a call is a multi-line struct, call or closure. [Combinable expressions](combinable-expressions.md).
+- Open when writing `a..b` with compound bounds. [Ranges](ranges.md).
+- Open when choosing upper-case or lower-case digits. [Hexadecimal literals](hexadecimal-literals.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

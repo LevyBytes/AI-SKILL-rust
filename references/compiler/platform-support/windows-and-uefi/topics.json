@@ -1,0 +1,11 @@
+{"schema_version": 1, "owner": "references/compiler/platform-support/windows-and-uefi", "topics": [
+  {"topic": "`*-unknown-uefi`", "file": "unknown-uefi/INDEX.md", "summary": "Open when writing UEFI applications, drivers or boot loaders.", "keywords": []},
+  {"topic": "`arm64ec-pc-windows-msvc`", "file": "arm64ec-pc-windows-msvc.md", "summary": "Open when building Windows 11 programs on Arm that mix AArch64 and x86-64 code in one process.", "keywords": []},
+  {"topic": "`*-pc-windows-msvc`", "file": "pc-windows-msvc.md", "summary": "Open when building for Windows with Visual Studio tools: supported Windows and compiler versions, calling conventions, debug information and cross-compiling.", "keywords": []},
+  {"topic": "`x86_64-uwp-windows-msvc`, `i686-uwp-windows-msvc`, `thumbv7a-uwp-windows-msvc` and `aarch64-uwp-windows-msvc`", "file": "uwp-windows-msvc.md", "summary": "Open when building for Universal Windows Platform (UWP) apps with an MSVC toolchain.", "keywords": []},
+  {"topic": "`*-windows-gnu`", "file": "windows-gnu.md", "summary": "Open when building for Windows with MinGW-w64 GCC and Binutils, or choosing it over the MSVC target.", "keywords": []},
+  {"topic": "`*-windows-gnullvm`", "file": "windows-gnullvm.md", "summary": "Open when building Windows programs with LLVM tools and the Universal C Runtime (UCRT) in place of GCC.", "keywords": []},
+  {"topic": "`*-win7-windows-gnu`", "file": "win7-windows-gnu.md", "summary": "Open when building programs that must still run on Windows 7, with a GNU toolchain.", "keywords": []},
+  {"topic": "`*-win7-windows-msvc`", "file": "win7-windows-msvc.md", "summary": "Open when building programs that must still run on Windows 7, with an MSVC toolchain.", "keywords": []},
+  {"topic": "`x86_64-pc-cygwin`", "file": "x86-64-pc-cygwin.md", "summary": "Open when building Unix-only programs that run on Windows through the Cygwin emulation layer.", "keywords": []}
+]}

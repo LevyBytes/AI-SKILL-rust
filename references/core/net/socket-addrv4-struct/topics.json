@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/core/net/socket-addrv4-struct", "topics": [
+  {"topic": "`std::net::SocketAddrV4` struct", "file": "socket-addrv4-struct.md", "summary": "Open when an endpoint is always IPv4, or its `ip:port` text form must be parsed.", "keywords": []},
+  {"topic": "`SocketAddrV4`: `new`", "file": "new.md", "summary": "Open when an `Ipv4Addr` and a port should become one endpoint.", "keywords": []},
+  {"topic": "`SocketAddrV4`: `ip` and `set_ip`", "file": "ip-and-set-ip.md", "summary": "Open when the IPv4 host part of an endpoint is read or replaced.", "keywords": ["ip", "set_ip"]},
+  {"topic": "`SocketAddrV4`: `port` and `set_port`", "file": "port-and-set-port.md", "summary": "Open when the port of an IPv4 endpoint is read or replaced.", "keywords": ["port", "set_port"]},
+  {"topic": "`SocketAddrV4`: `parse_ascii`", "file": "parse-ascii.md", "summary": "Open when text such as `127.0.0.1:8080` is read from bytes.", "keywords": []},
+  {"topic": "`From<SocketAddrV4>` for `SocketAddr`", "file": "from-into-socket-addr.md", "summary": "Open when an IPv4 endpoint must become the version-independent enum.", "keywords": ["SocketAddr"]}
+]}

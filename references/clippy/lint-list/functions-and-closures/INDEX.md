@@ -1,0 +1,29 @@
+# Functions, methods, arguments and closures
+
+- Open when Clippy reports `clippy::too_many_arguments`, which flags functions with so many parameters that some should be grouped into a new type. [`clippy::too_many_arguments` (complexity)](too-many-arguments-lint.md).
+- Open when Clippy reports `clippy::needless_pass_by_value`, which flags functions that take an argument by value but do not consume it. [`clippy::needless_pass_by_value` (pedantic)](needless-pass-by-value-lint.md).
+- Open when Clippy reports `clippy::ptr_arg`, which flags function parameters of type `&String`, `&Vec`, `&PathBuf` or `Cow<_>`, where `&str` or a slice would accept more. [`clippy::ptr_arg` (style)](ptr-arg-lint.md).
+- Open when Clippy reports `clippy::trivially_copy_pass_by_ref`, which flags functions that take a small `Copy` type by reference. [`clippy::trivially_copy_pass_by_ref` (pedantic)](trivially-copy-pass-by-ref-lint.md).
+- Open when Clippy reports `clippy::large_types_passed_by_value`, which flags functions that take a large `Copy` type by value. [`clippy::large_types_passed_by_value` (pedantic)](large-types-passed-by-value-lint.md).
+- Open when Clippy reports `clippy::needless_pass_by_ref_mut`, which flags a `&mut` parameter that the function never changes. [`clippy::needless_pass_by_ref_mut` (nursery)](needless-pass-by-ref-mut-lint.md).
+- Open when Clippy reports `clippy::fn_params_excessive_bools`, which flags functions with too many `bool` parameters. [`clippy::fn_params_excessive_bools` (pedantic)](fn-params-excessive-bools-lint.md).
+- Open when Clippy reports `clippy::renamed_function_params`, which flags parameters of a trait method that have another name in the implementation than in the trait. [`clippy::renamed_function_params` (restriction)](renamed-function-params-lint.md).
+- Open when Clippy reports `clippy::unit_arg`, which flags a unit value passed as an argument without writing `()`. [`clippy::unit_arg` (complexity)](unit-arg-lint.md).
+- Open when Clippy reports `clippy::wrong_self_convention`, which flags methods named `as_`, `from_`, `into_`, `is_` or `to_` that take `self` in an unexpected way. [`clippy::wrong_self_convention` (style)](wrong-self-convention-lint.md).
+- Open when Clippy reports `clippy::unused_self`, which flags methods that take `self` but never use it. [`clippy::unused_self` (pedantic)](unused-self-lint.md).
+- Open when Clippy reports `clippy::needless_arbitrary_self_type`, which flags a `self` parameter with its type written out, such as `self: &Self`, where `&self` would do. [`clippy::needless_arbitrary_self_type` (complexity)](needless-arbitrary-self-type-lint.md).
+- Open when Clippy reports `clippy::misnamed_getters`, which flags a getter that returns another field than the one it is named after. [`clippy::misnamed_getters` (suspicious)](misnamed-getters-lint.md).
+- Open when Clippy reports `clippy::same_name_method`, which flags a type with an inherent method and a trait method of the same name. [`clippy::same_name_method` (restriction)](same-name-method-lint.md).
+- Open when Clippy reports `clippy::new_ret_no_self`, which flags a method called `new` whose return type does not contain `Self`. [`clippy::new_ret_no_self` (style)](new-ret-no-self-lint.md).
+- Open when Clippy reports `clippy::self_named_constructors`, which flags constructors with the same name as their type. [`clippy::self_named_constructors` (style)](self-named-constructors-lint.md).
+- Open when Clippy reports `clippy::only_used_in_recursion`, which flags parameters that are only passed on in recursive calls. [`clippy::only_used_in_recursion` (complexity)](only-used-in-recursion-lint.md).
+- Open when Clippy reports `clippy::self_only_used_in_recursion`, which flags a `self` that is only passed on in recursive calls. [`clippy::self_only_used_in_recursion` (pedantic)](self-only-used-in-recursion-lint.md).
+- Open when Clippy reports `clippy::main_recursion`, which flags a `main` function that calls itself. [`clippy::main_recursion` (style)](main-recursion-lint.md).
+- Open when Clippy reports `clippy::too_many_lines`, which flags functions with more lines than the configured threshold. [`clippy::too_many_lines` (pedantic)](too-many-lines-lint.md).
+- Open when Clippy reports `clippy::cognitive_complexity`, which flags a function whose measured complexity is above the configured threshold. [`clippy::cognitive_complexity` (restriction)](cognitive-complexity-lint.md).
+- Open when Clippy reports `clippy::single_call_fn`, which flags functions that are called from only one place. [`clippy::single_call_fn` (restriction)](single-call-fn-lint.md).
+- Open when Clippy reports `clippy::redundant_closure`, which flags closures that only call a function whose name could be passed directly. [`clippy::redundant_closure` (style)](redundant-closure-lint.md).
+- Open when Clippy reports `clippy::redundant_closure_for_method_calls`, which flags closures that only call a method on their argument, where the method's path would do. [`clippy::redundant_closure_for_method_calls` (pedantic)](redundant-closure-for-method-calls-lint.md).
+- Open when Clippy reports `clippy::redundant_closure_call`, which flags a closure that is called in the expression that defines it. [`clippy::redundant_closure_call` (complexity)](redundant-closure-call-lint.md).
+- Open when Clippy reports `clippy::unit_return_expecting_ord`, which flags closures that return `()` where a sort key is expected, often because of a stray semicolon. [`clippy::unit_return_expecting_ord` (correctness)](unit-return-expecting-ord-lint.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/std/sync/poison/rw-lock-struct", "topics": [
+  {"topic": "`std::sync::poison::RwLock` struct", "file": "rw-lock-struct.md", "summary": "Open when reading the declaration and main documentation of `RwLock`, a reader-writer lock.", "keywords": []},
+  {"topic": "`RwLock`: `new`, `Default` and `From`", "file": "new-default-and-from.md", "summary": "Open when creating a reader-writer lock, including one in a `static`.", "keywords": ["new", "From<T>", "Default"]},
+  {"topic": "`RwLock`: `get_cloned`, `set` and `replace`", "file": "get-cloned-set-and-replace.md", "summary": "Open when copying out, overwriting or swapping the whole value behind a reader-writer lock without keeping a guard.", "keywords": ["get_cloned", "set", "replace"]},
+  {"topic": "`RwLock`: `read` and `try_read`", "file": "read-and-try-read.md", "summary": "Open when several threads read shared data at once, and a held write lock should be waited for or skipped.", "keywords": ["read", "try_read"]},
+  {"topic": "`RwLock`: `write` and `try_write`", "file": "write-and-try-write.md", "summary": "Open when one thread needs exclusive access to change shared data, waiting for readers or giving up.", "keywords": ["write", "try_write"]},
+  {"topic": "`RwLock`: `is_poisoned` and `clear_poison`", "file": "is-poisoned-and-clear-poison.md", "summary": "Open when a thread panicked while holding a reader-writer lock and later users must detect or repair that.", "keywords": ["is_poisoned", "clear_poison"]},
+  {"topic": "`RwLock`: `into_inner`, `get_mut` and `data_ptr`", "file": "into-inner-get-mut-and-data-ptr.md", "summary": "Open when reaching the data in a reader-writer lock without locking, through ownership, `&mut` or a raw pointer.", "keywords": ["into_inner", "get_mut", "data_ptr"]},
+  {"topic": "Traits implemented by `RwLock`", "file": "implemented-traits.md", "summary": "Open when a bound or conversion depends on which traits `RwLock` implements.", "keywords": []}
+]}

@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/compiler-development/analysis/trait-solving/next-gen-trait-solving/coinduction", "topics": [
+  {"topic": "Coinduction and induction: finite and infinite proof trees", "file": "coinduction-and-induction.md", "summary": "Open when asking why a goal may depend on itself and still hold.", "keywords": []},
+  {"topic": "How to implement coinduction: detecting canonical cycles", "file": "implementing-coinduction-with-cycles.md", "summary": "Open when a cyclic goal must be retried with a provisional result until it stops changing.", "keywords": []},
+  {"topic": "Coinduction, future work: cases that need more coinductive goals", "file": "why-extend-coinduction.md", "summary": "Open when a recursive type or an implied bound in an impl header fails although it should compile.", "keywords": []},
+  {"topic": "Issues when extending coinduction to more goals", "file": "issues-when-extending-coinduction.md", "summary": "Open when supertrait elaboration or `normalizes_to` in a cycle would be unsound.", "keywords": []}
+]}

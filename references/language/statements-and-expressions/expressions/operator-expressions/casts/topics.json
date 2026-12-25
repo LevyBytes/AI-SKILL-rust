@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/language/statements-and-expressions/expressions/operator-expressions/casts", "topics": [
+  {"topic": "Type cast expressions: which casts `as` allows", "file": "type-cast-expressions.md", "summary": "Open when the compiler calls a cast non-primitive, and the table of permitted pairs is needed.", "keywords": []},
+  {"topic": "Numeric cast: between integers and from floats", "file": "numeric-casts-between-integers-and-from-floats.md", "summary": "Open when truncation, sign extension, `NaN` or saturation decides the result.", "keywords": []},
+  {"topic": "Numeric cast: from integers to floats and between floats", "file": "numeric-casts-to-floats.md", "summary": "Open when a large integer or an `f64` loses precision and the rounding must be known.", "keywords": []},
+  {"topic": "Enum cast, primitive to integer cast and `u8` to `char` cast", "file": "enum-bool-char-and-u8-casts.md", "summary": "Open when turning a variant, `bool` or `char` into a number, or a byte into a character.", "keywords": []},
+  {"topic": "Pointer to address cast and address to pointer cast", "file": "pointer-and-address-casts.md", "summary": "Open when storing a pointer in a `usize`, or making one from a number and dereferencing it.", "keywords": []},
+  {"topic": "Pointer-to-pointer cast: between sized and slice types", "file": "pointer-casts-between-sized-and-slice-types.md", "summary": "Open when changing the element type of a raw pointer, and its length metadata is kept or lost.", "keywords": []},
+  {"topic": "Pointer-to-pointer cast: between trait objects", "file": "pointer-casts-between-trait-objects.md", "summary": "Open when a `*const dyn Trait` changes its auto traits, principal trait or lifetime.", "keywords": []},
+  {"topic": "Pointer-to-pointer cast: structs with an unsized tail, and generic arguments of trait objects", "file": "pointer-casts-with-generics-and-unsized-tails.md", "summary": "Open when casting `*const dyn Trait<T>` to other arguments, or a slice pointer to a wrapper struct.", "keywords": []}
+]}

@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/cargo/cargo-reference/specifying-dependencies/dependency-resolution/troubleshooting", "topics": [
+  {"topic": "Why was a dependency included, and why was a feature on it enabled?", "file": "why-a-dependency-or-feature-is-included.md", "summary": "Open when tracing who pulls in a crate with `cargo tree --invert` and `--edges features`.", "keywords": []},
+  {"topic": "Unexpected dependency duplication", "file": "unexpected-duplication.md", "summary": "Open when `cargo tree --duplicates` lists one crate in two versions and they should become one.", "keywords": []},
+  {"topic": "Why wasn't a newer version selected?", "file": "why-a-newer-version-was-not-selected.md", "summary": "Open when `cargo update` leaves a crate behind and the `CARGO_LOG` output of the resolver should explain it.", "keywords": []},
+  {"topic": "SemVer-breaking patch release breaks the build", "file": "breaking-patch-release.md", "summary": "Open when an update to a dependency's point release stops compilation and a workaround is needed until it is yanked.", "keywords": []}
+]}

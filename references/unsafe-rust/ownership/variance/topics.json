@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/unsafe-rust/ownership/variance", "topics": [
+  {"topic": "Subtyping and Variance: Subtyping", "file": "subtyping-of-lifetimes.md", "summary": "Open when a `&'static str` is passed where a shorter borrow is expected.", "keywords": []},
+  {"topic": "Covariance, contravariance and invariance", "file": "covariance-contravariance-and-invariance.md", "summary": "Open when looking up the variance of `&T`, `&mut T`, `Box<T>`, `Cell<T>`, `fn(T) -> U` or raw pointers in a table.", "keywords": []},
+  {"topic": "Why `&mut T` is invariant", "file": "why-and-mut-t-is-invariant.md", "summary": "Open when assigning through a mutable reference could store a short-lived string in a static one.", "keywords": []},
+  {"topic": "Why `Box`, `Cell` and `fn` have their variance", "file": "variance-of-box-cell-and-function-pointers.md", "summary": "Open when asking for the subtyping of function pointers, whose arguments are contravariant.", "keywords": []},
+  {"topic": "Variance of user-defined types", "file": "variance-of-user-defined-types.md", "summary": "Open when working out the variance of a struct from the uses of its parameters.", "keywords": []}
+]}

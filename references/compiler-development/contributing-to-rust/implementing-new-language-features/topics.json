@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/compiler-development/contributing-to-rust/implementing-new-language-features", "topics": [
+  {"topic": "Implementing new language features: release channels, breaking and major changes", "file": "release-channels-and-approval.md", "summary": "Open when planning a feature and asking which proposal or approval it needs before any code is written.", "keywords": []},
+  {"topic": "The `@rfcbot` FCP process", "file": "rfcbot-fcp-process.md", "summary": "Open when a change needs the consensus of a team through a final comment period, concerns and checkboxes.", "keywords": []},
+  {"topic": "The logistics of writing features: warning cycles, gates, tracking issues and lang experiments", "file": "gates-tracking-issues-and-experiments.md", "summary": "Open when arranging what must accompany an unstable feature, or proposing an experiment without an RFC.", "keywords": []},
+  {"topic": "Stability in code: adding an unstable feature step by step", "file": "adding-a-feature-gate-in-code.md", "summary": "Open when declaring a feature gate, checking it at use sites and adding its `feature-gate-*` test and unstable book page.", "keywords": []},
+  {"topic": "Adding unstable compiler flags: a new `-Z` option", "file": "adding-unstable-compiler-flags.md", "summary": "Open when an experiment, diagnostic or debugging aid needs a switch in `UnstableOptions` rather than a feature gate.", "keywords": []},
+  {"topic": "Call for testing, polishing and stabilization", "file": "call-for-testing-and-polishing.md", "summary": "Open when a feature works on nightly and still needs users, Reference text, `rustfmt` and `rust-analyzer` support.", "keywords": []}
+]}

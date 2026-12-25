@@ -1,0 +1,16 @@
+{"schema_version": 1, "owner": "references/language/lexical-structure", "topics": [
+  {"topic": "Literal tokens", "file": "literals/INDEX.md", "summary": "Open when the exact spelling, prefix, suffix or escapes of a character, string, byte or number in source code are in question.", "keywords": []},
+  {"topic": "Input format: UTF-8, byte order mark, CRLF and tokenization", "file": "input-format.md", "summary": "Open when a source file has an unusual encoding or line endings, and what the compiler does before reading tokens matters.", "keywords": []},
+  {"topic": "Shebang line", "file": "shebang.md", "summary": "Open when a source file starts with `#!` and must not be mistaken for an inner attribute.", "keywords": []},
+  {"topic": "Tokens: the kinds of tokens", "file": "tokens.md", "summary": "Open when a lexer or macro needs the overview of what source text is broken into.", "keywords": []},
+  {"topic": "Keywords: strict keywords", "file": "strict-keywords.md", "summary": "Open when a word such as `async` or `dyn` cannot be used as a name.", "keywords": []},
+  {"topic": "Reserved keywords", "file": "reserved-keywords.md", "summary": "Open when an unused word such as `try`, `gen`, `yield` or `abstract` is refused as a name.", "keywords": []},
+  {"topic": "Weak keywords", "file": "weak-keywords.md", "summary": "Open when a word such as `union`, `safe`, `raw` or `macro_rules` is special in one place and a plain name elsewhere.", "keywords": []},
+  {"topic": "Identifiers: allowed characters, normalization and raw identifiers", "file": "identifiers.md", "summary": "Open when naming something with non-ASCII letters, or with a keyword through `r#`.", "keywords": []},
+  {"topic": "Comments: line, block and doc comments", "file": "comments.md", "summary": "Open when nesting block comments, or when a doc comment turns into a `doc` attribute in the wrong place.", "keywords": []},
+  {"topic": "Whitespace", "file": "whitespace.md", "summary": "Open when asking which Unicode characters separate tokens and whether spacing can change meaning.", "keywords": []},
+  {"topic": "Lifetimes and loop labels", "file": "lifetimes-and-loop-labels.md", "summary": "Open when a lexer or macro meets `'a`, or a keyword is needed as a lifetime through `'r#`.", "keywords": []},
+  {"topic": "Punctuation and delimiters", "file": "punctuation-and-delimiters.md", "summary": "Open when looking up the name of a symbol token such as `=>`, `..=` or `@`, or of a bracket pair.", "keywords": []},
+  {"topic": "Reserved tokens and reserved guards", "file": "reserved-tokens-and-guards.md", "summary": "Open when `#\"text\"#` or `##` is an error, mostly in macro input of the 2024 edition.", "keywords": []},
+  {"topic": "Reserved prefixes", "file": "reserved-prefixes.md", "summary": "Open when an identifier directly in front of a quote or `#`, such as `k\"text\"` or `z#x`, is an error.", "keywords": []}
+]}

@@ -1,0 +1,22 @@
+{"schema_version": 1, "owner": "references/core/mem/maybe-uninit-union", "topics": [
+  {"topic": "`std::mem::MaybeUninit` union, with a first example", "file": "maybe-uninit-union.md", "summary": "Open when unsafe code declares a variable first and gives it a value later.", "keywords": ["MaybeUninit"]},
+  {"topic": "`MaybeUninit`: why uninitialized and zeroed values are undefined behavior", "file": "initialization-invariant.md", "summary": "Open when old code creates a reference, `bool` or integer with `mem::zeroed` or `mem::uninitialized`.", "keywords": []},
+  {"topic": "`MaybeUninit`: out-pointers", "file": "out-pointers.md", "summary": "Open when a function should write its result through a pointer that the caller supplies.", "keywords": []},
+  {"topic": "`MaybeUninit`: initializing an array element by element", "file": "initializing-an-array-element-by-element.md", "summary": "Open when a large array is filled in a loop, fully or only in part, and a panic midway must not cause unsound drops.", "keywords": []},
+  {"topic": "`MaybeUninit`: initializing a struct field by field", "file": "initializing-a-struct-field-by-field.md", "summary": "Open when each field is written through `&raw mut` before the struct is declared complete.", "keywords": []},
+  {"topic": "`MaybeUninit`: size, alignment and ABI guarantees", "file": "layout.md", "summary": "Open when casting between the wrapper and its inner type, or wondering why `Option` around it grows.", "keywords": []},
+  {"topic": "`MaybeUninit`: validity and copying of padding bytes", "file": "validity.md", "summary": "Open when round-tripping a value through a byte array or another type and checking which bytes survive.", "keywords": []},
+  {"topic": "`MaybeUninit`: `new` and `uninit`", "file": "new-and-uninit.md", "summary": "Open when starting with a known value or with memory that will be written later.", "keywords": ["new", "uninit"]},
+  {"topic": "`MaybeUninit`: `zeroed`", "file": "zeroed.md", "summary": "Open when a struct must start as all zero bytes and it is unclear whether that is a valid value.", "keywords": []},
+  {"topic": "`MaybeUninit`: `write`", "file": "write.md", "summary": "Open when uninitialized memory gets its value, or an overwrite would leak the previous one.", "keywords": []},
+  {"topic": "`MaybeUninit`: `as_ptr` and `as_mut_ptr`", "file": "as-ptr-and-as-mut-ptr.md", "summary": "Open when a foreign function or raw write fills the memory through a pointer.", "keywords": ["as_ptr", "as_mut_ptr"]},
+  {"topic": "`MaybeUninit`: `assume_init`", "file": "assume-init.md", "summary": "Open when all bytes have been written and the finished value should be moved out.", "keywords": []},
+  {"topic": "`MaybeUninit`: `assume_init_read`", "file": "assume-init-read.md", "summary": "Open when the finished value must be copied out through a shared reference and must not be used twice.", "keywords": []},
+  {"topic": "`MaybeUninit`: `assume_init_drop`", "file": "assume-init-drop.md", "summary": "Open when initialized contents must be destroyed because the wrapper itself never drops them.", "keywords": []},
+  {"topic": "`MaybeUninit`: `assume_init_ref` and `assume_init_mut`", "file": "assume-init-ref-and-assume-init-mut.md", "summary": "Open when initialized contents should be borrowed in place instead of moved out.", "keywords": ["assume_init_ref", "assume_init_mut"]},
+  {"topic": "`MaybeUninit::assume_init_mut`: correct and incorrect usage", "file": "assume-init-mut-examples.md", "summary": "Open when borrowing a buffer mutably after C code filled it, or checking code that initializes through the returned reference.", "keywords": []},
+  {"topic": "`MaybeUninit`: `array_assume_init`", "file": "array-assume-init.md", "summary": "Open when every element of an array has been written and the whole array should be extracted.", "keywords": []},
+  {"topic": "`MaybeUninit`: `as_bytes` and `as_bytes_mut`", "file": "as-bytes-and-as-bytes-mut.md", "summary": "Open when the memory of a value, padding included, is viewed as uninitialized bytes.", "keywords": ["as_bytes", "as_bytes_mut"]},
+  {"topic": "`MaybeUninit`: `transpose`", "file": "transpose.md", "summary": "Open when an uninitialized array should become an array of separately uninitialized elements.", "keywords": []},
+  {"topic": "Traits implemented by `MaybeUninit`", "file": "implemented-traits.md", "summary": "Open when a bound or conversion depends on which traits `MaybeUninit` implements.", "keywords": []}
+]}

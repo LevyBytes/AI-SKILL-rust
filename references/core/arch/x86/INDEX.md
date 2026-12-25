@@ -1,0 +1,55 @@
+# x86 and x86-64 intrinsics
+
+- Open when an intrinsic takes or returns a type such as `__m128i`, `__m256d`, `__mmask16` or `CpuidResult`, or when a vector is converted to or from an array. [x86 and x86-64 vector and mask types](types/INDEX.md).
+- Open when an intrinsic takes a named constant: a float or integer compare predicate, a rounding control, an MXCSR flag, a string compare mode, a mantissa interval or a shuffle control. [x86 and x86-64 constants](constants/INDEX.md).
+- Open when code works on `__m128` vectors of four `f32` values, uses the MXCSR register, prefetches, or fences non-temporal stores. [SSE intrinsics](sse/INDEX.md).
+- Open when code works on 128-bit integer vectors `__m128i` or on `__m128d` vectors of two `f64` values, or needs a spin-loop hint, a memory fence or a cache line flush. [SSE2 intrinsics](sse2/INDEX.md).
+- Open when adding or subtracting neighbouring floats, alternating the two, duplicating lanes, or loading integers that cross a cache line. [SSE3 intrinsics](sse3/INDEX.md).
+- Open when shuffling bytes by a table, aligning across two vectors, or taking absolute values, sign changes and horizontal sums of 128-bit integer vectors. [SSSE3 intrinsics](ssse3/INDEX.md).
+- Open when blending, rounding, widening integers, inserting or extracting lanes, taking dot products, or testing all bits of 128-bit vectors. [SSE4.1 intrinsics](sse41/INDEX.md).
+- Open when comparing or searching packed strings, computing CRC32-C checksums, or comparing 64-bit integers for greater-than. [SSE4.2 intrinsics](sse42/INDEX.md).
+- Open when code copies bit fields within the low 64 bits of a vector, or stores one float without polluting the caches. [SSE4a intrinsics](sse4a/INDEX.md).
+- Open when code works on 256-bit vectors of `f32` or `f64` values, moves 256-bit integers, compares floats by predicate, or clears YMM registers. [AVX intrinsics](avx/INDEX.md).
+- Open when code computes with 256-bit integer vectors, gathers values by index, shifts by per-lane counts, or permutes lanes across 128-bit halves. [AVX2 intrinsics](avx2/INDEX.md).
+- Open when a product and a sum of floats are computed in one step, with the signs and lanes the formula needs. [FMA intrinsics](fma/INDEX.md).
+- Open when code compiled with AVX-512F works on 512-bit vectors or mask registers, or on the shorter vectors of the same operations: loads, arithmetic, comparisons, shuffles and conversions. [AVX-512F intrinsics](avx512f/INDEX.md).
+- Open when bytes or 16-bit integers are loaded, stored, added, multiplied, compared, shifted, converted or shuffled in 512-bit vectors or under masks. [AVX-512BW: 8-bit and 16-bit integer vectors and wide masks](avx512bw/INDEX.md).
+- Open when 64-bit integers are multiplied or converted to and from floats, float bits are combined with AND, OR or XOR, or `__mmask8` values are handled. [AVX-512DQ: 64-bit integer products, conversions, float logic and 8-bit masks](avx512dq/INDEX.md).
+- Open when a vector is searched for repeated elements, leading zeros are counted, or the value of a mask is copied to every element. [AVX-512CD: repeated elements, leading zeros and masks as integers](avx512cd/INDEX.md).
+- Open when unsigned 52-bit integers are multiplied and the low or high half of each product is added to a 64-bit integer. [AVX-512 IFMA: 52-bit integer multiply-accumulate](avx512ifma/INDEX.md).
+- Open when bytes are moved to any position of a vector, or eight-bit groups are taken from any bit position of 64-bit integers. [AVX-512 VBMI: byte permutes and bit-aligned byte selection](avx512vbmi/INDEX.md).
+- Open when selected bytes or 16-bit integers are packed together or spread out, or two joined integers are shifted as one. [AVX-512 VBMI2: compress, expand and double-width shifts](avx512vbmi2/INDEX.md).
+- Open when products of bytes or 16-bit integers are summed in groups and added to 32-bit accumulators. [AVX-512 VNNI: integer dot products](avx512vnni/INDEX.md).
+- Open when set bits of 8-bit or 16-bit elements are counted, or chosen bits of 64-bit integers are collected into a mask. [AVX-512 BITALG: counting set bits and gathering chosen bits](avx512bitalg/INDEX.md).
+- Open when `f32` values are narrowed to BF16 or widened back, or pairs of BF16 numbers are multiplied and accumulated. [AVX-512 BF16: conversions to BF16 and dot products](avx512bf16/INDEX.md).
+- Open when half-precision vectors are loaded, computed with, compared, converted or used as complex numbers. [AVX-512 FP16: arithmetic, conversion and comparison of `f16` vectors](avx512fp16/INDEX.md).
+- Open when arrays of BF16 or `f16` values are read as `f32`, or an `f32` vector is narrowed to BF16. [AVX-NE-CONVERT: BF16 and `f16` memory to `f32`, and `f32` to BF16](avxneconvert/INDEX.md).
+- Open when bytes are multiplied in GF(2^8), or go through an affine transformation with an 8x8 bit matrix, with or without an inverse first. [GFNI intrinsics](gfni/INDEX.md).
+- Open when an `__m128i` state goes through rounds of AES encryption or decryption, or round keys are generated. [AES intrinsics](aes/INDEX.md).
+- Open when AES runs on wrapped key handles in place of raw keys. [Key Locker intrinsics](kl/INDEX.md).
+- Open when hashing with SHA-1, SHA-256, SHA-512 or SM3, or encrypting with SM4, one group of rounds at a time. [SHA, SM3 and SM4 intrinsics](sha/INDEX.md).
+- Open when a `u32` value needs its lowest set bit, trailing zeros, a bit field or an AND with a complement. [BMI1 intrinsics on `u32`](bmi1/INDEX.md).
+- Open when a `u32` value has bits scattered, gathered or cut off, or is multiplied without changing the flags. [BMI2 intrinsics on `u32`](bmi2/INDEX.md).
+- Open when code manipulates the lowest zero bit, the lowest set bit or the trailing bits of a `u32` value. [TBM intrinsics on `u32`](tbm/INDEX.md).
+- Open when saving or restoring extended processor state such as AVX registers, or reading the `XCR` control register. [XSAVE intrinsics](xsave/INDEX.md).
+- Open when choosing what to use from `core::arch::x86`: platform-specific intrinsics for the `x86` platform. [`core::arch::x86` module](x86-module.md).
+- Open when code queries processor information by leaf and sub-leaf, or the highest supported leaf. [CPUID: `__cpuid_count`, `__cpuid` and `__get_cpuid_max`](cpuid-cpuid-count-and-get-cpuid-max.md).
+- Open when a 32-bit integer needs its leading zeros or its number of set bits from the CPU instruction. [Counting bits with `_lzcnt_u32` and `_popcnt32`](lzcnt-u32-and-popcnt32.md).
+- Open when converting an `i32` between little and big endian. [Reversing byte order with `_bswap`](bswap.md).
+- Open when one bit of a value in memory is read, and optionally set, cleared or inverted in the same call. [Bit test: `_bittest`, `_bittestandset`, `_bittestandreset` and `_bittestandcomplement`](bittest-and-set-reset-or-complement.md).
+- Open when big integers are added or subtracted limb by limb and the carry flag passes from one call to the next. [ADX: add with carry and subtract with borrow, `_addcarry_u32`, `_addcarryx_u32` and `_subborrow_u32`](addcarry-addcarryx-and-subborrow-u32.md).
+- Open when 64-bit polynomials over GF(2) are multiplied and an immediate selects the halves. [PCLMULQDQ and VPCLMULQDQ: carry-less multiplication with `_mm_clmulepi64_si128`, `_mm256_clmulepi64_epi128` and `_mm512_clmulepi64_epi128`](clmulepi64-si128-and-clmulepi64-epi128.md).
+- Open when two or four AES blocks are encrypted or decrypted in one instruction. [VAES: AES rounds on 256-bit and 512-bit vectors with `_mm256_aesenc_epi128`, `_mm256_aesenclast_epi128`, `_mm256_aesdec_epi128`, `_mm256_aesdeclast_epi128` and the `_mm512_` forms](vaes-aesenc-and-aesdec-epi128.md).
+- Open when 16-bit floats are expanded to `f32`, or `f32` lanes are packed to 16 bits with a chosen rounding. [F16C: half precision with `_mm_cvtph_ps`, `_mm256_cvtph_ps`, `_mm_cvtps_ph` and `_mm256_cvtps_ph`](cvtph-ps-and-cvtps-ph.md).
+- Open when a population count is taken for every `i32` element of a vector. [AVX-512 VPOPCNTDQ: set bits per 32-bit lane with `_mm512_popcnt_epi32`, `_mm256_popcnt_epi32`, `_mm_popcnt_epi32` and their masked forms](vpopcntdq-popcnt-epi32.md).
+- Open when a population count is taken for every `i64` element of a vector. [AVX-512 VPOPCNTDQ: set bits per 64-bit lane with `_mm512_popcnt_epi64`, `_mm256_popcnt_epi64`, `_mm_popcnt_epi64` and their masked forms](vpopcntdq-popcnt-epi64.md).
+- Open when two vectors of `i32` keys are intersected and two masks receive the matches. [AVX-512 VP2INTERSECT on 32-bit lanes: `_mm_2intersect_epi32`, `_mm256_2intersect_epi32` and `_mm512_2intersect_epi32`](mm-2intersect-epi32.md).
+- Open when two vectors of `i64` keys are intersected and two masks receive the matches. [AVX-512 VP2INTERSECT on 64-bit lanes: `_mm_2intersect_epi64`, `_mm256_2intersect_epi64` and `_mm512_2intersect_epi64`](mm-2intersect-epi64.md).
+- Open when entropy comes from the CPU and the return value must be checked for failure. [Hardware random numbers of 16 and 32 bits: `_rdrand16_step`, `_rdrand32_step`, `_rdseed16_step` and `_rdseed32_step`](rdrand-step-and-rdseed-step-u16-and-u32.md).
+- Open when timing a few instructions and it matters whether earlier ones have finished. [Reading the time-stamp counter with `_rdtsc` and `__rdtscp`](rdtsc-and-rdtscp.md).
+- Open when a range of lines is evicted faster than with `_mm_clflush`, and a fence must order the result. [CLFLUSHOPT: flushing cache lines with `_mm_clflushopt`](clflushopt.md).
+- Open when a cache line will be read by several processors before anyone writes it. [MOVRS: prefetching read-shared data with `_m_prefetchrs`](m-prefetchrs.md).
+- Open when a transaction is started, or when the reason for its abort is read. [RTM: `_xbegin` and its status, `_XBEGIN_STARTED`, the `_XABORT_*` flags and `_xabort_code`](xbegin-its-status-and-xabort-code.md).
+- Open when code inside a transactional region commits it, gives up, or asks whether it runs in one. [RTM: ending, aborting and detecting a transaction with `_xend`, `_xabort` and `_xtest`](xend-xabort-and-xtest.md).
+- Open when a context switch keeps floating-point registers and `MXCSR` in a 512-byte area. [FXSR: saving and restoring x87, MMX and XMM state with `_fxsave` and `_fxrstor`](fxsave-and-fxrstor.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

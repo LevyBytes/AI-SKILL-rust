@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/compiler-development/analysis/const-generics", "topics": [
+  {"topic": "Kinds of const arguments: `ConstKind`", "file": "kinds-of-const-arguments.md", "summary": "Open when matching on a `ty::Const` and comparing its variants with those of `TyKind`.", "keywords": []},
+  {"topic": "Anon consts and their desugaring", "file": "anon-consts-and-their-desugaring.md", "summary": "Open when an expression such as `1 + 1` is used as an array length or const argument.", "keywords": []},
+  {"topic": "Anon consts: enforcing lack of generic parameters", "file": "enforcing-lack-of-generic-parameters.md", "summary": "Open when \"generic parameters may not be used in const operations\" or a similar error is involved, or HIR ty lowering has to reject one.", "keywords": []},
+  {"topic": "Anon consts: incompatibilities with `generic_const_parameter_types`", "file": "incompatibilities-with-generic-const-types.md", "summary": "Open when a const parameter's own type mentions generics, as in `const N: [u8; M]`.", "keywords": []},
+  {"topic": "Checking types of const arguments: `ConstArgHasType`", "file": "checking-types-of-const-arguments.md", "summary": "Open when a const argument has a different type from its parameter, such as a `bool` array length.", "keywords": []}
+]}

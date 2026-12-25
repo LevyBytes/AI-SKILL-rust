@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/mem/maybe-dangling-struct", "topics": [
+  {"topic": "`std::mem::MaybeDangling` struct", "file": "maybe-dangling-struct.md", "summary": "Open when a reference or `Box` may outlive its memory while a function that holds it still runs.", "keywords": []},
+  {"topic": "`MaybeDangling`: `new` and `into_inner`", "file": "new-and-into-inner.md", "summary": "Open when wrapping or unwrapping a reference or box that may point to freed memory.", "keywords": ["new", "into_inner"]},
+  {"topic": "`MaybeDangling`: `as_ref` and `as_mut`", "file": "as-ref-and-as-mut.md", "summary": "Open when the wrapped pointer is borrowed without taking it out.", "keywords": ["as_ref", "as_mut"]}
+]}

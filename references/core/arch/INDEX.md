@@ -1,0 +1,24 @@
+# Vendor intrinsics by architecture
+
+- Open when starting with `core::arch` on any architecture: choosing CPU features at compile time or run time, calling intrinsics soundly or finding a first SIMD example. [Vendor intrinsics: basics and CPU feature detection](basics-and-cpu-features/INDEX.md).
+- Open when using x86 or x86-64 SIMD, bit manipulation, cryptography or system instructions, SSE to AVX-512. [x86 and x86-64 intrinsics](x86/INDEX.md).
+- Open when using intrinsics that exist only in 64-bit x86 mode, such as AMX tiles and 64-bit register forms. [x86-64 only intrinsics](x86-64/INDEX.md).
+- Open when 32-bit Arm code uses DSP, SIMD32, barrier, hint or saturation instructions, or when Arm or AArch64 code calls a NEON intrinsic that both platforms have. [Arm intrinsics, with the NEON set that AArch64 shares](arm/INDEX.md).
+- Open when using AArch64-only NEON, SVE, SVE2, memory tagging or random number intrinsics. [AArch64 intrinsics](aarch64/INDEX.md).
+- Open when RISC-V code of either width uses packed SIMD, SHA-256, SM3, SM4, bit manipulation, fences or guest memory access, or RV32 code uses AES or SHA-512. [RISC-V intrinsics for RV32, with the set that RV64 shares](riscv32/INDEX.md).
+- Open when 64-bit RISC-V code uses AES or SHA-512 instructions, or a hypervisor accesses guest memory by unsigned word or doubleword. [RISC-V intrinsics that only RV64 has](riscv64/INDEX.md).
+- Open when 32-bit LoongArch code accesses CSRs or caches, or code of either width uses barriers, IO registers, `cpucfg`, `brk`, `syscall` or reciprocal estimates. [LoongArch32 intrinsics, with the system set that LoongArch64 shares](loongarch32/INDEX.md).
+- Open when 64-bit LoongArch code uses LSX or LASX vectors, CRC, the 64-bit counter, CSRs, caches or page table loads. [LoongArch64 intrinsics](loongarch64/INDEX.md).
+- Open when PowerPC code of either width uses AltiVec or VSX vectors through `vec_*` functions, or the trap instruction. [PowerPC intrinsics for 32-bit and 64-bit targets](powerpc/INDEX.md).
+- Open when 64-bit PowerPC code loads or stores only the first bytes of a vector with `vec_xl_len` or `vec_xst_len`. [PowerPC intrinsics that only the 64-bit target has](powerpc64/INDEX.md).
+- Open when IBM Z code uses the vector facility: 128-bit vectors, comparisons, conversions or string searches. [IBM Z (s390x) intrinsics](s390x/INDEX.md).
+- Open when WebAssembly code uses `v128` SIMD, relaxed SIMD, linear memory growth, atomic wait and notify or scalar float rounding. [WebAssembly intrinsics](wasm32/INDEX.md).
+- Open when Rust code runs as an Nvidia GPU kernel and needs thread and block indexes, a barrier, device memory, printing or packed `f16` arithmetic. [NVPTX intrinsics for Nvidia GPUs](nvptx/INDEX.md).
+- Open when Rust code runs on an AMD GPU and needs work-item ids, barriers, wavefront reductions or permutes across lanes. [AMD GPU intrinsics](amdgpu/INDEX.md).
+- Open when writing Rust for a Qualcomm Hexagon DSP: `Q6_` scalar intrinsics, or HVX vectors in 64- or 128-byte mode. [Qualcomm Hexagon DSP intrinsics (`core::arch::hexagon`)](hexagon/INDEX.md).
+- Open when choosing the macro for assembly inside a function, as the whole body of a `#[naked]` function or at module level. [`core::arch` assembly macros: `asm!`, `naked_asm!` and `global_asm!`](asm-naked-asm-and-global-asm.md).
+- Open when a program should stop where a debugger can take over, and may abort if none is attached. [`core::arch::breakpoint`: a breakpoint instruction for debuggers](breakpoint-function.md).
+- Open when debugging code wants to know where its function was called from and can accept a null or wrong pointer. [`core::arch::return_address!`: the caller's address](return-address-macro.md).
+- Open when code for the `wasm64` target or the whole `wasm` target family needs the import path, `cfg` and nightly feature of its intrinsics. [`core::arch::wasm` and `core::arch::wasm64` modules](wasm-and-wasm64-modules.md).
+- Open when MIPS code needs the import path and nightly feature of its intrinsics, or must generate the `BREAK` trap instruction. [`core::arch::mips` and `core::arch::mips64`: the modules and `break_`](mips-modules-and-break.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

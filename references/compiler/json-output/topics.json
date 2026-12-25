@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/compiler/json-output", "topics": [
+  {"topic": "JSON Output: message kinds and diagnostics", "file": "message-kinds-and-diagnostics.md", "summary": "Open when telling messages apart by `$message_type`, or reading the spans, children and suggestions of an error.", "keywords": []},
+  {"topic": "Artifact notifications", "file": "artifact-notifications.md", "summary": "Open when a build tool must know when a metadata or link file is ready, through `--json=artifacts`.", "keywords": []},
+  {"topic": "Future-incompatible reports", "file": "future-incompatible-reports.md", "summary": "Open when collecting lints about code that a later compiler will reject, through `--json=future-incompat`.", "keywords": []},
+  {"topic": "Unused Dependency Notifications", "file": "unused-dependency-notifications.md", "summary": "Open when finding `--extern` crates that the code never uses, through `--json=unused-externs`.", "keywords": []},
+  {"topic": "Timings of compilation sections", "file": "timings.md", "summary": "Open when measuring how long linking or code generation takes from `section_timing` messages, which need `-Zunstable-options`.", "keywords": []}
+]}

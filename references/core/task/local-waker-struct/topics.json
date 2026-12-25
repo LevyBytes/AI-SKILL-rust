@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/core/task/local-waker-struct", "topics": [
+  {"topic": "`std::task::LocalWaker` struct", "file": "local-waker-struct.md", "summary": "Open when a single-threaded executor wants a wake handle that stays on its thread and avoids synchronization cost.", "keywords": []},
+  {"topic": "`LocalWaker`: `wake` and `wake_by_ref`", "file": "wake-and-wake-by-ref.md", "summary": "Open when an event has arrived and the waiting task should be polled again, with or without giving up the handle.", "keywords": ["wake", "wake_by_ref"]},
+  {"topic": "`LocalWaker`: `will_wake`", "file": "will-wake.md", "summary": "Open when a stored handle should be replaced only if it belongs to another task.", "keywords": []},
+  {"topic": "`LocalWaker`: creating with `new`, `from_raw` and `from_fn_ptr`", "file": "new-from-raw-and-from-fn-ptr.md", "summary": "Open when an executor builds its own handle from a data pointer and vtable, or from a plain function.", "keywords": ["new", "from_raw", "from_fn_ptr"]},
+  {"topic": "`LocalWaker`: `noop`", "file": "noop.md", "summary": "Open when a test or busy loop polls a future and does not care about being woken.", "keywords": []},
+  {"topic": "`LocalWaker`: `data` and `vtable`", "file": "data-and-vtable.md", "summary": "Open when code needs the data pointer or function table that a handle was built from.", "keywords": ["data", "vtable"]}
+]}

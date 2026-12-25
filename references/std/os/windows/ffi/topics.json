@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/std/os/windows/ffi", "topics": [
+  {"topic": "`std::os::windows::ffi` module: ill-formed UTF-16 and lossless round trips", "file": "ffi-module.md", "summary": "Open when a Windows string may hold unpaired surrogates, or `WCHAR` data must pass through Rust unchanged.", "keywords": []},
+  {"topic": "`std::os::windows::ffi::OsStringExt`: `from_wide`", "file": "os-string-ext-trait.md", "summary": "Open when a `u16` buffer filled by a Windows API must become an `OsString`.", "keywords": ["from_wide"]},
+  {"topic": "`std::os::windows::ffi::OsStrExt`: `encode_wide` and the `EncodeWide` iterator", "file": "os-str-ext-trait-and-encode-wide.md", "summary": "Open when a path or string must be passed to a Windows API as UTF-16, and the null terminator must be added by hand.", "keywords": ["OsStrExt", "encode_wide", "EncodeWide"]}
+]}

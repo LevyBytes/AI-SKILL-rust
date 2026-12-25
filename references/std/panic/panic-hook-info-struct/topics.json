@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/std/panic/panic-hook-info-struct", "topics": [
+  {"topic": "`std::panic::PanicHookInfo` struct", "file": "panic-hook-info-struct.md", "summary": "Open when reading the declaration and main documentation of `PanicHookInfo`, a struct providing information about a panic.", "keywords": []},
+  {"topic": "`PanicHookInfo`: `payload` and `payload_as_str`", "file": "payload-and-payload-as-str.md", "summary": "Open when a panic hook needs the message or value that was passed to `panic!` or `panic_any`.", "keywords": ["payload", "payload_as_str"]},
+  {"topic": "`PanicHookInfo`: `location`", "file": "location.md", "summary": "Open when `PanicHookInfo` code must return information about the location from which the panic originated, if available.", "keywords": []},
+  {"topic": "`PanicHookInfo`: `can_unwind`", "file": "can-unwind.md", "summary": "Open when a panic hook must know whether the panic can unwind or will abort the process.", "keywords": []}
+]}

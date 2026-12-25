@@ -1,0 +1,13 @@
+{"schema_version": 1, "owner": "references/alloc/collections/btree-map/iterators", "topics": [
+  {"topic": "`std::collections::btree_map::Iter` struct", "file": "iter-struct.md", "summary": "Open when working with `Iter`, an iterator over the entries of a `BTreeMap`.", "keywords": []},
+  {"topic": "`std::collections::btree_map::IterMut` struct", "file": "iter-mut-struct.md", "summary": "Open when working with `IterMut`, a mutable iterator over the entries of a `BTreeMap`.", "keywords": []},
+  {"topic": "`std::collections::btree_map::IntoIter` struct", "file": "into-iter-struct.md", "summary": "Open when working with `IntoIter`, an owning iterator over the entries of a `BTreeMap`, sorted by key.", "keywords": []},
+  {"topic": "`std::collections::btree_map::Keys` struct", "file": "keys-struct.md", "summary": "Open when naming the type that `BTreeMap::keys` returns, in sorted order.", "keywords": []},
+  {"topic": "`std::collections::btree_map::Values` struct", "file": "values-struct.md", "summary": "Open when naming the type that `BTreeMap::values` returns, ordered by key.", "keywords": []},
+  {"topic": "`std::collections::btree_map::ValuesMut` struct", "file": "values-mut-struct.md", "summary": "Open when working with `ValuesMut`, a mutable iterator over the values of a `BTreeMap`.", "keywords": []},
+  {"topic": "`std::collections::btree_map::IntoKeys` struct", "file": "into-keys-struct.md", "summary": "Open when working with `IntoKeys`, an owning iterator over the keys of a `BTreeMap`.", "keywords": []},
+  {"topic": "`std::collections::btree_map::IntoValues` struct", "file": "into-values-struct.md", "summary": "Open when working with `IntoValues`, an owning iterator over the values of a `BTreeMap`.", "keywords": []},
+  {"topic": "`std::collections::btree_map::Range` struct", "file": "range-struct.md", "summary": "Open when working with `Range`, an iterator over a sub-range of entries in a `BTreeMap`.", "keywords": []},
+  {"topic": "`std::collections::btree_map::RangeMut` struct", "file": "range-mut-struct.md", "summary": "Open when working with `RangeMut`, a mutable iterator over a sub-range of entries in a `BTreeMap`.", "keywords": []},
+  {"topic": "`std::collections::btree_map::ExtractIf` struct", "file": "extract-if-struct.md", "summary": "Open when working with `ExtractIf`: this `struct` is created by the `extract_if` method on `BTreeMap`.", "keywords": []}
+]}

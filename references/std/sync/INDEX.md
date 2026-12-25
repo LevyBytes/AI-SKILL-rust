@@ -1,0 +1,24 @@
+# `std::sync` module
+
+- Open when protecting shared data with the locks that `std::sync` offers, or handling a lock whose holder panicked. [`std::sync::poison` module: `Mutex`, `RwLock`, `Condvar` and their guards](poison/INDEX.md).
+- Open when nightly code wants locks that do not become poisoned when a thread panics while holding them. [`std::sync::nonpoison` module: `Mutex`, `RwLock`, `Condvar` and their guards](nonpoison/INDEX.md).
+- Open when one or more threads send messages to a single receiving thread. [`std::sync::mpsc` module](mpsc/INDEX.md).
+- Open when several receivers should take messages from one channel in nightly Rust. [`std::sync::mpmc` module](mpmc/INDEX.md).
+- Open when exactly one value should pass from one thread to another in nightly Rust. [`std::sync::oneshot` module](oneshot/INDEX.md).
+- Open when working with `OnceLock`, a synchronization primitive which can nominally be written to only once. [`std::sync::OnceLock` struct, with its methods and its trait implementations](once-lock-struct/INDEX.md).
+- Open when working with `LazyLock`, a value which is initialized on the first access. [`std::sync::LazyLock` struct, with its methods](lazy-lock-struct/INDEX.md).
+- Open when working with `Once`, a low-level synchronization primitive for one-time global execution. [`std::sync::Once` struct, with its methods](once-struct/INDEX.md).
+- Open when working with `Barrier`: a barrier enables multiple threads to synchronize the beginning of some computation. [`std::sync::Barrier` struct, with its methods](barrier-struct/INDEX.md).
+- Open when working with `ReentrantLock`, a re-entrant mutual exclusion lock. [`std::sync::ReentrantLock` struct, with its methods](reentrant-lock-struct/INDEX.md).
+- Open when choosing between `Arc`, `Mutex`, `RwLock`, `Condvar`, `Barrier`, a channel, `Once`, `OnceLock` and `LazyLock`. [`std::sync`: overview of higher-level synchronization objects](choosing-a-synchronization-type.md).
+- Open when asking why operations on shared data can appear in another order than the source code gives. [`std::sync` module: the need for synchronization](the-need-for-synchronization.md).
+- Open when asking whether the compiler, one processor or several cause a reordering, and which kind of fence or atomic prevents it. [`std::sync`: out-of-order execution and memory fences](out-of-order-execution.md).
+- Open when an item of `std::sync` is not listed here because `alloc` defines it, such as `std::sync::Arc`, `std::sync::Weak` and `std::sync::UniqueArc`. [`alloc::sync`](../../alloc/sync/INDEX.md).
+- Open when an item of `std::sync` is not listed here because `core` defines it, such as `std::sync::SyncView` and `std::sync::atomic`. [`core::sync`](../../core/sync/INDEX.md).
+- Open when a platform forbids blocking, such as WebAssembly on the main thread, and a method must not wait. [`std::sync`: blocking guarantees](blocking-guarantees.md).
+- Open when working with `OnceState`: state yielded to `Once::call_once_force()`’s closure parameter. [`std::sync::OnceState` struct](once-state-struct.md).
+- Open when working with `BarrierWaitResult`: a `BarrierWaitResult` is returned by `Barrier::wait()` when all threads in the `Barrier` have rendezvoused. [`std::sync::BarrierWaitResult` struct](barrier-wait-result-struct.md).
+- Open when working with `ReentrantLockGuard`, an RAII implementation of a "scoped lock" of a re-entrant lock. [`std::sync::ReentrantLockGuard` struct](reentrant-lock-guard-struct.md).
+- Open when working with `WaitTimeoutResult`, a type indicating whether a timed wait on a condition variable returned due to a time out or not. [`std::sync::WaitTimeoutResult` struct](wait-timeout-result-struct.md).
+- Open when replacing this deprecated value of a `static` with `Once::new`. [`std::sync::ONCE_INIT` constant](once-init-constant.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

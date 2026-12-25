@@ -1,0 +1,46 @@
+# Integer byte order and byte arrays
+
+- Open when an integer that is already read came from a file or wire format with a fixed byte order: `from_be`. [Integer types: `from_be`](from-be.md).
+- Open when an example of `from_be` with values of `i8`, `i16`, `i32`, `i128` or `isize` is needed. [Integer types: examples of `from_be` for `i8`, `i16`, `i32`, `i128` and `isize`](from-be-examples-i8-to-isize.md).
+- Open when an example of `from_be` with values of `u8`, `u16`, `u32`, `u64`, `u128` or `usize` is needed. [Integer types: examples of `from_be` for `u8`, `u16`, `u32`, `u64`, `u128` and `usize`](from-be-examples-u8-to-usize.md).
+- Open when an integer that is already read came from a file or wire format with a fixed byte order: `from_le`. [Integer types: `from_le`](from-le.md).
+- Open when an example of `from_le` with values of `i8`, `i16`, `i32`, `i128` or `isize` is needed. [Integer types: examples of `from_le` for `i8`, `i16`, `i32`, `i128` and `isize`](from-le-examples-i8-to-isize.md).
+- Open when an example of `from_le` with values of `u8`, `u16`, `u32`, `u64`, `u128` or `usize` is needed. [Integer types: examples of `from_le` for `u8`, `u16`, `u32`, `u64`, `u128` and `usize`](from-le-examples-u8-to-usize.md).
+- Open when reading an integer out of a buffer, file or packet whose format names the byte order: `from_be_bytes`, on `i8`, `i16` or `i32`. [Integer types: `from_be_bytes`, on `i8`, `i16` and `i32`](from-be-bytes-i8-to-i32.md).
+- Open when reading an integer out of a buffer, file or packet whose format names the byte order: `from_be_bytes`, on `i64`, `i128` or `isize`. [Integer types: `from_be_bytes`, on `i64`, `i128` and `isize`](from-be-bytes-i64-to-isize.md).
+- Open when reading an integer out of a buffer, file or packet whose format names the byte order: `from_be_bytes`, on `u8`, `u16` or `u32`. [Integer types: `from_be_bytes`, on `u8`, `u16` and `u32`](from-be-bytes-u8-to-u32.md).
+- Open when reading an integer out of a buffer, file or packet whose format names the byte order: `from_be_bytes`, on `u64`, `u128` or `usize`. [Integer types: `from_be_bytes`, on `u64`, `u128` and `usize`](from-be-bytes-u64-to-usize.md).
+- Open when reading an integer out of a buffer, file or packet whose format names the byte order: `from_le_bytes`, on `i8`, `i16` or `i32`. [Integer types: `from_le_bytes`, on `i8`, `i16` and `i32`](from-le-bytes-i8-to-i32.md).
+- Open when reading an integer out of a buffer, file or packet whose format names the byte order: `from_le_bytes`, on `i64`, `i128` or `isize`. [Integer types: `from_le_bytes`, on `i64`, `i128` and `isize`](from-le-bytes-i64-to-isize.md).
+- Open when reading an integer out of a buffer, file or packet whose format names the byte order: `from_le_bytes`, on `u8`, `u16` or `u32`. [Integer types: `from_le_bytes`, on `u8`, `u16` and `u32`](from-le-bytes-u8-to-u32.md).
+- Open when reading an integer out of a buffer, file or packet whose format names the byte order: `from_le_bytes`, on `u64`, `u128` or `usize`. [Integer types: `from_le_bytes`, on `u64`, `u128` and `usize`](from-le-bytes-u64-to-usize.md).
+- Open when the bytes of a value should be reversed on every target, whatever its own order is. [Integer types: `swap_bytes`](swap-bytes.md).
+- Open when an example of `swap_bytes` with values of `i8`, `i16`, `i32` or `i128` is needed. [Integer types: examples of `swap_bytes` for `i8`, `i16`, `i32` and `i128`](swap-bytes-examples-i8-to-i128.md).
+- Open when an example of `swap_bytes` with values of `u8`, `u16`, `u32`, `u64`, `u128` or `usize` is needed. [Integer types: examples of `swap_bytes` for `u8`, `u16`, `u32`, `u64`, `u128` and `usize`](swap-bytes-examples-u8-to-usize.md).
+- Open when an integer must be stored in fixed byte order while it stays an integer: `to_be`. [Integer types: `to_be`](to-be.md).
+- Open when an example of `to_be` with values of `i8`, `i16`, `i32`, `i128` or `isize` is needed. [Integer types: examples of `to_be` for `i8`, `i16`, `i32`, `i128` and `isize`](to-be-examples-i8-to-isize.md).
+- Open when an example of `to_be` with values of `u8`, `u16`, `u32`, `u64`, `u128` or `usize` is needed. [Integer types: examples of `to_be` for `u8`, `u16`, `u32`, `u64`, `u128` and `usize`](to-be-examples-u8-to-usize.md).
+- Open when an integer must be stored in fixed byte order while it stays an integer: `to_le`. [Integer types: `to_le`](to-le.md).
+- Open when an example of `to_le` with values of `i8`, `i16`, `i32`, `i128` or `isize` is needed. [Integer types: examples of `to_le` for `i8`, `i16`, `i32`, `i128` and `isize`](to-le-examples-i8-to-isize.md).
+- Open when an example of `to_le` with values of `u8`, `u16`, `u32`, `u64`, `u128` or `usize` is needed. [Integer types: examples of `to_le` for `u8`, `u16`, `u32`, `u64`, `u128` and `usize`](to-le-examples-u8-to-usize.md).
+- Open when writing an integer to a buffer, file or packet whose format names the byte order: `to_be_bytes`, on a signed type. [Integer types: `to_be_bytes`, signed types](to-be-bytes-signed.md).
+- Open when writing an integer to a buffer, file or packet whose format names the byte order: `to_be_bytes`, on an unsigned type. [Integer types: `to_be_bytes`, unsigned types](to-be-bytes-unsigned.md).
+- Open when an example of `to_be_bytes` with values of `i8`, `i16`, `i32` or `i128` is needed. [Integer types: examples of `to_be_bytes` for `i8`, `i16`, `i32` and `i128`](to-be-bytes-signed-examples.md).
+- Open when an example of `to_be_bytes` with values of `u8`, `u16`, `u32` or `u128` is needed. [Integer types: examples of `to_be_bytes` for `u8`, `u16`, `u32` and `u128`](to-be-bytes-unsigned-examples.md).
+- Open when writing an integer to a buffer, file or packet whose format names the byte order: `to_le_bytes`, on a signed type. [Integer types: `to_le_bytes`, signed types](to-le-bytes-signed.md).
+- Open when writing an integer to a buffer, file or packet whose format names the byte order: `to_le_bytes`, on an unsigned type. [Integer types: `to_le_bytes`, unsigned types](to-le-bytes-unsigned.md).
+- Open when an example of `to_le_bytes` with values of `i8`, `i16`, `i32` or `i128` is needed. [Integer types: examples of `to_le_bytes` for `i8`, `i16`, `i32` and `i128`](to-le-bytes-signed-examples.md).
+- Open when an example of `to_le_bytes` with values of `u8`, `u16`, `u32` or `u128` is needed. [Integer types: examples of `to_le_bytes` for `u8`, `u16`, `u32` and `u128`](to-le-bytes-unsigned-examples.md).
+- Open when bytes stay on the same machine, or when the target's own order is what the code needs: `to_ne_bytes`, on `i8` or `i16`. [Integer types: `to_ne_bytes`, on `i8` and `i16`](to-ne-bytes-i8-to-i16.md).
+- Open when bytes stay on the same machine, or when the target's own order is what the code needs: `to_ne_bytes`, on `i32`, `i64` or `i128`. [Integer types: `to_ne_bytes`, on `i32`, `i64` and `i128`](to-ne-bytes-i32-to-i128.md).
+- Open when bytes stay on the same machine, or when the target's own order is what the code needs: `to_ne_bytes`, on `isize`. [Integer types: `to_ne_bytes`, on `isize`](to-ne-bytes-isize.md).
+- Open when bytes stay on the same machine, or when the target's own order is what the code needs: `to_ne_bytes`, on `u8` or `u16`. [Integer types: `to_ne_bytes`, on `u8` and `u16`](to-ne-bytes-u8-to-u16.md).
+- Open when bytes stay on the same machine, or when the target's own order is what the code needs: `to_ne_bytes`, on `u32`, `u64` or `u128`. [Integer types: `to_ne_bytes`, on `u32`, `u64` and `u128`](to-ne-bytes-u32-to-u128.md).
+- Open when bytes stay on the same machine, or when the target's own order is what the code needs: `to_ne_bytes`, on `usize`. [Integer types: `to_ne_bytes`, on `usize`](to-ne-bytes-usize.md).
+- Open when bytes stay on the same machine, or when the target's own order is what the code needs: `from_ne_bytes`, on `i8` or `i16`. [Integer types: `from_ne_bytes`, on `i8` and `i16`](from-ne-bytes-i8-to-i16.md).
+- Open when bytes stay on the same machine, or when the target's own order is what the code needs: `from_ne_bytes`, on `i32`, `i64` or `i128`. [Integer types: `from_ne_bytes`, on `i32`, `i64` and `i128`](from-ne-bytes-i32-to-i128.md).
+- Open when bytes stay on the same machine, or when the target's own order is what the code needs: `from_ne_bytes`, on `isize`. [Integer types: `from_ne_bytes`, on `isize`](from-ne-bytes-isize.md).
+- Open when bytes stay on the same machine, or when the target's own order is what the code needs: `from_ne_bytes`, on `u8` or `u16`. [Integer types: `from_ne_bytes`, on `u8` and `u16`](from-ne-bytes-u8-to-u16.md).
+- Open when bytes stay on the same machine, or when the target's own order is what the code needs: `from_ne_bytes`, on `u32`, `u64` or `u128`. [Integer types: `from_ne_bytes`, on `u32`, `u64` and `u128`](from-ne-bytes-u32-to-u128.md).
+- Open when bytes stay on the same machine, or when the target's own order is what the code needs: `from_ne_bytes`, on `usize`. [Integer types: `from_ne_bytes`, on `usize`](from-ne-bytes-usize.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

@@ -1,0 +1,13 @@
+{"schema_version": 1, "owner": "references/alloc/vec/vec-struct/raw-parts", "topics": [
+  {"topic": "`Vec`: `from_raw_parts`", "file": "from-raw-parts.md", "summary": "Open when unsafe code rebuilds a vector from a `*mut T`, a length and a capacity.", "keywords": []},
+  {"topic": "`Vec`: `from_parts`", "file": "from-parts.md", "summary": "Open when unsafe code rebuilds a vector from a `NonNull<T>`, a length and a capacity.", "keywords": []},
+  {"topic": "`Vec`: taking a vector apart with `into_raw_parts` and `into_parts`", "file": "into-raw-parts-and-into-parts.md", "summary": "Open when code needs the pointer, length and capacity of a vector and takes over freeing its memory.", "keywords": ["into_raw_parts", "into_parts"]},
+  {"topic": "`Vec`: `from_raw_parts_in`", "file": "from-raw-parts-in.md", "summary": "Open when unsafe code rebuilds a vector from a `*mut T`, a length, a capacity and an allocator.", "keywords": []},
+  {"topic": "`Vec`: `from_parts_in`", "file": "from-parts-in.md", "summary": "Open when a vector is rebuilt from a `NonNull` pointer, a length, a capacity and the allocator that owns the memory.", "keywords": []},
+  {"topic": "`Vec`: taking a vector apart with `into_raw_parts_with_allocator` and `into_parts_with_allocator`", "file": "into-raw-parts-with-allocator-and-into-parts.md", "summary": "Open when a vector in a custom allocator is split into its pointer, length, capacity and allocator.", "keywords": ["into_raw_parts_with_allocator", "into_parts_with_allocator"]},
+  {"topic": "`Vec`: `as_ptr`", "file": "as-ptr.md", "summary": "Open when unsafe or foreign code reads a vector's elements through a `*const T`.", "keywords": []},
+  {"topic": "`Vec`: `as_mut_ptr`", "file": "as-mut-ptr.md", "summary": "Open when unsafe or foreign code writes a vector's elements through a `*mut T`.", "keywords": []},
+  {"topic": "`Vec`: `as_non_null`", "file": "as-non-null.md", "summary": "Open when unsafe code needs the start of a vector's buffer as a `NonNull<T>`.", "keywords": []},
+  {"topic": "`Vec`: `set_len`", "file": "set-len.md", "summary": "Open when elements were initialized through a pointer or a foreign call and the vector's length must be corrected by hand.", "keywords": []},
+  {"topic": "`Vec`: writing into spare capacity with `spare_capacity_mut` and `split_at_spare_mut`", "file": "spare-capacity-mut-and-split-at-spare-mut.md", "summary": "Open when allocated but unused slots are filled as `MaybeUninit<T>` before `set_len`.", "keywords": ["spare_capacity_mut", "split_at_spare_mut"]}
+]}

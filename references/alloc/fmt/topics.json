@@ -1,0 +1,14 @@
+{"schema_version": 1, "owner": "references/alloc/fmt", "topics": [
+  {"topic": "`std::fmt`: the module and basic use of `format!`", "file": "module-and-basic-usage.md", "summary": "Open when values are turned into text for the first time, or a format string held in a variable is rejected by the compiler.", "keywords": ["fmt"]},
+  {"topic": "`std::fmt`: positional parameters", "file": "positional-parameters.md", "summary": "Open when writing `{}` and `{0}` with repeated, reordered or mixed arguments.", "keywords": []},
+  {"topic": "`std::fmt`: named parameters and captured variables", "file": "named-parameters.md", "summary": "Open when writing `{name}` in a format string, with `name = value` arguments or variables in scope.", "keywords": []},
+  {"topic": "`std::fmt`: formatting parameters after the colon, width, fill and alignment", "file": "width-fill-and-alignment.md", "summary": "Open when output needs columns, padding or centering, such as `{:5}`, `{:-<5}`, `{:^5}` or `{:width$}`.", "keywords": []},
+  {"topic": "`std::fmt`: the flags `+`, `#` and `0`", "file": "sign-alternate-form-and-zero-padding.md", "summary": "Open when a number needs its sign, a `0x` prefix or leading zeros, or `{:#?}` should pretty-print.", "keywords": []},
+  {"topic": "`std::fmt`: precision with `.N`, `.N$` and `.*`", "file": "precision.md", "summary": "Open when rounding a float to a number of decimals, or cutting a string to a maximum width.", "keywords": []},
+  {"topic": "`std::fmt`: no localization", "file": "localization.md", "summary": "Open when a decimal separator or number format should follow the user's locale.", "keywords": []},
+  {"topic": "`std::fmt`: escaping `{` and `}`", "file": "escaping-braces.md", "summary": "Open when output must contain a literal brace, written as `{{` or `}}`.", "keywords": []},
+  {"topic": "`std::fmt`: the grammar of format strings", "file": "format-string-grammar.md", "summary": "Open when the exact order and form of argument, fill, sign, width, precision and type in a format specifier is in question.", "keywords": []},
+  {"topic": "`std::fmt`: formatting traits and implementing `Display` or `Debug`", "file": "formatting-traits.md", "summary": "Open when choosing between `{}`, `{:?}`, `{:x}` or `{:e}`, or writing `fmt` for a type of your own.", "keywords": []},
+  {"topic": "`std::fmt`: `write!`, `print!`, `eprint!` and `format_args!`", "file": "related-macros.md", "summary": "Open when formatted text should go to a stream, stdout or stderr without building a `String` first.", "keywords": []},
+  {"topic": "`std::fmt::format` function", "file": "format-function.md", "summary": "Open when an `Arguments` value from `format_args!` should become a `String`.", "keywords": []}
+]}

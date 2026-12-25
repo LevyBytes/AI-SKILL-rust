@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/alloc/boxed/thin-box-struct", "topics": [
+  {"topic": "`std::boxed::ThinBox` struct", "file": "thin-box-struct.md", "summary": "Open when reading the declaration and main documentation of `ThinBox`, a thin pointer for heap allocation, regardless of T.", "keywords": []},
+  {"topic": "`ThinBox`: creating one with `new`, `try_new` and `new_unsize`", "file": "new-try-new-and-new-unsize.md", "summary": "Open when a value or an unsized type such as a slice moves to the heap behind a thin pointer.", "keywords": ["new", "try_new", "new_unsize"]},
+  {"topic": "`ThinBox`: when it is `Send` and `Sync`", "file": "send-and-sync.md", "summary": "Open when a `ThinBox` is moved to or shared with another thread.", "keywords": ["Send", "Sync"]}
+]}

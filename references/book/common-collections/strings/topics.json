@@ -1,0 +1,11 @@
+{"schema_version": 1, "owner": "references/book/common-collections/strings", "topics": [
+  {"topic": "Storing UTF-8 Encoded Text with Strings: Defining Strings", "file": "defining-strings.md", "summary": "Open when asking how `String` and `str` relate and why text is harder than it looks.", "keywords": []},
+  {"topic": "Creating a New String", "file": "creating-a-new-string.md", "summary": "Open when choosing between `String::new`, `to_string` and `String::from`.", "keywords": []},
+  {"topic": "Updating a String: Appending with `push_str` or `push`", "file": "appending-with-push-str-or-push.md", "summary": "Open when adding a slice or one character to existing text.", "keywords": []},
+  {"topic": "Concatenating with `+` or `format!`", "file": "concatenating-with-or-format.md", "summary": "Open when joining two or more strings, and asking why `+` takes ownership of the left one.", "keywords": []},
+  {"topic": "Storing UTF-8 Encoded Text with Strings: Indexing into Strings", "file": "indexing-into-strings.md", "summary": "Open when `s1[0]` does not compile and the compiler reports E0277.", "keywords": []},
+  {"topic": "Internal Representation of a `String` as UTF-8 bytes", "file": "internal-representation.md", "summary": "Open when `len` differs from the number of characters, as in Cyrillic text.", "keywords": []},
+  {"topic": "Bytes, Scalar Values, and Grapheme Clusters", "file": "bytes-scalar-values-and-grapheme-clusters.md", "summary": "Open when deciding what counts as a letter in Hindi or accented text.", "keywords": []},
+  {"topic": "Slicing Strings with byte ranges", "file": "slicing-strings.md", "summary": "Open when `&hello[0..1]` panics because it cuts a character in half.", "keywords": []},
+  {"topic": "Iterating Over Strings with `chars` and `bytes`", "file": "iterating-over-strings.md", "summary": "Open when visiting each character or byte of a text, or wanting a summary of string handling.", "keywords": []}
+]}

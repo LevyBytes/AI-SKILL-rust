@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/std/os/windows/net/socket-addr-struct", "topics": [
+  {"topic": "`std::os::windows::net::SocketAddr` struct", "file": "socket-addr-struct.md", "summary": "Open when asking which traits the address type has on Windows.", "keywords": []},
+  {"topic": "`std::os::windows::net::SocketAddr`: `from_pathname` and `as_pathname`", "file": "from-pathname-and-as-pathname.md", "summary": "Open when building a Unix domain socket address from a path on Windows, or reading the path back from an address.", "keywords": ["from_pathname", "as_pathname"]},
+  {"topic": "`std::os::windows::net::SocketAddr`: `is_unnamed`", "file": "is-unnamed.md", "summary": "Open when a peer or local address on Windows may belong to a socket that was never bound to a path.", "keywords": []}
+]}

@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/std/collections/hash-map/entry-enum", "topics": [
+  {"topic": "`std::collections::hash_map::Entry` enum", "file": "entry-enum.md", "summary": "Open when reading the declaration and main documentation of `Entry`, a view into a single entry in a map, which may either be vacant or occupied.", "keywords": []},
+  {"topic": "`hash_map::Entry`: `or_insert` and `or_default`", "file": "or-insert-and-or-default.md", "summary": "Open when counting or grouping by key, where a missing key starts with a given or default value.", "keywords": ["or_insert", "or_default"]},
+  {"topic": "`hash_map::Entry`: `or_insert_with` and `or_insert_with_key`", "file": "or-insert-with-and-or-insert-with-key.md", "summary": "Open when the value for a missing key is costly and should be computed only then, possibly from the key.", "keywords": ["or_insert_with", "or_insert_with_key"]},
+  {"topic": "`hash_map::Entry`: `or_try_insert_with` and `or_try_insert_with_key`", "file": "or-try-insert-with-and-or-try-insert-with-key.md", "summary": "Open when computing the value for a missing key can fail and the error should be returned.", "keywords": ["or_try_insert_with", "or_try_insert_with_key"]},
+  {"topic": "`std::collections::hash_map::Entry`: `key`", "file": "key.md", "summary": "Open when `Entry` code must return a reference to this entry's key.", "keywords": []},
+  {"topic": "`std::collections::hash_map::Entry`: `and_modify`", "file": "and-modify.md", "summary": "Open when an existing value should change and a missing one be filled in by a following `or_insert`.", "keywords": []},
+  {"topic": "`std::collections::hash_map::Entry`: `insert_entry`", "file": "insert-entry.md", "summary": "Open when `Entry` code must set the value of the entry, and return an `OccupiedEntry`.", "keywords": []}
+]}

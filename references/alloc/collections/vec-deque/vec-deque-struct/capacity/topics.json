@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/alloc/collections/vec-deque/vec-deque-struct/capacity", "topics": [
+  {"topic": "`VecDeque`: `capacity`", "file": "capacity.md", "summary": "Open when code asks how many elements a deque can hold before it reallocates.", "keywords": []},
+  {"topic": "`VecDeque`: reserving capacity with `reserve` and `reserve_exact`", "file": "reserve-and-reserve-exact.md", "summary": "Open when a deque should allocate once before many insertions.", "keywords": ["reserve_exact", "reserve"]},
+  {"topic": "`VecDeque`: fallible reservation with `try_reserve` and `try_reserve_exact`", "file": "try-reserve-and-try-reserve-exact.md", "summary": "Open when running out of memory while a deque grows must return a `TryReserveError` instead of aborting.", "keywords": ["try_reserve_exact", "try_reserve"]},
+  {"topic": "`VecDeque`: releasing capacity with `shrink_to_fit` and `shrink_to`", "file": "shrink-to-fit-and-shrink-to.md", "summary": "Open when a deque holds more memory than its elements need and the excess should go.", "keywords": ["shrink_to_fit", "shrink_to"]}
+]}

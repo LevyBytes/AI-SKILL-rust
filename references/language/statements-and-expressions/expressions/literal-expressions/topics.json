@@ -1,0 +1,11 @@
+{"schema_version": 1, "owner": "references/language/statements-and-expressions/expressions/literal-expressions", "topics": [
+  {"topic": "Literal expressions and boolean literal expressions", "file": "literal-and-boolean-literal-expressions.md", "summary": "Open when asking how a literal token becomes a value, and what type `true` has.", "keywords": []},
+  {"topic": "Escapes in literal expressions", "file": "escapes.md", "summary": "Open when computing the character or byte an escape such as `\\x41`, `\\u{1F600}` or a trailing backslash stands for.", "keywords": []},
+  {"topic": "Character literal expressions", "file": "character-literal-expressions.md", "summary": "Open when checking the value and type of `'x'`.", "keywords": []},
+  {"topic": "String literal expressions", "file": "string-literal-expressions.md", "summary": "Open when checking the value and type of `\"text\"` or `r\"text\"`.", "keywords": []},
+  {"topic": "Byte literal expressions", "file": "byte-literal-expressions.md", "summary": "Open when checking the value and type of `b'x'`.", "keywords": []},
+  {"topic": "Byte string literal expressions", "file": "byte-string-literal-expressions.md", "summary": "Open when `b\"text\"` has an array type and not a slice type.", "keywords": []},
+  {"topic": "C string literal expressions", "file": "c-string-literal-expressions.md", "summary": "Open when checking the bytes and `&CStr` type of `c\"text\"`.", "keywords": []},
+  {"topic": "Integer literal expressions", "file": "integer-literal-expressions.md", "summary": "Open when a number without suffix gets an unexpected type, or is out of range for it.", "keywords": []},
+  {"topic": "Floating-point literal expressions", "file": "floating-point-literal-expressions.md", "summary": "Open when a decimal number becomes `f64` by default, or its rounding matters.", "keywords": []}
+]}

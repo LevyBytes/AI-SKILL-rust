@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/std/sync/barrier-struct", "topics": [
+  {"topic": "`std::sync::Barrier` struct", "file": "barrier-struct.md", "summary": "Open when reading the declaration and main documentation of `Barrier`: a barrier enables multiple threads to synchronize the beginning of some computation.", "keywords": []},
+  {"topic": "`Barrier`: `new`", "file": "new.md", "summary": "Open when `Barrier` code must create a new barrier that can block a given number of threads.", "keywords": []},
+  {"topic": "`Barrier`: `wait`", "file": "wait.md", "summary": "Open when `Barrier` code must block the current thread until all threads have rendezvoused here.", "keywords": []}
+]}

@@ -1,0 +1,12 @@
+{"schema_version": 1, "owner": "references/style", "topics": [
+  {"topic": "General formatting rules", "file": "introduction/INDEX.md", "summary": "Open when choosing indentation, line width, blank lines, trailing commas, sorting, or the layout of comments and attributes.", "keywords": []},
+  {"topic": "Formatting items", "file": "items/INDEX.md", "summary": "Open when laying out a function signature, struct, enum, trait, `impl`, `where` clause or the order and grouping of `use` lines.", "keywords": []},
+  {"topic": "Formatting statements", "file": "statements/INDEX.md", "summary": "Open when breaking a long `let` or `let ... else`, or deciding whether a macro call or expression ends in `;`.", "keywords": []},
+  {"topic": "Formatting expressions", "file": "expressions/INDEX.md", "summary": "Open when laying out blocks, closures, literals, calls, method chains, `if`, `match` arms or operators.", "keywords": []},
+  {"topic": "Types and Bounds", "file": "types-and-bounds.md", "summary": "Open when spacing or breaking a long type, a list of `+` bounds or a `use<..>` bound.", "keywords": []},
+  {"topic": "Other style advice: expressions, names and modules", "file": "names-and-other-advice.md", "summary": "Open when choosing `snake_case`, `UpperCamelCase` or `SCREAMING_SNAKE_CASE`, or replacing a mutable variable by an expression.", "keywords": []},
+  {"topic": "`Cargo.toml` conventions", "file": "cargo-toml-conventions.md", "summary": "Open when ordering keys, breaking arrays or writing the description and license of a manifest.", "keywords": []},
+  {"topic": "Guiding principles and rationale", "file": "guiding-principles-and-rationale.md", "summary": "Open when a formatting question has no rule yet, and priorities such as readability must decide.", "keywords": []},
+  {"topic": "Rust style editions", "file": "rust-style-editions.md", "summary": "Open when asking which default formatting belongs to which language edition, and what 2024 changed.", "keywords": []},
+  {"topic": "Nightly: frontmatter formatting", "file": "nightly.md", "summary": "Open when formatting syntax that is not stable, such as the `---` block at the top of a script.", "keywords": []}
+]}

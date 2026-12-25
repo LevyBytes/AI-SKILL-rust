@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/std/os/linux/net", "topics": [
+  {"topic": "`std::os::linux::net` module", "file": "net-module.md", "summary": "Open when only the module's path and purpose are wanted, not one of its traits.", "keywords": []},
+  {"topic": "`std::os::linux::net::SocketAddrExt`: `from_abstract_name` and `as_abstract_name`", "file": "socket-addr-ext-trait.md", "summary": "Open when a Unix socket on Linux should live in the abstract namespace, without a file on disk.", "keywords": ["from_abstract_name", "as_abstract_name"]},
+  {"topic": "`std::os::linux::net::UnixSocketExt`: `passcred` and `set_passcred`", "file": "unix-socket-ext-trait.md", "summary": "Open when a Unix socket on Linux must receive the sender's credentials with `SO_PASSCRED`.", "keywords": ["passcred", "set_passcred"]},
+  {"topic": "`std::os::linux::net::TcpStreamExt`: `quickack` and `set_quickack`", "file": "tcp-stream-ext-trait.md", "summary": "Open when a TCP connection on Linux should send acknowledgements eagerly instead of delaying them, or `TCP_QUICKACK` must be read.", "keywords": ["set_quickack", "quickack"]}
+]}

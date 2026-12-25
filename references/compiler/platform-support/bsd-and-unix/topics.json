@@ -1,0 +1,23 @@
+{"schema_version": 1, "owner": "references/compiler/platform-support/bsd-and-unix", "topics": [
+  {"topic": "`*-unknown-linux-ohos`", "file": "unknown-linux-ohos/INDEX.md", "summary": "Open when a Rust program must run on an OpenHarmony device and the SDK's Clang and linker have to be set up.", "keywords": []},
+  {"topic": "Fuchsia: `aarch64-unknown-fuchsia` and `x86_64-unknown-fuchsia`", "file": "fuchsia/INDEX.md", "summary": "Open when building, packaging, running or debugging Rust programs for Fuchsia.", "keywords": []},
+  {"topic": "QNX", "file": "qnx/INDEX.md", "summary": "Open when building for the QNX Software Development Platform 7.0, 7.1 or 8.0.", "keywords": []},
+  {"topic": "`*-unknown-helenos`", "file": "unknown-helenos.md", "summary": "Open when building user-space programs for the HelenOS operating system and copying them into its image.", "keywords": []},
+  {"topic": "`*-linux-android` and `*-linux-androideabi`", "file": "linux-android-and-linux-androideabi.md", "summary": "Open when building Rust for Android with the NDK, checking the minimum API level, or choosing CPU features per architecture.", "keywords": []},
+  {"topic": "`i686-unknown-hurd-gnu` and `x86_64-unknown-hurd-gnu`", "file": "i686-and-x86-64-unknown-hurd-gnu.md", "summary": "Open when building for GNU/Hurd, natively or from another system.", "keywords": []},
+  {"topic": "`aarch64-unknown-trusty` and `armv7-unknown-trusty`", "file": "aarch64-and-armv7-unknown-trusty.md", "summary": "Open when building applications for Trusty, the trusted execution environment of Android, and checking which parts of `std` it has.", "keywords": []},
+  {"topic": "`aarch64-unknown-illumos` and `x86_64-unknown-illumos`", "file": "aarch64-and-x86-64-unknown-illumos.md", "summary": "Open when building for illumos, on the system itself or with its prebuilt sysroot.", "keywords": []},
+  {"topic": "`*-lynxos178-*`", "file": "lynxos178.md", "summary": "Open when building for the LynxOS-178 real-time operating system.", "keywords": []},
+  {"topic": "`powerpc-unknown-openbsd`: designated maintainers", "file": "powerpc-unknown-openbsd.md", "summary": "Open when checking the support state of OpenBSD on 32-bit PowerPC.", "keywords": []},
+  {"topic": "`powerpc64-ibm-aix`", "file": "powerpc64-ibm-aix.md", "summary": "Open when building for the AIX operating system on 64-bit PowerPC.", "keywords": []},
+  {"topic": "`sparcv9-sun-solaris` and `x86_64-pc-solaris`", "file": "sparcv9-sun-solaris-and-x86-64-pc-solaris.md", "summary": "Open when building for Oracle Solaris 11.4, or looking for a machine to test on.", "keywords": []},
+  {"topic": "`*-unknown-hermit`", "file": "unknown-hermit.md", "summary": "Open when compiling an application into a Hermit unikernel image and running it in QEMU or Uhyve.", "keywords": []},
+  {"topic": "`*-unknown-freebsd`", "file": "unknown-freebsd.md", "summary": "Open when building for FreeBSD and checking which of its releases `rustc`, `std` and `libc` support.", "keywords": []},
+  {"topic": "`*-unknown-managarm-mlibc`", "file": "unknown-managarm-mlibc.md", "summary": "Open when building programs for the Managarm operating system and its mlibc C library.", "keywords": []},
+  {"topic": "`x86_64-unknown-motor`", "file": "x86-64-unknown-motor.md", "summary": "Open when building for Motor OS, an operating system for virtual machines.", "keywords": []},
+  {"topic": "`*-unknown-netbsd`: target list, maintainers and requirements", "file": "unknown-netbsd-maintainers-and-requirements.md", "summary": "Open when looking up a NetBSD port's target name and who builds its toolchain in pkgsrc.", "keywords": []},
+  {"topic": "`*-unknown-netbsd`: building, cross-compilation and testing", "file": "unknown-netbsd-building-and-testing.md", "summary": "Open when installing Rust on NetBSD from `pkgsrc`, or cross-building it with NetBSD's `build.sh` trees.", "keywords": []},
+  {"topic": "`*-unknown-openbsd`", "file": "unknown-openbsd.md", "summary": "Open when building for OpenBSD on one of its processor architectures.", "keywords": []},
+  {"topic": "`*-unknown-redox`", "file": "unknown-redox.md", "summary": "Open when building programs for Redox OS with `redoxer`, or a compiler that targets it with `relibc`.", "keywords": []},
+  {"topic": "`*-wrs-vxworks`", "file": "wrs-vxworks.md", "summary": "Open when building for the VxWorks operating system on one of its processor architectures.", "keywords": []}
+]}

@@ -1,0 +1,17 @@
+{"schema_version": 1, "owner": "references/by-example/std-misc", "topics": [
+  {"topic": "Std misc: overview", "file": "std-misc.md", "summary": "Open when asking what else the standard library covers in these examples.", "keywords": []},
+  {"topic": "Threads with `spawn` and `join`", "file": "threads.md", "summary": "Open when ten threads should each print their number.", "keywords": []},
+  {"topic": "Testcase: map-reduce with threads", "file": "map-reduce.md", "summary": "Open when summing digits of a text in parallel segments.", "keywords": []},
+  {"topic": "Channels with `mpsc`", "file": "channels.md", "summary": "Open when three threads should send their ids to one receiver.", "keywords": []},
+  {"topic": "Path: `Path` and `PathBuf`", "file": "path.md", "summary": "Open when building a file path with `join` and `push`, or turning it into a string.", "keywords": []},
+  {"topic": "File I/O: `open`", "file": "opening-a-file-to-read.md", "summary": "Open when a file should be read into a string and its errors shown with the path.", "keywords": []},
+  {"topic": "`create`: writing a new file", "file": "create.md", "summary": "Open when an existing file should be truncated and text written to it.", "keywords": []},
+  {"topic": "`read_lines`: reading a file line by line", "file": "read-lines.md", "summary": "Open when a simple version that loads the whole file should become a buffered iterator.", "keywords": []},
+  {"topic": "Child processes with `Command` and `Output`", "file": "child-processes.md", "summary": "Open when running a command such as `rustc --version` and reading what it printed.", "keywords": []},
+  {"topic": "Pipes to and from a child process", "file": "pipes.md", "summary": "Open when writing to a running command's `stdin` and reading its `stdout`.", "keywords": []},
+  {"topic": "Wait for a child process with `Child::wait`", "file": "wait.md", "summary": "Open when the program should pause until a command such as `sleep 5` has finished.", "keywords": []},
+  {"topic": "Filesystem Operations with `std::fs`", "file": "filesystem-operations.md", "summary": "Open when making folders, links and files, listing a directory or removing them like shell commands.", "keywords": []},
+  {"topic": "Program arguments with `std::env::args`", "file": "program-arguments.md", "summary": "Open when the program's name and its arguments should be printed, or a crate for arguments is wanted.", "keywords": []},
+  {"topic": "Argument parsing with `match`", "file": "argument-parsing.md", "summary": "Open when a small tool accepts `increase 42` or prints its usage.", "keywords": []},
+  {"topic": "Foreign Function Interface with `libm`", "file": "foreign-function-interface.md", "summary": "Open when a complex square root from a C library should be called through a safe wrapper.", "keywords": []}
+]}

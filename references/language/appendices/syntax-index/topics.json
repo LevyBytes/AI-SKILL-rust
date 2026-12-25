@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/language/appendices/syntax-index", "topics": [
+  {"topic": "Syntax index: keywords", "file": "keywords.md", "summary": "Open when a keyword such as `dyn`, `where` or `_` appears in code and the chapter that defines each of its uses is needed.", "keywords": []},
+  {"topic": "Syntax index: operators and punctuation", "file": "operators-and-punctuation.md", "summary": "Open when looking up every meaning of a symbol such as `!`, `&`, `?`, `..=` or `=>`.", "keywords": []},
+  {"topic": "Syntax index: comments and other tokens", "file": "comments-literals-and-other-tokens.md", "summary": "Open when identifying a comment marker such as `//!`, or a token form such as `r#ident`, `b\"...\"` or `'lifetime`.", "keywords": []},
+  {"topic": "Syntax index: macros and attributes", "file": "macros-and-attributes.md", "summary": "Open when identifying forms with `$`, `ident!(...)`, `#[meta]` or `#![meta]` in source code.", "keywords": []},
+  {"topic": "Syntax index: expressions", "file": "expressions.md", "summary": "Open when an unfamiliar expression form such as `'a: loop`, `break 'a expr` or `&raw const` must be named.", "keywords": []},
+  {"topic": "Syntax index: items", "file": "items.md", "summary": "Open when an unfamiliar declaration form at module level must be named and traced to its chapter.", "keywords": []},
+  {"topic": "Syntax index: type expressions", "file": "type-expressions.md", "summary": "Open when an unfamiliar form in type position such as `for<'a> fn(...)`, `impl Trait` or `[T; N]` must be named.", "keywords": []},
+  {"topic": "Syntax index: patterns", "file": "patterns.md", "summary": "Open when an unfamiliar form in a `match` arm or `let` such as `x @ 1..=5` or `&mut p` must be named.", "keywords": []}
+]}

@@ -1,0 +1,12 @@
+{"schema_version": 1, "owner": "references/cargo/changelog", "topics": [
+  {"topic": "Cargo releases of 2026", "file": "cargo-in-2026/INDEX.md", "summary": "Open when the change shipped in 2026, in Cargo 1.93 to 1.100", "keywords": []},
+  {"topic": "Cargo releases of 2025", "file": "cargo-in-2025/INDEX.md", "summary": "Open when the change shipped in 2025, in Cargo 1.84 to 1.92", "keywords": []},
+  {"topic": "Cargo releases of 2024", "file": "cargo-in-2024/INDEX.md", "summary": "Open when the change shipped in 2024, in Cargo 1.76 to 1.83", "keywords": []},
+  {"topic": "Cargo releases of 2023", "file": "cargo-in-2023/INDEX.md", "summary": "Open when the change shipped in 2023, in Cargo 1.66.1 to 1.75", "keywords": []},
+  {"topic": "Cargo releases of 2022", "file": "cargo-in-2022/INDEX.md", "summary": "Open when the change shipped in 2022, in Cargo 1.58 to 1.66", "keywords": []},
+  {"topic": "Cargo releases of 2021", "file": "cargo-in-2021/INDEX.md", "summary": "Open when the change shipped in 2021, in Cargo 1.50 to 1.57", "keywords": []},
+  {"topic": "Cargo releases of 2020", "file": "cargo-in-2020/INDEX.md", "summary": "Open when the change shipped in 2020, in Cargo 1.41 to 1.49", "keywords": []},
+  {"topic": "Cargo releases of 2019", "file": "cargo-in-2019/INDEX.md", "summary": "Open when the change shipped in 2019, in Cargo 1.32 to 1.40", "keywords": []},
+  {"topic": "Cargo 1.31 (2018-12-06)", "file": "cargo-1-31-release.md", "summary": "Open when checking Cargo 1.31 for stable 2018 edition support, renamed dependencies in `Cargo.toml`, `http.multiplexing` or resolver backtracking fixes.", "keywords": []},
+  {"topic": "Cargo 1.30 (2018-10-25)", "file": "cargo-1-30-release.md", "summary": "Open when checking Cargo 1.30 for the animated progress bar, `resolve.nodes.deps` in `cargo metadata`, target filters in a workspace or `cargo doc --open` through the `opener` crate.", "keywords": []}
+]}

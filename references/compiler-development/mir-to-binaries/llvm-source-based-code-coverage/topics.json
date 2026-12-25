@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/compiler-development/mir-to-binaries/llvm-source-based-code-coverage", "topics": [
+  {"topic": "Coverage instrumentation: counters, symbol mangling and the profiler runtime", "file": "how-instrumentation-works.md", "summary": "Open when asking what `-C instrument-coverage` injects and how `.profraw` files get written.", "keywords": []},
+  {"topic": "Coverage instrumentation: recommended `bootstrap.toml` settings", "file": "bootstrap-toml-settings.md", "summary": "Open when building a compiler with `profiler = true` and LLVM assertions to work on this feature.", "keywords": []},
+  {"topic": "Testing coverage instrumentation", "file": "testing-coverage-instrumentation.md", "summary": "Open when a `mir-opt` or `tests/coverage` test must be added, blessed or explained.", "keywords": []}
+]}

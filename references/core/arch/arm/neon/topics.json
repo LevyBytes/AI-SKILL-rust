@@ -1,0 +1,13 @@
+{"schema_version": 1, "owner": "references/core/arch/arm/neon", "topics": [
+  {"topic": "NEON: loads from memory", "file": "load/INDEX.md", "summary": "Open when NEON registers are filled from memory: several registers in a row, one lane, one value for all lanes, or de-interleaved structures of two, three or four elements.", "keywords": []},
+  {"topic": "NEON: stores to memory", "file": "store/INDEX.md", "summary": "Open when NEON registers are written to memory: several registers in a row, one lane, or interleaved structures of two, three or four elements.", "keywords": []},
+  {"topic": "NEON: addition, subtraction, negation and absolute difference", "file": "add-and-subtract/INDEX.md", "summary": "Open when NEON lanes are added, subtracted, averaged, negated or compared by distance, in normal, widening, narrowing, pairwise or saturating form.", "keywords": []},
+  {"topic": "NEON: multiplication, dot products and reciprocal estimates", "file": "multiply/INDEX.md", "summary": "Open when NEON lanes are multiplied, accumulated, reduced by dot product, or divided through an estimate.", "keywords": []},
+  {"topic": "NEON: shifts, bitwise logic and bit counting", "file": "shift-and-logic/INDEX.md", "summary": "Open when NEON lanes are shifted, narrowed or widened by a shift, combined bit by bit, selected with a mask, or have their bits counted.", "keywords": []},
+  {"topic": "NEON: comparisons and bit tests", "file": "compare/INDEX.md", "summary": "Open when NEON code builds a lane mask by comparing vectors with each other or with zero, or by testing bits.", "keywords": []},
+  {"topic": "NEON: minimum and maximum", "file": "minimum-and-maximum/INDEX.md", "summary": "Open when NEON code needs the smaller or larger of two vectors or of adjacent lanes, or clamps a value.", "keywords": []},
+  {"topic": "NEON: conversions, widening, narrowing and rounding", "file": "convert/INDEX.md", "summary": "Open when NEON lanes change between integer and float, to another width, or to a whole number.", "keywords": []},
+  {"topic": "NEON: bit reinterpretation with `vreinterpret`", "file": "reinterpret/INDEX.md", "summary": "Open when the bits of a vector must be read as another lane type without conversion, and neither type is `f64`.", "keywords": []},
+  {"topic": "NEON: shuffles, broadcasts and lane access", "file": "shuffle/INDEX.md", "summary": "Open when NEON lanes are rearranged, reversed, interleaved, copied to all lanes, or moved between vectors and scalars.", "keywords": []},
+  {"topic": "NEON: AES, SHA-1, SHA-256 and CRC32", "file": "cryptography/INDEX.md", "summary": "Open when encryption, hashing or checksum code uses the hardware instructions through NEON types.", "keywords": []}
+]}

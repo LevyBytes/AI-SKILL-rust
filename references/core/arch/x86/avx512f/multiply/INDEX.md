@@ -1,0 +1,30 @@
+# AVX-512F: multiplication, division, square roots and reciprocals
+
+- Open when two `f32` vectors are multiplied lane by lane, optionally keeping or zeroing lanes by mask. [AVX-512F: multiplying packed single-precision floats with `mul_ps`](mul-ps.md).
+- Open when two `f64` vectors are multiplied lane by lane, optionally keeping or zeroing lanes by mask. [AVX-512F: multiplying packed double-precision floats with `mul_pd`](mul-pd.md).
+- Open when the full `i64` product is needed from the low `i32` of each 64-bit lane. [AVX-512F: multiplying signed 32-bit integers to 64-bit products with `mul_epi32`](mul-epi32.md).
+- Open when the full `u64` product is needed from the low `u32` of each 64-bit lane. [AVX-512F: multiplying unsigned 32-bit integers to 64-bit products with `mul_epu32`](mul-epu32.md).
+- Open when multiplying `i32` or `i64` lanes and keeping results of the same width; the 64-bit form is a sequence of instructions. [AVX-512F: low half of integer products with `mullo_epi32` and `mullox_epi64`](mullo-epi32-and-mullox-epi64.md).
+- Open when one `f32` vector is divided by another lane by lane, optionally keeping or zeroing lanes by mask. [AVX-512F: dividing packed single-precision floats with `div_ps`](div-ps.md).
+- Open when one `f64` vector is divided by another lane by lane, optionally keeping or zeroing lanes by mask. [AVX-512F: dividing packed double-precision floats with `div_pd`](div-pd.md).
+- Open when the root of every `f32` lane is needed, optionally keeping or zeroing lanes by mask. [AVX-512F: square roots of packed single-precision floats with `sqrt_ps`](sqrt-ps.md).
+- Open when the root of every `f64` lane is needed, optionally keeping or zeroing lanes by mask. [AVX-512F: square roots of packed double-precision floats with `sqrt_pd`](sqrt-pd.md).
+- Open when an estimate of `1 / x` per `f32` lane with a relative error below 2^-14 is enough. [AVX-512F: approximate reciprocals of packed single-precision floats with `rcp14_ps`](rcp14-ps.md).
+- Open when an estimate of `1 / x` per `f64` lane with a relative error below 2^-14 is enough. [AVX-512F: approximate reciprocals of packed double-precision floats with `rcp14_pd`](rcp14-pd.md).
+- Open when an estimate of one over the root of each `f32` lane with a relative error below 2^-14 is enough. [AVX-512F: approximate reciprocal square roots of packed single-precision floats with `rsqrt14_ps`](rsqrt14-ps.md).
+- Open when an estimate of one over the root of each `f64` lane with a relative error below 2^-14 is enough. [AVX-512F: approximate reciprocal square roots of packed double-precision floats with `rsqrt14_pd`](rsqrt14-pd.md).
+- Open when a 512-bit `f32` product needs a rounding mode passed as a parameter instead of the one in `MXCSR`. [AVX-512F: multiplying packed single-precision floats with a chosen rounding mode, `mul_round_ps`](mul-round-ps.md).
+- Open when a 512-bit `f64` product needs a rounding mode passed as a parameter instead of the one in `MXCSR`. [AVX-512F: multiplying packed double-precision floats with a chosen rounding mode, `mul_round_pd`](mul-round-pd.md).
+- Open when a 512-bit `f32` quotient needs a rounding mode passed as a parameter instead of the one in `MXCSR`. [AVX-512F: dividing packed single-precision floats with a chosen rounding mode, `div_round_ps`](div-round-ps.md).
+- Open when a 512-bit `f64` quotient needs a rounding mode passed as a parameter instead of the one in `MXCSR`. [AVX-512F: dividing packed double-precision floats with a chosen rounding mode, `div_round_pd`](div-round-pd.md).
+- Open when a 512-bit `f32` root needs a rounding mode passed as a parameter instead of the one in `MXCSR`. [AVX-512F: square roots of packed single-precision floats with a chosen rounding mode, `sqrt_round_ps`](sqrt-round-ps.md).
+- Open when a 512-bit `f64` root needs a rounding mode passed as a parameter instead of the one in `MXCSR`. [AVX-512F: square roots of packed double-precision floats with a chosen rounding mode, `sqrt_round_pd`](sqrt-round-pd.md).
+- Open when only the scalar `f32` in lane 0 is multiplied, under a mask or with an explicit rounding mode. [AVX-512F: multiplying the lowest single-precision float with `mul_ss` and `mul_round_ss`](mul-ss-and-mul-round-ss.md).
+- Open when only the scalar `f64` in lane 0 is multiplied, under a mask or with an explicit rounding mode. [AVX-512F: multiplying the lowest double-precision float with `mul_sd` and `mul_round_sd`](mul-sd-and-mul-round-sd.md).
+- Open when only the scalar `f32` in lane 0 is divided, under a mask or with an explicit rounding mode. [AVX-512F: dividing the lowest single-precision float with `div_ss` and `div_round_ss`](div-ss-and-div-round-ss.md).
+- Open when only the scalar `f64` in lane 0 is divided, under a mask or with an explicit rounding mode. [AVX-512F: dividing the lowest double-precision float with `div_sd` and `div_round_sd`](div-sd-and-div-round-sd.md).
+- Open when only the scalar `f32` in lane 0 needs its root, under a mask or with an explicit rounding mode. [AVX-512F: square root of the lowest single-precision float with `sqrt_ss` and `sqrt_round_ss`](sqrt-ss-and-sqrt-round-ss.md).
+- Open when only the scalar `f64` in lane 0 needs its root, under a mask or with an explicit rounding mode. [AVX-512F: square root of the lowest double-precision float with `sqrt_sd` and `sqrt_round_sd`](sqrt-sd-and-sqrt-round-sd.md).
+- Open when an estimate of `1 / x` with a relative error below 2^-14 is enough for a scalar `f32` or `f64` in lane 0. [AVX-512F: approximate reciprocal of the lowest float with `rcp14_ss` and `rcp14_sd`](rcp14-ss-and-rcp14-sd.md).
+- Open when an estimate of one over a root with a relative error below 2^-14 is enough for a scalar `f32` or `f64` in lane 0. [AVX-512F: approximate reciprocal square root of the lowest float with `rsqrt14_ss` and `rsqrt14_sd`](rsqrt14-ss-and-rsqrt14-sd.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

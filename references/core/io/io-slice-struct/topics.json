@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/core/io/io-slice-struct", "topics": [
+  {"topic": "`std::io::IoSlice` struct", "file": "io-slice-struct.md", "summary": "Open when several buffers go out in one vectored write and must match `iovec` or `WSABUF`.", "keywords": []},
+  {"topic": "`IoSlice`: `new`", "file": "new.md", "summary": "Open when a byte slice is wrapped for a vectored transfer, or when checking which length makes `IoSlice::new` panic.", "keywords": []},
+  {"topic": "`IoSlice`: `advance` and `advance_slices`", "file": "advance-and-advance-slices.md", "summary": "Open when a vectored transfer stopped partway and the bytes already handled must be skipped.", "keywords": ["advance", "advance_slices"]},
+  {"topic": "`IoSlice`: `as_slice`", "file": "as-slice.md", "summary": "Open when the wrapped bytes are needed for longer than the wrapper lives.", "keywords": []}
+]}

@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/core/arch/arm", "topics": [
+  {"topic": "NEON intrinsics shared by Arm and AArch64", "file": "neon/INDEX.md", "summary": "Open when Arm or AArch64 code calls a NEON intrinsic that exists on both platforms, such as `vaddq_f32`, `vld1q_dup_u8`, `vmlal_s16` or `vshlq_n_u32`.", "keywords": []},
+  {"topic": "Arm vector types", "file": "types/INDEX.md", "summary": "Open when a signature in `std::arch::arm` or the shared NEON set takes a vector or a tuple of vectors such as `int8x16_t` or `uint8x8x4_t`.", "keywords": []},
+  {"topic": "Arm DSP intrinsics", "file": "dsp/INDEX.md", "summary": "Open when Arm code multiplies 16-bit halves of 32-bit registers, accumulates such products, or needs saturating 32-bit addition that sets the Q flag.", "keywords": []},
+  {"topic": "Armv6 SIMD32 intrinsics", "file": "simd32/INDEX.md", "summary": "Open when Arm code works on four bytes or two halfwords packed in one 32-bit register.", "keywords": []},
+  {"topic": "Arm hints: `__wfi`, `__wfe`, `__sev`, `__sevl`, `__yield` and `__nop`", "file": "hints-wfi-wfe-sev-yield-and-nop.md", "summary": "Open when an Arm core should sleep until an interrupt or event, wake other cores, or mark a spin loop.", "keywords": ["__wfi", "__wfe", "__sev", "__sevl", "__yield", "__nop"]},
+  {"topic": "`core::arch::arm` module", "file": "arm-module.md", "summary": "Open when choosing what to use from `core::arch::arm`: platform-specific intrinsics for the `arm` platform.", "keywords": []},
+  {"topic": "Arm `__ssat` and `__usat`: saturating an `i32` to a chosen bit width", "file": "ssat-and-usat-saturate-to-bit-width.md", "summary": "Open when a signed 32-bit value must be clamped to a signed or unsigned range of a constant number of bits.", "keywords": ["__ssat", "__usat"]},
+  {"topic": "Arm memory barriers: `__dmb`, `__dsb` and `__isb`", "file": "memory-barriers-dmb-dsb-isb.md", "summary": "Open when Arm or AArch64 code must order memory accesses, wait until they complete, or refetch instructions after modifying code.", "keywords": ["__dmb", "__dsb", "__isb"]}
+]}

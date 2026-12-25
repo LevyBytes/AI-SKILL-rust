@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/core/primitive-types/integer-types/shifts/i128", "topics": [
+  {"topic": "`i128`: shifting it with `Shl` and `ShlAssign`", "file": "shl-and-shl-assign-impls.md", "summary": "Open when a generic bound or a type error concerns an `i128` moved to the left by an amount of any integer type.", "keywords": ["Shl", "ShlAssign"]},
+  {"topic": "Shifting other integers by an `i128` with `Shl` and `ShlAssign`", "file": "shl-and-shl-assign-other-types-impls.md", "summary": "Open when a value of another integer type moves to the left and the amount is an `i128`.", "keywords": ["Shl", "ShlAssign"]},
+  {"topic": "`i128`: shifting it with `Shr` and `ShrAssign`", "file": "shr-and-shr-assign-impls.md", "summary": "Open when a generic bound or a type error concerns an `i128` moved to the right by an amount of any integer type.", "keywords": ["Shr", "ShrAssign"]},
+  {"topic": "Shifting other integers by an `i128` with `Shr` and `ShrAssign`", "file": "shr-and-shr-assign-other-types-impls.md", "summary": "Open when a value of another integer type moves to the right and the amount is an `i128`.", "keywords": ["Shr", "ShrAssign"]}
+]}

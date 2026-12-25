@@ -1,0 +1,13 @@
+{"schema_version": 1, "owner": "references/language/items/functions", "topics": [
+  {"topic": "Functions: declaration syntax, return type and the `const` qualifier", "file": "functions.md", "summary": "Open when checking the order of qualifiers in a signature, or what a function without `->` returns.", "keywords": []},
+  {"topic": "Function parameters and function body", "file": "function-parameters-and-body.md", "summary": "Open when destructuring an argument in the signature, or when the drop order of arguments and the tail expression matters.", "keywords": []},
+  {"topic": "Generic functions", "file": "generic-functions.md", "summary": "Open when a function takes type parameters and the compiler cannot infer them.", "keywords": []},
+  {"topic": "Extern function qualifier: defining functions with an ABI", "file": "extern-function-qualifier.md", "summary": "Open when writing `extern \"C\" fn` so that other languages can call it.", "keywords": []},
+  {"topic": "Extern function qualifier: unwinding across ABI boundaries", "file": "unwinding-across-abi-boundaries.md", "summary": "Open when a panic or C++ exception could cross an `extern` function and the choice of `\"C\"` or `\"C-unwind\"` decides between abort and unwind.", "keywords": []},
+  {"topic": "Extern \"custom\" functions", "file": "extern-custom-functions.md", "summary": "Open when a naked function follows its own calling convention that only assembly code knows.", "keywords": []},
+  {"topic": "Async functions: desugaring and the returned future", "file": "async-functions.md", "summary": "Open when asking which lifetimes an `async fn` captures, or when its arguments are dropped.", "keywords": []},
+  {"topic": "C-variadic functions: the variable argument list", "file": "c-variadic-parameter-list.md", "summary": "Open when defining a Rust function that C callers can pass any number of arguments to, and reading them.", "keywords": []},
+  {"topic": "How a C-variadic definition desugars and `VaList` compatibility", "file": "c-variadic-desugaring-and-va-list.md", "summary": "Open when `next_arg` must read a type that is safe for the value the caller passed.", "keywords": []},
+  {"topic": "ABIs and restrictions for C-variadic functions", "file": "c-variadic-abis-and-restrictions.md", "summary": "Open when a definition with `...` is rejected for its ABI, for `async` or `const`, or on the target platform.", "keywords": []},
+  {"topic": "Attributes on functions and attributes on function parameters", "file": "attributes-on-functions-and-parameters.md", "summary": "Open when checking which attributes have an effect on a function, or when putting `#[cfg]` on a single argument.", "keywords": []}
+]}

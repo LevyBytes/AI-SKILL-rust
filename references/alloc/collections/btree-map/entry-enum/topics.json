@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/alloc/collections/btree-map/entry-enum", "topics": [
+  {"topic": "`std::collections::btree_map::Entry` enum", "file": "entry-enum.md", "summary": "Open when reading the declaration and main documentation of `Entry`, a view into a single entry in a map, which may either be vacant or occupied.", "keywords": []},
+  {"topic": "`std::collections::btree_map::Entry`: filling a vacant entry with `or_insert`, `or_insert_with`, `or_insert_with_key` and `or_default`", "file": "or-insert-or-insert-with-and-or-default.md", "summary": "Open when a map value should be created if its key is missing and then used through `&mut V`.", "keywords": ["or_insert", "or_insert_with", "or_insert_with_key", "or_default"]},
+  {"topic": "`std::collections::btree_map::Entry`: fallible defaults with `or_try_insert_with` and `or_try_insert_with_key`", "file": "or-try-insert-with-and-or-try-insert-with-key.md", "summary": "Open when computing the missing map value can fail and the error should be returned.", "keywords": ["or_try_insert_with", "or_try_insert_with_key"]},
+  {"topic": "`std::collections::btree_map::Entry`: `key`", "file": "key.md", "summary": "Open when the key of an entry is read, whether or not the map holds it.", "keywords": []},
+  {"topic": "`std::collections::btree_map::Entry`: `and_modify`", "file": "and-modify.md", "summary": "Open when an existing map value is changed before a possible insert into the entry.", "keywords": []},
+  {"topic": "`std::collections::btree_map::Entry`: `insert_entry`", "file": "insert-entry.md", "summary": "Open when a value is stored whether or not the map had one, and the occupied entry is needed next.", "keywords": []}
+]}

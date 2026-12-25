@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/compiler/platform-support/webassembly/wasm32-wasip3", "topics": [
+  {"topic": "`wasm32-wasip3`: maintainers, requirements and runtimes", "file": "maintainers-and-requirements.md", "summary": "Open when asking how WASIp3 differs from WASIp2, and which LLVM, `wasi-sdk`, Wasmtime or Jco is needed.", "keywords": []},
+  {"topic": "`wasm32-wasip3`: building the target and testing", "file": "building-and-testing.md", "summary": "Open when compiling this target with `WASI_SDK_PATH`, or running its UI tests in Wasmtime.", "keywords": []},
+  {"topic": "`wasm32-wasip3`: conditionally compiling code and enabled WebAssembly features", "file": "cfg-and-web-assembly-features.md", "summary": "Open when writing the `cfg` with `target_env = \"p3\"`.", "keywords": []},
+  {"topic": "`wasm32-wasip3`: Testing Cooperative Multithreading", "file": "cooperative-multithreading.md", "summary": "Open when trying out the component model's threading intrinsics with a patched `wasi-libc`.", "keywords": []}
+]}

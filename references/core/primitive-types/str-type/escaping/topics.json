@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/primitive-types/str-type/escaping", "topics": [
+  {"topic": "`str`: `escape_debug`", "file": "escape-debug.md", "summary": "Open when showing text as the `Debug` format does, with readable Unicode left as it is.", "keywords": []},
+  {"topic": "`str`: `escape_default`", "file": "escape-default.md", "summary": "Open when showing text in pure ASCII, with other characters written as `\\u{...}`.", "keywords": []},
+  {"topic": "`str`: `escape_unicode`", "file": "escape-unicode.md", "summary": "Open when showing every character of a text as its `\\u{...}` code point.", "keywords": []}
+]}

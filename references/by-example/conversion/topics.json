@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/by-example/conversion", "topics": [
+  {"topic": "Conversion: `From` and `Into`", "file": "from-and-into.md", "summary": "Open when a type should be built from another, with `from` or the matching `into` call.", "keywords": []},
+  {"topic": "`From` and `Into` are interchangeable", "file": "from-and-into-are-interchangeable.md", "summary": "Open when implementing only `From` and still calling `into`, but not the other way round.", "keywords": []},
+  {"topic": "`TryFrom` and `TryInto`", "file": "try-from-and-try-into.md", "summary": "Open when a conversion can fail and should return a `Result`.", "keywords": []},
+  {"topic": "To and from Strings: `ToString`, `Display`, `parse` and `FromStr`", "file": "to-and-from-strings.md", "summary": "Open when a type should become text or be read from text.", "keywords": []}
+]}

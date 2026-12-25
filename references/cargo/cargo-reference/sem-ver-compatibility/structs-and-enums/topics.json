@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/cargo/cargo-reference/sem-ver-compatibility/structs-and-enums", "topics": [
+  {"topic": "Major: adding a private or public field when all current fields are public", "file": "adding-a-field-when-all-are-public.md", "summary": "Open when a struct that users build with a literal gets another field.", "keywords": []},
+  {"topic": "Minor: adding or removing private fields when at least one already exists", "file": "private-fields-when-one-exists.md", "summary": "Open when the internals of a struct change that already hides at least one field from its users.", "keywords": []},
+  {"topic": "Minor: going from a tuple struct with all private fields (with at least one field) to a normal struct, or vice versa", "file": "tuple-struct-to-normal-struct.md", "summary": "Open when switching between positional and named fields in a type that hides them.", "keywords": []},
+  {"topic": "Major: adding new enum variants without `non_exhaustive`, or new fields to a variant", "file": "new-enum-variants-and-variant-fields.md", "summary": "Open when an exhaustive `match` or a pattern in a user's crate would stop compiling after an enum grows.", "keywords": []},
+  {"topic": "Major: adding `non_exhaustive` to an existing enum, variant, or struct with no private fields", "file": "adding-non-exhaustive.md", "summary": "Open when marking a published type `#[non_exhaustive]` to keep room for later additions.", "keywords": []}
+]}

@@ -1,0 +1,17 @@
+{"schema_version": 1, "owner": "references/alloc/rc/rc-struct", "topics": [
+  {"topic": "`Rc`: construction", "file": "construction/INDEX.md", "summary": "Open when a new shared pointer is created: from a value, pinned, self-referencing, collected, or in a custom allocator.", "keywords": []},
+  {"topic": "`Rc`: changing or taking the inner value", "file": "inner-value/INDEX.md", "summary": "Open when code needs mutable access to a shared value, or wants to move or map it out.", "keywords": []},
+  {"topic": "`Rc`: conversions", "file": "conversions/INDEX.md", "summary": "Open when a shared pointer is made from strings, boxes, vectors or arrays, or changes its type.", "keywords": []},
+  {"topic": "`Rc`: raw pointers", "file": "raw-pointers/INDEX.md", "summary": "Open when a shared pointer becomes a raw pointer or comes back from one, or its count is changed by hand.", "keywords": []},
+  {"topic": "`Rc`: uninitialized and zeroed memory", "file": "uninitialized-memory/INDEX.md", "summary": "Open when shared memory is allocated first and filled later, for one value or a slice.", "keywords": []},
+  {"topic": "`std::rc::Rc` struct", "file": "rc-struct.md", "summary": "Open when reading the declaration and main documentation of `Rc`, a single-threaded reference-counting pointer.", "keywords": []},
+  {"topic": "`Rc`: `downgrade`", "file": "downgrade.md", "summary": "Open when a reference to a shared value should not keep that value alive.", "keywords": []},
+  {"topic": "`Rc`: counting pointers with `strong_count` and `weak_count`", "file": "strong-count-and-weak-count.md", "summary": "Open when code asks how many owners and weak references an allocation has.", "keywords": ["weak_count", "strong_count"]},
+  {"topic": "`Rc`: `ptr_eq`", "file": "ptr-eq.md", "summary": "Open when two pointers should be compared by identity, not by the values they hold.", "keywords": []},
+  {"topic": "`Rc`: what `Drop` does", "file": "impl-drop.md", "summary": "Open when it matters when the inner value is dropped as owners go out of scope.", "keywords": ["Rc<T, A>"]},
+  {"topic": "`Rc`: another owner with `Clone`", "file": "impl-clone.md", "summary": "Open when a second pointer to the same allocation is needed, without copying the value.", "keywords": ["Rc<T, A>"]},
+  {"topic": "`Rc`: equality with `PartialEq`", "file": "impl-partial-eq.md", "summary": "Open when two shared pointers are compared with `==`, which looks at the inner values.", "keywords": ["Rc<T, A>"]},
+  {"topic": "`Rc`: `partial_cmp`, `<`, `<=`, `>` and `>=` with `PartialOrd`", "file": "impl-partial-ord.md", "summary": "Open when two shared pointers are compared by the order of their inner values.", "keywords": ["Rc<T, A>"]},
+  {"topic": "`Rc`: total ordering with `Ord`", "file": "impl-ord.md", "summary": "Open when shared pointers are sorted or used as ordered keys, by their inner values.", "keywords": ["Rc<T, A>"]},
+  {"topic": "Traits implemented by `Rc`", "file": "implemented-traits.md", "summary": "Open when a bound or conversion depends on whether `Rc` implements a trait such as `Send`, `CoerceUnsized`, `Borrow`, `Hash` or `Unpin`.", "keywords": ["Unsize", "Deref", "DerefPure", "Drop", "From", "TryFrom", "Borrow", "AsRef", "Default", "Send", "Sync", "Clone", "UseCloned", "Share", "PartialEq", "Eq", "PartialOrd", "Ord", "Hash", "Unpin", "Display", "Debug", "Pointer", "FromIterator"]}
+]}

@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/compiler-development/mir-to-binaries/debug-info/rust-codegen", "topics": [
+  {"topic": "Rust codegen of debug info: type information and format quirks", "file": "type-descriptions-and-quirks.md", "summary": "Open when finding where rustc calls LLVM's `DIBuilder`, or why it pretends to be C++ for some targets.", "keywords": []},
+  {"topic": "Debug info for pointers and references", "file": "pointers-and-references.md", "summary": "Open when `&T`, `&mut T`, `Box` or wide pointers look alike or show `data_ptr` and `length`.", "keywords": []},
+  {"topic": "Debug info for type names, generics and type aliases", "file": "names-generics-and-aliases.md", "summary": "Open when a debugger shows `ref$<str$>`, or const generic values and `type` aliases are missing.", "keywords": []},
+  {"topic": "Debug info for enums: DWARF variant parts and PDB unions", "file": "enums.md", "summary": "Open when an enum's active variant or discriminant is described to the debugger.", "keywords": []}
+]}

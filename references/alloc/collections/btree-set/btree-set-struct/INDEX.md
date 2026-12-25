@@ -1,0 +1,32 @@
+# `std::collections::BTreeSet` struct, with its methods and its trait implementations
+
+- Open when a sorted set is needed, or the requirements on the elements' ordering are in question. [`std::collections::BTreeSet` struct and its module](btree-set-struct.md).
+- Open when an ordered set starts without elements, in the global or a given allocator. [`BTreeSet`: creating an empty set with `new`, `new_in` and `Default`](new-new-in-and-default.md).
+- Open when only the elements between two bounds are visited, in order. [`BTreeSet`: `range`](range.md).
+- Open when the elements missing from another set are listed lazily or collected into a new set. [`BTreeSet`: elements of one set only with `difference` and the `-` operator](difference-and-sub-operator.md).
+- Open when what differs between two sets, in either direction, is listed or collected. [`BTreeSet`: elements of exactly one set with `symmetric_difference` and the `^` operator](symmetric-difference-and-bit-xor-operator.md).
+- Open when what two sets share is listed lazily or collected into a new set. [`BTreeSet`: common elements with `intersection` and the `&` operator](intersection-and-bit-and-operator.md).
+- Open when two sets are combined without duplicates, lazily or into a new set. [`BTreeSet`: all elements of two sets with `union` and the `|` operator](union-and-bit-or-operator.md).
+- Open when every element of a set is dropped at once. [`BTreeSet`: `clear`](clear.md).
+- Open when code asks only whether a set has an element equal to a value. [`BTreeSet`: `contains`](contains.md).
+- Open when the stored element is needed, not only the fact that an equal one exists. [`BTreeSet`: `get`](get.md).
+- Open when code asks whether one set contains all or none of another set's elements. [`BTreeSet`: comparing sets with `is_subset`, `is_superset` and `is_disjoint`](is-subset-is-superset-and-is-disjoint.md).
+- Open when the minimum or maximum is read without removing it. [`BTreeSet`: the smallest and largest elements with `first` and `last`](first-and-last.md).
+- Open when the minimum or maximum is taken out of a set. [`BTreeSet`: removing the smallest and largest elements with `pop_first` and `pop_last`](pop-first-and-pop-last.md).
+- Open when a value is added, and an equal one already there should stay or be exchanged. [`BTreeSet`: adding an element with `insert` and `replace`](insert-and-replace.md).
+- Open when a reference to the stored element is needed whether or not it was there before. [`BTreeSet`: `get_or_insert` and `get_or_insert_with`](get-or-insert-and-get-or-insert-with.md).
+- Open when the element is inserted or removed depending on whether it is present. [`BTreeSet`: working in place with `entry`](entry.md).
+- Open when an element should go, and the stored value may be needed back. [`BTreeSet`: deleting an element with `remove` and `take`](remove-and-take.md).
+- Open when elements that fail a test should leave a set. [`BTreeSet`: `retain`](retain.md).
+- Open when all elements of another set move into this one. [`BTreeSet`: `append`](append.md).
+- Open when the elements from a given value onward move into a set of their own. [`BTreeSet`: `split_off`](split-off.md).
+- Open when elements in a range that match a closure are removed and handed over by an iterator. [`BTreeSet`: `extract_if`](extract-if.md).
+- Open when a loop visits sorted elements and borrows or consumes the set. [`BTreeSet`: iterating in ascending order with `iter` and `IntoIterator`](iter-and-into-iterator.md).
+- Open when code asks how many elements a set holds, or whether it holds any. [`BTreeSet`: counting elements with `len` and `is_empty`](len-and-is-empty.md).
+- Open when a read-only cursor should start just before the first element that meets a lower bound. [`BTreeSet`: `lower_bound`](lower-bound.md).
+- Open when an editing cursor should start just before the first element that meets a lower bound. [`BTreeSet`: `lower_bound_mut`](lower-bound-mut.md).
+- Open when a read-only cursor should start just after the last element that meets an upper bound. [`BTreeSet`: `upper_bound`](upper-bound.md).
+- Open when an editing cursor should start just after the last element that meets an upper bound. [`BTreeSet`: `upper_bound_mut`](upper-bound-mut.md).
+- Open when a fixed list becomes a set and duplicates in it are dropped. [`BTreeSet`: building a set from an array](from-array.md).
+- Open when a bound or conversion depends on which traits `BTreeSet` implements. [Traits implemented by `BTreeSet`](implemented-traits.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

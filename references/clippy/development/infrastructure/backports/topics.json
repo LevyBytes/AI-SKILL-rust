@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/clippy/development/infrastructure/backports", "topics": [
+  {"topic": "Choosing the pull requests to backport", "file": "choosing-prs-to-backport.md", "summary": "Open when a fix is labeled `beta-nominated` and its worth and presence in `beta` have to be judged.", "keywords": []},
+  {"topic": "Cherry-picking a fix onto Rust's `beta` branch", "file": "cherry-picking-onto-beta.md", "summary": "Open when preparing the Rust clone and applying a merge commit from Clippy.", "keywords": []},
+  {"topic": "Opening the backport pull request and relabeling", "file": "opening-the-backport-pr.md", "summary": "Open when writing the description for the release team and setting `beta-accepted` on the original.", "keywords": []}
+]}

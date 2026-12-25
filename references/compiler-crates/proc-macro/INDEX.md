@@ -1,0 +1,27 @@
+# `proc_macro` crate
+
+- Open when working with `TokenStream`, the main type provided by this crate, representing an abstract stream of tokens, or, more specifically, a sequence of token trees. [`proc_macro::TokenStream` struct, with its methods and its trait implementations](token-stream-struct/INDEX.md).
+- Open when working with `TokenTree`, a single token or a delimited sequence of token trees (e.g., `[1, (), ..]`). [`proc_macro::TokenTree` enum, with its methods and its trait implementations](token-tree-enum/INDEX.md).
+- Open when working with `Group`, a delimited token stream. [`proc_macro::Group` struct, with its methods and its trait implementations](group-struct/INDEX.md).
+- Open when a macro builds an identifier, also a raw one for a keyword, or reads, moves or prints an existing one. [`Ident`: `new`, `new_raw`, `span`, `set_span` and printing with `Display`](ident-new-raw-span-and-display.md).
+- Open when a macro emits an operator such as `+=` from single characters, or checks which character it received and what follows it. [`Punct`: `new`, `as_char`, `spacing`, `span`, `set_span` and printing with `Display`](punct-new-as-char-spacing-and-span.md).
+- Open when a macro creates or reads a string, character, byte, integer or floating-point literal. [`proc_macro::Literal` struct, with its methods and its trait implementations](literal-struct/INDEX.md).
+- Open when working with `Span`, a region of source code, along with macro expansion information. [`proc_macro::Span` struct, with its methods](span-struct/INDEX.md).
+- Open when working with `Diagnostic`, a structure representing a diagnostic message and associated children messages. [`proc_macro::Diagnostic` struct, with its methods](diagnostic-struct/INDEX.md).
+- Open when writing a procedural macro crate and choosing between function-like, derive and attribute macros. [`proc_macro` crate](proc-macro-crate.md).
+- Open when a procedural macro should build its output tokens from Rust-like template code. [`proc_macro::quote!`, `quote` and `quote_span`](quote.md).
+- Open when a type of your own should be usable inside `quote!`. [`proc_macro::ToTokens` trait](to-tokens-trait.md).
+- Open when working with `Delimiter`, which describes how a sequence of token trees is delimited. [`proc_macro::Delimiter` enum](delimiter-enum.md).
+- Open when working with `Spacing`, which indicates whether a `Punct` token can join with the following token to form a multi-character operator. [`proc_macro::Spacing` enum](spacing-enum.md).
+- Open when working with `LexError`: error returned from `TokenStream::from_str`. [`proc_macro::LexError` struct](lex-error-struct.md).
+- Open when working with `ExpandError`: error returned from `TokenStream::expand_expr`. [`proc_macro::ExpandError` struct](expand-error-struct.md).
+- Open when naming the iterator type that a loop over a `TokenStream` uses. [`proc_macro::token_stream` module](token-stream-module.md).
+- Open when a procedural macro reads an environment variable or a file and the crate must rebuild when that input changes. [`proc_macro::tracked`: `env_var` and `path`](tracked-module.md).
+- Open when a function that reports a compiler message should accept one location or several. [`proc_macro::MultiSpan` trait](multi-span-trait.md).
+- Open when choosing between error, warning, note and help severity for a compiler message. [`proc_macro::Level` enum](level-enum.md).
+- Open when unescaping a literal fails and the malformed escape sequence, stray character or empty character literal must be reported. [`proc_macro::EscapeError` enum](escape-error-enum.md).
+- Open when handling the error of `str_value`, `u8_value` or another method that reads a literal's value. [`proc_macro::ConversionErrorKind` enum](conversion-error-kind-enum.md).
+- Open when a library shared by macros, build scripts and tests panics when it runs outside a procedural macro. [`proc_macro::is_available` function](is-available-function.md).
+- Open when working with `Punct`, a single punctuation character such as `+`, `-` or `#`. [`proc_macro::Punct` struct](punct-struct.md).
+- Open when working with `Ident`, an identifier (`ident`). [`proc_macro::Ident` struct](ident-struct.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

@@ -1,0 +1,28 @@
+# Patterns and Matching
+
+- Open when wanting the vocabulary of literals, destructured values, variables, wildcards and placeholders. [Patterns and Matching: what a pattern consists of](what-patterns-consist-of.md).
+- Open when asking where patterns appear, or a match needs an arm for every value. [All the Places Patterns Can Be Used: `match` Arms](match-arms.md).
+- Open when `let (x, y) = (1, 2, 3);` gives E0308 because the number of elements differs. [`let` Statements as patterns](let-statements.md).
+- Open when conditions on unrelated values should be tested in one chain. [Conditional `if let` Expressions with `else if` and `else if let`](conditional-if-let-expressions.md).
+- Open when a loop should run as long as a pattern matches, such as `Ok` from a receiver. [`while let` Conditional Loops](while-let-conditional-loops.md).
+- Open when taking index and value from `enumerate` in the loop header. [`for` Loops with patterns](for-loops.md).
+- Open when a function or closure should take a tuple apart in its signature. [Function Parameters as patterns](function-parameters.md).
+- Open when the compiler reports E0005, refutable pattern in local binding. [Refutability: Whether a Pattern Might Fail to Match: Refutable patterns in `let` statements](refutable-patterns-in-let-statements.md).
+- Open when the compiler warns that a pattern always matches and the `else` never runs. [Irrefutable patterns in `let...else`](irrefutable-patterns-in-let-else.md).
+- Open when an arm should run for one concrete value such as `1`. [Pattern Syntax: Matching Literals](matching-literals.md).
+- Open when `Some(y)` matches everything although an outer `y` exists. [Matching Named Variables and shadowing in `match`](matching-named-variables.md).
+- Open when one arm should handle several values. [Matching Multiple Patterns with `|`](matching-multiple-patterns.md).
+- Open when one arm should cover numbers 1 to 5 or letters `'a'` to `'j'`. [Matching Ranges of Values with `..=`](matching-ranges-of-values.md).
+- Open when taking `x` and `y` out of a `Point` in one `let`, with or without new names. [Destructuring to Break Apart Values: struct fields into variables](destructuring-struct-fields-into-variables.md).
+- Open when an arm should match only points on an axis and still bind the other field. [Matching literal values while destructuring a struct](matching-literal-values-while-destructuring.md).
+- Open when each kind of variant, with or without data, needs its own pattern shape. [Destructuring to Break Apart Values: Enums](destructuring-enums.md).
+- Open when the value wanted sits several levels deep, as in `Message::ChangeColor(Color::Hsv(h, s, v))`. [Destructuring Nested Structs and Enums, and Structs and Tuples](destructuring-nested-values.md).
+- Open when a parameter is required by a trait but unused in the body. [Ignoring Values in a Pattern: An Entire Value with `_`](ignoring-an-entire-value-with-an-underscore.md).
+- Open when only the fact that a value is `Some`, or a few tuple positions, matters. [Ignoring Parts of a Value with a Nested `_`](ignoring-parts-of-a-value-with-a-nested.md).
+- Open when silencing an unused variable warning, and asking whether `_s` still takes ownership when `_` does not. [An Unused Variable by Starting Its Name with `_`](an-unused-variable-by-starting-its-name.md).
+- Open when only the first field, or the first and last elements, are needed. [Remaining Parts of a Value with `..`: ignoring the remaining fields with `..`](ignoring-the-remaining-fields.md).
+- Open when the compiler reports that `..` can only be used once. [Ambiguous use of `..` in a tuple pattern](ambiguous-use-of-the-rest-pattern.md).
+- Open when an arm needs an extra `if` condition or a comparison with a variable outside the `match`. [Adding Conditionals with Match Guards: Match guards and outer variables](match-guards-and-outer-variables.md).
+- Open when `4 | 5 | 6 if y` runs or does not run, and asking to which values the condition applies. [Match guards with the or pattern `|`](match-guards-with-the-or-pattern.md).
+- Open when a value should be tested against a range and stored in a variable at once. [Using `@` Bindings](using-bindings.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

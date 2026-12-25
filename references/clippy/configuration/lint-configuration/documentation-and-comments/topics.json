@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/clippy/configuration/lint-configuration/documentation-and-comments", "topics": [
+  {"topic": "`accept-comment-above-statement` and `accept-comment-above-attributes`", "file": "safety-comment-placement.md", "summary": "Open when `undocumented_unsafe_blocks` does not see a `// SAFETY:` comment because of where it was written.", "keywords": []},
+  {"topic": "Missing documentation: `missing-docs-in-crate-items`, `missing-docs-allow-unused` and `check-private-items`", "file": "missing-documentation-checks.md", "summary": "Open when choosing which private or crate-visible items must have doc comments and `# Errors`, `# Panics` or `# Safety` sections.", "keywords": []},
+  {"topic": "`doc-valid-idents`", "file": "doc-valid-idents.md", "summary": "Open when `doc_markdown` asks for backticks around a product or unit name such as GitHub or MiB.", "keywords": []}
+]}

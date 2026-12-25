@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/compiler-development/building-and-debugging-rustc/testing-the-compiler/adding-new-tests", "topics": [
+  {"topic": "Adding new tests: which kind to add", "file": "choosing-a-kind-of-test.md", "summary": "Open when deciding between a UI test, a doctest, a library unit test and a more specialized suite.", "keywords": []},
+  {"topic": "UI test walkthrough, steps 1 and 2: add a file and generate its expected output", "file": "ui-test-walkthrough-add-and-bless.md", "summary": "Open when creating a first test under `tests/ui` and producing its `.stderr` with `--bless`.", "keywords": []},
+  {"topic": "UI test walkthrough, steps 3 to 5: annotate errors, review the output and check other tests", "file": "ui-test-walkthrough-annotate-and-review.md", "summary": "Open when the new UI test lacks `//~ ERROR` comments or its `.stderr` file must be judged before the pull request.", "keywords": []},
+  {"topic": "Comment explaining what the test is about", "file": "comment-explaining-the-test.md", "summary": "Open when writing the first lines of a test file so that a later reader knows its purpose and issue number.", "keywords": []}
+]}

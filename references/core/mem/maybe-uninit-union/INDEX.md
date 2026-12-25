@@ -1,0 +1,23 @@
+# `std::mem::MaybeUninit` union, its guarantees and its methods
+
+- Open when unsafe code declares a variable first and gives it a value later. [`std::mem::MaybeUninit` union, with a first example](maybe-uninit-union.md).
+- Open when old code creates a reference, `bool` or integer with `mem::zeroed` or `mem::uninitialized`. [`MaybeUninit`: why uninitialized and zeroed values are undefined behavior](initialization-invariant.md).
+- Open when a function should write its result through a pointer that the caller supplies. [`MaybeUninit`: out-pointers](out-pointers.md).
+- Open when a large array is filled in a loop, fully or only in part, and a panic midway must not cause unsound drops. [`MaybeUninit`: initializing an array element by element](initializing-an-array-element-by-element.md).
+- Open when each field is written through `&raw mut` before the struct is declared complete. [`MaybeUninit`: initializing a struct field by field](initializing-a-struct-field-by-field.md).
+- Open when casting between the wrapper and its inner type, or wondering why `Option` around it grows. [`MaybeUninit`: size, alignment and ABI guarantees](layout.md).
+- Open when round-tripping a value through a byte array or another type and checking which bytes survive. [`MaybeUninit`: validity and copying of padding bytes](validity.md).
+- Open when starting with a known value or with memory that will be written later. [`MaybeUninit`: `new` and `uninit`](new-and-uninit.md).
+- Open when a struct must start as all zero bytes and it is unclear whether that is a valid value. [`MaybeUninit`: `zeroed`](zeroed.md).
+- Open when uninitialized memory gets its value, or an overwrite would leak the previous one. [`MaybeUninit`: `write`](write.md).
+- Open when a foreign function or raw write fills the memory through a pointer. [`MaybeUninit`: `as_ptr` and `as_mut_ptr`](as-ptr-and-as-mut-ptr.md).
+- Open when all bytes have been written and the finished value should be moved out. [`MaybeUninit`: `assume_init`](assume-init.md).
+- Open when the finished value must be copied out through a shared reference and must not be used twice. [`MaybeUninit`: `assume_init_read`](assume-init-read.md).
+- Open when initialized contents must be destroyed because the wrapper itself never drops them. [`MaybeUninit`: `assume_init_drop`](assume-init-drop.md).
+- Open when initialized contents should be borrowed in place instead of moved out. [`MaybeUninit`: `assume_init_ref` and `assume_init_mut`](assume-init-ref-and-assume-init-mut.md).
+- Open when borrowing a buffer mutably after C code filled it, or checking code that initializes through the returned reference. [`MaybeUninit::assume_init_mut`: correct and incorrect usage](assume-init-mut-examples.md).
+- Open when every element of an array has been written and the whole array should be extracted. [`MaybeUninit`: `array_assume_init`](array-assume-init.md).
+- Open when the memory of a value, padding included, is viewed as uninitialized bytes. [`MaybeUninit`: `as_bytes` and `as_bytes_mut`](as-bytes-and-as-bytes-mut.md).
+- Open when an uninitialized array should become an array of separately uninitialized elements. [`MaybeUninit`: `transpose`](transpose.md).
+- Open when a bound or conversion depends on which traits `MaybeUninit` implements. [Traits implemented by `MaybeUninit`](implemented-traits.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

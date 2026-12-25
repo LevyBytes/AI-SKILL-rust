@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/cargo/cargo-reference/registries", "topics": [
+  {"topic": "Registry authentication", "file": "authentication/INDEX.md", "summary": "Open when choosing where registry tokens are stored, or when writing a credential provider that talks to Cargo.", "keywords": []},
+  {"topic": "Running a registry: index and web API", "file": "running-a-registry/INDEX.md", "summary": "Open when implementing or mirroring a registry server and needing the index format or the HTTP endpoints Cargo calls.", "keywords": []},
+  {"topic": "Registries: using an alternate registry", "file": "using-an-alternate-registry.md", "summary": "Open when a dependency comes from a company registry and its index URL belongs in `.cargo/config.toml`.", "keywords": []},
+  {"topic": "Publishing to an alternate registry", "file": "publishing-to-an-alternate-registry.md", "summary": "Open when running `cargo login` and `cargo publish` with `--registry`, or restricting a package to it with the `publish` field.", "keywords": []},
+  {"topic": "Registry protocols: `git` and `sparse`", "file": "registry-protocols.md", "summary": "Open when an index URL needs the `sparse+` prefix, or when updating the crates.io index is slow.", "keywords": []}
+]}

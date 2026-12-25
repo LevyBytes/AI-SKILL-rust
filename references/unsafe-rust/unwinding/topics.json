@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/unsafe-rust/unwinding", "topics": [
+  {"topic": "Unwinding: how Rust reports each kind of failure", "file": "unwinding.md", "summary": "Open when choosing between `Option`, `Result`, panic and abort, or a panic would cross into C.", "keywords": []},
+  {"topic": "Exception Safety: minimal and maximal", "file": "exception-safety.md", "summary": "Open when reviewing unsafe code that calls user code which can panic.", "keywords": []},
+  {"topic": "`Vec::push_all`: a panic in the middle of an update", "file": "vec-push-all.md", "summary": "Open when the length is set before the elements are cloned.", "keywords": []},
+  {"topic": "`BinaryHeap::sift_up`: keeping a hole consistent when a comparison panics", "file": "binary-heap-sift-up.md", "summary": "Open when an element is moved out of an array while user code runs.", "keywords": []},
+  {"topic": "Poisoning of `Mutex`", "file": "poisoning.md", "summary": "Open when a lock returns an error after another thread panicked while holding it.", "keywords": []}
+]}

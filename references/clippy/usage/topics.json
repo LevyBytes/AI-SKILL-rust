@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/clippy/usage", "topics": [
+  {"topic": "Running `cargo clippy` on a package or workspace", "file": "running-cargo-clippy.md", "summary": "Open when starting Clippy from Cargo, checking one workspace member with `-p`, or skipping its path dependencies with `--no-deps`.", "keywords": []},
+  {"topic": "Setting lint levels on the command line and in source code", "file": "lint-levels-in-commands-and-source.md", "summary": "Open when allowing, warning on or denying a lint with `-A`, `-W` and `-D` flags or `#![allow(clippy::...)]` attributes.", "keywords": []},
+  {"topic": "Treating Clippy warnings as errors", "file": "treating-warnings-as-errors.md", "summary": "Open when a build should fail on any warning, through `CARGO_BUILD_WARNINGS`, `build.warnings` or `-Dwarnings`.", "keywords": []},
+  {"topic": "Enabling or disabling lint groups: `pedantic`, `restriction` and `style`", "file": "enabling-or-disabling-lint-groups.md", "summary": "Open when Clippy reports too much or too little and a whole group should be switched, or single lints picked from it.", "keywords": []},
+  {"topic": "Applying Clippy's suggestions with `cargo clippy --fix`", "file": "applying-suggestions-with-fix.md", "summary": "Open when lint suggestions should be written into the source automatically, across all targets.", "keywords": []},
+  {"topic": "Using Clippy without `cargo`: `clippy-driver`", "file": "clippy-driver-without-cargo.md", "summary": "Open when linting a single file or a project whose build calls `rustc` directly.", "keywords": []}
+]}

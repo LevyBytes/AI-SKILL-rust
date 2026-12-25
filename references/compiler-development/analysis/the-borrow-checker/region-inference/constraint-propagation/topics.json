@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/compiler-development/analysis/the-borrow-checker/region-inference/constraint-propagation", "topics": [
+  {"topic": "Propagation to a fixed point with liveness and outlives constraints", "file": "propagation-to-a-fixed-point.md", "summary": "Open when reading `propagate_constraints`, or asking what `R live at E` and `R1: R2` add to a region's value.", "keywords": []},
+  {"topic": "The outlives constraint graph and SCCs", "file": "outlives-graph-and-sccs.md", "summary": "Open when cycles of regions that must be equal are collapsed into strongly connected components.", "keywords": []},
+  {"topic": "Applying liveness and outlives constraints to SCCs", "file": "applying-constraints-to-sccs.md", "summary": "Open when values are unioned along the DAG of components in dependency order.", "keywords": []}
+]}

@@ -1,0 +1,21 @@
+# Programming a Guessing Game
+
+- Open when starting the guessing game with `cargo new`, before any game code exists. [Programming a Guessing Game: Setting Up a New Project](setting-up-a-new-project.md).
+- Open when needing the first version of the game, which asks for a line of text and echoes it. [Processing a Guess: Reading a guess from standard input](reading-a-guess-from-standard-input.md).
+- Open when a program needs `use std::io;` and a prompt, or asks what the prelude already brings in. [Importing `std::io` and printing prompts](importing-std-io-and-printing-prompts.md).
+- Open when creating a mutable, empty `String` to hold what the user types. [Storing Values with Variables: `let mut` and `String::new`](storing-values-with-variables.md).
+- Open when passing `&mut guess` to `read_line` and asking what the reference does. [Receiving User Input with `io::stdin` and `read_line`](receiving-user-input.md).
+- Open when `read_line` returns a value that must be used, and `expect` should stop the program with a message. [Handling Potential Failure with `Result`](handling-potential-failure-with-result.md).
+- Open when putting variables or expressions into `{}` in a printed line, then running the half-finished game. [Printing Values with `println!` Placeholders and testing the first part](printing-values-with-println-placeholders.md).
+- Open when asking whether the standard library offers random numbers. [Generating a Secret Number: why the `rand` crate is needed](generating-a-secret-number.md).
+- Open when adding `rand` to `[dependencies]` and reading what Cargo downloads and compiles. [Increasing Functionality with a Crate](increasing-functionality-with-a-crate.md).
+- Open when asking why a build keeps the same dependency versions, and how `cargo update` moves them. [Ensuring Reproducible Builds with `Cargo.lock` and updating a crate to get a new version](locked-and-updated-crate-versions.md).
+- Open when calling `rand` for a number in a range such as `1..=100`. [Generating a Random Number](generating-a-random-number.md).
+- Open when deciding with `cmp` and `match` whether a guess is too small, too big or right. [Comparing the Guess to the Secret Number: Comparing numbers with `Ordering` and `match`](comparing-numbers-with-ordering-and-match.md).
+- Open when the compiler reports E0308 because typed text is compared with an integer. [Mismatched types when comparing a `String` with a number](mismatched-types-when-comparing-a-string.md).
+- Open when turning a line of input into a number while reusing the variable's name. [Shadowing `guess` and parsing it to a `u32` with `trim` and `parse`](shadowing-guess-and-parsing-it-to-a-u32.md).
+- Open when a prompt should repeat until the user stops the program. [Allowing Multiple Guesses with Looping](allowing-multiple-guesses-with-looping.md).
+- Open when leaving a `loop` with `break` once the answer is right. [Quitting After a Correct Guess](quitting-after-a-correct-guess.md).
+- Open when a program should ask again instead of crashing when `parse` returns `Err`. [Handling Invalid Input: Ignoring non-number input with `match` on `parse`](ignoring-non-number-input-with-match-on-parse.md).
+- Open when wanting the finished game program in one listing. [Complete guessing game code](complete-guessing-game-code.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

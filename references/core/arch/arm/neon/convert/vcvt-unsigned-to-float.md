@@ -1,0 +1,55 @@
+# NEON `vcvt_f16_u16`, `vcvt_f32_u32`, `vcvt_n_f16_u16` and `vcvt_n_f32_u32`: unsigned integers to floats
+
+NEON intrinsics, `std::arch::arm` and `aarch64`. Stable since 1.59.0 unless an entry says otherwise.
+
+## `vcvt`
+
+```rust
+/// Fixed-point convert to floating-point
+/// [Arm's documentation](https://developer.arm.com/architectures/instruction-sets/intrinsics/vcvt_f16_u16)
+// Stable since 1.94.0
+#[target_feature(enable = "neon,fp16")]
+pub fn vcvt_f16_u16(a: uint16x4_t) -> float16x4_t;
+
+/// Fixed-point convert to floating-point
+/// [Arm's documentation](https://developer.arm.com/architectures/instruction-sets/intrinsics/vcvtq_f16_u16)
+// Stable since 1.94.0
+#[target_feature(enable = "neon,fp16")]
+pub fn vcvtq_f16_u16(a: uint16x8_t) -> float16x8_t;
+
+/// Fixed-point convert to floating-point
+/// [Arm's documentation](https://developer.arm.com/architectures/instruction-sets/intrinsics/vcvt_f32_u32)
+#[target_feature(enable = "neon")]
+pub fn vcvt_f32_u32(a: uint32x2_t) -> float32x2_t;
+
+/// Fixed-point convert to floating-point
+/// [Arm's documentation](https://developer.arm.com/architectures/instruction-sets/intrinsics/vcvtq_f32_u32)
+#[target_feature(enable = "neon")]
+pub fn vcvtq_f32_u32(a: uint32x4_t) -> float32x4_t;
+
+/// Fixed-point convert to floating-point
+/// [Arm's documentation](https://developer.arm.com/architectures/instruction-sets/intrinsics/vcvt_n_f16_u16)
+// Stable since 1.94.0
+#[target_feature(enable = "neon,fp16")]
+pub fn vcvt_n_f16_u16(a: uint16x4_t, const N: i32) -> float16x4_t;
+
+/// Fixed-point convert to floating-point
+/// [Arm's documentation](https://developer.arm.com/architectures/instruction-sets/intrinsics/vcvtq_n_f16_u16)
+// Stable since 1.94.0
+#[target_feature(enable = "neon,fp16")]
+pub fn vcvtq_n_f16_u16(a: uint16x8_t, const N: i32) -> float16x8_t;
+
+/// Fixed-point convert to floating-point
+/// [Arm's documentation](https://developer.arm.com/architectures/instruction-sets/intrinsics/vcvt_n_f32_u32)
+#[target_feature(enable = "neon")]
+pub fn vcvt_n_f32_u32(a: uint32x2_t, const N: i32) -> float32x2_t;
+```
+
+```rust
+/// Fixed-point convert to floating-point
+/// [Arm's documentation](https://developer.arm.com/architectures/instruction-sets/intrinsics/vcvtq_n_f32_u32)
+#[target_feature(enable = "neon")]
+pub fn vcvtq_n_f32_u32(a: uint32x4_t, const N: i32) -> float32x4_t;
+```
+
+Source: [`generated.rs`](https://github.com/rust-lang/rust/blob/1.100.1/library/stdarch/crates/core_arch/src/arm_shared/neon/generated.rs#L8667).

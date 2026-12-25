@@ -1,0 +1,34 @@
+# Error codes: ownership, borrowing and moves
+
+- Open when the compiler reports E0382: a variable was used after its contents have been moved elsewhere. [E0382](e0382.md).
+- Open when fixing E0382 by deriving `Clone` or `Copy` for your own type, or by sharing ownership through `Rc` and `RefCell`. [E0382: `Clone`, `Copy`, `Rc` and `RefCell`](e0382-clone-copy-rc-and-ref-cell.md).
+- Open when the compiler reports E0505: a value was moved out while it was still borrowed. [E0505](e0505.md).
+- Open when the compiler reports E0507: a borrowed value was moved out. [E0507](e0507.md).
+- Open when E0507 comes from moving a member out of a mutably borrowed struct, or when implementing `Copy` would allow the move. [E0507: `Copy` types and `mem::replace`](e0507-copy-types-and-mem-replace.md).
+- Open when the compiler reports E0508: a value was moved out of a non-copy fixed-size array. [E0508](e0508.md).
+- Open when the compiler reports E0509: an attempt is made to move out of a value whose type implements the `Drop` trait. [E0509](e0509.md).
+- Open when the compiler reports E0381: it is not allowed to use or capture an uninitialized variable. [E0381](e0381.md).
+- Open when the compiler reports E0161: a value was moved whose size was not known at compile time. [E0161](e0161.md).
+- Open when the compiler reports E0502: a variable already borrowed with a certain mutability (either mutable or immutable) was borrowed again with a different mutability. [E0502](e0502.md).
+- Open when the compiler reports E0499: a variable was borrowed as mutable more than once. [E0499](e0499.md).
+- Open when the compiler reports E0506: an attempt was made to assign to a borrowed value. [E0506](e0506.md).
+- Open when the compiler reports E0503: a value was used after it was mutably borrowed. [E0503](e0503.md).
+- Open when the compiler reports E0500: a borrowed variable was used by a closure. [E0500](e0500.md).
+- Open when the compiler reports E0501: a mutable variable is used but it is already captured by a closure. [E0501](e0501.md).
+- Open when the compiler reports E0524: a variable which requires unique access is being used in more than one closure at the same time. [E0524](e0524.md).
+- Open when the compiler reports E0510: the matched value was assigned in a match guard. [E0510](e0510.md).
+- Open when the compiler reports E0596: you tried to mutably borrow a non-mutable variable. [E0596](e0596.md).
+- Open when the compiler reports E0594: a non-mutable value was assigned a value. [E0594](e0594.md).
+- Open when the compiler reports E0384: an immutable variable was reassigned. [E0384](e0384.md).
+- Open when the compiler reports E0597: a value was dropped while it was still borrowed. [E0597](e0597.md).
+- Open when the compiler reports E0515: a reference to a local variable was returned. [E0515](e0515.md).
+- Open when the compiler reports E0716: a temporary value is being dropped while a borrow is still in active use. [E0716](e0716.md).
+- Open when the compiler reports E0373: a captured variable in a closure may not live long enough. [E0373](e0373.md).
+- Open when the compiler reports E0521: borrowed data escapes outside of closure. [E0521](e0521.md).
+- Open when the compiler reports E0712: a borrow of a thread-local variable was made inside a function which outlived the lifetime of the function. [E0712](e0712.md).
+- Open when the compiler reports E0713: an attempt is made to borrow state past the end of the lifetime of a type that implements the `Drop` trait. [E0713](e0713.md).
+- Open when the compiler reports E0745: the address of temporary value was taken. [E0745](e0745.md).
+- Open when the compiler reports E0793: an unaligned reference to a field of a packed `struct` or `union` was created. [E0793](e0793.md).
+- Open when the compiler reports E0626: a borrow in a movable coroutine persists across a yield point. [E0626](e0626.md).
+- Open when E0626 appears in a coroutine that yields inside a loop over a borrowed collection. [E0626: coroutines that yield while iterating](e0626-coroutines-that-yield-while-iterating.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

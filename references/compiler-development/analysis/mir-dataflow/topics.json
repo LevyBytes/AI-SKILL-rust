@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/compiler-development/analysis/mir-dataflow", "topics": [
+  {"topic": "MIR dataflow analysis: uses in rustc and a brief example", "file": "what-dataflow-is-used-for.md", "summary": "Open when new to `rustc_mir_dataflow` and wanting to see a domain, bottom value and transfer function for a simple question.", "keywords": []},
+  {"topic": "Defining a dataflow analysis: the `Analysis` trait", "file": "defining-a-dataflow-analysis.md", "summary": "Open when implementing transfer functions, \"before\" effects or a lattice that must converge.", "keywords": []},
+  {"topic": "Inspecting dataflow results: `ResultsCursor`, `ResultsVisitor` and graphviz", "file": "inspecting-dataflow-results.md", "summary": "Open when reading the state at a location after `iterate_to_fixpoint`, or drawing it as a diagram.", "keywords": []}
+]}

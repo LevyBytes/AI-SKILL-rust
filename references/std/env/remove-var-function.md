@@ -1,0 +1,66 @@
+# `std::env::remove_var` function
+
+```rust
+pub unsafe fn remove_var<K: AsRef<OsStr>>(key: K)
+```
+
+`std::env::remove_var`. Stable since 1.0.0.
+
+Removes an environment variable from the environment of the currently running process.
+
+## Safety
+
+This function is sound to call in a single-threaded program.
+
+This function is also always sound to call on Windows, in single-threaded
+and multi-threaded programs.
+
+In multi-threaded programs on other operating systems, the only sound option is
+to not use `set_var` or `remove_var` at all.
+
+The exact requirement is: you
+must ensure that there are no other threads concurrently writing or
+*reading*(!) the environment through functions or global variables other
+than the ones in this module. The problem is that these operating systems
+do not provide a thread-safe way to read the environment, and most C
+libraries, including libc itself, do not advertise which functions read
+from the environment. Even functions from the Rust standard library may
+read the environment without going through this module, e.g. for DNS
+lookups from [`std::net::ToSocketAddrs`](../net/to-socket-addrs-trait/to-socket-addrs-trait.md). No stable guarantee is made about
+which functions may read from the environment in future versions of a
+library. All this makes it not practically possible for you to guarantee
+that no other thread will read the environment, so the only sound option is
+to not use `set_var` or `remove_var` in multi-threaded programs at all.
+
+Discussion of this unsafety on Unix may be found in:
+
+ - [Austin Group Bugzilla](https://austingroupbugs.net/view.php?id=188)
+ - [GNU C library Bugzilla](https://sourceware.org/bugzilla/show_bug.cgi?id=15607#c2)
+
+To prevent a child process from inheriting an environment variable, you can
+instead use [`Command::env_remove`](../process/command-struct/env-remove.md) or [`Command::env_clear`](../process/command-struct/env-clear-and-get-env-clear.md#env_clear).
+
+## Panics
+
+This function may panic if `key` is empty, contains an ASCII equals sign
+`'='` or the NUL character `'\0'`, or when the value contains the NUL
+character.
+
+## Examples
+
+```rust,no_run
+use std::env;
+
+let key = "KEY";
+unsafe {
+    env::set_var(key, "VALUE");
+}
+assert_eq!(env::var(key), Ok("VALUE".to_string()));
+
+unsafe {
+    env::remove_var(key);
+}
+assert!(env::var(key).is_err());
+```
+
+Source: [`env.rs`](https://github.com/rust-lang/rust/blob/1.100.1/library/std/src/env.rs#L430).

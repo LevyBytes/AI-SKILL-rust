@@ -1,0 +1,28 @@
+# Understanding Ownership
+
+- Open when asking how Rust manages memory without a garbage collector, or where a value is stored. [Understanding Ownership: What Is Ownership? The stack and the heap](what-is-ownership.md).
+- Open when wanting the three rules in short, or asking when a variable stops being valid. [Ownership Rules and Variable Scope](ownership-rules-and-variable-scope.md).
+- Open when text must grow or is unknown at compile time, so a literal does not fit. [The `String` Type compared with string literals](the-string-type.md).
+- Open when asking who requests and returns the heap memory behind a `String`. [Memory and Allocation: freeing with `drop` at the end of a scope](memory-and-allocation.md).
+- Open when assigning one variable to another and asking what is copied: the value, or only pointer, length and capacity. [Variables and Data Interacting with Move: Copying integers and the parts of a `String`](copying-integers-and-the-parts-of-a-string.md).
+- Open when the compiler reports E0382, borrow of moved value, after `let s2 = s1;`. [Moving a `String` and the use-after-move error](moving-a-string-and-the-use-after-move-error.md).
+- Open when giving a variable a new value and asking when its first one is freed. [Scope and Assignment: dropping the old value](scope-and-assignment.md).
+- Open when a deep copy of heap data is wanted so that both variables stay valid. [Variables and Data Interacting with `clone`](variables-and-data-interacting-with-clone.md).
+- Open when asking why an integer stays usable after assignment, and which types copy instead of move. [Stack-Only Data: the `Copy` trait](stack-only-data-copy.md).
+- Open when a variable is unusable after being passed as an argument. [Ownership and Functions: passing a value moves or copies it](ownership-and-functions.md).
+- Open when a function takes a value and must return it, perhaps in a tuple with its result. [Return Values and Scope: giving ownership back](return-values-and-scope.md).
+- Open when a function should read a value without taking it, by using `&`. [References and Borrowing: Borrowing a `String` with a reference](borrowing-a-string-with-a-reference.md).
+- Open when the compiler reports E0596 for a change made through a `&` reference. [Why borrowed values cannot be modified without `&mut`](why-borrowed-values-cannot-be-modified.md).
+- Open when the compiler reports E0499, cannot borrow as mutable more than once. [Mutable References: One mutable reference at a time](one-mutable-reference-at-a-time.md).
+- Open when the compiler reports E0502 because a reader still uses the value, or asking where a borrow ends. [Combining mutable and immutable references](combining-mutable-and-immutable-references.md).
+- Open when returning `&String` to a local value gives E0106, missing lifetime specifier. [Dangling References: A function that returns a dangling reference](a-function-that-returns-a-dangling-reference.md).
+- Open when fixing a function whose returned reference would point to freed memory. [Returning the `String` instead of a dangling reference](returning-the-string-instead-of-a-dangling.md).
+- Open when recalling how many mutable and immutable borrows may exist together. [The Rules of References](the-rules-of-references.md).
+- Open when searching text with `as_bytes`, `iter` and `enumerate`, before slices are introduced. [The Slice Type: Finding the first word with a byte index](finding-the-first-word-with-a-byte-index.md).
+- Open when a stored position stays behind after the text it belongs to is cleared. [An index that goes out of sync with its `String`](an-index-that-goes-out-of-sync-with-its-string.md).
+- Open when writing `&s[0..5]`, `&s[..2]` or `&s[3..]` and asking what they point to. [String Slices: String slice range syntax](string-slice-range-syntax.md).
+- Open when a function should return part of a `String` as `&str`, so that later changes to it fail to compile. [`first_word` that returns a string slice](first-word-that-returns-a-string-slice.md).
+- Open when asking why a literal has the type `&str` and cannot be changed. [String Literals as Slices](string-literals-as-slices.md).
+- Open when choosing `&str` over `&String` in a signature so that literals and slices are accepted. [String Slices as Parameters](string-slices-as-parameters.md).
+- Open when borrowing part of an array or a vector. [Other Slices: `&[T]` over arrays](other-slices.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

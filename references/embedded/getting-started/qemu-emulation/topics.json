@@ -1,0 +1,12 @@
+{"schema_version": 1, "owner": "references/embedded/getting-started/qemu-emulation", "topics": [
+  {"topic": "Getting Started: QEMU and the LM3S6965", "file": "qemu-target-for-a-first-program.md", "summary": "Open when asking which chip the first program is written for and why it can be emulated.", "keywords": []},
+  {"topic": "Creating a non standard Rust program from `cortex-m-quickstart`", "file": "creating-a-non-standard-rust-program.md", "summary": "Open when generating the project with `cargo generate`, Git or a downloaded archive.", "keywords": []},
+  {"topic": "Program overview: `#![no_std]`, `#![no_main]` and `#[entry]`", "file": "program-overview.md", "summary": "Open when the first lines of an embedded `main.rs` need explaining.", "keywords": []},
+  {"topic": "Cross compiling for `thumbv7m-none-eabi`", "file": "cross-compiling.md", "summary": "Open when setting `target` in `.cargo/config.toml` or choosing the target for a Cortex-M core.", "keywords": []},
+  {"topic": "Inspecting an ELF binary with `cargo-readobj`", "file": "inspecting-an-elf-binary-with-cargo-binutils.md", "summary": "Open when checking the headers and entry point of a compiled Arm program.", "keywords": []},
+  {"topic": "Section sizes and disassembly with `cargo-size` and `cargo-objdump`", "file": "section-sizes-and-disassembly.md", "summary": "Open when reading the size of each linker section, asking what `.text`, `.data` and `.bss` hold, or viewing the machine code.", "keywords": []},
+  {"topic": "Running a program on QEMU with `defmt` output through semihosting", "file": "running-a-program-on-qemu.md", "summary": "Open when a \"Hello, world!\" from an emulated chip should be decoded on the host with `qemu-run`.", "keywords": []},
+  {"topic": "The QEMU command and its options", "file": "the-qemu-command-and-its-options.md", "summary": "Open when decoding `-cpu cortex-m3 -machine lm3s6965evb`, or setting a runner for `cargo run`.", "keywords": []},
+  {"topic": "Debugging: Starting a remote GDB session with QEMU", "file": "starting-a-remote-gdb-session-with-qemu.md", "summary": "Open when the emulator should wait for a debugger with `-gdb tcp::3333 -S`.", "keywords": []},
+  {"topic": "Setting breakpoints and stepping in GDB", "file": "setting-breakpoints-and-stepping-in-gdb.md", "summary": "Open when following the program from the reset handler to `main` in the emulator.", "keywords": []}
+]}

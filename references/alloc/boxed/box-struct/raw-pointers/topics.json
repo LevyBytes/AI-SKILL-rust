@@ -1,0 +1,13 @@
+{"schema_version": 1, "owner": "references/alloc/boxed/box-struct/raw-pointers", "topics": [
+  {"topic": "`Box`: `from_raw`", "file": "from-raw.md", "summary": "Open when a raw pointer that `into_raw` returned, or one to a matching allocation, becomes a box again.", "keywords": []},
+  {"topic": "`Box`: `from_non_null`", "file": "from-non-null.md", "summary": "Open when a `NonNull` pointer that `into_non_null` returned, or one to a matching allocation, becomes a box again.", "keywords": []},
+  {"topic": "`Box`: `into_raw`", "file": "into-raw.md", "summary": "Open when a box gives up ownership and its value is freed later through a `*mut T`.", "keywords": []},
+  {"topic": "`Box`: `into_non_null`", "file": "into-non-null.md", "summary": "Open when a box gives up ownership and its value is freed later through a `NonNull<T>`.", "keywords": []},
+  {"topic": "`Box`: `from_raw_in`", "file": "from-raw-in.md", "summary": "Open when a raw pointer to memory of a given allocator becomes a box again.", "keywords": []},
+  {"topic": "`Box`: `from_non_null_in`", "file": "from-non-null-in.md", "summary": "Open when a box is rebuilt from a `NonNull` pointer together with the allocator that owns the memory.", "keywords": []},
+  {"topic": "`Box`: `into_raw_with_allocator`", "file": "into-raw-with-allocator.md", "summary": "Open when a box is taken apart into a raw pointer and its allocator.", "keywords": []},
+  {"topic": "`Box`: `into_non_null_with_allocator`", "file": "into-non-null-with-allocator.md", "summary": "Open when a box is taken apart into a `NonNull` pointer and its allocator.", "keywords": []},
+  {"topic": "`Box`: raw pointers to the contents with `as_ptr` and `as_mut_ptr`", "file": "as-ptr-and-as-mut-ptr.md", "summary": "Open when unsafe code needs a `*const T` or `*mut T` to a boxed value while the box keeps ownership.", "keywords": ["as_mut_ptr", "as_ptr"]},
+  {"topic": "`Box`: `as_non_null`", "file": "as-non-null.md", "summary": "Open when unsafe code needs a `NonNull<T>` to a boxed value while the box keeps ownership.", "keywords": []},
+  {"topic": "`Box`: `leak`", "file": "leak.md", "summary": "Open when a boxed value should live for the rest of the program as `&'static mut T`.", "keywords": []}
+]}

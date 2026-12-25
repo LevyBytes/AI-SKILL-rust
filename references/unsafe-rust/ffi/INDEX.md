@@ -1,0 +1,22 @@
+# Foreign Function Interface
+
+- Open when starting bindings for a C library such as snappy and linking it. [Foreign Function Interface: Introduction, `libc` and the build script](binding-setup-with-libc-and-a-build-script.md).
+- Open when declaring C signatures by hand and calling one. [Calling foreign functions in an `unsafe extern` block](calling-foreign-functions.md).
+- Open when raw pointers and lengths should be hidden behind slices and `Vec<u8>`. [Creating a safe interface: Wrapping snappy in a safe interface](wrapping-snappy-in-a-safe-interface.md).
+- Open when checking that compressed data decompresses to the same bytes. [Tests for the safe snappy wrapper](tests-for-the-safe-snappy-wrapper.md).
+- Open when a C library hands over a resource that Rust must release. [Foreign Function Interface: Destructors](destructors.md).
+- Open when a header, `#[unsafe(no_mangle)]` and a C compiler command are needed. [Calling Rust code from C with a `cdylib` or `staticlib`](calling-rust-code-from-c.md).
+- Open when a C library should call an `extern "C" fn` when an event occurs. [Callbacks from C code to Rust functions](callbacks-from-c-code-to-rust-functions.md).
+- Open when a callback receives a raw pointer to the struct it should update. [Foreign Function Interface: Targeting callbacks to Rust objects](targeting-callbacks-to-rust-objects.md).
+- Open when a C library calls back from threads of its own, or after the Rust object is gone. [Asynchronous callbacks from foreign threads](asynchronous-callbacks.md).
+- Open when naming a dynamic library, static library or framework and its kind. [Linking with `#[link]`](linking.md).
+- Open when deciding whether a wrapper keeps the danger inside or passes it to its caller. [Unsafe blocks and unsafe functions](unsafe-blocks.md).
+- Open when a C library exposes a `static` variable that Rust should read or set. [Accessing foreign globals](accessing-foreign-globals.md).
+- Open when a Windows function needs `extern "system"` or another ABI string. [Foreign calling conventions](foreign-calling-conventions.md).
+- Open when passing `CString`, or asking which types share C's representation. [Interoperability with foreign code: strings and layout](interoperability-with-foreign-code.md).
+- Open when a C signature ends in `...`. [Variadic functions such as `printf`](variadic-functions.md).
+- Open when a C callback parameter may be null and should be `Option<extern "C" fn>`. [The "nullable pointer optimization"](the-nullable-pointer-optimization.md).
+- Open when a panic or exception must cross between languages, and the ABI and panic strategy decide the result. [FFI and unwinding: Rust `panic` and C++ `throw` with `"C-unwind"`](unwinding-with-c-unwind.md).
+- Open when a Rust function called from C may panic and should abort or return an error code. [`panic` can be stopped at an ABI boundary, and Catching `panic` preemptively](stopping-a-panic-at-the-ffi-boundary.md).
+- Open when C exposes only a pointer such as `struct Foo*` and its kinds must not be mixed up. [Representing opaque structs](representing-opaque-structs.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

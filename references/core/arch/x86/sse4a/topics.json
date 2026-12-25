@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/arch/x86/sse4a", "topics": [
+  {"topic": "SSE4a: extracting a bit field with `_mm_extract_si64` and `_mm_extracti_si64`", "file": "extract-si64-and-extracti-si64.md", "summary": "Open when reading a range of bits by index and length, given in a vector or as constants.", "keywords": ["extract_si64", "_mm_extract_si64", "extracti_si64", "_mm_extracti_si64"]},
+  {"topic": "SSE4a: inserting a bit field with `_mm_insert_si64` and `_mm_inserti_si64`", "file": "insert-si64-and-inserti-si64.md", "summary": "Open when replacing a range of bits by index and length, given in a vector or as constants.", "keywords": ["insert_si64", "_mm_insert_si64", "inserti_si64", "_mm_inserti_si64"]},
+  {"topic": "SSE4a: non-temporal scalar stores `_mm_stream_sd` and `_mm_stream_ss`", "file": "stream-sd-and-stream-ss.md", "summary": "Open when one `f64` or `f32` is written without polluting the caches and `_mm_sfence` must follow.", "keywords": ["stream_sd", "_mm_stream_sd", "stream_ss", "_mm_stream_ss"]}
+]}

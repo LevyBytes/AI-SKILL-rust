@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/language/items/enumerations", "topics": [
+  {"topic": "Enumerations: syntax and constructors", "file": "enum-syntax-and-constructors.md", "summary": "Open when declaring an `enum` with unit, tuple or struct variants.", "keywords": []},
+  {"topic": "Field-less enums and unit-only enums, and building variants", "file": "field-less-enums-and-unit-only-enums.md", "summary": "Open when an `enum` carries no data and its category decides whether casts or explicit values are allowed.", "keywords": []},
+  {"topic": "Discriminants: representation, explicit and implicit values", "file": "explicit-and-implicit-discriminants.md", "summary": "Open when giving variants numbers such as `A = 1`, or when asking which number an unmarked variant gets.", "keywords": []},
+  {"topic": "Assigning discriminant values: restrictions", "file": "discriminant-restrictions.md", "summary": "Open when the compiler rejects duplicate or overflowing variant numbers, or generic parameters in them.", "keywords": []},
+  {"topic": "Accessing discriminant: `mem::discriminant`, `as` casts and pointer casts", "file": "accessing-discriminants.md", "summary": "Open when reading the number of a variant, or comparing variants without their data.", "keywords": []},
+  {"topic": "Zero-variant enums", "file": "zero-variant-enums.md", "summary": "Open when an `enum` has no variants and therefore no value can exist.", "keywords": []},
+  {"topic": "Variant visibility", "file": "variant-visibility.md", "summary": "Open when a macro produces `pub` in front of a variant or field, which the compiler rejects only after expansion.", "keywords": []}
+]}

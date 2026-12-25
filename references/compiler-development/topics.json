@@ -1,0 +1,12 @@
+{"schema_version": 1, "owner": "references/compiler-development", "topics": [
+  {"topic": "Getting started with compiler contributions", "file": "getting-started/INDEX.md", "summary": "Open when making a first contribution to the Rust compiler: choosing work, finding people who can help and opening a pull request.", "keywords": []},
+  {"topic": "Building and debugging `rustc`", "file": "building-and-debugging-rustc/INDEX.md", "summary": "Open when building, testing, debugging or profiling the Rust compiler from its source tree.", "keywords": []},
+  {"topic": "Contributing to Rust", "file": "contributing-to-rust/INDEX.md", "summary": "Open when following the project's procedures: pull requests, Git, reviews, new features, stabilization, editions and conventions.", "keywords": []},
+  {"topic": "Bootstrapping", "file": "bootstrapping/INDEX.md", "summary": "Open when asking how the Rust compiler builds itself in stages, or changing and debugging the `bootstrap` tool.", "keywords": []},
+  {"topic": "High-level compiler architecture", "file": "high-level-compiler-architecture/INDEX.md", "summary": "Open when asking how `rustc` is organized as a whole: compilation phases, crates, queries, memory, parallelism, rustdoc and experimental backends.", "keywords": []},
+  {"topic": "Source code representation: AST, HIR, THIR and MIR", "file": "source-code-representation/INDEX.md", "summary": "Open when asking which intermediate form a compiler stage works on and how it is built.", "keywords": []},
+  {"topic": "Supporting infrastructure", "file": "supporting-infrastructure/INDEX.md", "summary": "Open when adding a command-line flag, driving `rustc` as a library, or writing its errors and lints.", "keywords": []},
+  {"topic": "Analysis: types, traits and borrow checking", "file": "analysis/INDEX.md", "summary": "Open when compiler work concerns the type system, trait solving, lifetimes, patterns or checks on MIR.", "keywords": []},
+  {"topic": "From MIR to binaries, with glossary and background", "file": "mir-to-binaries/INDEX.md", "summary": "Open when work concerns MIR optimization, const evaluation, LLVM, linking or debug info, or a compiler term is unknown.", "keywords": []},
+  {"topic": "About this guide: its parts and other compiler documentation", "file": "about-this-guide.md", "summary": "Open when looking for which part of the rustc-dev-guide covers a subject, or for other sources such as the nightly API docs, Forge and Zulip.", "keywords": []}
+]}

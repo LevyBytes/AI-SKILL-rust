@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/std/sync/oneshot", "topics": [
+  {"topic": "`std::sync::oneshot::Receiver` struct, with its methods", "file": "receiver-struct/INDEX.md", "summary": "Open when working with `Receiver`, the receiving half of a oneshot channel.", "keywords": []},
+  {"topic": "`std::sync::oneshot` module and its `channel` function", "file": "oneshot-module-and-channel.md", "summary": "Open when one thread should hand exactly one value to another.", "keywords": ["oneshot", "channel"]},
+  {"topic": "`std::sync::oneshot::Sender` struct", "file": "sender-struct.md", "summary": "Open when working with `Sender`, the sending half of a oneshot channel.", "keywords": ["send"]},
+  {"topic": "`std::sync::oneshot::TryRecvError` enum", "file": "try-recv-error-enum.md", "summary": "Open when working with `TryRecvError`, an error returned from the `try_recv` method.", "keywords": []},
+  {"topic": "`std::sync::oneshot::RecvTimeoutError` enum", "file": "recv-timeout-error-enum.md", "summary": "Open when working with `RecvTimeoutError`, an error returned from the `recv_timeout` or `recv_deadline` methods.", "keywords": []}
+]}

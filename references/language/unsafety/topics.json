@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/language/unsafety", "topics": [
+  {"topic": "Unsafety: the operations that need `unsafe`", "file": "unsafe-operations.md", "summary": "Open when asking which actions the compiler refuses outside an `unsafe` block.", "keywords": []},
+  {"topic": "The `unsafe` keyword on functions, blocks, traits, extern blocks and attributes", "file": "the-unsafe-keyword.md", "summary": "Open when it matters who states a safety contract and who promises to keep it.", "keywords": []},
+  {"topic": "Behavior considered undefined", "file": "behavior-considered-undefined.md", "summary": "Open when reviewing unsafe code against the list, such as data races, broken aliasing rules, invalid values or a wrong ABI.", "keywords": []},
+  {"topic": "Pointed-to bytes, places based on misaligned pointers and dangling pointers", "file": "misaligned-and-dangling-pointers.md", "summary": "Open when a rule about undefined behavior uses one of these pointer terms.", "keywords": []},
+  {"topic": "Invalid values: primitive types, enums, structs and references", "file": "invalid-values-by-type.md", "summary": "Open when unsafe code produces a `bool`, `char`, enum, integer or `fn` pointer, and the values that type allows must be checked.", "keywords": []},
+  {"topic": "Invalid values: wide pointer metadata, `NonNull` ranges and const contexts", "file": "invalid-metadata-ranges-and-const-provenance.md", "summary": "Open when unsafe code builds a slice or `dyn Trait` pointer from parts, breaks a restricted range, or reads a pointer as an integer in a constant.", "keywords": []},
+  {"topic": "Behavior not considered `unsafe`", "file": "behavior-not-considered-unsafe.md", "summary": "Open when asking whether deadlocks, leaks, overflow or wrong `Hash` implementations break memory safety.", "keywords": []}
+]}

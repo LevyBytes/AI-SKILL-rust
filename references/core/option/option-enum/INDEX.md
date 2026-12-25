@@ -1,0 +1,42 @@
+# `std::option::Option` enum: every method and trait
+
+- Open when checking the declaration and the two variants. [`std::option::Option` enum](option-enum.md).
+- Open when code only asks whether a value is present. [`Option`: `is_some` and `is_none`](is-some-and-is-none.md).
+- Open when a condition should hold for the contained value, with a missing value counting as false or as true. [`Option`: testing the value with `is_some_and` and `is_none_or`](predicate-tests-is-some-and-is-none-or.md).
+- Open when `map` would consume the original and only a reference to the value inside is wanted. [`Option`: borrowing the value with `as_ref` and `as_mut`](as-ref-and-as-mut.md).
+- Open when an optional value is itself pinned and its contents must be reached without unpinning them. [`Option`: `as_pin_ref` and `as_pin_mut`](as-pin-ref-and-as-pin-mut.md).
+- Open when an API takes a slice and gets zero or one element. [`Option`: `as_slice` and `as_mut_slice`](as-slice-and-as-mut-slice.md).
+- Open when a missing value is a bug and the panic should say why a value was assumed. [`Option`: `expect`](expect.md).
+- Open when a missing value should panic with a generic message, or when choosing a safer alternative. [`Option`: `unwrap`](unwrap.md).
+- Open when a missing value should be replaced by a constant, a computed fallback or the type's default. [`Option`: `unwrap_or`, `unwrap_or_else` and `unwrap_or_default`](unwrap-with-a-default.md).
+- Open when unsafe code already knows that a value is present and skips the test. [`Option`: `unwrap_unchecked`](unwrap-unchecked.md).
+- Open when the value, if present, should be converted by a function that cannot fail. [`Option`: `map`](map.md).
+- Open when a present value should be logged in the middle of a method chain without changing it. [`Option`: `inspect`](inspect.md).
+- Open when the value should be transformed and a fallback of the same result type used when it is absent. [`Option`: `map_or` and `map_or_else`](map-or-and-map-or-else.md).
+- Open when the value should be transformed and the result type's `Default` used when it is absent. [`Option`: `map_or_default`](map-or-default.md).
+- Open when a missing value should become an error so that `?` works in a function returning `Result`. [`Option`: turning it into a `Result` with `ok_or` and `ok_or_else`](ok-or-and-ok-or-else.md).
+- Open when an `Option<String>` or `Option<Box<T>>` must be seen as `Option<&str>` or `Option<&T>`. [`Option`: `as_deref` and `as_deref_mut`](as-deref-and-as-deref-mut.md).
+- Open when an optional value goes into a `for` loop or an iterator chain. [`Option`: `iter`, `iter_mut` and `IntoIterator`](iter-iter-mut-and-into-iterator.md).
+- Open when a second step that may also give `None` runs only if the first produced a value. [`Option`: `and` and `and_then`](and-and-and-then.md).
+- Open when a present value should be kept only if it meets a condition. [`Option`: `filter`](filter.md).
+- Open when another optional source should be tried when the first is empty. [`Option`: `or` and `or_else`](or-and-or-else.md).
+- Open when exactly one of two optional values may be present. [`Option`: `xor`](xor.md).
+- Open when a slot gets a new value whatever it held, and the caller goes on changing it through the returned reference. [`Option`: `insert`](insert.md).
+- Open when an empty slot should be filled on demand and then borrowed mutably. [`Option`: `get_or_insert`, `get_or_insert_with` and `get_or_insert_default`](get-or-insert.md).
+- Open when filling an empty slot can fail and the error should be returned. [`Option`: `get_or_try_insert_with`](get-or-try-insert-with.md).
+- Open when the value must be moved out of a field behind `&mut`, always or only when a condition holds. [`Option`: `take` and `take_if`](take-and-take-if.md).
+- Open when a slot gets a new value and the previous one, if any, is still needed. [`Option`: `replace`](replace.md).
+- Open when two optional values are useful only when both are present. [`Option`: `zip` and `zip_with`](zip-and-zip-with.md).
+- Open when two optional values are merged by a function and a single present one is kept as it is. [`Option`: `reduce`](reduce.md).
+- Open when an optional iterator should yield its items, or nothing when it is absent. [`Option`: `into_flat_iter` and the `OptionFlatten` iterator](into-flat-iter-and-option-flatten.md).
+- Open when an optional pair should become two optional values. [`Option`: `unzip`](unzip.md).
+- Open when the option holds a reference and a `Copy` value is wanted. [`Option`: `copied` for `Option<&T>` and `Option<&mut T>`](copied.md).
+- Open when the option holds a reference and an owned `Clone` value is wanted. [`Option`: `cloned` for `Option<&T>` and `Option<&mut T>`](cloned.md).
+- Open when `?` should act on the error inside `Option<Result<T, E>>`, or on a missing value inside a result. [`Option`: `transpose`](transpose.md).
+- Open when a nested `Option<Option<T>>` should lose one level. [`Option`: `flatten`](flatten.md).
+- Open when an optional reference to another optional value should lose one level without moving anything. [`Option`: flattening nested references with `flatten_ref` and `flatten_mut`](flatten-ref-and-flatten-mut.md).
+- Open when adding or multiplying an iterator of optional numbers should stop at the first `None`. [`Option`: `Sum` and `Product` implementations](sum-and-product.md).
+- Open when a bound must be checked, or a field needs `None` as its default. [Traits implemented by `Option`, with `Default`](implemented-traits.md).
+- Open when a plain value is wrapped with `into`, or a reference to an option is converted without `as_ref`. [`Option`: `From<T>`, `From<&Option<T>>` and `From<&mut Option<T>>`](from-implementations.md).
+- Open when `collect` should turn an iterator of optional items into one optional collection and stop at the first `None`. [`Option`: collecting with `FromIterator`](from-iterator.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

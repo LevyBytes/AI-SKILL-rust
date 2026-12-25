@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/book/smart-pointers/refcell", "topics": [
+  {"topic": "`RefCell<T>` and the Interior Mutability Pattern: Enforcing Borrowing Rules at Runtime", "file": "enforcing-borrowing-rules-at-runtime.md", "summary": "Open when choosing between `Box<T>`, `Rc<T>` and `RefCell<T>`.", "keywords": []},
+  {"topic": "Using Interior Mutability", "file": "using-interior-mutability.md", "summary": "Open when a value should look immutable to others while its own methods change it.", "keywords": []},
+  {"topic": "Testing with Mock Objects: a `LimitTracker` that sends messages", "file": "a-limit-tracker-that-sends-messages.md", "summary": "Open when a test needs a stand-in for a messenger that takes `&self`.", "keywords": []},
+  {"topic": "A mock object rejected by the borrow checker", "file": "a-mock-object-rejected-by-the-borrow-checker.md", "summary": "Open when a test double cannot push to its vector in a method with `&self`, and E0596 follows.", "keywords": []},
+  {"topic": "A mock object that records messages in a `RefCell`", "file": "a-mock-object-that-records-messages-in-a-ref.md", "summary": "Open when using `borrow_mut` in a trait method and `borrow` in the assertion.", "keywords": []},
+  {"topic": "Tracking Borrows at Runtime with `borrow` and `borrow_mut`", "file": "tracking-borrows-at-runtime.md", "summary": "Open when two mutable borrows in one scope compile but panic with `BorrowMutError`.", "keywords": []},
+  {"topic": "Allowing Multiple Owners of Mutable Data with `Rc<RefCell<T>>`", "file": "allowing-multiple-owners-of-mutable-data.md", "summary": "Open when a value has several owners and any of them may change it.", "keywords": []}
+]}

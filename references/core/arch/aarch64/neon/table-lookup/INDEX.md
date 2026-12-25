@@ -1,0 +1,21 @@
+# AArch64 NEON: table lookups
+
+- Open when byte indices select from a table of 16 bytes. [AArch64 NEON `vqtbl1` and `vqtbl1q`: table look-up in one Q register](vqtbl1-table-of-one-q-register.md).
+- Open when byte indices select from a table of 32 bytes. [AArch64 NEON `vqtbl2` and `vqtbl2q`: table look-up in two Q registers](vqtbl2-table-of-two-q-registers.md).
+- Open when byte indices select from a table of 48 bytes. [AArch64 NEON `vqtbl3` and `vqtbl3q`: table look-up in three Q registers](vqtbl3-table-of-three-q-registers.md).
+- Open when byte indices select from a table of 64 bytes. [AArch64 NEON `vqtbl4` and `vqtbl4q`: table look-up in four Q registers](vqtbl4-table-of-four-q-registers.md).
+- Open when byte indices select from a table of 16 bytes and another vector is passed as first operand. [AArch64 NEON `vqtbx1` and `vqtbx1q`: extended table look-up in one Q register](vqtbx1-table-of-one-q-register.md).
+- Open when byte indices select from a table of 32 bytes and another vector is passed as first operand. [AArch64 NEON `vqtbx2` and `vqtbx2q`: extended table look-up in two Q registers](vqtbx2-table-of-two-q-registers.md).
+- Open when byte indices select from a table of 48 bytes and another vector is passed as first operand. [AArch64 NEON `vqtbx3` and `vqtbx3q`: extended table look-up in three Q registers](vqtbx3-table-of-three-q-registers.md).
+- Open when byte indices select from a table of 64 bytes and another vector is passed as first operand. [AArch64 NEON `vqtbx4` and `vqtbx4q`: extended table look-up in four Q registers](vqtbx4-table-of-four-q-registers.md).
+- Open when byte indices select from a table of 8 to 32 bytes held in 64-bit vectors. [AArch64 NEON `vtbl1`, `vtbl2`, `vtbl3` and `vtbl4`: table look-up in one to four D registers](vtbl-lookup-in-d-registers.md).
+- Open when byte indices select from a table of 8 to 32 bytes and another vector is passed as first operand. [AArch64 NEON `vtbx1`, `vtbx2`, `vtbx3` and `vtbx4`: extended table look-up in one to four D registers](vtbx-extend-lookup-in-d-registers.md).
+- Open when packed 2-bit indices select `f16` or unsigned lanes from a table in a 64-bit vector. [AArch64 NEON `vluti2_lane` and `vluti2_laneq` for `f16`, `u8` and `u16`: table read with 2-bit indices](vluti2-f16-and-unsigned.md).
+- Open when packed 2-bit indices select signed or polynomial lanes from a table in a 64-bit vector. [AArch64 NEON `vluti2_lane` and `vluti2_laneq` for signed integers and polynomials: table read with 2-bit indices](vluti2-signed-and-polynomials.md).
+- Open when packed 2-bit indices select `f16` or unsigned lanes from a table in a 128-bit vector. [AArch64 NEON `vluti2q_lane` and `vluti2q_laneq` for `f16`, `u8` and `u16`: table read with 2-bit indices](vluti2q-f16-and-unsigned.md).
+- Open when packed 2-bit indices select polynomial lanes from a table in a 128-bit vector. [AArch64 NEON `vluti2q_lane` and `vluti2q_laneq` for `p8` and `p16`: table read with 2-bit indices](vluti2q-polynomials.md).
+- Open when packed 2-bit indices select signed lanes from a table in a 128-bit vector. [AArch64 NEON `vluti2q_lane` and `vluti2q_laneq` for `s8` and `s16`: table read with 2-bit indices](vluti2q-signed.md).
+- Open when packed 4-bit indices select `f16` or unsigned lanes from a table in one 128-bit vector, or two in the `_x2` forms. [AArch64 NEON `vluti4q_lane` and `vluti4q_laneq` for `f16`, `u8` and `u16`: table read with 4-bit indices](vluti4q-f16-and-unsigned.md).
+- Open when packed 4-bit indices select polynomial lanes from a table in one 128-bit vector, or two in the `_x2` forms. [AArch64 NEON `vluti4q_lane` and `vluti4q_laneq` for `p8` and `p16`: table read with 4-bit indices](vluti4q-polynomials.md).
+- Open when packed 4-bit indices select signed lanes from a table in one 128-bit vector, or two in the `_x2` forms. [AArch64 NEON `vluti4q_lane` and `vluti4q_laneq` for `s8` and `s16`: table read with 4-bit indices](vluti4q-signed.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

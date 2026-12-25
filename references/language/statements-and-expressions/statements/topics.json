@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/language/statements-and-expressions/statements", "topics": [
+  {"topic": "Statements: the kinds of statements and their attributes", "file": "statements.md", "summary": "Open when asking what may stand in a block, or which attributes work on a `let`.", "keywords": []},
+  {"topic": "Declaration statements: item declarations and `let` statements", "file": "item-and-let-declaration-statements.md", "summary": "Open when declaring a variable, an item inside a function, or a `let` with `else`.", "keywords": []},
+  {"topic": "Expression statements", "file": "expression-statements.md", "summary": "Open when a missing or extra `;` changes a type, or an `if` or block at the start of a line parses oddly.", "keywords": []}
+]}

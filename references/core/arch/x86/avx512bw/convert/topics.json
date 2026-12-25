@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/core/arch/x86/avx512bw/convert", "topics": [
+  {"topic": "AVX-512BW: `cvtepi8_epi16`, sign extension of bytes", "file": "cvtepi8-epi16.md", "summary": "Open when signed bytes are widened to 16-bit integers in 512-bit vectors, or in narrower ones under a mask.", "keywords": []},
+  {"topic": "AVX-512BW: `cvtepu8_epi16`, zero extension of bytes", "file": "cvtepu8-epi16.md", "summary": "Open when unsigned bytes are widened to 16-bit integers in 512-bit vectors, or in narrower ones under a mask.", "keywords": []},
+  {"topic": "AVX-512BW: `cvtepi16_epi8`, 16-bit to 8-bit integers with truncation", "file": "cvtepi16-epi8.md", "summary": "Open when 16-bit elements are narrowed to bytes by dropping their upper half, in 128-, 256- or 512-bit vectors, with or without a mask.", "keywords": []},
+  {"topic": "AVX-512BW: `cvtsepi16_epi8`, 16-bit to 8-bit integers with signed saturation", "file": "cvtsepi16-epi8.md", "summary": "Open when signed 16-bit elements are narrowed to bytes and values out of range must clamp, in 128-, 256- or 512-bit vectors, with or without a mask.", "keywords": []},
+  {"topic": "AVX-512BW: `cvtusepi16_epi8`, 16-bit to 8-bit integers with unsigned saturation", "file": "cvtusepi16-epi8.md", "summary": "Open when unsigned 16-bit elements are narrowed to unsigned bytes and values out of range must clamp, in 128-, 256- or 512-bit vectors, with or without a mask.", "keywords": []}
+]}

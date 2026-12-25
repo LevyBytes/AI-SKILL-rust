@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/std/time/instant-struct", "topics": [
+  {"topic": "`std::time::Instant` struct", "file": "instant-struct.md", "summary": "Open when reading the declaration and main documentation of `Instant`, a measurement of a monotonically nondecreasing clock.", "keywords": []},
+  {"topic": "`std::time::Instant`: platform differences, system calls and monotonicity", "file": "os-specific-behaviors-and-system-calls.md", "summary": "Open when adding a very long duration panics on one operating system only, or asking which clock `now` reads.", "keywords": []},
+  {"topic": "`Instant`: `now` and `elapsed`", "file": "now-and-elapsed.md", "summary": "Open when timing how long a piece of code takes.", "keywords": ["now", "elapsed"]},
+  {"topic": "`Instant`: `duration_since`, `checked_duration_since` and `saturating_duration_since`", "file": "duration-since-with-checked-and-saturating-forms.md", "summary": "Open when subtracting two time points whose order is uncertain.", "keywords": ["duration_since", "checked_duration_since", "saturating_duration_since"]},
+  {"topic": "`Instant`: `checked_add`, `checked_sub` and the `+` and `-` operators", "file": "checked-add-checked-sub-and-operators.md", "summary": "Open when computing a deadline from a `Duration`, or when that addition panics on overflow.", "keywords": ["checked_add", "checked_sub", "Add<Duration>", "Sub"]},
+  {"topic": "Traits implemented by `Instant`", "file": "implemented-traits.md", "summary": "Open when a bound or conversion depends on which traits `Instant` implements.", "keywords": []}
+]}

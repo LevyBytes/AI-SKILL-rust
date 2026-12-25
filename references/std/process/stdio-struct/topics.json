@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/std/process/stdio-struct", "topics": [
+  {"topic": "`std::process::Stdio` struct", "file": "stdio-struct.md", "summary": "Open when asking which types can be turned into a `Stdio`, such as files, pipes and standard streams.", "keywords": []},
+  {"topic": "`Stdio`: `piped`", "file": "piped.md", "summary": "Open when the parent must write a child's input or read its output, without a deadlock on full pipes.", "keywords": []},
+  {"topic": "`Stdio`: `inherit`", "file": "inherit.md", "summary": "Open when a child should use the parent's terminal or files directly.", "keywords": []},
+  {"topic": "`Stdio`: `null`", "file": "null.md", "summary": "Open when a child's output should be thrown away, or it should read no input.", "keywords": []},
+  {"topic": "`Stdio`: `makes_pipe`", "file": "makes-pipe.md", "summary": "Open when code that receives a `Stdio` must know whether spawning will create a pipe.", "keywords": []},
+  {"topic": "`Stdio`: conversions from `ChildStdin`, `ChildStdout`, `OwnedFd` and `OwnedHandle`", "file": "conversions-from-child-pipes-and-descriptors.md", "summary": "Open when one command's output should feed the next, as in a shell pipeline, or a stream should use an open descriptor or handle.", "keywords": []},
+  {"topic": "`Stdio`: conversions from `File` and `ChildStderr`", "file": "conversions-from-files-and-child-stderr.md", "summary": "Open when a child should read from or write to an open file, or take another child's error stream as input.", "keywords": []},
+  {"topic": "`Stdio`: conversions from `io::Stdout` and `io::Stderr`", "file": "conversions-from-stdout-and-stderr.md", "summary": "Open when a child's output should go to the parent's error stream, or its errors to the parent's output.", "keywords": []}
+]}

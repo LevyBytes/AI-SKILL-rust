@@ -1,0 +1,23 @@
+# `std::pin` module: pinning explained, `Pin` and `pin!`
+
+- Open when first meeting `Pin` in an async or self-referential type and wanting to know what problem it solves. [`std::pin` module: what pinning guarantees](pin-module.md).
+- Open when it is unclear when the compiler changes a value's address, or what counts as pinned. [`std::pin`: what "moving" and "pinning" mean](what-moving-and-pinning-mean.md).
+- Open when deciding whether a type holds pointers into itself or otherwise breaks when it is moved. [`std::pin`: address-sensitive values and when pinning is needed](address-sensitive-values.md).
+- Open when learning how wrapping a pointer pins its target and what safe code can no longer do. [`std::pin`: pinning a value through `Pin<Ptr>`](pinning-values-with-pin-ptr.md).
+- Open when a pinned `Box` or `Rc` is used, or a custom pointer's `deref` could move out of `self`. [`std::pin`: how `Deref` and `Pin<Ptr>` interact](deref-and-pin-ptr.md).
+- Open when pinning seems to have no effect on a type, or a type must opt out with `PhantomPinned`. [`std::pin`: types that are `Unpin`](unpin.md).
+- Open when a pinned pointer is created, reborrowed, projected to a field or unwrapped. [`std::pin::Pin` struct and its methods](pin-struct/INDEX.md).
+- Open when a local value must be pinned without a heap allocation. [`std::pin::pin` macro and its basic usage](pin-macro.md).
+- Open when error E0716 appears for a pinned local, or a function should return a pinned value. [`std::pin::pin`: why the pinned value cannot leave its block](pin-macro-and-returning-pinned-values.md).
+- Open when writing a small `block_on` function for a future that may not be `Unpin`. [`std::pin::pin`: polling a future by hand](pin-macro-polling-a-future.md).
+- Open when a `static` coroutine holds a borrow across a yield point. [`std::pin::pin`: resuming a coroutine that is not `Unpin`](pin-macro-with-coroutines.md).
+- Open when a self-referential type needs an exception from the aliasing rules of `&mut`. [`std::pin::UnsafePinned` struct and its methods](unsafe-pinned-struct/INDEX.md).
+- Open when implementing a struct that points into itself, or a list whose nodes live in their owners' memory. [`std::pin`: self-referential structs and intrusive linked lists](examples-of-address-sensitive-types.md).
+- Open when unsafe code reuses, frees or leaks the memory of a pinned value. [`std::pin`: the `Drop` guarantee](the-drop-guarantee.md).
+- Open when a destructor receives `&mut self` although the value may have been pinned. [`std::pin`: implementing `Drop` for address-sensitive types and pinning pointers](implementing-drop-for-pinned-types.md).
+- Open when a new value should replace the contents of a self-referential type without unpinning it. [`std::pin`: assigning or swapping pinned data](assigning-pinned-data.md).
+- Open when a method should borrow one field of a pinned struct, or a container such as `Vec` or `Box` is compared. [`std::pin`: projections, and deciding whether a field is structurally pinned](projections-and-structural-pinning.md).
+- Open when a method on a pinned struct should hand out a plain `&mut` to a field. [`std::pin`: fields that are not structurally pinned](fields-without-structural-pinning.md).
+- Open when a method on a pinned struct should hand out `Pin<&mut Field>`, with the extra rules for `Unpin`, `Drop` and moves. [`std::pin`: projections to structurally pinned fields](fields-with-structural-pinning.md).
+- Open when a custom smart pointer should work inside `Pin` and its `Deref` and `Clone` impls must keep the promise. [`std::pin::PinSafePointer` trait](pin-safe-pointer-trait.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

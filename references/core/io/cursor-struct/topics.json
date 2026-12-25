@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/core/io/cursor-struct", "topics": [
+  {"topic": "`std::io::Cursor` struct", "file": "cursor-struct.md", "summary": "Open when a `Vec<u8>` or byte slice should be read, written or seeked like a file, as in a test.", "keywords": []},
+  {"topic": "`Cursor`: `new`", "file": "new.md", "summary": "Open when a `Vec<u8>` or slice becomes a readable and seekable stream that starts at offset zero.", "keywords": []},
+  {"topic": "`Cursor`: reaching the buffer with `into_inner`, `get_ref` and `get_mut`", "file": "into-inner-get-ref-and-get-mut.md", "summary": "Open when the bytes written to an in-memory stream are needed after or during writing.", "keywords": ["into_inner", "get_ref", "get_mut"]},
+  {"topic": "`Cursor`: `position` and `set_position`", "file": "position-and-set-position.md", "summary": "Open when code reads or moves the offset of the next read or write in memory.", "keywords": ["position", "set_position"]},
+  {"topic": "`Cursor`: `split` and `split_mut`", "file": "split-and-split-mut.md", "summary": "Open when a slice must be divided into the part already read and the part still ahead.", "keywords": ["split", "split_mut"]}
+]}

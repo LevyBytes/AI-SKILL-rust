@@ -1,0 +1,13 @@
+{"schema_version": 1, "owner": "references/language/type-system/destructors", "topics": [
+  {"topic": "Destructors: what is dropped and in which order", "file": "destructors.md", "summary": "Open when a value goes out of scope, and the order for its fields, elements or captured variables matters.", "keywords": []},
+  {"topic": "Drop scopes and how they nest", "file": "drop-scopes.md", "summary": "Open when determining which statement, block or `match` arm ends the life of a value.", "keywords": []},
+  {"topic": "Scopes of function parameters", "file": "scopes-of-function-parameters.md", "summary": "Open when arguments are dropped after local variables, or are bound by patterns.", "keywords": []},
+  {"topic": "Scopes of local variables: `let` bindings and `match` arms", "file": "drop-scopes-of-let-bindings-and-match-arms.md", "summary": "Open when locals are dropped at the end of their block or arm, and guards or alternatives are involved.", "keywords": []},
+  {"topic": "Scopes of local variables: drop order within a pattern", "file": "drop-order-of-variables-in-patterns.md", "summary": "Open when one pattern binds several values and their order of cleanup matters.", "keywords": []},
+  {"topic": "Temporary scopes and operands", "file": "temporary-scopes-and-operands.md", "summary": "Open when an unnamed value lives until the end of a statement, condition or function, or when operands are dropped because an expression is left early.", "keywords": []},
+  {"topic": "Constant promotion and temporary lifetime extension", "file": "temporary-lifetime-extension-and-promotion.md", "summary": "Open when `let x = &temp();` works, or a borrowed literal is `'static`.", "keywords": []},
+  {"topic": "Extending based on patterns", "file": "extending-based-on-patterns.md", "summary": "Open when a `ref` or destructuring `let` keeps the temporary on its right side alive.", "keywords": []},
+  {"topic": "Extending based on expressions, with expressions with extended temporary scopes", "file": "extending-expressions-with-examples.md", "summary": "Open when a borrow inside a tuple, struct, block or `if` of a `let` keeps its temporary alive.", "keywords": []},
+  {"topic": "Expressions without extended temporary scopes", "file": "expressions-without-extended-temporary-scopes.md", "summary": "Open when E0716 reports a temporary dropped while borrowed, and similar failing cases help.", "keywords": []},
+  {"topic": "Not running destructors: `mem::forget`, `ManuallyDrop` and process exit", "file": "not-running-destructors.md", "summary": "Open when cleanup is skipped on purpose, or lost through `exit`, `abort` or a non-unwinding ABI.", "keywords": []}
+]}

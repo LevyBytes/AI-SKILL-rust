@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/std/os/unix/fs/file-ext-trait", "topics": [
+  {"topic": "`std::os::unix::fs::FileExt` trait", "file": "file-ext-trait.md", "summary": "Open when `read_at` or a sister method is not found because its trait is not in scope, or the trait's stability is in question.", "keywords": []},
+  {"topic": "`std::os::unix::fs::FileExt`: `read_at`, `read_vectored_at` and `read_buf_at`", "file": "read-at-vectored-and-into-buffer.md", "summary": "Open when reading from an offset of a file on Unix without moving its cursor, where fewer bytes may arrive than asked for.", "keywords": ["read_at", "read_vectored_at", "read_buf_at"]},
+  {"topic": "`std::os::unix::fs::FileExt`: `read_exact_at` and `read_buf_exact_at`", "file": "read-exact-at-and-read-buf-exact-at.md", "summary": "Open when a whole buffer must be filled from an offset of a file on Unix, with an error when the file ends early.", "keywords": ["read_exact_at", "read_buf_exact_at"]},
+  {"topic": "`std::os::unix::fs::FileExt`: `write_at` and `write_vectored_at`", "file": "write-at-and-write-vectored-at.md", "summary": "Open when writing at an offset of a file on Unix without moving its cursor, where only part of the data may be written.", "keywords": ["write_at", "write_vectored_at"]},
+  {"topic": "`std::os::unix::fs::FileExt`: `write_all_at`", "file": "write-all-at.md", "summary": "Open when a whole buffer must be written at an offset of a file on Unix, retrying partial writes.", "keywords": []}
+]}

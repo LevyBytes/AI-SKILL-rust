@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/core/cmp/partial-ord-trait", "topics": [
+  {"topic": "`std::cmp::PartialOrd` trait and the laws of a partial order", "file": "partial-ord-trait-and-corollaries.md", "summary": "Open when `<` and `>` should work on a type, and they must agree with `partial_cmp` and `==`.", "keywords": ["PartialOrd"]},
+  {"topic": "`PartialOrd`: implementations that involve another crate's type", "file": "implementing-for-foreign-types.md", "summary": "Open when a local type is ordered against one from the standard library, and it matters which side has the impl.", "keywords": []},
+  {"topic": "`PartialOrd`: why `a <= a` can be false", "file": "strict-and-non-strict-partial-orders.md", "summary": "Open when code relies on `<=` being reflexive, which `NaN` breaks.", "keywords": []},
+  {"topic": "`PartialOrd`: the order that `#[derive]` produces", "file": "deriving-partial-ord.md", "summary": "Open when a derived comparison depends on the declaration order of fields, variants or their discriminants.", "keywords": ["PartialOrd"]},
+  {"topic": "`PartialOrd`: implementing it by hand", "file": "implementing-partial-ord.md", "summary": "Open when a type needs `<` on chosen fields, or can delegate to `Ord` or a float.", "keywords": []},
+  {"topic": "`PartialOrd`: an implementation that disagrees with `PartialEq`", "file": "disagreement-with-partial-eq.md", "summary": "Open when a comparison says equal while `==` says different.", "keywords": []},
+  {"topic": "`PartialOrd`: `lt`, `le`, `gt` and `ge`", "file": "lt-le-gt-and-ge.md", "summary": "Open when the methods behind `<`, `<=`, `>` and `>=` are called directly or overridden.", "keywords": ["lt", "le", "gt", "ge"]},
+  {"topic": "`PartialOrd`: `partial_cmp`", "file": "partial-cmp.md", "summary": "Open when two values such as floats may have no order and `None` must be handled.", "keywords": []}
+]}

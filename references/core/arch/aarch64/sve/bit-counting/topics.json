@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/core/arch/aarch64/sve/bit-counting", "topics": [
+  {"topic": "SVE: counting set bits with `svcnt` on `f32` and `f64`", "file": "svcnt-f32-f64.md", "summary": "Open when SVE code needs the population count of each lane, for `f32` and `f64` elements.", "keywords": []},
+  {"topic": "SVE: counting set bits with `svcnt` on `s8` to `s64`", "file": "svcnt-signed.md", "summary": "Open when SVE code needs the population count of each lane, for `s8` to `s64` elements.", "keywords": []},
+  {"topic": "SVE: counting set bits with `svcnt` on `u8` to `u64`", "file": "svcnt-unsigned.md", "summary": "Open when SVE code needs the population count of each lane, for `u8` to `u64` elements.", "keywords": []},
+  {"topic": "SVE: counting leading zeros with `svclz` on `s8` to `s64`", "file": "svclz-signed.md", "summary": "Open when SVE code needs the position of the highest set bit in each lane, for `s8` to `s64` elements.", "keywords": []},
+  {"topic": "SVE: counting leading zeros with `svclz` on `u8` to `u64`", "file": "svclz-unsigned.md", "summary": "Open when SVE code needs the position of the highest set bit in each lane, for `u8` to `u64` elements.", "keywords": []},
+  {"topic": "SVE: counting leading sign bits with `svcls`", "file": "svcls.md", "summary": "Open when SVE code needs to know how far signed lanes can shift left before they lose the sign.", "keywords": []},
+  {"topic": "SVE: reversing bits with `svrbit` on `s8` to `s64`", "file": "svrbit-signed.md", "summary": "Open when SVE code mirrors the bit order inside each lane, for `s8` to `s64` elements.", "keywords": []},
+  {"topic": "SVE: reversing bits with `svrbit` on `u8` to `u64`", "file": "svrbit-unsigned.md", "summary": "Open when SVE code mirrors the bit order inside each lane, for `u8` to `u64` elements.", "keywords": []}
+]}

@@ -1,0 +1,12 @@
+{"schema_version": 1, "owner": "references/core/cell/unsafe-cell-struct", "topics": [
+  {"topic": "`std::cell::UnsafeCell` struct, with safe and unsafe usage examples", "file": "unsafe-cell-struct.md", "summary": "Open when writing a type whose contents change through `&T` and seeing how shared and exclusive access are handed out.", "keywords": ["UnsafeCell"]},
+  {"topic": "`UnsafeCell`: aliasing rules", "file": "aliasing-rules.md", "summary": "Open when checking how long `&T` and `&mut T` made from the raw pointer may live and which accesses may overlap.", "keywords": []},
+  {"topic": "`UnsafeCell`: memory layout", "file": "memory-layout.md", "summary": "Open when converting between `T` and the cell by pointer cast, or wondering why an `Option` around it grows.", "keywords": []},
+  {"topic": "`UnsafeCell`: `new`, `Default`, `From` and `into_inner`", "file": "creating-and-into-inner.md", "summary": "Open when building a type with interior mutability and putting its value in or taking it back out.", "keywords": ["new", "into_inner", "Default", "From<T>"]},
+  {"topic": "`UnsafeCell`: `replace`", "file": "replace.md", "summary": "Open when unsafe code stores a new value and wants the previous one back.", "keywords": []},
+  {"topic": "`UnsafeCell`: `from_mut`", "file": "from-mut.md", "summary": "Open when existing exclusive data should be viewed as interior-mutable without moving it.", "keywords": []},
+  {"topic": "`UnsafeCell`: raw pointers with `get` and `raw_get`", "file": "get-and-raw-get.md", "summary": "Open when unsafe code needs a `*mut T` to the contents, starting from a reference or from a raw pointer to uninitialized memory.", "keywords": ["get", "raw_get"]},
+  {"topic": "`UnsafeCell`: `get_mut`", "file": "get-mut.md", "summary": "Open when the wrapper is held exclusively and safe code can reach its contents.", "keywords": []},
+  {"topic": "`UnsafeCell`: `as_ref_unchecked` and `as_mut_unchecked`", "file": "as-ref-unchecked-and-as-mut-unchecked.md", "summary": "Open when unsafe code wants a reference to the contents directly and can promise that no conflicting access exists.", "keywords": ["as_ref_unchecked", "as_mut_unchecked"]},
+  {"topic": "Traits implemented by `UnsafeCell`", "file": "implemented-traits.md", "summary": "Open when a bound or conversion depends on which traits `UnsafeCell` implements.", "keywords": []}
+]}

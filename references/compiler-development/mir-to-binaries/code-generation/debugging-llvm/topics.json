@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/compiler-development/mir-to-binaries/code-generation/debugging-llvm", "topics": [
+  {"topic": "Debugging LLVM: minimizing the example and LLVM assertions", "file": "minimizing-and-llvm-assertions.md", "summary": "Open when a crash without an ICE message needs a small reproduction and a compiler with internal checks.", "keywords": []},
+  {"topic": "Getting raw LLVM input: `--emit=llvm-ir`, `save-temps` and `-print-after-all`", "file": "raw-llvm-input.md", "summary": "Open when extracting IR or `.bc` files for `opt` or `llc`, from rustc or a Cargo build.", "keywords": []},
+  {"topic": "Investigating LLVM optimization passes and useful compiler options", "file": "optimization-passes-and-compiler-options.md", "summary": "Open when finding the pass that breaks a program with `-opt-bisect-limit`, or passing options through `-C llvm-args`.", "keywords": []},
+  {"topic": "Filing LLVM bug reports, porting fixes and getting help", "file": "reporting-and-porting-fixes.md", "summary": "Open when the problem is confirmed in LLVM and needs a Godbolt example, a report or a cherry-pick.", "keywords": []}
+]}

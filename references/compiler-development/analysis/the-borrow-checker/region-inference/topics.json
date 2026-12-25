@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/compiler-development/analysis/the-borrow-checker/region-inference", "topics": [
+  {"topic": "Constraint propagation", "file": "constraint-propagation/INDEX.md", "summary": "Open when liveness and outlives constraints are solved to a fixed point over region values.", "keywords": []},
+  {"topic": "Universal regions: lifetime parameters and `'static`", "file": "universal-regions/INDEX.md", "summary": "Open when named lifetimes of a function are set up, given values and checked against its bounds.", "keywords": []},
+  {"topic": "Member constraints", "file": "member-constraints/INDEX.md", "summary": "Open when a region from `impl Trait` must equal one of several choice regions.", "keywords": []},
+  {"topic": "Placeholders and universes", "file": "placeholders-and-universes/INDEX.md", "summary": "Open when higher ranked `for<'a>` types are compared and unknown regions such as `!1` take part in inference.", "keywords": []},
+  {"topic": "Region inference (NLL): stages, constraints and the propagation idea", "file": "overview.md", "summary": "Open when following `replace_regions_in_mir` and `compute_regions` from collected constraints to final values.", "keywords": []},
+  {"topic": "Region variables, `RegionElement` values and `RegionInferenceContext`", "file": "region-values-and-inference-context.md", "summary": "Open when looking up which struct field holds outlives constraints, liveness or the points a lifetime contains.", "keywords": []},
+  {"topic": "Region inference example: returning `&'a usize` as `&'b usize`", "file": "example-two-unrelated-lifetimes.md", "summary": "Open when wanting a worked run from liveness and outlives constraints to the reported error.", "keywords": []},
+  {"topic": "Propagating closure constraints to the creating function", "file": "propagating-closure-constraints.md", "summary": "Open when borrow checking a closure body meets an outlives requirement it cannot prove by itself.", "keywords": []}
+]}

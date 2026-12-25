@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/core/arch/riscv32/zk", "topics": [
+  {"topic": "RV32 AES encryption rounds: `aes32esi` and `aes32esmi`", "file": "aes32esi-and-aes32esmi.md", "summary": "Open when a final or middle round encrypts one state byte at a time.", "keywords": ["aes32esi", "aes32esmi"]},
+  {"topic": "RV32 AES decryption rounds: `aes32dsi` and `aes32dsmi`", "file": "aes32dsi-and-aes32dsmi.md", "summary": "Open when a final or middle round recovers plaintext one state byte at a time.", "keywords": ["aes32dsi", "aes32dsmi"]},
+  {"topic": "RV32 SHA-512 Sigma0 in two halves: `sha512sig0h` and `sha512sig0l`", "file": "sha512sig0h-and-sha512sig0l.md", "summary": "Open when the first Sigma transformation is computed on a 64-bit value held in two 32-bit registers.", "keywords": ["sha512sig0h", "sha512sig0l"]},
+  {"topic": "RV32 SHA-512 Sigma1 in two halves: `sha512sig1h` and `sha512sig1l`", "file": "sha512sig1h-and-sha512sig1l.md", "summary": "Open when the second Sigma transformation is computed on a 64-bit value held in two 32-bit registers.", "keywords": ["sha512sig1h", "sha512sig1l"]},
+  {"topic": "RV32 SHA-512 Sum functions: `sha512sum0r` and `sha512sum1r`", "file": "sha512sum0r-and-sha512sum1r.md", "summary": "Open when Sum0 or Sum1 is computed on a 64-bit value held in two 32-bit registers.", "keywords": ["sha512sum0r", "sha512sum1r"]}
+]}

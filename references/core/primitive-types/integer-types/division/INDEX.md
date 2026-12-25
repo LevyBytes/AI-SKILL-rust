@@ -1,0 +1,39 @@
+# Integer division and remainder
+
+- Open when the divisor may be zero or `MIN / -1` may occur and truncating integer division must not panic. [Integer types: division that returns `None` with `checked_div` and `checked_rem`](checked-div-and-checked-rem.md).
+- Open when an example of `checked_div` with values of `i8`, `i16`, `i32`, `i128`, `u8`, `u16`, `u32`, `u64`, `u128` or `usize` is needed. [Integer types: examples of `checked_div` for `i8`, `i16`, `i32`, `i128`, `u8`, `u16`, `u32`, `u64`, `u128` and `usize`](checked-div-and-checked-rem-examples.md).
+- Open when the divisor may be zero or `MIN / -1` may occur and Euclidean integer division must not panic. [Integer types: Euclidean division that returns `None` with `checked_div_euclid` and `checked_rem_euclid`](checked-div-euclid-and-checked-rem-euclid.md).
+- Open when an example of `checked_div_euclid` with values of `i8`, `i16`, `i32`, `i128`, `u8`, `u16`, `u32`, `u64`, `u128` or `usize` is needed. [Integer types: examples of `checked_div_euclid` for `i8`, `i16`, `i32`, `i128`, `u8`, `u16`, `u32`, `u64`, `u128` and `usize`](checked-div-euclid-and-checked-rem-euclid-examples.md).
+- Open when an integer should divide evenly and a leftover must give `None` or was ruled out in `unsafe` code: `div_exact`, on a signed type. [Integer types: `div_exact`, signed types](div-exact-signed.md).
+- Open when an integer should divide evenly and a leftover must give `None` or was ruled out in `unsafe` code: `div_exact`, on an unsigned type. [Integer types: `div_exact`, unsigned types](div-exact-unsigned.md).
+- Open when an example of `div_exact` with values of `i8`, `i16`, `i32` or `i128` is needed. [Integer types: examples of `div_exact` for `i8`, `i16`, `i32` and `i128`](div-exact-signed-examples.md).
+- Open when an integer should divide evenly and a leftover must give `None` or was ruled out in `unsafe` code: `checked_div_exact`. [Integer types: `checked_div_exact`](checked-div-exact.md).
+- Open when an example of `checked_div_exact` with values of `i8`, `i16`, `i32`, `i128`, `u8`, `u16`, `u32`, `u64`, `u128` or `usize` is needed. [Integer types: examples of `checked_div_exact` for `i8`, `i16`, `i32`, `i128`, `u8`, `u16`, `u32`, `u64`, `u128` and `usize`](checked-div-exact-examples.md).
+- Open when an integer should divide evenly and a leftover must give `None` or was ruled out in `unsafe` code: `unchecked_div_exact`. [Integer types: `unchecked_div_exact`](unchecked-div-exact.md).
+- Open when checking how integer `/` rounds or when it panics, or when the divisor's type should rule out zero. [Integer types: the `/` operator, and `/`, `/=` and `%` with a `NonZero` divisor](div-operator-and-non-zero-divisors.md).
+- Open when checking which sign an integer remainder takes, or which divisors make `%` panic. [Integer types: the `%` operator](rem-operator.md).
+- Open when `%=` takes a `NonZero` value as divisor. [Integer types: `%=` with a `NonZero` divisor](rem-assign-with-non-zero-divisor.md).
+- Open when an integer remainder must never be negative: `div_euclid`. [Integer types: `div_euclid`](div-euclid.md).
+- Open when an integer remainder must never be negative: `rem_euclid`. [Integer types: `rem_euclid`](rem-euclid.md).
+- Open when an integer quotient must round toward negative or positive infinity instead of toward zero: `div_floor`. [Integer types: `div_floor`](div-floor.md).
+- Open when an integer quotient must round toward negative or positive infinity instead of toward zero: `div_ceil`. [Integer types: `div_ceil`](div-ceil.md).
+- Open when aligning an integer size or offset, and the step may be zero or the result too large: `next_multiple_of`. [Integer types: `next_multiple_of`](next-multiple-of.md).
+- Open when aligning an integer size or offset, and the step may be zero or the result too large: `checked_next_multiple_of`. [Integer types: `checked_next_multiple_of`](checked-next-multiple-of.md).
+- Open when `MIN / -1` should return a flag beside the wrapped truncating result, while a zero divisor still panics. [Integer types: division returning an overflow flag with `overflowing_div` and `overflowing_rem`](overflowing-div-and-overflowing-rem.md).
+- Open when `MIN / -1` should return a flag beside the wrapped Euclidean result, while a zero divisor still panics: `overflowing_div_euclid`. [Integer types: `overflowing_div_euclid`](overflowing-div-euclid.md).
+- Open when `MIN / -1` should return a flag beside the wrapped Euclidean result, while a zero divisor still panics: `overflowing_rem_euclid`. [Integer types: `overflowing_rem_euclid`](overflowing-rem-euclid.md).
+- Open when `MIN / -1` should give `MAX` instead of a panic, while a zero divisor still panics. [Integer types: division that clamps on overflow with `saturating_div`](saturating-div.md).
+- Open when `MIN / -1` in truncating division should panic, whether or not overflow checks are enabled: `strict_div`, on a signed type. [Integer types: `strict_div`, signed types](strict-div-signed.md).
+- Open when `MIN / -1` in truncating division should panic, whether or not overflow checks are enabled: `strict_div`, on an unsigned type. [Integer types: `strict_div`, unsigned types](strict-div-unsigned.md).
+- Open when an example of `strict_div` with values of `i8`, `i16`, `i32` or `i128` is needed. [Integer types: examples of `strict_div` for `i8`, `i16`, `i32` and `i128`](strict-div-signed-examples.md).
+- Open when `MIN / -1` in truncating division should panic, whether or not overflow checks are enabled: `strict_rem`. [Integer types: `strict_rem`](strict-rem.md).
+- Open when `MIN / -1` in Euclidean division should panic, whether or not overflow checks are enabled: `strict_div_euclid`, on a signed type. [Integer types: `strict_div_euclid`, signed types](strict-div-euclid-signed.md).
+- Open when `MIN / -1` in Euclidean division should panic, whether or not overflow checks are enabled: `strict_div_euclid`, on an unsigned type. [Integer types: `strict_div_euclid`, unsigned types](strict-div-euclid-unsigned.md).
+- Open when an example of `strict_div_euclid` with values of `i8`, `i16`, `i32` or `i128` is needed. [Integer types: examples of `strict_div_euclid` for `i8`, `i16`, `i32` and `i128`](strict-div-euclid-signed-examples.md).
+- Open when `MIN / -1` in Euclidean division should panic, whether or not overflow checks are enabled: `strict_rem_euclid`. [Integer types: `strict_rem_euclid`](strict-rem-euclid.md).
+- Open when `MIN / -1` should wrap in truncating division instead of panicking: `wrapping_div`. [Integer types: `wrapping_div`](wrapping-div.md).
+- Open when `MIN / -1` should wrap in truncating division instead of panicking: `wrapping_rem`. [Integer types: `wrapping_rem`](wrapping-rem.md).
+- Open when `MIN / -1` should wrap in Euclidean division instead of panicking: `wrapping_div_euclid`. [Integer types: `wrapping_div_euclid`](wrapping-div-euclid.md).
+- Open when `MIN / -1` should wrap in Euclidean division instead of panicking: `wrapping_rem_euclid`. [Integer types: `wrapping_rem_euclid`](wrapping-rem-euclid.md).
+- Open when unsigned integer code must return `true` if `self` is an integer multiple of `rhs`, and false otherwise. [Unsigned integer types: `is_multiple_of`](is-multiple-of.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

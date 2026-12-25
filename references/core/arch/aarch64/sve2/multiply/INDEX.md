@@ -1,0 +1,37 @@
+# SVE2: multiplication and multiply-accumulate
+
+- Open when SVE2 code multiplies floats or 16, 32 or 64-bit integers by one element of a vector, chosen by an immediate index. [SVE2: multiplication by an indexed lane with `svmul_lane`](svmul-lane.md).
+- Open when SVE2 code accumulates integer products with one indexed lane as `op1 + op2 * op3`. [SVE2: multiply-add by an indexed lane with `svmla_lane`](svmla-lane.md).
+- Open when SVE2 code takes integer products with one indexed lane away as `op1 - op2 * op3`. [SVE2: multiply-subtract by an indexed lane with `svmls_lane`](svmls-lane.md).
+- Open when SVE2 code multiplies even-numbered narrow elements by a vector, scalar or indexed lane, for `s16` to `s64` elements. [SVE2: widening multiplication of bottom elements with `svmullb` on `s16` to `s64`](svmullb-s16-s32-s64.md).
+- Open when SVE2 code multiplies even-numbered narrow elements by a vector, scalar or indexed lane, for `u16` to `u64` elements. [SVE2: widening multiplication of bottom elements with `svmullb` on `u16` to `u64`](svmullb-u16-u32-u64.md).
+- Open when SVE2 code multiplies odd-numbered narrow elements by a vector, scalar or indexed lane, for `s16` to `s64` elements. [SVE2: widening multiplication of top elements with `svmullt` on `s16` to `s64`](svmullt-s16-s32-s64.md).
+- Open when SVE2 code multiplies odd-numbered narrow elements by a vector, scalar or indexed lane, for `u16` to `u64` elements. [SVE2: widening multiplication of top elements with `svmullt` on `u16` to `u64`](svmullt-u16-u32-u64.md).
+- Open when SVE2 code accumulates products of even-numbered narrow elements, by vector, scalar or indexed lane, for `s16` to `s64` elements. [SVE2: widening multiply-add of bottom elements with `svmlalb` on `s16` to `s64`](svmlalb-s16-s32-s64.md).
+- Open when SVE2 code accumulates products of even-numbered narrow elements, by vector, scalar or indexed lane, for `u16` to `u64` elements. [SVE2: widening multiply-add of bottom elements with `svmlalb` on `u16` to `u64`](svmlalb-u16-u32-u64.md).
+- Open when SVE2 code accumulates products of odd-numbered narrow elements, by vector, scalar or indexed lane, for `s16` to `s64` elements. [SVE2: widening multiply-add of top elements with `svmlalt` on `s16` to `s64`](svmlalt-s16-s32-s64.md).
+- Open when SVE2 code accumulates products of odd-numbered narrow elements, by vector, scalar or indexed lane, for `u16` to `u64` elements. [SVE2: widening multiply-add of top elements with `svmlalt` on `u16` to `u64`](svmlalt-u16-u32-u64.md).
+- Open when SVE2 code takes products of even-numbered narrow elements away, by vector, scalar or indexed lane, for `s16` to `s64` elements. [SVE2: widening multiply-subtract of bottom elements with `svmlslb` on `s16` to `s64`](svmlslb-s16-s32-s64.md).
+- Open when SVE2 code takes products of even-numbered narrow elements away, by vector, scalar or indexed lane, for `u16` to `u64` elements. [SVE2: widening multiply-subtract of bottom elements with `svmlslb` on `u16` to `u64`](svmlslb-u16-u32-u64.md).
+- Open when SVE2 code takes products of odd-numbered narrow elements away, by vector, scalar or indexed lane, for `s16` to `s64` elements. [SVE2: widening multiply-subtract of top elements with `svmlslt` on `s16` to `s64`](svmlslt-s16-s32-s64.md).
+- Open when SVE2 code takes products of odd-numbered narrow elements away, by vector, scalar or indexed lane, for `u16` to `u64` elements. [SVE2: widening multiply-subtract of top elements with `svmlslt` on `u16` to `u64`](svmlslt-u16-u32-u64.md).
+- Open when SVE2 code multiplies complex integers stored as pairs, one rotation at a time, by vector or by an indexed pair, for `s8` to `s64` elements. [SVE2: complex integer multiply-add with `svcmla` on `s8` to `s64`](svcmla-signed.md).
+- Open when SVE2 code multiplies complex integers stored as pairs, one rotation at a time, by vector or by an indexed pair, for `u8` to `u64` elements. [SVE2: complex integer multiply-add with `svcmla` on `u8` to `u64`](svcmla-unsigned.md).
+- Open when SVE2 code multiplies complex integers and sums them into 32 or 64-bit lanes with a rotation. [SVE2: complex dot products with `svcdot`](svcdot.md).
+- Open when SVE2 code doubles signed products and keeps their upper half without rounding. [SVE2: saturating doubling multiplication, high half, with `svqdmulh`](svqdmulh.md).
+- Open when SVE2 code doubles signed products and keeps their rounded upper half. [SVE2: saturating rounding doubling multiplication, high half, with `svqrdmulh`](svqrdmulh.md).
+- Open when SVE2 code adds the rounded upper half of a doubled product onto a running value. [SVE2: saturating rounding doubling multiply-add, high half, with `svqrdmlah`](svqrdmlah.md).
+- Open when SVE2 code takes the rounded upper half of a doubled product away from a running value. [SVE2: saturating rounding doubling multiply-subtract, high half, with `svqrdmlsh`](svqrdmlsh.md).
+- Open when SVE2 code accumulates doubled and rounded products of complex integers with a rotation. [SVE2: saturating complex multiply-add, high half, with `svqrdcmlah`](svqrdcmlah.md).
+- Open when SVE2 code needs doubled products of even-numbered signed elements at full width. [SVE2: saturating doubling widening multiplication of bottom elements with `svqdmullb`](svqdmullb.md).
+- Open when SVE2 code needs doubled products of odd-numbered signed elements at full width. [SVE2: saturating doubling widening multiplication of top elements with `svqdmullt`](svqdmullt.md).
+- Open when SVE2 code accumulates doubled products of even-numbered signed elements and clamps the sum. [SVE2: saturating doubling widening multiply-add of bottom elements with `svqdmlalb`](svqdmlalb.md).
+- Open when SVE2 code accumulates doubled products of odd-numbered signed elements and clamps the sum. [SVE2: saturating doubling widening multiply-add of top elements with `svqdmlalt`](svqdmlalt.md).
+- Open when SVE2 code accumulates doubled products of even-numbered elements with odd-numbered ones. [SVE2: saturating doubling widening multiply-add of bottom by top elements with `svqdmlalbt`](svqdmlalbt.md).
+- Open when SVE2 code takes doubled products of even-numbered signed elements away and clamps the result. [SVE2: saturating doubling widening multiply-subtract of bottom elements with `svqdmlslb`](svqdmlslb.md).
+- Open when SVE2 code takes doubled products of odd-numbered signed elements away and clamps the result. [SVE2: saturating doubling widening multiply-subtract of top elements with `svqdmlslt`](svqdmlslt.md).
+- Open when SVE2 code takes doubled products of even-numbered elements with odd-numbered ones away. [SVE2: saturating doubling widening multiply-subtract of bottom by top elements with `svqdmlslbt`](svqdmlslbt.md).
+- Open when SVE2 code multiplies `u8` lanes without carries and wants results of the same width. [SVE2: polynomial multiplication of bytes with `svpmul`](svpmul.md).
+- Open when SVE2 code multiplies the even or odd-numbered elements without carries into lanes twice as wide, with the `sve2-aes` feature. [SVE2: widening polynomial multiplication with `svpmullb` and `svpmullt`](svpmullb-svpmullt.md).
+- Open when SVE2 code multiplies without carries and wants each long product as a pair of input-width lanes, with the `sve2-aes` feature. [SVE2: polynomial multiplication into element pairs with `svpmullb_pair` and `svpmullt_pair`](svpmullb-pair-svpmullt-pair.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

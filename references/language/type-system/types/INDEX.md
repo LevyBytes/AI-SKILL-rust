@@ -1,0 +1,26 @@
+# Types
+
+- Open when looking for the category a type belongs to. [Types: overview of built-in and user-defined types](types.md).
+- Open when asking what can be written in type position, or when `&'a (dyn A + B)` needs parentheses. [Types: type expressions and parenthesized types](type-expressions.md).
+- Open when an enum or struct contains itself and has infinite size without a pointer. [Recursive types](recursive-types.md).
+- Open when a `bool` is transmuted, or made from a byte other than `0x00` and `0x01`. [Boolean type: size, values and bit validity](boolean-type.md).
+- Open when a truth table for `!`, `&`, `^`, `==` or `<` on `bool` is needed. [Operations on boolean values](operations-on-boolean-values.md).
+- Open when checking the range or bit validity of an integer or float, or the size limit that `isize` sets. [Numeric types](numeric-types.md).
+- Open when a number is turned into a `char`, and surrogates or values above 0x10FFFF are undefined behavior. [Character type `char`](character-type.md).
+- Open when raw bytes are treated as text and must be valid UTF-8. [String slice type `str`](string-slice-type.md).
+- Open when a function never returns, or a `Result` cannot fail. [Never type `!`](never-type.md).
+- Open when `()` or a one-element tuple such as `(i32,)` appears in type position. [Tuple types and the unit type](tuple-types.md).
+- Open when a fixed length is part of the type, and bounds are checked on access. [Array types](array-types.md).
+- Open when a view into a sequence is passed as `&[T]`, `&mut [T]` or `Box<[T]>`. [Slice types](slice-types.md).
+- Open when asking how fields of a struct are ordered in memory and seen from outside. [Struct types](struct-types.md).
+- Open when asking how much memory an enum takes, and whether a variant is a type. [Enumerated types](enumerated-types.md).
+- Open when asking what a value of a union holds and how its fields share memory. [Union types](union-types.md).
+- Open when two functions with the same signature have different types until they become `fn` pointers. [Function item types](function-item-types.md).
+- Open when asking what a closure captures and how, when its captures are dropped, or which of `Fn`, `FnMut`, `FnOnce`, `Copy` or `Send` it implements. [Closure types](closure-types/INDEX.md).
+- Open when copying, dropping or comparing `&T` or `*const T`, or transmuting between a pointer and an integer. [Pointer types: references, raw pointers and smart pointers](pointer-types.md).
+- Open when writing `unsafe extern "C" fn(i32) -> i32` as a type, or passing a function as a value. [Function pointer types](function-pointer-types.md).
+- Open when writing `dyn Trait + Send`, and asking which traits may be combined and how calls are dispatched. [Trait objects](trait-objects.md).
+- Open when a function takes or returns `impl Trait`: allowed positions, hidden return types, and captured lifetimes with `use<..>`. [`impl Trait` types](impl-trait-type/INDEX.md).
+- Open when the name of a generic parameter is used as a type in the body. [Type parameters](type-parameters.md).
+- Open when part of a type is left to the compiler, as in `Vec<_>`, and is refused in a signature. [Inferred type `_`](inferred-type.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

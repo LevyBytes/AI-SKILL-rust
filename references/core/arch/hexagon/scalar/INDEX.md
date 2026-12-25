@@ -1,0 +1,16 @@
+# Hexagon scalar intrinsics (`core::arch::hexagon::scalar`)
+
+- Open when decoding a name such as `Q6_P_and_PP` against `Q6_p_and_pp`, or enabling the target feature a V60 to V68 or audio intrinsic requires. [`core::arch::hexagon::scalar`: `Q6_` naming and architecture versions](scalar-module.md).
+- Open when adding, subtracting, averaging, negating or accumulating integers in a register, a register pair or their packed lanes. [Hexagon scalar: addition, subtraction, averages and absolute values](add-and-subtract/INDEX.md).
+- Open when multiplying two 32-bit registers or their halfwords with `mpy`, `mpyi`, `mpyu`, `mpysu` or `pmpyw`, alone or into an accumulator. [Hexagon scalar: word, halfword and polynomial multiplication](multiply/INDEX.md).
+- Open when multiplying several byte, halfword or word lanes of a register or register pair at once, with `vmpyh`, `vmpyweh`, `vdmpy` or `vrmpybsu`, with or without an accumulator. [Hexagon scalar: packed multiplies and dot products](packed-multiply/INDEX.md).
+- Open when registers hold complex numbers and code needs products (`cmpy`, `vcmpyr`, `cmpyiw`), a conjugate, a rotation, or a cross add and subtract. [Hexagon scalar: complex multiplication, conjugates and rotation](complex-arithmetic/INDEX.md).
+- Open when scalar Hexagon code adds, multiplies, compares or classifies `f32` (`sf`) or `f64` (`df`) values; conversions to and from integers are in the conversion folder. [Hexagon scalar: `sf` and `df` floating-point arithmetic and comparison](floating-point/INDEX.md).
+- Open when comparing integers or packed lanes into a predicate, checking bounds, or taking the smaller or larger value. [Hexagon scalar: integer comparisons, minimum and maximum](compare/INDEX.md).
+- Open when combining, testing, packing, copying or expanding predicate registers, the lowercase `p` in names such as `Q6_p_and_pp`. [Hexagon scalar: predicate register logic](predicates/INDEX.md).
+- Open when shifting or rotating registers or packed lanes, or applying AND, OR, XOR and NOT, alone or combined with an add, a subtract or a second logic step. [Hexagon scalar: shifts, rotates and bitwise logic](shift-and-logic/INDEX.md).
+- Open when code extracts or inserts a bit field, sets or tests bits, counts leading, trailing or set bits, reverses or interleaves bits, or forms table indexes. [Hexagon scalar: bit fields, bit tests and bit counting](bit-manipulation/INDEX.md).
+- Open when changing a value's width or type: float to integer and back, sign or zero extension, saturating or truncating narrowing, clipping, and rounding. [Hexagon scalar: conversions, extension, saturation and rounding](convert/INDEX.md).
+- Open when moving values between registers and lanes: conditional selects, halves joined into a register or pair, broadcasts, byte alignment, and even or odd shuffles. [Hexagon scalar: selects, combining and lane shuffles](shuffle/INDEX.md).
+- Open when code cleans, invalidates or zeroes a data cache address, prefetches, controls DMA with the `dm` instructions, or matches a TLB entry. [Hexagon scalar: cache, prefetch, DMA and TLB instructions](memory-control/INDEX.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

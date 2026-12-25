@@ -1,0 +1,24 @@
+# Macros
+
+- Open when starting a declarative macro, or when choosing between it and a procedural one. [Macros, and macros by example: the `macro_rules` syntax](macros-and-macro-rules-syntax.md).
+- Open when a `name!(...)` call is refused at some position, or needs a semicolon. [Macro invocation: syntax and allowed positions](where-macros-can-be-invoked.md).
+- Open when choosing between `expr`, `ty`, `tt`, `ident`, `pat_param` or `literal` in a matcher. [Metavariables and fragment specifiers](metavariables-and-fragment-specifiers.md).
+- Open when a macro accepts a list, and a variable must repeat in the transcriber in the same way as in the matcher. [Repetitions: `$(...)`, separators and `*`, `+`, `?`](repetitions.md).
+- Open when a macro picks the wrong rule, or when a captured expression no longer matches literal tokens in a second macro. [Transcribing: rule selection and forwarding fragments](transcribing.md).
+- Open when the compiler says that `$x:expr` is followed by a token that is not allowed for `expr` fragments. [Follow-set ambiguity restrictions](follow-set-ambiguity-restrictions.md).
+- Open when a local variable inside a macro is not visible to its caller, or when a macro must refer to its own crate. [Hygiene and `$crate` in macros by example](hygiene.md).
+- Open when it is unclear which of two macros with the same name a call finds first. [Scopes that resolve a macro invocation; scoping, exporting, and importing](scoping-lookup-order.md).
+- Open when a macro must be defined before its use, or be visible in child modules. [Textual scope of `macro_rules` macros](textual-scope-of-macro-rules-macros.md).
+- Open when a macro is defined twice, inside a function, or has the name of an imported one. [Shadowing and local macros in textual scope](shadowing-and-local-macros-in-textual-scope.md).
+- Open when calling a macro as `crate::name!` or `self::name!`, or re-exporting it with `pub(crate) use`. [Path-based scope for `macro_rules`](path-based-scope.md).
+- Open when macros should escape a module, or come from an `extern crate` line. [The `macro_use` attribute](the-macro-use-attribute.md).
+- Open when making a declarative macro public and asking under which path it appears. [The `macro_export` attribute: syntax and path resolution](macro-export-syntax-and-path-resolution.md).
+- Open when a dependent crate calls a published macro that relies on helper macros. [Using an exported macro from another crate, and `local_inner_macros`](using-an-exported-macro-from-another-crate.md).
+- Open when setting up a crate that generates code from token streams, or when choosing how it reports errors. [Procedural macros: crate type, the `proc_macro` crate and hygiene](procedural-macros.md).
+- Open when defining a macro that is called as `name!(...)` and implemented as a Rust function. [The `proc_macro` attribute: function-like macros](the-proc-macro-attribute.md).
+- Open when defining a macro for `#[derive(Name)]` that adds items next to a type. [The `proc_macro_derive` attribute: derive macros](the-proc-macro-derive-attribute.md).
+- Open when a derive macro should accept its own attributes on fields or variants. [The `proc_macro_derive` attribute: derive macro helper attributes](derive-macro-helper-attributes.md).
+- Open when defining a macro such as `#[route(GET, "/")]` and its two input streams must be seen in an example. [The `proc_macro_attribute` attribute: attribute macros with an example](an-attribute-macro-and-what-it-does.md).
+- Open when an attribute macro is refused for its function type, or on the kind of item it is placed on. [The `proc_macro_attribute` attribute: signature and rules of use](proc-macro-attribute-signature-and-rules.md).
+- Open when a token such as `+=`, `-1` or `'a` looks different after passing from `macro_rules` into a procedural macro. [Declarative macro tokens and procedural macro tokens](declarative-and-procedural-macro-tokens.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

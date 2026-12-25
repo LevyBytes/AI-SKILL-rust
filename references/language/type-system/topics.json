@@ -1,0 +1,13 @@
+{"schema_version": 1, "owner": "references/language/type-system", "topics": [
+  {"topic": "Types", "file": "types/INDEX.md", "summary": "Open when the rules of one type are in question: `bool`, numbers, `char`, `str`, `!`, tuples, arrays, slices, `fn` pointers, raw pointers, `dyn Trait`, `impl Trait` or closures.", "keywords": []},
+  {"topic": "Type layout", "file": "type-layout/INDEX.md", "summary": "Open when the size, alignment, field order or padding of a type matters, as with `repr(C)`, `repr(u8)`, `packed`, `align` or `transparent`.", "keywords": []},
+  {"topic": "Trait and lifetime bounds", "file": "trait-and-lifetime-bounds/INDEX.md", "summary": "Open when writing `T: Trait`, `T: 'a`, `?Sized`, `for<'a> Fn(&'a T)` or `use<..>`, or when a bound is missing or unnecessary.", "keywords": []},
+  {"topic": "Type coercions", "file": "type-coercions/INDEX.md", "summary": "Open when a value changes its type without `as`, such as `&mut T` to `&T` or a concrete type to `dyn Trait`, or when that conversion does not happen.", "keywords": []},
+  {"topic": "Destructors", "file": "destructors/INDEX.md", "summary": "Open when asking when a value or temporary is dropped and in which order, or when E0716 reports a temporary dropped while borrowed.", "keywords": []},
+  {"topic": "Lifetime elision", "file": "lifetime-elision/INDEX.md", "summary": "Open when a lifetime is left out in a signature, in `dyn Trait`, or in a `const` or `static`, and the lifetime the compiler assumes matters.", "keywords": []},
+  {"topic": "Dynamically sized types", "file": "dynamically-sized-types.md", "summary": "Open when a slice, `str` or trait object cannot be stored directly and needs a pointer.", "keywords": []},
+  {"topic": "Interior mutability", "file": "interior-mutability.md", "summary": "Open when data is changed through a shared reference, and `UnsafeCell` must be part of the type.", "keywords": []},
+  {"topic": "Subtyping and variance: where subtyping exists", "file": "subtyping.md", "summary": "Open when a reference with a longer lifetime is accepted where a shorter one is expected.", "keywords": []},
+  {"topic": "Variance of type constructors", "file": "variance.md", "summary": "Open when a lifetime inside `&mut T`, `Cell<T>`, `fn(T)` or a struct cannot be shortened.", "keywords": []},
+  {"topic": "Divergence and the fallback to `!`", "file": "divergence.md", "summary": "Open when an expression never finishes, or an uninferred type becomes `!`.", "keywords": []}
+]}

@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/editions/rust-2024/cargo", "topics": [
+  {"topic": "Cargo: Rust-version aware resolver, `resolver = \"3\"`", "file": "rust-version-aware-resolver.md", "summary": "Open when Cargo picks an older dependency that fits the `rust-version` of the package.", "keywords": []},
+  {"topic": "Cargo: table and key name consistency", "file": "table-and-key-name-consistency.md", "summary": "Open when `[project]`, `dev_dependencies` or `default_features` in a manifest is an error.", "keywords": []},
+  {"topic": "Cargo: override inherited `default-features`", "file": "override-inherited-default-features.md", "summary": "Open when `default-features = false` stands next to `workspace = true`, and is ignored or reported as an error.", "keywords": []}
+]}

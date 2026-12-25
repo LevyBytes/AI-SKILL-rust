@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/core/arch/riscv64", "topics": [
+  {"topic": "RV64 scalar AES and SHA-512 intrinsics", "file": "zk/INDEX.md", "summary": "Open when 64-bit RISC-V code speeds up AES or SHA-512 with constant-time instructions.", "keywords": []},
+  {"topic": "`core::arch::riscv64` module", "file": "riscv64-module.md", "summary": "Open when 64-bit RISC-V code needs the import path, target `cfg` and nightly feature of its intrinsics.", "keywords": []},
+  {"topic": "RV64 loads from guest memory: `hlv_wu` and `hlv_d`", "file": "hlv-wu-and-hlv-d.md", "summary": "Open when a hypervisor on a 64-bit hart reads an unsigned word or a doubleword as its virtual machine would.", "keywords": ["hlv_wu", "hlv_d"]},
+  {"topic": "RV64 store to guest memory: `hsv_d`", "file": "hsv-d-store-guest-doubleword.md", "summary": "Open when a hypervisor on a 64-bit hart writes a doubleword as its virtual machine would.", "keywords": []}
+]}

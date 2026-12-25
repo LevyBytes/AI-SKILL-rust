@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/clippy/development/common-tools", "topics": [
+  {"topic": "Common tools for writing lints: overview and compiler guide links", "file": "overview-and-compiler-guide-links.md", "summary": "Open when looking for background on compilation stages, diagnostic items or the `ty` module.", "keywords": []},
+  {"topic": "Retrieving the type of an expression", "file": "retrieving-the-type-of-an-expression.md", "summary": "Open when using `expr_ty` and the lint context's `TypeckResults` inside `check_expr`.", "keywords": []},
+  {"topic": "Checking whether an expression calls a specific method", "file": "checking-for-a-method-call.md", "summary": "Open when matching `ExprKind::MethodCall` and comparing the name with a symbol.", "keywords": []},
+  {"topic": "Checking for a specific type", "file": "checking-for-a-specific-type.md", "summary": "Open when testing for `Option`, a range or `Result` by diagnostic item, lang item or path.", "keywords": []},
+  {"topic": "Checking whether a type implements a trait", "file": "checking-for-a-trait-implementation.md", "summary": "Open when calling `implements_trait` with a lang item or diagnostic item, with or without generic arguments.", "keywords": []},
+  {"topic": "Checking whether a type defines a specific method", "file": "checking-for-a-method-definition.md", "summary": "Open when examining an `impl` item's name, `self` parameter and return type in `check_impl_item`.", "keywords": []},
+  {"topic": "Macro helpers in lints: `from_expansion`, span contexts and `in_external_macro`", "file": "macros-and-expansions.md", "summary": "Open when a snippet should ignore expanded code, or a check compares two spans.", "keywords": []}
+]}

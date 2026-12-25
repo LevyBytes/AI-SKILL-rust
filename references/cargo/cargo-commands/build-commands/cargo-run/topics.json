@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/cargo/cargo-commands/build-commands/cargo-run", "topics": [
+  {"topic": "`cargo run` command: synopsis, description and examples", "file": "cargo-run-description.md", "summary": "Open when starting a program from its package, passing it arguments after `--`, or finding out which working directory it gets.", "keywords": []},
+  {"topic": "`cargo run`: choosing the package and target with `-p`, `--bin` and `--example`", "file": "cargo-run-package-and-target-selection.md", "summary": "Open when a package has several binaries, an example should start instead, or `default-run` decides.", "keywords": ["-p", "--package", "--bin", "--example"]},
+  {"topic": "`cargo run`: compilation options `--target`, `--release`, `--profile` and `--keep-going`", "file": "cargo-run-compilation-options.md", "summary": "Open when cross-compiling to another architecture, choosing optimized or custom settings, or building the rest after one crate fails with `cargo run`.", "keywords": ["--target", "-r", "--release", "--profile", "--keep-going"]}
+]}

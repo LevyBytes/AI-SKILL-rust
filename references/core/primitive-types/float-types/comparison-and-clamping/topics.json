@@ -1,0 +1,12 @@
+{"schema_version": 1, "owner": "references/core/primitive-types/float-types/comparison-and-clamping", "topics": [
+  {"topic": "Float types: `clamp_magnitude`", "file": "clamp-magnitude.md", "summary": "Open when limiting the absolute value of a float, so that it stays between `-limit` and `limit`.", "keywords": []},
+  {"topic": "Float types: examples of `clamp_magnitude` for `f16` and `f128`", "file": "clamp-magnitude-examples.md", "summary": "Open when an example of `clamp_magnitude` with values of `f16` or `f128` is needed.", "keywords": []},
+  {"topic": "Float types: `clamp_to`", "file": "clamp-to.md", "summary": "Open when limiting a float with a range value that may be open on one side, such as `min..` or `..=max`.", "keywords": []},
+  {"topic": "Float types: `clamp`", "file": "clamp.md", "summary": "Open when limiting a float to a minimum and a maximum, or asking what happens for a NaN value or a reversed interval.", "keywords": []},
+  {"topic": "Float types: `max` and `min`, which ignore NaN", "file": "max-and-min.md", "summary": "Open when picking the larger or smaller of two float values where a number should win over NaN.", "keywords": ["max", "min"]},
+  {"topic": "Float types: examples of `max` and `min` for `f16`, `f32` and `f128`", "file": "max-and-min-examples.md", "summary": "Open when an example of `max` or `min` with values of `f16`, `f32` or `f128` is needed.", "keywords": ["max", "min"]},
+  {"topic": "Float types: `maximum` and `minimum`, which propagate NaN", "file": "maximum-and-minimum.md", "summary": "Open when picking the larger or smaller of two float values where any NaN must reach the result and -0.0 must order below +0.0.", "keywords": ["maximum", "minimum"]},
+  {"topic": "Float types: examples of `maximum` and `minimum` for `f16`, `f32` and `f128`", "file": "maximum-and-minimum-examples.md", "summary": "Open when an example of `maximum` or `minimum` with values of `f16`, `f32` or `f128` is needed.", "keywords": ["maximum", "minimum"]},
+  {"topic": "Float types: `total_cmp`", "file": "total-cmp.md", "summary": "Open when sorting float values that may contain NaN, or when an API asks for a comparator that returns an `Ordering`.", "keywords": []},
+  {"topic": "Float types: examples of `total_cmp` for `f16` and `f128`", "file": "total-cmp-examples.md", "summary": "Open when an example of `total_cmp` with values of `f16` or `f128` is needed.", "keywords": []}
+]}

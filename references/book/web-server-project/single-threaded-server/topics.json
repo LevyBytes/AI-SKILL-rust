@@ -1,0 +1,12 @@
+{"schema_version": 1, "owner": "references/book/web-server-project/single-threaded-server", "topics": [
+  {"topic": "Building a Single-Threaded Web Server: Listening to the TCP Connection by binding a `TcpListener`", "file": "binding-a-tcp-listener-to-an-address.md", "summary": "Open when a program should accept connections on `127.0.0.1:7878`.", "keywords": []},
+  {"topic": "Connection messages from the browser", "file": "connection-messages-from-the-browser.md", "summary": "Open when one page load prints several connections, or the browser reports a reset.", "keywords": []},
+  {"topic": "Reading the request with `BufReader`", "file": "reading-the-request-with-buf-reader.md", "summary": "Open when the bytes a browser sends should be read from a `TcpStream`.", "keywords": []},
+  {"topic": "Collecting the request lines", "file": "collecting-the-request-lines.md", "summary": "Open when gathering header lines until the empty line that ends them.", "keywords": []},
+  {"topic": "Looking More Closely at an HTTP Request", "file": "looking-more-closely-at-an-http-request.md", "summary": "Open when asking what method, URI, version, headers and body look like on the wire.", "keywords": []},
+  {"topic": "Writing a Response with a status line", "file": "writing-a-response.md", "summary": "Open when sending `HTTP/1.1 200 OK` back through the stream.", "keywords": []},
+  {"topic": "Returning Real HTML with a `Content-Length` header", "file": "returning-real-html.md", "summary": "Open when a file should be sent as the body of the page.", "keywords": []},
+  {"topic": "Validating the Request and Selectively Responding: Responding only to a valid path", "file": "responding-only-to-a-valid-path.md", "summary": "Open when only `GET / HTTP/1.1` should receive the page.", "keywords": []},
+  {"topic": "Returning a 404 page for other paths", "file": "returning-a-404-page-for-other-paths.md", "summary": "Open when unknown URLs should get an error status and their own HTML.", "keywords": []},
+  {"topic": "Refactoring the response code", "file": "refactoring.md", "summary": "Open when the success and error branches differ only in status line and file name.", "keywords": []}
+]}

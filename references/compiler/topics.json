@@ -1,0 +1,19 @@
+{"schema_version": 1, "owner": "references/compiler", "topics": [
+  {"topic": "Command-line arguments of `rustc`", "file": "command-line-arguments/INDEX.md", "summary": "Open when choosing or reading a flag passed to `rustc`, in `RUSTFLAGS` or by Cargo: inputs, outputs, linking, lints, diagnostics, `-C` codegen and `--print` options.", "keywords": []},
+  {"topic": "Lints and lint levels", "file": "lints/INDEX.md", "summary": "Open when setting how strictly `rustc` treats warnings: levels, attributes, flags, precedence, groups and caps.", "keywords": []},
+  {"topic": "Every built-in lint", "file": "lint-list/INDEX.md", "summary": "Open when `rustc` prints a lint name and its cause, default level or fix is needed", "keywords": []},
+  {"topic": "JSON Output", "file": "json-output/INDEX.md", "summary": "Open when a tool parses `rustc --error-format=json`: diagnostics, artifacts, future-incompatibility, unused dependencies or section timings.", "keywords": []},
+  {"topic": "Tests: the libtest harness", "file": "tests/INDEX.md", "summary": "Open when running or writing Rust tests and the options after `cargo test --` matter.", "keywords": []},
+  {"topic": "Targets", "file": "targets/INDEX.md", "summary": "Open when cross-compiling, listing the targets of a compiler or defining a custom one in JSON.", "keywords": []},
+  {"topic": "Profile-guided Optimization", "file": "profile-guided-optimization/INDEX.md", "summary": "Open when a program should be optimized with data from a typical run, by instrumentation or by sampling with `perf`.", "keywords": []},
+  {"topic": "Instrumentation-based Code Coverage", "file": "instrumentation-based-code-coverage/INDEX.md", "summary": "Open when measuring which Rust code or tests run, with `-C instrument-coverage`, `llvm-profdata` and `llvm-cov`.", "keywords": []},
+  {"topic": "Linker-plugin-based LTO", "file": "linker-plugin-based-lto/INDEX.md", "summary": "Open when optimizing across Rust and C, C++ or Fortran code at link time.", "keywords": []},
+  {"topic": "Checking conditional configurations with `--check-cfg`", "file": "checking-conditional-configurations/INDEX.md", "summary": "Open when `rustc` or Cargo reports an unexpected `cfg` name or value, or when a build must declare the `cfg` names it uses.", "keywords": []},
+  {"topic": "Remap source paths", "file": "remap-source-paths/INDEX.md", "summary": "Open when builds must be reproducible or free of local folder names, and the exact behavior of remapping matters.", "keywords": []},
+  {"topic": "Exploit Mitigations", "file": "exploit-mitigations/INDEX.md", "summary": "Open when hardening a Rust binary or checking which protections `rustc` applies: PIE, RELRO, stack probes, overflow checks, CFI and shadow stacks.", "keywords": []},
+  {"topic": "Symbol Mangling", "file": "symbol-mangling/INDEX.md", "summary": "Open when reading, demangling or controlling symbol names such as `_RNvCs1234_7mycrate3foo` in a binary.", "keywords": []},
+  {"topic": "Platform support", "file": "platform-support/INDEX.md", "summary": "Open when checking a target triple's tier, requirements or maintainers, or how to build, test and link C code for it.", "keywords": []},
+  {"topic": "What is rustc?", "file": "what-is-rustc.md", "summary": "Open when calling `rustc` directly for the first time: what it does, how Cargo calls it, and why only the crate root is passed.", "keywords": []},
+  {"topic": "Jobserver: sharing parallelism between `rustc` and GNU Make, CMake or another build system", "file": "jobserver.md", "summary": "Open when `rustc` warns that it failed to connect to the jobserver in `MAKEFLAGS`, or when a build system must limit how many threads `rustc` starts.", "keywords": []},
+  {"topic": "Contributing to rustc", "file": "contributing-to-rustc.md", "summary": "Open when looking for the guide to compiler development or for the source of the rustc book itself.", "keywords": []}
+]}

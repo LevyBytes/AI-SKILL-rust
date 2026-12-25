@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/alloc/collections/linked-list/cursor-struct", "topics": [
+  {"topic": "`std::collections::linked_list::Cursor` struct", "file": "cursor-struct.md", "summary": "Open when working with `Cursor`, a cursor over a `LinkedList`.", "keywords": []},
+  {"topic": "`std::collections::linked_list::Cursor`: moving with `move_next` and `move_prev`, and its position with `index`", "file": "move-next-move-prev-and-index.md", "summary": "Open when a cursor walks a linked list forward or backward, past the ghost element at the ends.", "keywords": ["index", "move_next", "move_prev"]},
+  {"topic": "`std::collections::linked_list::Cursor`: reading elements with `current`, `peek_next` and `peek_prev`", "file": "current-peek-next-and-peek-prev.md", "summary": "Open when code looks at the element under a cursor or at its neighbors without moving.", "keywords": ["current", "peek_next", "peek_prev"]},
+  {"topic": "`std::collections::linked_list::Cursor`: the parent list with `front`, `back` and `as_list`", "file": "front-back-and-as-list.md", "summary": "Open when code holding a read-only cursor needs the ends of the list or the list itself.", "keywords": ["front", "back", "as_list"]}
+]}

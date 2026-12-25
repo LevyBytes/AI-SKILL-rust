@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/cargo/cargo-reference/the-manifest-format/rust-version", "topics": [
+  {"topic": "Rust version: the `rust-version` field and its uses", "file": "field-and-its-uses.md", "summary": "Open when writing the key and asking what it changes for errors, `cargo add` and the resolver.", "keywords": []},
+  {"topic": "Support expectations behind a declared Rust version", "file": "support-expectations.md", "summary": "Open when deciding what users may rely on: which functionality works, is tested and can be patched on the old toolchain.", "keywords": []},
+  {"topic": "Setting and updating Rust version: selecting supported versions and the update timeline", "file": "choosing-and-updating-a-policy.md", "summary": "Open when choosing a policy such as \"N-2\", or deciding when to raise the value.", "keywords": []},
+  {"topic": "Multiple policies in a workspace and for release branches", "file": "multiple-policies.md", "summary": "Open when some members or older release lines support older toolchains than the rest.", "keywords": []}
+]}

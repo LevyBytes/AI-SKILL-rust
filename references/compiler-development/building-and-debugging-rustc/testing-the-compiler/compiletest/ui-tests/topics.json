@@ -1,0 +1,17 @@
+{"schema_version": 1, "owner": "references/compiler-development/building-and-debugging-rustc/testing-the-compiler/compiletest/ui-tests", "topics": [
+  {"topic": "UI tests: introduction and general structure of a test", "file": "what-ui-tests-check-and-their-files.md", "summary": "Open when asking what belongs in `tests/ui` and which snapshot files stand next to a source file.", "keywords": []},
+  {"topic": "Output comparison with `.stderr` and `.stdout` snapshots", "file": "output-comparison.md", "summary": "Open when naming snapshot files by revision, mode or bit width, or choosing when output is not compared exactly.", "keywords": []},
+  {"topic": "Normalization of compiler output", "file": "normalization.md", "summary": "Open when paths, line numbers or sizes differ between platforms and a snapshot needs `normalize-stderr`.", "keywords": []},
+  {"topic": "Error annotations: `//~ ERROR` and its variants", "file": "error-annotations.md", "summary": "Open when marking the line on which a diagnostic is expected and what text it must contain.", "keywords": []},
+  {"topic": "Error annotation examples: on, below and above the error line", "file": "error-annotation-examples.md", "summary": "Open when deciding between `//~`, `//~^`, `//~|`, `//~v` and `//~?`.", "keywords": []},
+  {"topic": "`error-pattern` for messages without a span", "file": "error-pattern.md", "summary": "Open when a runtime panic message or a spanless compile error must appear in the output.", "keywords": []},
+  {"topic": "Diagnostic kinds (error levels) in annotations", "file": "diagnostic-kinds.md", "summary": "Open when choosing `WARN`, `NOTE`, `HELP`, `SUGGESTION` or `RAW`, or making them optional with `dont-require-annotations`.", "keywords": []},
+  {"topic": "`cfg` revisions in error annotations", "file": "cfg-revisions.md", "summary": "Open when an expected message applies only to some revisions of the test.", "keywords": []},
+  {"topic": "Controlling pass/fail expectations: `check-*`, `build-*` and `run-*` directives", "file": "pass-fail-expectations.md", "summary": "Open when a test should compile cleanly, fail during codegen, or run and exit with a certain status.", "keywords": []},
+  {"topic": "Known bugs: the `known-bug` directive", "file": "known-bugs.md", "summary": "Open when adding a test for an unfixed bug so that an accidental fix is noticed.", "keywords": []},
+  {"topic": "UI tests: test organization in subdirectories", "file": "test-organization.md", "summary": "Open when finding or creating the directory below `tests/ui` for a new feature's tests.", "keywords": []},
+  {"topic": "Rustfix tests: `run-rustfix` and `.fixed` files", "file": "rustfix-tests.md", "summary": "Open when verifying that a diagnostic's suggestion applies and that the corrected source compiles.", "keywords": []},
+  {"topic": "UI tests: compare modes and their output files", "file": "compare-mode-output-files.md", "summary": "Open when a UI test prints something else under a mode such as Polonius and needs its own `.stderr` file.", "keywords": []},
+  {"topic": "`rustc_*` TEST attributes in UI tests", "file": "rustc-test-attributes.md", "summary": "Open when a test must dump internal compiler state that ordinary Rust code cannot show.", "keywords": []},
+  {"topic": "UI test mode preset lint levels", "file": "preset-lint-levels.md", "summary": "Open when an `unused` or similar lint stays silent in a test because the harness passes `-A` flags.", "keywords": []}
+]}

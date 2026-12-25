@@ -1,0 +1,11 @@
+{"schema_version": 1, "owner": "references/book/fundamentals-of-asynchronous-programming", "topics": [
+  {"topic": "Futures and `async` functions", "file": "futures/INDEX.md", "summary": "Open when writing a first `async fn`, running it from `main` or racing two futures.", "keywords": []},
+  {"topic": "Concurrent tasks and messages", "file": "tasks-and-messages/INDEX.md", "summary": "Open when running async tasks side by side and passing values between them.", "keywords": []},
+  {"topic": "Yielding control and timeouts", "file": "yielding-and-timeouts/INDEX.md", "summary": "Open when a future blocks others with long work, or should give up after a time limit.", "keywords": []},
+  {"topic": "Streams", "file": "streams/INDEX.md", "summary": "Open when receiving a sequence of values over time, asynchronously.", "keywords": []},
+  {"topic": "The `Future`, `Pin` and `Unpin` traits", "file": "future-and-pin-traits/INDEX.md", "summary": "Open when reading what `poll` does, or an error says that a future cannot be unpinned.", "keywords": []},
+  {"topic": "Fundamentals of Asynchronous Programming: Async, Await, Futures, and Streams", "file": "why-asynchronous-programming.md", "summary": "Open when asking which waiting operations gain from async and how blocking calls hold a thread.", "keywords": []},
+  {"topic": "Parallelism and Concurrency", "file": "parallelism-and-concurrency.md", "summary": "Open when telling CPU-bound from I/O-bound work and seeing how tasks interleave on one core.", "keywords": []},
+  {"topic": "Putting It All Together: Futures, Tasks, and Threads: Choosing between threads and async", "file": "choosing-between-threads-and-async.md", "summary": "Open when weighing operating system threads against tasks for CPU-heavy or I/O-heavy work.", "keywords": []},
+  {"topic": "Combining a thread with an async block", "file": "combining-a-thread-with-an-async-block.md", "summary": "Open when blocking work on a thread should send results to async code.", "keywords": []}
+]}

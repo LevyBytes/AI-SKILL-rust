@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/alloc/io/buf-read-trait", "topics": [
+  {"topic": "`std::io::BufRead` trait", "file": "buf-read-trait.md", "summary": "Open when reading the declaration and main documentation of `BufRead`, a type of `Read`er which has an internal buffer, allowing it to perform extra ways of reading.", "keywords": []},
+  {"topic": "`BufRead`: working on the internal buffer with `fill_buf` and `consume`", "file": "fill-buf-and-consume.md", "summary": "Open when a parser inspects buffered bytes and marks only the used ones as read.", "keywords": ["fill_buf", "consume"]},
+  {"topic": "`BufRead`: `has_data_left`", "file": "has-data-left.md", "summary": "Open when a loop tests for the end of the input before it reads again.", "keywords": []},
+  {"topic": "`BufRead`: `read_until`", "file": "read-until.md", "summary": "Open when bytes up to and including a delimiter go into a buffer.", "keywords": []},
+  {"topic": "`BufRead`: `skip_until`", "file": "skip-until.md", "summary": "Open when bytes up to and including a delimiter are thrown away.", "keywords": []},
+  {"topic": "`BufRead`: `read_line`", "file": "read-line.md", "summary": "Open when text input is read one line at a time into a `String` that can be reused.", "keywords": []},
+  {"topic": "`BufRead`: `split`", "file": "split.md", "summary": "Open when a loop goes over the parts of an input between two delimiter bytes.", "keywords": []},
+  {"topic": "`BufRead`: `lines`", "file": "lines.md", "summary": "Open when a loop goes over the lines of an input, each as a new `String` without its line ending.", "keywords": []}
+]}

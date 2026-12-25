@@ -1,0 +1,13 @@
+{"schema_version": 1, "owner": "references/std/net/tcp-listener-struct", "topics": [
+  {"topic": "`std::net::TcpListener` struct", "file": "tcp-listener-struct.md", "summary": "Open when a first example of a TCP server is wanted, from `bind` to handling each client.", "keywords": []},
+  {"topic": "`TcpListener`: `bind`", "file": "bind.md", "summary": "Open when starting a TCP server on a port, letting the system pick a free one, or trying several addresses.", "keywords": []},
+  {"topic": "`TcpListener`: `local_addr`", "file": "local-addr.md", "summary": "Open when a server bound to port 0 must find out which port it got.", "keywords": []},
+  {"topic": "`TcpListener`: `try_clone`", "file": "try-clone.md", "summary": "Open when several threads should accept from one listening socket.", "keywords": []},
+  {"topic": "`TcpListener`: `accept`", "file": "accept.md", "summary": "Open when a server waits for one client and needs its stream and address.", "keywords": []},
+  {"topic": "`TcpListener`: `incoming` and `into_incoming`", "file": "incoming-and-into-incoming.md", "summary": "Open when a server handles clients in a `for` loop, borrowing or consuming the listener.", "keywords": ["incoming", "into_incoming"]},
+  {"topic": "`TcpListener`: `ttl` and `set_ttl`", "file": "ttl-and-set-ttl.md", "summary": "Open when the number of network hops for packets of a listening socket must be limited or read.", "keywords": ["set_ttl", "ttl"]},
+  {"topic": "`TcpListener`: `only_v6` and `set_only_v6`", "file": "only-v6-and-set-only-v6.md", "summary": "Open when old code calls these deprecated methods for `IPV6_V6ONLY`, which only works before the socket is bound.", "keywords": ["set_only_v6", "only_v6"]},
+  {"topic": "`TcpListener`: `take_error`", "file": "take-error.md", "summary": "Open when checking the pending `SO_ERROR` of a listening socket.", "keywords": []},
+  {"topic": "`TcpListener`: `set_nonblocking`", "file": "set-nonblocking.md", "summary": "Open when accepting must return at once with `WouldBlock` when no client is waiting.", "keywords": []},
+  {"topic": "`TcpListener`: conversion into `OwnedSocket` and `OwnedFd`", "file": "conversions-to-owned-socket-and-fd.md", "summary": "Open when the listening socket must be handed to other code as an owned handle or descriptor.", "keywords": ["OwnedSocket", "OwnedFd"]}
+]}

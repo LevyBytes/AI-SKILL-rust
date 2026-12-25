@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/language/items/traits", "topics": [
+  {"topic": "Traits: declaration, trait bounds, generic traits and unsafe traits", "file": "traits.md", "summary": "Open when defining a trait, giving it type parameters, or marking it `unsafe` to implement.", "keywords": []},
+  {"topic": "Dyn compatibility: the rules a trait must meet", "file": "which-traits-are-dyn-compatible.md", "summary": "Open when `dyn Trait` is refused and each method, supertrait and associated item must be checked against the list.", "keywords": []},
+  {"topic": "Examples of dyn-incompatible traits", "file": "examples-of-dyn-incompatible-traits.md", "summary": "Open when comparing a trait that cannot become a trait object with working and failing code.", "keywords": []},
+  {"topic": "Supertraits", "file": "supertraits.md", "summary": "Open when one trait requires another, or when a method of the required trait is called through the subtrait.", "keywords": []},
+  {"topic": "Parameter patterns in trait methods", "file": "parameter-patterns.md", "summary": "Open when a method declaration without a body uses `mut`, `&x` or an argument without a name.", "keywords": []},
+  {"topic": "Item visibility inside traits", "file": "item-visibility.md", "summary": "Open when a macro produces `pub` in front of a trait method, which the compiler rejects only after expansion.", "keywords": []}
+]}

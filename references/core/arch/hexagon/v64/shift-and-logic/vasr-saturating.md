@@ -1,0 +1,59 @@
+# HVX 64-byte vector: narrowing right shifts with `vasr`, saturating (`Q6_Vub_vasr_VhVhR_sat`, `Q6_Vub_vasr_WuhVub_sat`)
+
+HVX 64-byte vector intrinsics, `std::arch::hexagon::v64`. Nightly-only: `stdarch_hexagon`.
+
+## `vasr`
+
+```rust
+/// `Vd32.ub=vasr(Vu32.h,Vv32.h,Rt8):sat`
+///
+/// Instruction Type: CVI_VS
+/// Execution Slots: SLOT0123
+pub unsafe fn Q6_Vub_vasr_VhVhR_sat(vu: HvxVector, vv: HvxVector, rt: i32) -> HvxVector;
+
+/// `Vd32.h=vasr(Vu32.w,Vv32.w,Rt8):sat`
+///
+/// Instruction Type: CVI_VS
+/// Execution Slots: SLOT0123
+pub unsafe fn Q6_Vh_vasr_VwVwR_sat(vu: HvxVector, vv: HvxVector, rt: i32) -> HvxVector;
+
+/// `Vd32.uh=vasr(Vu32.w,Vv32.w,Rt8):sat`
+///
+/// Instruction Type: CVI_VS
+/// Execution Slots: SLOT0123
+pub unsafe fn Q6_Vuh_vasr_VwVwR_sat(vu: HvxVector, vv: HvxVector, rt: i32) -> HvxVector;
+
+/// `Vd32.b=vasr(Vu32.h,Vv32.h,Rt8):sat`
+///
+/// Instruction Type: CVI_VS
+/// Execution Slots: SLOT0123
+pub unsafe fn Q6_Vb_vasr_VhVhR_sat(vu: HvxVector, vv: HvxVector, rt: i32) -> HvxVector;
+
+/// `Vd32.ub=vasr(Vu32.uh,Vv32.uh,Rt8):sat`
+///
+/// Instruction Type: CVI_VS
+/// Execution Slots: SLOT0123
+pub unsafe fn Q6_Vub_vasr_VuhVuhR_sat(vu: HvxVector, vv: HvxVector, rt: i32) -> HvxVector;
+
+/// `Vd32.uh=vasr(Vu32.uw,Vv32.uw,Rt8):sat`
+///
+/// Instruction Type: CVI_VS
+/// Execution Slots: SLOT0123
+pub unsafe fn Q6_Vuh_vasr_VuwVuwR_sat(vu: HvxVector, vv: HvxVector, rt: i32) -> HvxVector;
+```
+
+```rust
+/// `Vd32.ub=vasr(Vuu32.uh,Vv32.ub):sat`
+///
+/// Instruction Type: CVI_VS
+/// Execution Slots: SLOT0123
+pub unsafe fn Q6_Vub_vasr_WuhVub_sat(vuu: HvxVectorPair, vv: HvxVector) -> HvxVector;
+
+/// `Vd32.uh=vasr(Vuu32.w,Vv32.uh):sat`
+///
+/// Instruction Type: CVI_VS
+/// Execution Slots: SLOT0123
+pub unsafe fn Q6_Vuh_vasr_WwVuh_sat(vuu: HvxVectorPair, vv: HvxVector) -> HvxVector;
+```
+
+Source: [`v64.rs`](https://github.com/rust-lang/rust/blob/1.100.1/library/stdarch/crates/core_arch/src/hexagon/v64.rs#L1531).

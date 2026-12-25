@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/compiler-development/contributing-to-rust/stability-attributes", "topics": [
+  {"topic": "Stability attributes: `unstable`, `stable` and `staged_api`", "file": "unstable-stable-and-staged-api.md", "summary": "Open when a new library item needs its feature name, tracking issue or version.", "keywords": []},
+  {"topic": "Const stability: `rustc_const_unstable`, `rustc_const_stable`, `rustc_const_stable_indirect` and exceptions", "file": "const-stability-attributes.md", "summary": "Open when a `const fn` or intrinsic in the library is rejected by recursive const stability checks.", "keywords": []},
+  {"topic": "`rustc_default_body_unstable`", "file": "rustc-default-body-unstable.md", "summary": "Open when a trait method's default implementation should stay unstable while the trait can be implemented on stable.", "keywords": []},
+  {"topic": "Stabilizing a library feature", "file": "stabilizing-a-library-feature.md", "summary": "Open when the libs team accepted an API and `#[unstable]` must become `#[stable]` with `CURRENT_RUSTC_VERSION`.", "keywords": []},
+  {"topic": "`allow_internal_unstable` for macros and desugarings", "file": "allow-internal-unstable.md", "summary": "Open when a stable library macro expands to code that uses an unstable feature.", "keywords": []},
+  {"topic": "`deprecated` in the standard library", "file": "deprecated.md", "summary": "Open when retiring a library item with `since`, `note` and a machine-applicable `suggestion`.", "keywords": []},
+  {"topic": "`unstable_feature_bound` for impls, functions and traits", "file": "unstable-feature-bound.md", "summary": "Open when an `impl` of a stable trait for a stable type should itself be unstable.", "keywords": []},
+  {"topic": "Renamed and removed library features", "file": "renamed-and-removed-features.md", "summary": "Open when users of an old feature name should get a helpful error through `old_name` or `unstable_removed`.", "keywords": []}
+]}

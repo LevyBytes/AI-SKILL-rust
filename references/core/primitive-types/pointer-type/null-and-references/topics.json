@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/core/primitive-types/pointer-type/null-and-references", "topics": [
+  {"topic": "`pointer`: `is_null` on `*const T` and `*mut T`", "file": "is-null.md", "summary": "Open when checking a pointer from C or an allocator before use, or in a `const` context where the answer may be unknown.", "keywords": ["is_null"]},
+  {"topic": "`*const T`: `as_ref`", "file": "as-ref-on-const-pointers.md", "summary": "Open when turning a `*const T` that may be null into an `Option<&T>`.", "keywords": []},
+  {"topic": "`pointer`: `as_ref_unchecked` and `as_mut_unchecked`", "file": "as-ref-unchecked-and-as-mut-unchecked.md", "summary": "Open when turning a pointer already known to be non-null into a reference without an `Option`.", "keywords": ["as_ref_unchecked", "as_mut_unchecked"]},
+  {"topic": "`pointer`: `as_uninit_ref` on `*const T` and `*mut T`", "file": "as-uninit-ref.md", "summary": "Open when borrowing memory behind a pointer that may not be initialized as `Option<&MaybeUninit<T>>`.", "keywords": ["as_uninit_ref"]},
+  {"topic": "`*mut T`: `as_ref`", "file": "as-ref-on-mut-pointers.md", "summary": "Open when turning a `*mut T` that may be null into an `Option<&T>` for reading only.", "keywords": []},
+  {"topic": "`*mut T`: `as_mut`", "file": "as-mut.md", "summary": "Open when turning a `*mut T` that may be null into an `Option<&mut T>`, or checking when that is sound.", "keywords": []},
+  {"topic": "`*mut T`: `as_uninit_mut`", "file": "as-uninit-mut.md", "summary": "Open when borrowing memory that is still to be initialized as `Option<&mut MaybeUninit<T>>`.", "keywords": []}
+]}

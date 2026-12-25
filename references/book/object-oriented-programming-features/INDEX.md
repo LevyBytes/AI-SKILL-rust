@@ -1,0 +1,25 @@
+# Object-Oriented Programming Features
+
+- Open when asking whether structs with `impl` blocks count as objects. [Object-Oriented Programming Features: Objects Contain Data and Behavior](objects-contain-data-and-behavior.md).
+- Open when private fields and public methods should keep a cached value correct. [Encapsulation That Hides Implementation Details: A struct that keeps an average up to date](a-struct-that-keeps-an-average-up-to-date.md).
+- Open when replacing a `Vec<i32>` by a `HashSet<i32>` inside a type without changing its users. [Changing private fields without breaking callers](changing-private-fields-without-breaking-callers.md).
+- Open when Rust has no parent classes and default methods, generics or trait objects must stand in. [Inheritance as a Type System and as Code Sharing](inheritance-as-a-type-system-and-as-code-sharing.md).
+- Open when a GUI library must accept component types that its users will add later. [Using Trait Objects to Abstract over Shared Behavior](using-trait-objects-to-abstract-over-shared.md).
+- Open when declaring `Vec<Box<dyn Draw>>` and calling a method on each element. [Defining a Trait for Common Behavior: a `Draw` trait and a `Screen` of trait objects](a-draw-trait-and-a-screen-of-trait-objects.md).
+- Open when choosing between one element type and a mix of types in a list. [Trait objects compared with a generic `Screen<T>`](trait-objects-compared-with-a-generic-screen.md).
+- Open when a user of a library adds a component type of their own. [Implementing the Trait: `Button` and `SelectBox` types that implement `Draw`](button-and-select-box-types-that-implement-draw.md).
+- Open when building the vector of boxed components, and the comparison with duck typing. [Storing different types in one `Screen`](storing-different-types-in-one-screen.md).
+- Open when the compiler reports E0277 for a `String` put into a list of drawable components. [The error for a type without the trait](the-error-for-a-type-without-the-trait.md).
+- Open when asking what `dyn` costs at run time compared with monomorphized code. [Performing Dynamic Dispatch](performing-dynamic-dispatch.md).
+- Open when wanting the draft, review and publish rules and the `main` that the example must satisfy. [Implementing an Object-Oriented Design Pattern: the state pattern for a blog post](the-workflow-of-a-blog-post.md).
+- Open when a struct holds its state as `Option<Box<dyn State>>` and starts as `Draft`. [Defining `Post` and Creating a New Instance](defining-post-and-creating-a-new-instance.md).
+- Open when adding `add_text`, which does not depend on the state. [Storing the Text of the Post Content](storing-the-text-of-the-post-content.md).
+- Open when `content` should return an empty slice as long as nothing is published. [Ensuring That the Content of a Draft Post Is Empty](ensuring-that-the-content-of-a-draft-post.md).
+- Open when a transition consumes `self: Box<Self>` and `take` moves the old state out of an `Option`. [Requesting a Review, Which Changes the Post’s State](requesting-a-review-which-changes-the-posts.md).
+- Open when adding the `Published` state and its transition, and calling `as_ref` on the `Option` that holds the state. [Adding `approve` to Change `content`’s Behavior: the `approve` method of the state pattern](the-approve-method-of-the-state-pattern.md).
+- Open when the state, not the post, should decide what text is returned. [Delegating `content` to the state object](delegating-content-to-the-state-object.md).
+- Open when weighing repeated code and coupled states against `match` on an enum. [Evaluating the State Pattern](evaluating-the-state-pattern.md).
+- Open when wrong states should fail to compile instead of being checked at run time. [Encoding States and Behavior as Types: Draft and published posts as separate types](draft-and-published-posts-as-separate-types.md).
+- Open when each transition returns a new type and `main` must rebind the variable. [A pending review type and the updated workflow](a-pending-review-type-and-the-updated-workflow.md).
+- Open when deciding whether an object-oriented pattern suits Rust at all. [Trade-offs of object-oriented patterns](trade-offs-of-object-oriented-patterns.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

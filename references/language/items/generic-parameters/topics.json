@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/language/items/generic-parameters", "topics": [
+  {"topic": "Generic parameters: order, defaults and attributes", "file": "generic-parameters.md", "summary": "Open when declaring `<'a, T, const N: usize>` and the order or allowed positions are in question.", "keywords": []},
+  {"topic": "Const generics: parameters and allowed types", "file": "const-generic-parameters-and-allowed-types.md", "summary": "Open when an item is generic over a number, `char` or `bool` and the use of that parameter is rejected.", "keywords": []},
+  {"topic": "Const arguments, braces and unused parameters, with the inferred `_` argument", "file": "const-arguments-braces-and-inference.md", "summary": "Open when passing `{ N + 1 }` or `_` as an argument, or when a name is taken for a type instead of a constant.", "keywords": []},
+  {"topic": "Where clauses", "file": "where-clauses.md", "summary": "Open when a bound is on a compound type such as `Option<T>: Debug`, or does not mention any parameter.", "keywords": []}
+]}

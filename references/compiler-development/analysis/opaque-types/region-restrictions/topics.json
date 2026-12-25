@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/compiler-development/analysis/opaque-types/region-restrictions", "topics": [
+  {"topic": "Opaque type arguments: restrictions on type and const generics", "file": "type-and-const-arguments.md", "summary": "Open when a defining use passes a concrete type, as in `Opaque<()>`, or repeats a parameter.", "keywords": []},
+  {"topic": "Uniqueness restriction on lifetime arguments and its exception", "file": "uniqueness-of-lifetime-arguments.md", "summary": "Open when the same lifetime or `'static` is used twice in the arguments of an opaque type.", "keywords": []},
+  {"topic": "Universal lifetimes restriction", "file": "universal-lifetimes-restriction.md", "summary": "Open when an existential lifetime, as in `Opaque<'_>`, appears in a defining use.", "keywords": []},
+  {"topic": "Closure restrictions on external regions", "file": "closure-restrictions.md", "summary": "Open when the opaque type is defined inside a closure, coroutine or inline const body.", "keywords": []}
+]}

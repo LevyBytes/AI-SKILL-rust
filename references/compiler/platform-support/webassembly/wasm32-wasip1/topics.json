@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/compiler/platform-support/webassembly/wasm32-wasip1", "topics": [
+  {"topic": "`wasm32-wasip1`: maintainers and requirements", "file": "maintainers-and-requirements.md", "summary": "Open when asking what WASIp1 is, which `std` functions return errors, and which C ABI the target follows.", "keywords": []},
+  {"topic": "`wasm32-wasip1`: building and testing", "file": "building-and-testing.md", "summary": "Open when installing the target with `rustup`, running a module in Wasmtime, or building it with `wasi-sdk`.", "keywords": []},
+  {"topic": "`wasm32-wasip1`: conditionally compiling code, enabled WebAssembly features and unwinding", "file": "cfg-and-web-assembly-features.md", "summary": "Open when writing the `cfg` for WASIp1, or checking the default features and panic behavior.", "keywords": []}
+]}

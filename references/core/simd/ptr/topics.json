@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/simd/ptr", "topics": [
+  {"topic": "`std::simd::ptr::SimdConstPtr` trait, with its methods", "file": "simd-const-ptr-trait/INDEX.md", "summary": "Open when a vector of `*const T` is cast, offset, tested for null or read for its addresses.", "keywords": []},
+  {"topic": "`std::simd::ptr::SimdMutPtr` trait, with its methods", "file": "simd-mut-ptr-trait/INDEX.md", "summary": "Open when a vector of `*mut T` is cast, offset, tested for null or read for its addresses.", "keywords": []},
+  {"topic": "`std::simd::ptr`: building pointer vectors from addresses", "file": "ptr-module.md", "summary": "Open when a vector of `usize` addresses must become pointers, with exposed provenance or with none.", "keywords": []}
+]}

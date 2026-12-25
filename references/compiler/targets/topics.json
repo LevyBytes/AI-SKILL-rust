@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/compiler/targets", "topics": [
+  {"topic": "Targets: cross-compiling to built-in targets", "file": "built-in-targets.md", "summary": "Open when building for another platform with `--target`, or installing its standard library with `rustup target add`.", "keywords": []},
+  {"topic": "Custom Targets: writing a target specification in JSON", "file": "custom-targets.md", "summary": "Open when no built-in target fits, or when `rustc` must find a `TARGET.json` file through `RUST_TARGET_PATH`.", "keywords": []},
+  {"topic": "Known Issues: mixing code with and without a target feature", "file": "target-feature-problems.md", "summary": "Open when `-C target-feature` causes a segfault or an ABI mismatch with the precompiled standard library.", "keywords": []}
+]}

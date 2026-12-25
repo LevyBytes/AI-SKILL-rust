@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/std/os/windows/fs/open-options-ext-trait", "topics": [
+  {"topic": "`std::os::windows::fs::OpenOptionsExt` trait", "file": "open-options-ext-trait.md", "summary": "Open when `share_mode` or a sister method is not found because its trait is not in scope, or the trait's stability is in question.", "keywords": []},
+  {"topic": "`std::os::windows::fs::OpenOptionsExt`: `access_mode`", "file": "access-mode.md", "summary": "Open when a file on Windows must be opened with exact `dwDesiredAccess` rights, for example only to query its attributes.", "keywords": []},
+  {"topic": "`std::os::windows::fs::OpenOptionsExt`: `share_mode`", "file": "share-mode.md", "summary": "Open when other processes on Windows must be kept from reading, writing or deleting a file while it is open.", "keywords": []},
+  {"topic": "`std::os::windows::fs::OpenOptionsExt`: `custom_flags`", "file": "custom-flags.md", "summary": "Open when a file on Windows must be opened with extra flags such as `FILE_FLAG_DELETE_ON_CLOSE`.", "keywords": []},
+  {"topic": "`std::os::windows::fs::OpenOptionsExt`: `attributes`", "file": "attributes.md", "summary": "Open when a file created on Windows must be hidden or carry other file attributes from the start.", "keywords": []},
+  {"topic": "`std::os::windows::fs::OpenOptionsExt`: `security_qos_flags`", "file": "security-qos-flags.md", "summary": "Open when opening a named pipe or a path from the user on Windows must not let the server impersonate the client.", "keywords": []}
+]}

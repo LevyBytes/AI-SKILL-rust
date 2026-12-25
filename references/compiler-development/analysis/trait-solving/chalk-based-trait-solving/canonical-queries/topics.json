@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/compiler-development/analysis/trait-solving/chalk-based-trait-solving/canonical-queries", "topics": [
+  {"topic": "Canonical queries in rustc: `QueryResult`, certainty and values", "file": "trait-queries-in-rustc.md", "summary": "Open when asking what a trait query returns when the answer is proven, ambiguous or has no solution.", "keywords": []},
+  {"topic": "The traditional, interactive Prolog query", "file": "interactive-prolog-query.md", "summary": "Open when comparing a solver that lists every possible answer with what the compiler needs.", "keywords": []},
+  {"topic": "Canonical query example: `Borrow` with an ambiguous result", "file": "example-ambiguous-borrow.md", "summary": "Open when several impls could apply because an element type is still unknown.", "keywords": []},
+  {"topic": "Canonical query example: `Borrow` proven after an assignment", "file": "example-proven-borrow.md", "summary": "Open when an ambiguous obligation is retried once a type variable has a value and only the reflexive impl applies.", "keywords": []}
+]}

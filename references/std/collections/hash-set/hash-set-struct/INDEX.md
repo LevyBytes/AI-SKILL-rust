@@ -1,0 +1,28 @@
+# `std::collections::hash_set::HashSet` struct, with its methods and its trait implementations
+
+- Open when reading the declaration and main documentation of `HashSet`, a hash set implemented as a `HashMap` where the value is `()`. [`std::collections::hash_set::HashSet` struct](hash-set-struct.md).
+- Open when a global set fails to compile because `HashSet::new` is not const. [`HashSet` in `const` and `static`](usage-in-const-and-static.md).
+- Open when creating an empty set, optionally with room for a known number of values. [`HashSet`: `new` and `with_capacity`](new-and-with-capacity.md).
+- Open when a set should take its memory from a custom allocator. [`HashSet`: `new_in` and `with_capacity_in`](new-in-and-with-capacity-in.md).
+- Open when a set should use a faster or fixed hash function instead of the randomly seeded default. [`HashSet`: `with_hasher`, `with_capacity_and_hasher` and `hasher`](with-hasher-with-capacity-and-hasher-and-hasher.md).
+- Open when a set needs both its own hash function and a custom allocator. [`HashSet`: `with_hasher_in` and `with_capacity_and_hasher_in`](with-hasher-in-and-with-capacity-and-hasher-in.md).
+- Open when many values will be added and rehashing or an allocation failure should be avoided. [`HashSet`: `capacity`, `reserve` and `try_reserve`](capacity-reserve-and-try-reserve.md).
+- Open when looping over a set by reference or consuming it. [`HashSet`: `iter` and `IntoIterator`](iter-and-into-iter.md).
+- Open when counting the values in a set or testing for none. [`HashSet`: `len` and `is_empty`](len-and-is-empty.md).
+- Open when emptying a set but keeping its memory for reuse, with or without taking the values out. [`HashSet`: `clear` and `drain`](clear-and-drain.md).
+- Open when removing the values that match a condition, either dropping them or getting them back. [`HashSet`: `retain` and `extract_if`](retain-and-extract-if.md).
+- Open when a set that was once large should give memory back. [`HashSet`: `shrink_to_fit` and `shrink_to`](shrink-to-fit-and-shrink-to.md).
+- Open when finding the elements of one set that are missing from another. [`HashSet`: `difference` and the `Sub` operator](difference-and-sub.md).
+- Open when finding the elements that are in exactly one of two sets. [`HashSet`: `symmetric_difference` and the `BitXor` operator](symmetric-difference-and-bit-xor.md).
+- Open when finding the elements two sets share. [`HashSet`: `intersection` and the `BitAnd` operator](intersection-and-bit-and.md).
+- Open when merging two sets without duplicates, as an iterator or a new set. [`HashSet`: `union` and the `BitOr` operator](union-and-bit-or.md).
+- Open when testing membership, or fetching the stored element that equals a given one. [`HashSet`: `contains` and `get`](contains-and-get.md).
+- Open when interning values, so that an equal stored element is reused or a new one is added in one lookup. [`HashSet`: `get_or_insert` and `get_or_insert_with`](get-or-insert-and-get-or-insert-with.md).
+- Open when `HashSet` code must get the given value's corresponding entry in the set for in-place manipulation. [`HashSet`: `entry`](entry.md).
+- Open when testing whether one set contains another or whether two sets share nothing. [`HashSet`: `is_subset`, `is_superset` and `is_disjoint`](is-subset-is-superset-and-is-disjoint.md).
+- Open when adding an element and learning whether it was new, or swapping out an equal one. [`HashSet`: `insert` and `replace`](insert-and-replace.md).
+- Open when deleting an element, optionally getting the stored value back. [`HashSet`: `remove` and `take`](remove-and-take.md).
+- Open when overwriting an existing set with a copy of another while reusing its allocation. [`HashSet`: `clone_from`](impl-clone.md).
+- Open when creating a set from an array literal, or an empty one in generic code. [`HashSet`: `From` an array and `Default`](impl-from-and-default.md).
+- Open when a bound or conversion depends on which traits `HashSet` implements. [Traits implemented by `HashSet`](implemented-traits.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

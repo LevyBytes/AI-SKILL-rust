@@ -1,0 +1,22 @@
+# Proposal: syntax tree patterns
+
+- Open when asking why nested `if let` matching in lints is hard and what a declarative alternative offers. [Syntax tree patterns: the problem and the proposed language](motivation-and-approach.md).
+- Open when seeing how a pattern is declared and its result used inside `check_expr`. [The `pattern!` macro in a lint](the-pattern-macro.md).
+- Open when writing the simplest patterns, such as an `If` with a boolean condition. [Matching anything, a node or a literal: `_`, `Lit(...)` and `'x'`](any-node-and-literal-patterns.md).
+- Open when matching one of several forms, a missing else branch, or a list of elements with `*`, `+`, `?` and `{n,m}`. [Alternations, the empty pattern, sequences and repetitions](alternations-sequences-and-repetitions.md).
+- Open when a lint needs the matched part itself, captured with `#name`. [Named submatches and the result struct](named-submatches.md).
+- Open when looking up the notation for a concept without its explanation. [All pattern syntax in one table](pattern-syntax-table.md).
+- Open when a captured field is an `Option`, or the same name is used in several branches. [Names that only some alternatives define](optional-names-from-alternations.md).
+- Open when combining a coarse pattern with extra tests such as macro checks. [Lints in two stages, and `collapsible_if` as an example](two-stage-lints.md).
+- Open when following a pattern from its text to the tree that is matched, or asking why one is invalid. [How `pattern!` is processed: parsing and lowering](overview-and-parsing.md).
+- Open when asking how alternatives, sequences and optional nodes are represented. [`PatternTree`: the data structure behind a pattern](pattern-tree.md).
+- Open when connecting patterns to another syntax tree implementation. [The `IsMatch` trait: matching patterns against AST or HIR](is-match-trait.md).
+- Open when weighing two-stage matching and a mixed code base against hand-written checks. [Drawbacks of syntax tree patterns: speed and lints they cannot express](drawbacks.md).
+- Open when asking how patterns protect lints from compiler changes and whether other linters do the same. [Advantages over manual matching, and prior art](advantages-and-prior-art.md).
+- Open when asking why patterns are not written like ordinary code with placeholders, as in `quote!`. [Alternative design: a Rust-like pattern syntax, and its problems](alternatives.md).
+- Open when a node can match a pattern in more than one way and the captured parts differ. [Unresolved questions: several possible matches](unresolved-questions.md).
+- Open when asking what it takes to cover new nodes, another language or patterns themselves. [Future work: more Rust syntax and other languages](supporting-more-syntax-and-languages.md).
+- Open when a check cannot be expressed yet, such as a condition during matching or a node anywhere below. [Future pattern syntax: early filtering, descendants and negation](filtering-descendant-and-negation-operators.md).
+- Open when two patterns repeat the same piece and it should be defined once. [Future work: composing patterns from named parts](functional-composition.md).
+- Open when looking for an equivalent of the `author` lint for `pattern!`. [Future work: generating a pattern from Rust code](clippy-pattern-author.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

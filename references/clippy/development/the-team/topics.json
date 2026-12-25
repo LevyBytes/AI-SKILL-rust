@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/clippy/development/the-team", "topics": [
+  {"topic": "How the project is organized, and what everyone may do", "file": "roles-and-calendar.md", "summary": "Open when adding labels or claiming an issue with `@rustbot`, or looking for the meeting calendar.", "keywords": []},
+  {"topic": "The Clippy-Contributors group", "file": "clippy-contributors.md", "summary": "Open when helping with triage: labeling, closing and pinging, or asking to join.", "keywords": []},
+  {"topic": "The Clippy team: duties and membership", "file": "the-clippy-team.md", "summary": "Open when reviewing, syncing and merging as a maintainer, or asking how new members are chosen.", "keywords": []}
+]}

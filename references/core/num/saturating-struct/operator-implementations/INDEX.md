@@ -1,0 +1,24 @@
+# Operator traits implemented by `Saturating`
+
+- Open when dividing saturating `usize`, `u8` or `u16` values and checking that a zero divisor still panics. [`Saturating`: `Div` with examples for `usize`, `u8` and `u16`](div-examples-for-usize-u8-and-u16.md).
+- Open when dividing saturating `u32`, `u64` or `u128` values and checking that a zero divisor still panics. [`Saturating`: `Div` with examples for `u32`, `u64` and `u128`](div-examples-for-u32-u64-and-u128.md).
+- Open when dividing saturating `isize`, `i8` or `i16` values and checking that a zero divisor still panics. [`Saturating`: `Div` with examples for `isize`, `i8` and `i16`](div-examples-for-isize-i8-and-i16.md).
+- Open when dividing saturating `i32`, `i64` or `i128` values and checking that a zero divisor still panics. [`Saturating`: `Div` with examples for `i32`, `i64` and `i128`](div-examples-for-i32-i64-and-i128.md).
+- Open when a generic bound needs `Add`, the `+` operator, between `Saturating` values or references to them. [`Saturating`: `Add` impls for every integer type](add-impls.md).
+- Open when a generic bound needs `AddAssign`, the `+=` operator, with a `Saturating` value or a plain integer on the right. [`Saturating`: `AddAssign` impls for every integer type](add-assign-impls.md).
+- Open when a generic bound needs `Sub`, the `-` operator, between `Saturating` values or references to them. [`Saturating`: `Sub` impls for every integer type](sub-impls.md).
+- Open when a generic bound needs `SubAssign`, the `-=` operator, with a `Saturating` value or a plain integer on the right. [`Saturating`: `SubAssign` impls for every integer type](sub-assign-impls.md).
+- Open when a generic bound needs `Mul`, the `*` operator, between `Saturating` values or references to them. [`Saturating`: `Mul` impls for every integer type](mul-impls.md).
+- Open when a generic bound needs `MulAssign`, the `*=` operator, with a `Saturating` value or a plain integer on the right. [`Saturating`: `MulAssign` impls for every integer type](mul-assign-impls.md).
+- Open when a generic bound needs `Div`, the `/` operator, between `Saturating` values or references to them. [`Saturating`: `Div` impls for every integer type](div-impls.md).
+- Open when a generic bound needs `DivAssign`, the `/=` operator, with a `Saturating` value or a plain integer on the right. [`Saturating`: `DivAssign` impls for every integer type](div-assign-impls.md).
+- Open when a generic bound needs `Rem`, the `%` operator, between `Saturating` values or references to them. [`Saturating`: `Rem` impls for every integer type](rem-impls.md).
+- Open when a generic bound needs `RemAssign`, the `%=` operator, with a `Saturating` value or a plain integer on the right. [`Saturating`: `RemAssign` impls for every integer type](rem-assign-impls.md).
+- Open when a generic bound needs the unary `!` or `-` operator on `Saturating` values or references, where `-` exists for signed types only. [`Saturating`: `Not` and `Neg` impls](not-and-neg-impls.md).
+- Open when a generic bound needs `BitXor`, the `^` operator, between `Saturating` values or references to them. [`Saturating`: `BitXor` impls for every integer type](bit-xor-impls.md).
+- Open when a generic bound needs `BitXorAssign`, the `^=` operator, with a `Saturating` value or a plain integer on the right. [`Saturating`: `BitXorAssign` impls for every integer type](bit-xor-assign-impls.md).
+- Open when a generic bound needs `BitOr`, the `|` operator, between `Saturating` values or references to them. [`Saturating`: `BitOr` impls for every integer type](bit-or-impls.md).
+- Open when a generic bound needs `BitOrAssign`, the `|=` operator, with a `Saturating` value or a plain integer on the right. [`Saturating`: `BitOrAssign` impls for every integer type](bit-or-assign-impls.md).
+- Open when a generic bound needs `BitAnd`, the `&` operator, between `Saturating` values or references to them. [`Saturating`: `BitAnd` impls for every integer type](bit-and-impls.md).
+- Open when a generic bound needs `BitAndAssign`, the `&=` operator, with a `Saturating` value or a plain integer on the right. [`Saturating`: `BitAndAssign` impls for every integer type](bit-and-assign-impls.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

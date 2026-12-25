@@ -1,0 +1,66 @@
+# Float methods of `std`
+
+Each method has one page for all types, written out for `f64`, or for `f32` where the types differ.
+
+- Open when replacing this call with `(a - b).abs()` or `(a - b).max(0.0)`. [Float types: deprecated `abs_sub`](abs-sub.md).
+- Open when recovering an angle from its sine or cosine, or when the result is NaN because the input lies outside -1 to 1: `asin`. [Float types: `asin`](asin.md).
+- Open when an example of `asin` with values of `f16`, `f32` or `f128` is needed. [Float types: examples of `asin` for `f16`, `f32` and `f128`](asin-examples.md).
+- Open when recovering an angle from its sine or cosine, or when the result is NaN because the input lies outside -1 to 1: `acos`. [Float types: `acos`](acos.md).
+- Open when an example of `acos` with values of `f16`, `f32` or `f128` is needed. [Float types: examples of `acos` for `f16`, `f32` and `f128`](acos-examples.md).
+- Open when undoing `sinh`, `cosh` or `tanh`: `asinh` or `acosh`. [Float types: `asinh` and `acosh`](asinh-and-acosh.md).
+- Open when an example of `asinh` or `acosh` with values of `f16`, `f32` or `f128` is needed. [Float types: examples of `asinh` and `acosh` for `f16`, `f32` and `f128`](asinh-and-acosh-examples.md).
+- Open when undoing `sinh`, `cosh` or `tanh`: `atanh`. [Float types: `atanh`](atanh.md).
+- Open when an example of `atanh` with values of `f16`, `f32` or `f128` is needed. [Float types: examples of `atanh` for `f16`, `f32` and `f128`](atanh-examples.md).
+- Open when recovering an angle from a slope or from y and x coordinates with the right quadrant: `atan`. [Float types: `atan`](atan.md).
+- Open when an example of `atan` with values of `f16`, `f32` or `f128` is needed. [Float types: examples of `atan` for `f16`, `f32` and `f128`](atan-examples.md).
+- Open when recovering an angle from a slope or from y and x coordinates with the right quadrant: `atan2`. [Float types: `atan2`](atan2.md).
+- Open when an example of `atan2` with values of `f16`, `f32` or `f128` is needed. [Float types: examples of `atan2` for `f16`, `f32` and `f128`](atan2-examples.md).
+- Open when a remainder must never be negative, or a quotient must match that remainder. [Float types: `div_euclid` and `rem_euclid`](div-euclid-and-rem-euclid.md).
+- Open when a formula needs the error function or its complement: `erf`. [Float types: `erf`](erf.md).
+- Open when an example of `erf` with values of `f16` or `f128` is needed. [Float types: examples of `erf` for `f16` and `f128`](erf-examples.md).
+- Open when a formula needs the error function or its complement: `erfc`. [Float types: `erfc`](erfc.md).
+- Open when an example of `erfc` with values of `f16`, `f32` or `f128` is needed. [Float types: examples of `erfc` for `f16`, `f32` and `f128`](erfc-examples.md).
+- Open when raising e or 2 to the power of a number. [Float types: exponentials with `exp` and `exp2`](exp-and-exp2.md).
+- Open when an example of `exp` or `exp2` with values of `f16`, `f32` or `f128` is needed. [Float types: examples of `exp` and `exp2` for `f16`, `f32` and `f128`](exp-and-exp2-examples-f16-to-f128.md).
+- Open when an example of `exp2` with values of `f128` is needed. [Float types: examples of `exp2` for `f128`](exp-and-exp2-examples-f128.md).
+- Open when `x.exp() - 1.0` or `(1.0 + x).ln()` loses precision because x is close to zero: `exp_m1`. [Float types: `exp_m1`](exp-m1.md).
+- Open when an example of `exp_m1` with values of `f16`, `f32` or `f128` is needed. [Float types: examples of `exp_m1` for `f16`, `f32` and `f128`](exp-m1-examples.md).
+- Open when `x.exp() - 1.0` or `(1.0 + x).ln()` loses precision because x is close to zero: `ln_1p`. [Float types: `ln_1p`](ln-1p.md).
+- Open when an example of `ln_1p` with values of `f16`, `f32` or `f128` is needed. [Float types: examples of `ln_1p` for `f16`, `f32` and `f128`](ln-1p-examples.md).
+- Open when rounding a number down or up to a whole number. [Float types: `floor` and `ceil`](floor-and-ceil.md).
+- Open when a formula needs the gamma function, or its logarithm together with its sign: `gamma`. [Float types: `gamma`](gamma.md).
+- Open when an example of `gamma` with values of `f16`, `f32` or `f128` is needed. [Float types: examples of `gamma` for `f16`, `f32` and `f128`](gamma-examples.md).
+- Open when a formula needs the gamma function, or its logarithm together with its sign: `ln_gamma`. [Float types: `ln_gamma`](ln-gamma.md).
+- Open when an example of `ln_gamma` with values of `f16` or `f128` is needed. [Float types: examples of `ln_gamma` for `f16` and `f128`](ln-gamma-examples.md).
+- Open when computing the length of a two-dimensional vector or a hypotenuse from its two sides. [Float types: `hypot`](hypot.md).
+- Open when an example of `hypot` with values of `f16`, `f32` or `f128` is needed. [Float types: examples of `hypot` for `f16`, `f32` and `f128`](hypot-examples.md).
+- Open when a logarithm in base e is needed, or one returns NaN or negative infinity for an input of zero or less. [Float types: natural logarithm with `ln`](ln.md).
+- Open when an example of `ln` with values of `f16`, `f32` or `f128` is needed. [Float types: examples of `ln` for `f16`, `f32` and `f128`](ln-examples.md).
+- Open when the base of a logarithm is given at run time or has no method of its own. [Float types: logarithm in any base with `log`](log.md).
+- Open when an example of `log` with values of `f16`, `f32` or `f128` is needed. [Float types: examples of `log` for `f16`, `f32` and `f128`](log-examples.md).
+- Open when the base of a logarithm is 2 or 10: `log2`. [Float types: `log2`](log2.md).
+- Open when an example of `log2` with values of `f16`, `f32` or `f128` is needed. [Float types: examples of `log2` for `f16`, `f32` and `f128`](log2-examples.md).
+- Open when the base of a logarithm is 2 or 10: `log10`. [Float types: `log10`](log10.md).
+- Open when an example of `log10` with values of `f16`, `f32` or `f128` is needed. [Float types: examples of `log10` for `f16`, `f32` and `f128`](log10-examples.md).
+- Open when `a * b + c` needs a single rounding step, or when its speed without hardware support matters. [Float types: fused multiply-add with `mul_add`](mul-add.md).
+- Open when raising a number to a whole or fractional exponent and choosing the method for it: `powi`. [Float types: `powi`](powi.md).
+- Open when raising a number to a whole or fractional exponent and choosing the method for it: `powf`. [Float types: `powf`](powf.md).
+- Open when an example of `powf` with values of `f16`, `f32` or `f128` is needed. [Float types: examples of `powf` for `f16`, `f32` and `f128`](powf-examples.md).
+- Open when rounding to the nearest whole number and halfway cases such as 2.5 matter. [Float types: `round` and `round_ties_even`](round-and-round-ties-even.md).
+- Open when computing a trigonometric function of an angle in radians: `sin` or `cos`. [Float types: `sin` and `cos`](sin-and-cos.md).
+- Open when an example of `sin` or `cos` with values of `f16`, `f32` or `f128` is needed. [Float types: examples of `sin` and `cos` for `f16`, `f32` and `f128`](sin-and-cos-examples.md).
+- Open when computing a trigonometric function of an angle in radians: `tan`. [Float types: `tan`](tan.md).
+- Open when an example of `tan` with values of `f16`, `f32` or `f128` is needed. [Float types: examples of `tan` for `f16`, `f32` and `f128`](tan-examples.md).
+- Open when one angle needs both its sine and its cosine. [Float types: `sin_cos`](sin-cos-together.md).
+- Open when an example of `sin_cos` with values of `f16`, `f32` or `f128` is needed. [Float types: examples of `sin_cos` for `f16`, `f32` and `f128`](sin-cos-together-examples.md).
+- Open when a formula needs a hyperbolic sine, cosine or tangent: `sinh`. [Float types: `sinh`](sinh.md).
+- Open when an example of `sinh` with values of `f16`, `f32` or `f128` is needed. [Float types: examples of `sinh` for `f16`, `f32` and `f128`](sinh-examples.md).
+- Open when a formula needs a hyperbolic sine, cosine or tangent: `cosh`. [Float types: `cosh`](cosh.md).
+- Open when an example of `cosh` with values of `f16`, `f32` or `f128` is needed. [Float types: examples of `cosh` for `f16`, `f32` and `f128`](cosh-examples.md).
+- Open when a formula needs a hyperbolic sine, cosine or tangent: `tanh`. [Float types: `tanh`](tanh.md).
+- Open when an example of `tanh` with values of `f16`, `f32` or `f128` is needed. [Float types: examples of `tanh` for `f16`, `f32` and `f128`](tanh-examples.md).
+- Open when taking a square or cube root, or when a negative input returns NaN: `sqrt`. [Float types: `sqrt`](sqrt.md).
+- Open when taking a square or cube root, or when a negative input returns NaN: `cbrt`. [Float types: `cbrt`](cbrt.md).
+- Open when an example of `cbrt` with values of `f32` or `f128` is needed. [Float types: examples of `cbrt` for `f32` and `f128`](cbrt-examples.md).
+- Open when splitting a number into its whole part and the part after the decimal point. [Float types: `trunc` and `fract`](trunc-and-fract.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

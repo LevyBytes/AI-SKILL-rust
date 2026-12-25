@@ -1,0 +1,22 @@
+# `std::hint` module: hints to the compiler and processor
+
+- Open when looking for the module page, which says that hints act at compile time or at runtime. [`std::hint` module](hint-module.md).
+- Open when a value must be hidden from the optimizer, and it matters what the function does not guarantee. [`std::hint::black_box` function](black-box-function.md).
+- Open when a measured call is optimized away since its arguments or result are known. [`black_box`: why a benchmark needs it](benchmarks-that-need-black-box.md).
+- Open when deciding whether to wrap the inputs or the result of the measured code. [`black_box`: how to use it](applying-black-box.md).
+- Open when a fact such as an index limit could help the optimizer, and a wrong claim is undefined behavior. [`std::hint::assert_unchecked` function](assert-unchecked-function.md).
+- Open when a branch is proven impossible and its panic code should disappear, at the risk of undefined behavior. [`std::hint::unreachable_unchecked` function](unreachable-unchecked-function.md).
+- Open when a branch such as a division by zero is impossible through earlier logic and should vanish from the output. [`unreachable_unchecked`: removing a check the compiler cannot prove away](unreachable-unchecked-replacing-checks.md).
+- Open when a condition is true in nearly all cases and that branch should be favored. [`std::hint::likely` function](likely-function.md).
+- Open when a condition is false in nearly all cases and the other branch should be favored. [`std::hint::unlikely` function](unlikely-function.md).
+- Open when a whole block, such as error handling, is entered seldom. [`std::hint::cold_path` function](cold-path-function.md).
+- Open when the CPU's branch predictor is unlikely to guess a condition correctly and a branch should be avoided. [`std::hint::select_unpredictable` function](select-unpredictable-function.md).
+- Open when a value produced by a macro should cause a warning if nobody uses it. [`std::hint::must_use` function](must-use-function.md).
+- Open when `make_error!(...)` without `return` or `?` should trigger the `unused_must_use` lint. [`must_use`: marking the result of an error macro](must-use-in-a-macro.md).
+- Open when `#[must_use]` on the error struct or a helper would warn in the wrong places. [`must_use`: why the attribute on the type or a function does not help](must-use-why-not-the-attribute.md).
+- Open when a busy-wait loop polls a value and should save power or switch hyper-threads. [`std::hint::spin_loop` function](spin-loop-function.md).
+- Open when a prefetch must say how long the data is expected to stay in use. [`std::hint::Locality` enum](locality-enum.md).
+- Open when data will soon be loaded from an address, repeatedly or only once. [`prefetch_read` and `prefetch_read_non_temporal`](prefetch-read-and-non-temporal.md).
+- Open when data will soon be stored to an address, repeatedly or only once. [`prefetch_write` and `prefetch_write_non_temporal`](prefetch-write-and-non-temporal.md).
+- Open when code at an address will soon be executed and should be in the instruction cache. [`std::hint::prefetch_read_instruction` function](prefetch-read-instruction-function.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

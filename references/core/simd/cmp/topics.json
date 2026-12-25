@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/simd/cmp", "topics": [
+  {"topic": "`SimdPartialEq` trait: `simd_eq` and `simd_ne`", "file": "simd-partial-eq-trait.md", "summary": "Open when a mask should show which lanes of two vectors are equal.", "keywords": ["Mask", "simd_eq", "simd_ne"]},
+  {"topic": "`SimdPartialOrd` trait: `simd_lt`, `simd_le`, `simd_gt` and `simd_ge`", "file": "simd-partial-ord-trait.md", "summary": "Open when a mask should show which lanes are smaller or larger than those of another vector.", "keywords": ["simd_lt", "simd_le", "simd_gt", "simd_ge"]},
+  {"topic": "`SimdOrd` trait: `simd_max`, `simd_min` and `simd_clamp`", "file": "simd-ord-trait.md", "summary": "Open when the larger or smaller lane of two vectors is kept, or lanes are restricted to an interval.", "keywords": ["simd_max", "simd_min", "simd_clamp"]}
+]}

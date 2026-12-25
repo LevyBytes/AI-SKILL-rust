@@ -1,0 +1,18 @@
+{"schema_version": 1, "owner": "references/error-codes/constants-and-literals", "topics": [
+  {"topic": "E0015", "file": "e0015.md", "summary": "Open when the compiler reports E0015: a non-`const` function was called in a `const` context.", "keywords": []},
+  {"topic": "E0435", "file": "e0435.md", "summary": "Open when the compiler reports E0435: a non-constant value was used in a constant expression.", "keywords": []},
+  {"topic": "E0080", "file": "e0080.md", "summary": "Open when the compiler reports E0080: a constant value failed to get evaluated.", "keywords": []},
+  {"topic": "E0493", "file": "e0493.md", "summary": "Open when the compiler reports E0493: a value with a custom `Drop` implementation may be dropped during const-eval.", "keywords": []},
+  {"topic": "E0492", "file": "e0492.md", "summary": "Open when the compiler reports E0492: a borrow of a constant containing interior mutability was attempted.", "keywords": []},
+  {"topic": "E0764", "file": "e0764.md", "summary": "Open when the compiler reports E0764: a mutable reference was used in a constant.", "keywords": []},
+  {"topic": "E0625", "file": "e0625.md", "summary": "Open when the compiler reports E0625: a compile-time const variable is referring to a thread-local static variable.", "keywords": []},
+  {"topic": "E0133", "file": "e0133.md", "summary": "Open when the compiler reports E0133: unsafe code was used outside of an unsafe block.", "keywords": []},
+  {"topic": "E0765", "file": "e0765.md", "summary": "Open when the compiler reports E0765: a double quote string (`\"`) was not terminated.", "keywords": []},
+  {"topic": "E0766", "file": "e0766.md", "summary": "Open when the compiler reports E0766: a double quote byte string (`b\"`) was not terminated.", "keywords": []},
+  {"topic": "E0748", "file": "e0748.md", "summary": "Open when the compiler reports E0748: a raw string isn't correctly terminated because the trailing `#` count doesn't match its leading `#` count.", "keywords": []},
+  {"topic": "E0762", "file": "e0762.md", "summary": "Open when the compiler reports E0762: a character literal wasn't ended with a quote.", "keywords": []},
+  {"topic": "E0763", "file": "e0763.md", "summary": "Open when the compiler reports E0763: a byte constant wasn't correctly ended.", "keywords": []},
+  {"topic": "E0768", "file": "e0768.md", "summary": "Open when the compiler reports E0768: a number in a non-decimal base has no digits.", "keywords": []},
+  {"topic": "E0758", "file": "e0758.md", "summary": "Open when the compiler reports E0758: a multi-line (doc-)comment is unterminated.", "keywords": []},
+  {"topic": "E0754", "file": "e0754.md", "summary": "Open when the compiler reports E0754: a non-ASCII identifier was used in an invalid context.", "keywords": []}
+]}

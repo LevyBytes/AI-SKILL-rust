@@ -1,0 +1,20 @@
+{"schema_version": 1, "owner": "references/alloc/vec/vec-struct", "topics": [
+  {"topic": "`Vec`: construction", "file": "construction/INDEX.md", "summary": "Open when a new vector is created: empty, preallocated, from a closure, an iterator or a clone, in any allocator.", "keywords": []},
+  {"topic": "`Vec`: adding elements", "file": "adding-elements/INDEX.md", "summary": "Open when a vector grows: pushing, inserting, appending, extending, resizing or replacing a range.", "keywords": []},
+  {"topic": "`Vec`: removing elements", "file": "removing-elements/INDEX.md", "summary": "Open when a vector gives up elements: by position, by range, by a test, as duplicates or all at once.", "keywords": []},
+  {"topic": "`Vec`: capacity", "file": "capacity/INDEX.md", "summary": "Open when `Vec` code manages allocation: reserving, reading, shrinking or reusing capacity.", "keywords": []},
+  {"topic": "`Vec`: conversions", "file": "conversions/INDEX.md", "summary": "Open when a vector is made from, or turned into, arrays, boxes, strings, other collections or shared pointers.", "keywords": []},
+  {"topic": "`Vec`: raw parts and pointers", "file": "raw-parts/INDEX.md", "summary": "Open when unsafe code works with a vector's pointer, length, capacity or uninitialized slots.", "keywords": []},
+  {"topic": "`std::vec::Vec` struct", "file": "vec-struct.md", "summary": "Open when working with `Vec`, a contiguous growable array type, written as `Vec<T>`, short for 'vector'.", "keywords": []},
+  {"topic": "`Vec`: indexing with `v[i]` and when it panics", "file": "indexing.md", "summary": "Open when an element is read by position, or an index may be out of bounds and `get` is the alternative.", "keywords": []},
+  {"topic": "`Vec`: slices of a vector with `&v`", "file": "slicing.md", "summary": "Open when a function should take read-only elements as `&[T]` rather than a vector.", "keywords": []},
+  {"topic": "`Vec`: guarantees about layout, allocation and capacity", "file": "guarantees.md", "summary": "Open when unsafe code depends on what `Vec` promises about its pointer, length and capacity and on when it allocates.", "keywords": []},
+  {"topic": "`Vec`: the whole vector as a slice with `as_slice` and `as_mut_slice`", "file": "as-slice-and-as-mut-slice.md", "summary": "Open when code needs every element of a vector as one `&[T]` or `&mut [T]`.", "keywords": ["as_slice", "as_mut_slice"]},
+  {"topic": "`Vec`: `peek_mut`", "file": "peek-mut.md", "summary": "Open when the last item of a vector is changed in place, or popped, through a `PeekMut` guard.", "keywords": []},
+  {"topic": "`Vec`: counting elements with `len` and `is_empty`", "file": "len-and-is-empty.md", "summary": "Open when code asks how many elements a vector holds, or whether it holds any.", "keywords": ["len", "is_empty"]},
+  {"topic": "`Vec<u8>`: writing bytes through `Write`", "file": "write-for-byte-vectors.md", "summary": "Open when bytes written through `io::Write` are collected in memory, growing as needed.", "keywords": ["Write"]},
+  {"topic": "`Vec`: hashing with `Hash`", "file": "impl-hash.md", "summary": "Open when a vector and a slice with the same elements must hash alike.", "keywords": ["Vec<T, A>"]},
+  {"topic": "`Vec`: iterating by value with `IntoIterator`", "file": "impl-into-iterator.md", "summary": "Open when a `for` loop or `into_iter` should move every element out and use up the vector.", "keywords": ["Vec<T, A>"]},
+  {"topic": "`Vec`: comparing vectors with `PartialOrd` and `Ord`", "file": "lexicographic-ordering.md", "summary": "Open when two vectors are compared with `<` or sorted, element by element.", "keywords": ["PartialOrd<Vec<T, A2>>", "Ord"]},
+  {"topic": "Traits implemented by `Vec`", "file": "implemented-traits.md", "summary": "Open when a bound, operator or comparison needs `Vec` to implement a trait such as `Deref`, `Index`, `PartialEq<[U; N]>` or `Extend`.", "keywords": ["Deref", "DerefMut", "DerefPure", "SliceIndex", "Drop", "TryFrom", "From", "Borrow", "BorrowMut", "AsRef", "AsMut", "PartialEq", "Clone", "Hash", "PartialOrd", "Eq", "Ord", "Default", "Debug", "FromIterator", "IntoIterator", "Extend"]}
+]}

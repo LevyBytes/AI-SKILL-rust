@@ -1,0 +1,15 @@
+{"schema_version": 1, "owner": "references/book/generic-types-traits-and-lifetimes/lifetimes", "topics": [
+  {"topic": "Validating References with Lifetimes: Dangling References", "file": "dangling-references.md", "summary": "Open when the compiler reports E0597, borrowed value does not live long enough.", "keywords": []},
+  {"topic": "The Borrow Checker", "file": "the-borrow-checker.md", "summary": "Open when seeing the scopes `'a` and `'b` that decide whether a borrow is valid.", "keywords": []},
+  {"topic": "Generic Lifetimes in Functions", "file": "generic-lifetimes-in-functions.md", "summary": "Open when a function returns one of two references and E0106 says a lifetime specifier is missing.", "keywords": []},
+  {"topic": "Lifetime Annotation Syntax", "file": "lifetime-annotation-syntax.md", "summary": "Open when writing `&'a str` or `&'a mut i32` and asking whether it changes how long a value lives.", "keywords": []},
+  {"topic": "In Function Signatures: Lifetime annotations on the `longest` function", "file": "lifetime-annotations-on-the-longest-function.md", "summary": "Open when writing `fn longest<'a>(x: &'a str, y: &'a str) -> &'a str` and calling it with values of different scopes.", "keywords": []},
+  {"topic": "A result that outlives one of its arguments", "file": "a-result-that-outlives-one-of-its-arguments.md", "summary": "Open when a returned reference is used after one of the inputs was dropped.", "keywords": []},
+  {"topic": "Relationships between the lifetimes of parameters and return values", "file": "relationships.md", "summary": "Open when only some parameters need an annotation, or a function returns a reference to its own local value.", "keywords": []},
+  {"topic": "Validating References with Lifetimes: In Struct Definitions", "file": "lifetimes-in-struct-definitions.md", "summary": "Open when a struct should hold a string slice or another reference.", "keywords": []},
+  {"topic": "Lifetime Elision: Why some references need no annotation", "file": "why-some-references-need-no-annotation.md", "summary": "Open when a function that takes and returns `&str` compiles without any `'a`.", "keywords": []},
+  {"topic": "The three lifetime elision rules", "file": "the-three-lifetime-elision-rules.md", "summary": "Open when working out by hand which lifetimes the compiler infers for a signature.", "keywords": []},
+  {"topic": "Validating References with Lifetimes: In Method Definitions", "file": "lifetimes-in-method-definitions.md", "summary": "Open when writing `impl<'a>` for a struct with references.", "keywords": []},
+  {"topic": "The Static Lifetime: `'static`", "file": "the-static-lifetime.md", "summary": "Open when an error message suggests `'static`, or asking how long string literals live.", "keywords": []},
+  {"topic": "Generic Type Parameters, Trait Bounds, and Lifetimes in one function", "file": "generic-parameters-bounds-and-lifetimes.md", "summary": "Open when a signature needs `<'a, T>` and a `where` clause together.", "keywords": []}
+]}

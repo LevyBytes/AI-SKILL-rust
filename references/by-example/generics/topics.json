@@ -1,0 +1,14 @@
+{"schema_version": 1, "owner": "references/by-example/generics", "topics": [
+  {"topic": "Generics: types with parameters", "file": "generics.md", "summary": "Open when declaring `struct SingleGen<T>(T)` and leaving out or stating its type.", "keywords": []},
+  {"topic": "Generic functions", "file": "functions.md", "summary": "Open when calling a function with an explicit `::<char>` or an inferred type parameter.", "keywords": []},
+  {"topic": "Generic implementation blocks", "file": "implementation.md", "summary": "Open when writing `impl<T> GenVal<T>` or an `impl` for one concrete type.", "keywords": []},
+  {"topic": "Generic traits", "file": "traits.md", "summary": "Open when a trait takes a type parameter and is implemented for all `T` and `U`.", "keywords": []},
+  {"topic": "Bounds on type parameters", "file": "bounds.md", "summary": "Open when a function should accept only types that implement `Display` or a trait of your own.", "keywords": []},
+  {"topic": "Testcase: empty bounds", "file": "empty-bounds.md", "summary": "Open when a marker trait without methods should restrict a function.", "keywords": []},
+  {"topic": "Multiple bounds with `+`", "file": "multiple-bounds.md", "summary": "Open when one parameter must implement both `Debug` and `Display`.", "keywords": []},
+  {"topic": "Where clauses", "file": "where-clauses.md", "summary": "Open when bounds are clearer after the signature, or one applies to `Option<T>` rather than `T`.", "keywords": []},
+  {"topic": "New Type Idiom", "file": "new-type-idiom.md", "summary": "Open when years and days should not be mixed up in a function call.", "keywords": []},
+  {"topic": "Associated items: The Problem and Associated types", "file": "associated-types.md", "summary": "Open when a function over a generic container must repeat type parameters it does not use.", "keywords": []},
+  {"topic": "Phantom type parameters with `PhantomData`", "file": "phantom-type-parameters.md", "summary": "Open when two values with equal data should count as different types at compile time.", "keywords": []},
+  {"topic": "Testcase: unit clarification with a phantom type parameter", "file": "unit-clarification-with-phantom-types.md", "summary": "Open when inches and millimeters should be added only to their own unit through `Add`.", "keywords": []}
+]}

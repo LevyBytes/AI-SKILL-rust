@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/core/arch/loongarch32", "topics": [
+  {"topic": "LoongArch system intrinsics on 32 and 64 bits", "file": "loongarch-shared/INDEX.md", "summary": "Open when code for either LoongArch width reads counters or the CPU configuration, issues barriers, accesses IO registers or estimates reciprocals.", "keywords": []},
+  {"topic": "`core::arch::loongarch32` module", "file": "loongarch32-module.md", "summary": "Open when 32-bit LoongArch code needs the import path, target `cfg` and nightly feature of its intrinsics.", "keywords": []},
+  {"topic": "LoongArch32 cache maintenance: `cacop`", "file": "cacop-cache-operation.md", "summary": "Open when system code must issue the instruction that operates on a cache and its immediate operands matter.", "keywords": []},
+  {"topic": "LoongArch32 control and status registers: `csrrd`, `csrwr` and `csrxchg`", "file": "csrrd-csrwr-and-csrxchg.md", "summary": "Open when privileged code reads, writes or exchanges a CSR that an immediate names.", "keywords": ["csrrd", "csrwr", "csrxchg"]}
+]}

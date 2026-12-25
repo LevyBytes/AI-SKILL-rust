@@ -1,0 +1,17 @@
+{"schema_version": 1, "owner": "references/book/writing-automated-tests/writing-test-functions", "topics": [
+  {"topic": "Structuring Test Functions: The generated test module and its output", "file": "the-generated-test-module-and-its-output.md", "summary": "Open when a new library project contains a `tests` module with `#[test]` and its parts need explaining.", "keywords": []},
+  {"topic": "Reading a passing test summary", "file": "reading-a-passing-test-summary.md", "summary": "Open when asking what the counts and the `Doc-tests` section of a passing run mean.", "keywords": []},
+  {"topic": "A failing test and its report", "file": "a-failing-test-and-its-report.md", "summary": "Open when a run ends with `FAILED` and the report must be read.", "keywords": []},
+  {"topic": "Checking Results with `assert!`: testing a bool result", "file": "testing-a-bool-result-with-assert.md", "summary": "Open when a method such as `can_hold` returns true or false and needs a check.", "keywords": []},
+  {"topic": "Using `super` in a test module", "file": "using-super-in-a-test-module.md", "summary": "Open when tests need `use super::*;` to see the code around them, or a second test covers the false case.", "keywords": []},
+  {"topic": "A bug caught by a failing `assert!`", "file": "a-bug-caught-by-a-failing-assert.md", "summary": "Open when seeing how a wrong comparison operator shows up in test output.", "keywords": []},
+  {"topic": "Testing Equality with `assert_eq!` and `assert_ne!`: Comparing results with `assert_eq!`", "file": "comparing-results-with-assert-eq.md", "summary": "Open when a returned value should equal an expected one.", "keywords": []},
+  {"topic": "Reading left and right in a failure, and `assert_ne!`", "file": "reading-left-and-right-in-a-failure-and-assert.md", "summary": "Open when a failed equality prints two values, a compared type needs `PartialEq` and `Debug`, or a result must differ.", "keywords": []},
+  {"topic": "Adding Custom Failure Messages: passing a message to `assert!`", "file": "passing-a-message-to-assert.md", "summary": "Open when a test checks that text contains a name but may change otherwise.", "keywords": []},
+  {"topic": "A failure message that shows the actual value", "file": "a-failure-message-that-shows-the-actual-value.md", "summary": "Open when the default report says only that an assertion failed and the value should be printed too.", "keywords": []},
+  {"topic": "Checking for Panics with `should_panic`: marking a test with it", "file": "marking-a-test-with-should-panic.md", "summary": "Open when code is right only if it panics for invalid input.", "keywords": []},
+  {"topic": "A `should_panic` test that fails to panic", "file": "a-should-panic-test-that-fails-to-panic.md", "summary": "Open when the report says that a test did not panic as expected.", "keywords": []},
+  {"topic": "Checking the panic message with `expected`", "file": "checking-the-panic-message-with-expected.md", "summary": "Open when a test should pass only for the right panic, given part of its text.", "keywords": []},
+  {"topic": "A `should_panic` test with the wrong message", "file": "a-should-panic-test-with-the-wrong-message.md", "summary": "Open when the report says that the panic did not contain the expected string.", "keywords": []},
+  {"topic": "Using `Result<T, E>` in Tests", "file": "using-result-t-e-in-tests.md", "summary": "Open when a test body should use `?` and fail on any `Err`.", "keywords": []}
+]}

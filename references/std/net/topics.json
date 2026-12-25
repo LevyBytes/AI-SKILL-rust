@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/std/net", "topics": [
+  {"topic": "`std::net::TcpStream` struct and its methods", "file": "tcp-stream-struct/INDEX.md", "summary": "Open when a TCP client connects, or either end sets timeouts, options or closes the connection.", "keywords": []},
+  {"topic": "`std::net::TcpListener` struct and its methods", "file": "tcp-listener-struct/INDEX.md", "summary": "Open when a TCP server listens on a port and accepts clients.", "keywords": []},
+  {"topic": "`std::net::UdpSocket` struct and its methods", "file": "udp-socket-struct/INDEX.md", "summary": "Open when datagrams are sent, received, broadcast or multicast over UDP.", "keywords": []},
+  {"topic": "`std::net::ToSocketAddrs` trait and its methods", "file": "to-socket-addrs-trait/INDEX.md", "summary": "Open when an address given as text, a tuple or a host name must become socket addresses.", "keywords": []},
+  {"topic": "`std::net` module", "file": "net-module.md", "summary": "Open when choosing among the TCP, UDP and address types, or asking whether a child process inherits sockets.", "keywords": []},
+  {"topic": "`std::net`: `Incoming` and `IntoIncoming` structs", "file": "incoming-and-into-incoming-structs.md", "summary": "Open when naming or storing the iterators over connections that a `TcpListener` accepts.", "keywords": ["IntoIncoming", "Incoming"]},
+  {"topic": "`std::net::Shutdown` enum", "file": "shutdown-enum.md", "summary": "Open when choosing which half of a connection to close: `Read`, `Write` or `Both`.", "keywords": []},
+  {"topic": "`std::net::hostname` function", "file": "hostname-function.md", "summary": "Open when a program needs the name of the machine it runs on.", "keywords": []}
+]}

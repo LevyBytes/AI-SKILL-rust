@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/clippy/configuration", "topics": [
+  {"topic": "Lint configuration options", "file": "lint-configuration/INDEX.md", "summary": "Open when looking up one `clippy.toml` option: its default, what it changes and which lints read it.", "keywords": []},
+  {"topic": "`clippy.toml`: where Clippy finds it and how values are set", "file": "clippy-toml-file.md", "summary": "Open when a configuration file is ignored, `CLIPPY_CONF_DIR` is involved, or a default list should be extended with `\"..\"`.", "keywords": []},
+  {"topic": "Allowing and denying lints: attributes, flags and `[lints.clippy]` in `Cargo.toml`", "file": "allowing-and-denying-lints.md", "summary": "Open when choosing where a project records its lint levels, or combining groups with exceptions for single lints.", "keywords": []},
+  {"topic": "Specifying the minimum supported Rust version for Clippy", "file": "minimum-supported-rust-version.md", "summary": "Open when Clippy suggests features newer than the project supports, and `msrv` or `#![clippy::msrv]` should stop it.", "keywords": []},
+  {"topic": "Excluding code from Clippy with `cfg(clippy)`", "file": "excluding-code-with-cfg-clippy.md", "summary": "Open when Clippy should not evaluate a section at all, such as a huge generated file, and `#[allow(clippy::all)]` is not enough.", "keywords": []}
+]}

@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/compiler-development/supporting-infrastructure/rustc-driver-and-rustc-interface", "topics": [
+  {"topic": "`rustc_driver` and `rustc_interface`: running the compiler as a library", "file": "driver-and-interface-crates.md", "summary": "Open when choosing between `run_compiler` with `Callbacks` and the lower level API.", "keywords": []},
+  {"topic": "External `rustc_driver`s: `rustc_private` with official and custom toolchains", "file": "rustc-private-toolchains.md", "summary": "Open when linking fails with `unable to find library -lLLVM` or `rustc-dev` and `llvm-tools` must be installed.", "keywords": []},
+  {"topic": "Configuring `rust-analyzer` for out-of-tree projects", "file": "rust-analyzer-for-rustc-private.md", "summary": "Open when an editor does not recognize `rustc_*` crates in a tool that lives outside the compiler tree.", "keywords": []},
+  {"topic": "Getting nightly documentation for `rustc_private`", "file": "nightly-documentation-for-rustc-private.md", "summary": "Open when compiler API docs are needed for the latest or for one older nightly.", "keywords": []},
+  {"topic": "Example: type checking through `rustc_driver`", "file": "example-type-checking.md", "summary": "Open when getting the type of an expression from a `TyCtxt` in the `after_analysis` callback.", "keywords": []},
+  {"topic": "Example: getting diagnostics through `rustc_interface`", "file": "example-getting-diagnostics.md", "summary": "Open when compiler errors should be captured in a buffer instead of printed to stderr.", "keywords": []}
+]}

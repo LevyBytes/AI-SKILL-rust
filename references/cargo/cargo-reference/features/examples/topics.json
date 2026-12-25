@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/cargo/cargo-reference/features/examples", "topics": [
+  {"topic": "Features examples: minimizing build times and file sizes, and extending behavior", "file": "smaller-builds-and-extended-behavior.md", "summary": "Open when a flag should leave out rarely used code, as in `syn` and `winapi`, or change behavior, as `preserve_order` does in `serde_json`.", "keywords": []},
+  {"topic": "`no_std` support through a `std` feature", "file": "no-std-support.md", "summary": "Open when a library should work with and without the standard library.", "keywords": []},
+  {"topic": "Re-exporting dependency features and a proc-macro companion package", "file": "re-exporting-features-and-proc-macros.md", "summary": "Open when users should control a helper crate through yours, as `regex` does for `regex-syntax` and `serde` for its derive macros.", "keywords": []},
+  {"topic": "Vendoring of C libraries behind a feature", "file": "vendored-c-libraries.md", "summary": "Open when users should choose between the installed system library and one built from source, as `openssl` does with `vendored`.", "keywords": []},
+  {"topic": "Feature precedence for mutually exclusive features", "file": "feature-precedence.md", "summary": "Open when several enabled flags conflict and one should win, as the maximum log levels do in `log`.", "keywords": []},
+  {"topic": "Nightly-only features and experimental features", "file": "nightly-only-and-experimental.md", "summary": "Open when an API needs the nightly compiler or may still change, and users should opt in to it.", "keywords": []}
+]}

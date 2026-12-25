@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/std/fs/permissions-struct", "topics": [
+  {"topic": "`std::fs::Permissions` struct", "file": "permissions-struct.md", "summary": "Open when asking what permissions `std` covers on every platform and where Unix mode bits are.", "keywords": []},
+  {"topic": "`Permissions`: `readonly`", "file": "readonly.md", "summary": "Open when testing whether a file can be written, and why the answer can be wrong on Unix and Windows.", "keywords": []},
+  {"topic": "`Permissions`: `set_readonly`", "file": "set-readonly.md", "summary": "Open when making a file read-only or writable, and avoiding a world-writable file on Unix.", "keywords": []}
+]}

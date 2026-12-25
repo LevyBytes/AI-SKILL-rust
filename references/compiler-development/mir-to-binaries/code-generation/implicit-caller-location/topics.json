@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/compiler-development/mir-to-binaries/code-generation/implicit-caller-location", "topics": [
+  {"topic": "`#[track_caller]`: motivating example and history", "file": "motivation-and-history.md", "summary": "Open when asking why `unwrap()` panics report the user's line and which RFC introduced that.", "keywords": []},
+  {"topic": "`#[track_caller]`: reading the location, and in `const`", "file": "reading-caller-location.md", "summary": "Open when `Location::caller()` is evaluated by the interpreter, which walks up its stack frames.", "keywords": []},
+  {"topic": "`#[track_caller]`: generating code for callees", "file": "generating-tracked-callees.md", "summary": "Open when an extra location argument is passed to calls, function pointers or trait object methods.", "keywords": []},
+  {"topic": "`#[track_caller]`: checking the attribute and traits", "file": "checking-the-attribute.md", "summary": "Open when the attribute is rejected on a function, or is used on a trait method declaration or impl.", "keywords": []}
+]}

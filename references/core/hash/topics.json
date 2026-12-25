@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/core/hash", "topics": [
+  {"topic": "`std::hash::Hash` trait, with its methods", "file": "hash-trait/INDEX.md", "summary": "Open when a type feeds its fields into a hasher, by derive or by hand.", "keywords": []},
+  {"topic": "`std::hash::Hasher` trait, with its methods", "file": "hasher-trait/INDEX.md", "summary": "Open when a hash function is implemented, or data is fed into one and the result read.", "keywords": []},
+  {"topic": "`std::hash::BuildHasher` trait, with its methods", "file": "build-hasher-trait/INDEX.md", "summary": "Open when a map or set creates its hashers, or many hashes should come from the same state.", "keywords": []},
+  {"topic": "`std::hash` module: hashing a value", "file": "hash-module.md", "summary": "Open when a first complete example should compute a hash, with `#[derive(Hash)]` or a handwritten impl.", "keywords": []},
+  {"topic": "`std::hash::BuildHasherDefault` struct", "file": "build-hasher-default-struct.md", "summary": "Open when working with `BuildHasherDefault`: used to create a default `BuildHasher` instance for types that implement `Hasher` and `Default`.", "keywords": ["new"]},
+  {"topic": "`std::hash::SipHasher` struct", "file": "sip-hasher-struct.md", "summary": "Open when working with `SipHasher`, an implementation of SipHash 2-4.", "keywords": ["new", "new_with_keys"]}
+]}

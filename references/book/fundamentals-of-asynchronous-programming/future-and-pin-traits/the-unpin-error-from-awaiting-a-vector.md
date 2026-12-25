@@ -1,0 +1,72 @@
+# The `Pin` Type and the `Unpin` Trait: the `Unpin` error from awaiting a vector of futures
+
+Back in Listing 17-13, we used the `trpl::join!` macro to await three
+futures. However, it’s common to have a collection such as a vector containing
+some number of futures that won’t be known until runtime. Let’s change Listing
+17-13 to the code in Listing 17-23 that puts the three futures into a vector
+and calls the `trpl::join_all` function instead, which won’t compile yet.
+
+Filename: src/main.rs
+
+```rust,ignore,does_not_compile
+        let tx_fut = async move {
+            // --snip--
+        };
+
+        let futures: Vec<Box<dyn Future<Output = ()>>> =
+            vec![Box::new(tx1_fut), Box::new(rx_fut), Box::new(tx_fut)];
+
+        trpl::join_all(futures).await;
+```
+
+Listing 17-23: Awaiting futures in a collection
+
+We put each future within a `Box` to make them into _trait objects_, just as
+we did in the “Returning Errors from `run`” section in Chapter 12. (We’ll cover
+trait objects in detail in Chapter 18.) Using trait objects lets us treat each
+of the anonymous futures produced by these types as the same type, because all
+of them implement the `Future` trait.
+
+This might be surprising. After all, none of the async blocks returns anything,
+so each one produces a `Future<Output = ()>`. Remember that `Future` is a
+trait, though, and that the compiler creates a unique enum for each async
+block, even when they have identical output types. Just as you can’t put two
+different handwritten structs in a `Vec`, you can’t mix compiler-generated
+enums.
+
+Then we pass the collection of futures to the `trpl::join_all` function and
+await the result. However, this doesn’t compile; here’s the relevant part of
+the error messages.
+
+```text
+error[E0277]: `dyn Future<Output = ()>` cannot be unpinned
+  --> src/main.rs:48:33
+   |
+48 |         trpl::join_all(futures).await;
+   |                                 ^^^^^ the trait `Unpin` is not implemented for `dyn Future<Output = ()>`
+   |
+   = note: consider using the `pin!` macro
+           consider using `Box::pin` if you need to access the pinned value outside of the current scope
+   = note: required for `Box<dyn Future<Output = ()>>` to implement `Future`
+note: required by a bound in `futures_util::future::join_all::JoinAll`
+  --> file:///home/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/futures-util-0.3.30/src/future/join_all.rs:29:8
+   |
+27 | pub struct JoinAll<F>
+   |            ------- required by a bound in this struct
+28 | where
+29 |     F: Future,
+   |        ^^^^^^ required by this bound in `JoinAll`
+```
+
+The note in this error message tells us that we should use the `pin!` macro to
+_pin_ the values, which means putting them inside the `Pin` type that
+guarantees the values won’t be moved in memory. The error message says pinning
+is required because `dyn Future<Output = ()>` needs to implement the `Unpin`
+trait and it currently does not.
+
+The `trpl::join_all` function returns a struct called `JoinAll`. That struct is
+generic over a type `F`, which is constrained to implement the `Future` trait.
+Directly awaiting a future with `await` pins the future implicitly. That’s why
+we don’t need to use `pin!` everywhere we want to await futures.
+
+Source: [`ch17-05`](https://doc.rust-lang.org/1.100.1/book/ch17-05-traits-for-async.html#the-pin-type-and-the-unpin-trait).

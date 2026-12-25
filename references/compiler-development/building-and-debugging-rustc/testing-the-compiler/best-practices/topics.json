@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/compiler-development/building-and-debugging-rustc/testing-the-compiler/best-practices", "topics": [
+  {"topic": "Best practices for writing tests: help the next contributor", "file": "writing-for-the-next-contributor.md", "summary": "Open when reviewing a test you wrote and asking which habits make its failure hard to understand.", "keywords": []},
+  {"topic": "Test naming and test organization", "file": "test-naming-and-organization.md", "summary": "Open when choosing a file name or subdirectory for a test, or tempted to name it after an issue number.", "keywords": []},
+  {"topic": "Test descriptions: summary, context and issue links", "file": "test-descriptions.md", "summary": "Open when writing the `//!` comments of a test, including its mechanism, limits and related issues.", "keywords": []},
+  {"topic": "Test content, compiletest directives and FileCheck best practices", "file": "test-content-directives-and-filecheck.md", "summary": "Open when trimming a test to minimal code, justifying an `ignore-*` or `needs-*` line, or matching registers in LLVM output.", "keywords": []},
+  {"topic": "Flaky tests and why to avoid them", "file": "flaky-tests.md", "summary": "Open when a test passes only sometimes and disturbs unrelated pull requests.", "keywords": []}
+]}

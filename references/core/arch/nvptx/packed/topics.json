@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/core/arch/nvptx/packed", "topics": [
+  {"topic": "NVPTX packed half-precision type: `f16x2`", "file": "f16x2-type.md", "summary": "Open when a signature takes or returns a pair of `f16` values and its size matters.", "keywords": []},
+  {"topic": "NVPTX packed add and subtract: `f16x2_add` and `f16x2_sub`", "file": "f16x2-add-and-f16x2-sub.md", "summary": "Open when pairs of half-precision values are summed or their difference is needed.", "keywords": ["f16x2_add", "f16x2_sub"]},
+  {"topic": "NVPTX packed multiply and fused multiply-add: `f16x2_mul` and `f16x2_fma`", "file": "f16x2-mul-and-f16x2-fma.md", "summary": "Open when products of half-precision pairs are needed, alone or added to a third pair with one rounding.", "keywords": ["f16x2_mul", "f16x2_fma"]},
+  {"topic": "NVPTX packed negate: `f16x2_neg`", "file": "f16x2-neg-negate.md", "summary": "Open when both half-precision values must change sign.", "keywords": []},
+  {"topic": "NVPTX packed minimum and maximum: `f16x2_min`, `f16x2_max`, `f16x2_min_nan` and `f16x2_max_nan`", "file": "f16x2-min-and-f16x2-max.md", "summary": "Open when the smaller or larger half-precision value of each pair is kept and NaN may have to pass through.", "keywords": ["f16x2_min", "f16x2_min_nan", "f16x2_max", "f16x2_max_nan"]}
+]}

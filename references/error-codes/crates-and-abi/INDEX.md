@@ -1,0 +1,42 @@
+# Error codes: crates, linking, `main` and foreign functions
+
+- Open when the compiler reports E0601: no `main` function was found in a binary crate. [E0601](e0601.md).
+- Open when the compiler reports E0752: the entry point of the program was marked as `async`. [E0752](e0752.md).
+- Open when the compiler reports E0131: the `main` function was defined with generic parameters. [E0131](e0131.md).
+- Open when the compiler reports E0646: it is not possible to define `main` with a where clause. [E0646](e0646.md).
+- Open when the compiler reports E0580: the `main` function was incorrectly declared. [E0580](e0580.md).
+- Open when the compiler reports E0463: a crate was declared but cannot be found. [E0463](e0463.md).
+- Open when the compiler reports E0460: found possibly newer version of crate `..` which `..` depends on. [E0460](e0460.md).
+- Open when the compiler reports E0514: dependency compiled with different version of `rustc`. [E0514](e0514.md).
+- Open when the compiler reports E0461: couldn't find crate `..` with expected target triple `..`. [E0461](e0461.md).
+- Open when the compiler reports E0462: found `staticlib` `..` instead of `rlib` or `dylib`. [E0462](e0462.md).
+- Open when the compiler reports E0464: the compiler found multiple library files with the requested crate name. [E0464](e0464.md).
+- Open when the compiler reports E0519: the current crate is indistinguishable from one of its dependencies, in terms of metadata. [E0519](e0519.md).
+- Open when the compiler reports E0786: a metadata file was invalid. [E0786](e0786.md).
+- Open when the compiler reports E0454: a link name was given with an empty name. [E0454](e0454.md).
+- Open when the compiler reports E0455: some linking kinds are target-specific and not supported on all platforms. [E0455](e0455.md).
+- Open when the compiler reports E0459: a link was used without a name parameter. [E0459](e0459.md).
+- Open when the compiler reports E0648: an `export_name` attribute contains null characters (`\0`). [E0648](e0648.md).
+- Open when the compiler reports E0791 for a `static` in an `extern` block with `#[linkage]`, which must be a raw pointer or an enum such as `Option<&'static i8>`. [E0791: A `#[linkage]` static with a type that cannot be null](e0791.md).
+- Open when the compiler reports E0703: invalid ABI (Application Binary Interface) used in the code. [E0703](e0703.md).
+- Open when the compiler reports E0570: the requested ABI is unsupported by the current target. [E0570](e0570.md).
+- Open when the compiler reports E0044: you cannot use type or const parameters on foreign items. [E0044](e0044.md).
+- Open when the compiler reports E0045: variadic parameters have been used on a non-C ABI function. [E0045](e0045.md).
+- Open when the compiler reports E0130: a pattern was declared as an argument in a foreign function declaration. [E0130](e0130.md).
+- Open when the compiler reports E0617: attempted to pass an invalid type of variable into a variadic function. [E0617](e0617.md).
+- Open when the compiler reports E0743: the C-variadic type `...` has been nested inside another type. [E0743](e0743.md).
+- Open when the compiler reports E0737: `#[track_caller]` requires functions to have the `"Rust"` ABI for implicitly receiving caller location. [E0737](e0737.md).
+- Open when the compiler reports E0736: functions marked with the `#[naked]` attribute are restricted in what other attributes they may be marked with. [E0736](e0736.md).
+- Open when the compiler reports E0787: an unsupported naked function definition. [E0787](e0787.md).
+- Open when the compiler reports E0757: a function was given both the `ffi_const` and `ffi_pure` attributes. [E0757](e0757.md).
+- Open when the compiler reports E0781: the `cmse-nonsecure-call` ABI can only be used with function pointers. [E0781](e0781.md).
+- Open when the compiler reports E0798: functions marked as `cmse-nonsecure-call` place restrictions on their inputs and outputs. [E0798](e0798.md).
+- Open when the compiler reports E0806: an externally implementable item is not compatible with its declaration. [E0806](e0806.md).
+- Open when the compiler reports E0472: inline assembly (`asm!`) is not supported on this target. [E0472](e0472.md).
+- Open when the compiler reports E0093: an unknown intrinsic function was declared. [E0093](e0093.md).
+- Open when the compiler reports E0094: an invalid number of generic parameters was passed to an intrinsic function. [E0094](e0094.md).
+- Open when the compiler reports E0511: invalid monomorphization of an intrinsic function was used. [E0511](e0511.md).
+- Open when the compiler reports E0152: a lang item was redefined. [E0152](e0152.md).
+- Open when the compiler reports E0264: an unknown external lang item was used. [E0264](e0264.md).
+- Open when the compiler reports E0522: the lang attribute was used in an invalid context. [E0522](e0522.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

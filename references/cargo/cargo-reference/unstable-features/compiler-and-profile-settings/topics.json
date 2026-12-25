@@ -1,0 +1,15 @@
+{"schema_version": 1, "owner": "references/cargo/cargo-reference/unstable-features/compiler-and-profile-settings", "topics": [
+  {"topic": "`-Z build-std` and `-Z build-std-features`: compiling the standard library", "file": "build-std.md", "summary": "Open when `core`, `alloc` or `std` should be compiled from source with the project's own profile, or with other features.", "keywords": []},
+  {"topic": "`-Z panic-abort-tests`: test harnesses with `panic=abort`", "file": "panic-abort-tests.md", "summary": "Open when a crate graph is compiled twice because tests always unwind.", "keywords": []},
+  {"topic": "Profile `rustflags` option", "file": "profile-rustflags.md", "summary": "Open when compiler flags should belong to one profile or one package instead of the environment.", "keywords": []},
+  {"topic": "Profile `hint-mostly-unused` option", "file": "profile-hint-mostly-unused.md", "summary": "Open when a huge dependency is used only in small part and should compile faster.", "keywords": []},
+  {"topic": "`per-package-target`: `default-target` and `forced-target` keys", "file": "per-package-target.md", "summary": "Open when one workspace member, such as a WebAssembly module, is always compiled for another platform.", "keywords": []},
+  {"topic": "`codegen-backend`: choosing the code generator per profile", "file": "codegen-backend.md", "summary": "Open when a development profile or one package should be compiled with Cranelift.", "keywords": []},
+  {"topic": "Profile `trim-paths` option: values and limitations", "file": "trim-paths.md", "summary": "Open when a released binary should not contain the build machine's absolute paths.", "keywords": []},
+  {"topic": "Remapping rules of `trim-paths` and its environment variables for build scripts", "file": "trim-paths-remapping-and-build-scripts.md", "summary": "Open when checking what each sanitized path becomes, or when C code compiled by `build.rs` still embeds local paths.", "keywords": []},
+  {"topic": "Unremap files of `trim-paths` for GDB and LLDB", "file": "trim-paths-unremap-files.md", "summary": "Open when a debugger cannot find sources of a binary with sanitized paths and `.trim-paths.json` should map them back.", "keywords": []},
+  {"topic": "`panic-immediate-abort`: the `immediate-abort` value of the `panic` profile setting", "file": "panic-immediate-abort.md", "summary": "Open when a nightly release profile should use this panic strategy, set in the manifest or in `.cargo/config.toml`.", "keywords": []},
+  {"topic": "`-Z embed-metadata=no`: smaller `rlib` and `dylib` files", "file": "embed-metadata.md", "summary": "Open when the target directory uses too much disk space because crate metadata is stored twice.", "keywords": []},
+  {"topic": "`-Z json-target-spec`: custom target files for `--target`", "file": "json-target-spec.md", "summary": "Open when building for a platform described in your own `my-target.json`.", "keywords": []},
+  {"topic": "`-Z hint-msrv`: lints that respect `rust-version`", "file": "hint-msrv.md", "summary": "Open when compiler warnings should take the package's declared minimum toolchain into account.", "keywords": []}
+]}

@@ -1,0 +1,12 @@
+{"schema_version": 1, "owner": "references/book/generic-types-traits-and-lifetimes/generics", "topics": [
+  {"topic": "Generic Types, Traits, and Lifetimes: replacing duplicated concepts", "file": "what-generics-are-for.md", "summary": "Open when asking how generics, traits and lifetimes relate before reading about one of them.", "keywords": []},
+  {"topic": "Removing Duplication by Extracting a Function: Duplicated code that finds the largest number", "file": "duplicated-code-that-finds-the-largest-number.md", "summary": "Open when the same loop is written twice for two lists.", "keywords": []},
+  {"topic": "Extracting the duplicate code into a function", "file": "extracting-the-duplicate-code-into-a-function.md", "summary": "Open when following the steps from repeated code to one function with a slice parameter.", "keywords": []},
+  {"topic": "Generic Data Types: two functions that differ only in their types", "file": "functions-that-differ-only-in-their-types.md", "summary": "Open when one version handles `i32` and another `char`, and both should become `largest<T>`.", "keywords": []},
+  {"topic": "A generic `largest` function and its missing trait bound", "file": "a-generic-largest-function-and-its-missing-trait.md", "summary": "Open when the compiler reports E0369, binary operation `>` cannot be applied to type `&T`.", "keywords": []},
+  {"topic": "Generic Data Types: In Struct Definitions", "file": "in-struct-definitions.md", "summary": "Open when fields of `Point<T>` have one type or need two parameters `Point<T, U>`.", "keywords": []},
+  {"topic": "Generic Data Types: In Enum Definitions", "file": "in-enum-definitions.md", "summary": "Open when reading how `Option<T>` and `Result<T, E>` are declared.", "keywords": []},
+  {"topic": "In Method Definitions: methods on generic and concrete struct types", "file": "methods-on-generic-and-concrete-struct-types.md", "summary": "Open when writing `impl<T> Point<T>` for all types or `impl Point<f32>` for one.", "keywords": []},
+  {"topic": "Methods with their own generic parameters", "file": "methods-with-their-own-generic-parameters.md", "summary": "Open when a method mixes the struct's type parameters with others that only it declares.", "keywords": []},
+  {"topic": "Performance of Code Using Generics: monomorphization", "file": "performance-of-code-using-generics.md", "summary": "Open when asking whether type parameters slow a program down at run time.", "keywords": []}
+]}

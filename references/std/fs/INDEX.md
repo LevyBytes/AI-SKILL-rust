@@ -1,0 +1,32 @@
+# `std::fs` module
+
+- Open when code checks a file and then acts on it, or an overview of cross-platform file operations is needed. [`std::fs` module and time-of-check to time-of-use races](fs-module.md).
+- Open when a whole file should be loaded into a `Vec<u8>` or `String` with one call. [`std::fs`: `read` and `read_to_string`](read-and-read-to-string.md).
+- Open when a file should be created or replaced with given contents in one call. [`std::fs::write` function](write-function.md).
+- Open when a file must be opened, created, locked, truncated, synced or given new times or permissions through its handle. [`std::fs::File` struct and its methods](file-struct/INDEX.md).
+- Open when a file needs a chosen combination of read, write, append, truncate and create. [`std::fs::OpenOptions` struct and its methods](open-options-struct/INDEX.md).
+- Open when asking for the size, type or times of a path, and whether a symbolic link should be followed. [`std::fs`: `metadata` and `symlink_metadata`](metadata-and-symlink-metadata.md).
+- Open when the size, type, permissions or timestamps of a file must be read. [`std::fs::Metadata` struct and its methods](metadata-struct/INDEX.md).
+- Open when a file, directory and symbolic link must be told apart from one value. [`std::fs::FileType` struct and its methods](file-type-struct/INDEX.md).
+- Open when a file's read-only state must be read or changed on any platform. [`std::fs::Permissions` struct and its methods](permissions-struct/INDEX.md).
+- Open when testing whether a path exists and telling a missing file from one that cannot be checked. [`std::fs::exists` function](exists-function.md).
+- Open when listing the entries of a directory, sorting them or walking a tree. [`std::fs::read_dir` function](read-dir-function.md).
+- Open when a loop over `read_dir` needs the path, name, type or metadata of an entry. [`std::fs::DirEntry` struct and its methods](dir-entry-struct/INDEX.md).
+- Open when naming or storing the iterator that `read_dir` returns, or handling errors while it runs. [`std::fs::ReadDir` struct](read-dir-struct.md).
+- Open when files must be opened, renamed or removed relative to an open directory handle, so that a moved directory does not redirect them. [`std::fs::Dir` struct and its methods](dir-struct/INDEX.md).
+- Open when choosing which timestamps to write before calling `set_times`. [`std::fs::FileTimes`: `new`, `set_accessed` and `set_modified`](file-times-struct.md).
+- Open when creating directories needs options, such as making all missing parents. [`std::fs::DirBuilder`: `new`, `recursive` and `create`](dir-builder-struct.md).
+- Open when changing the access or modification time of a path, or of a symbolic link itself. [`std::fs`: `set_times` and `set_times_nofollow`](set-times-and-set-times-nofollow.md).
+- Open when deleting a file, or asking whether it is gone at once while still open. [`std::fs::remove_file` function](remove-file-function.md).
+- Open when moving a file or replacing one with another, including what happens across mount points. [`std::fs::rename` function](rename-function.md).
+- Open when duplicating a file with its permission bits, or handling a target that already exists. [`std::fs::copy` function](copy-function.md).
+- Open when a second name should refer to the same file on one filesystem. [`std::fs::hard_link` function](hard-link-function.md).
+- Open when old code creates symbolic links through the deprecated portable function. [`std::fs::soft_link` function](soft-link-function.md).
+- Open when finding out where a symbolic link points without following it. [`std::fs::read_link` function](read-link-function.md).
+- Open when resolving symbolic links and `..` into a real absolute path, or explaining a `\\?\` prefix on Windows. [`std::fs::canonicalize` function](canonicalize-function.md).
+- Open when making a directory, with or without its missing parents, or handling one that already exists. [`std::fs`: `create_dir` and `create_dir_all`](create-dir-and-create-dir-all.md).
+- Open when deleting a directory that should already be empty. [`std::fs::remove_dir` function](remove-dir-function.md).
+- Open when deleting a directory tree with everything in it, and symbolic links or races inside it matter. [`std::fs::remove_dir_all` function](remove-dir-all-function.md).
+- Open when changing the permissions of a path, where a symbolic link is followed. [`std::fs::set_permissions` function](set-permissions-function.md).
+- Open when changing permissions of a path that must not be followed when it is a symbolic link. [`std::fs::set_permissions_nofollow` function](set-permissions-nofollow-function.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

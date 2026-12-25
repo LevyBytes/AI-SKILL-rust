@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/book/fundamentals-of-asynchronous-programming/streams", "topics": [
+  {"topic": "Streams: Futures in Sequence: turning an iterator into a stream", "file": "turning-an-iterator-into-a-stream.md", "summary": "Open when the compiler finds no method `next` on a stream.", "keywords": []},
+  {"topic": "Importing `StreamExt` to call `next`", "file": "importing-stream-ext-to-call-next.md", "summary": "Open when the error suggests a trait that is not in scope.", "keywords": []},
+  {"topic": "The `Stream` Trait: combining `Iterator` and `Future` into `Stream`", "file": "combining-iterator-and-future-into-stream.md", "summary": "Open when reading the definition of `poll_next` and its `Poll<Option<Item>>`.", "keywords": []},
+  {"topic": "The `StreamExt` trait and its `next` method", "file": "the-stream-ext-trait-and-its-next-method.md", "summary": "Open when asking how `next` is built on `poll_next`, or implementing a stream type of your own.", "keywords": []}
+]}

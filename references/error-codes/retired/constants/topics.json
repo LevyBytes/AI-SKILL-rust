@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/error-codes/retired/constants", "topics": [
+  {"topic": "Retired error code E0010: a boxed value in a constant", "file": "e0010.md", "summary": "Open when older compiler output shows E0010 for `Box` or `vec!` in a `const` or `static`.", "keywords": []},
+  {"topic": "Retired error code E0013: a constant that reads a static", "file": "e0013.md", "summary": "Open when older compiler output shows E0013 for a `const` whose value names a `static`.", "keywords": []},
+  {"topic": "Retired error code E0014: a path in a constant that is no constant", "file": "e0014.md", "summary": "Open when older compiler output shows E0014 for a `const` initialized through a block or a path to something else.", "keywords": []}
+]}

@@ -1,0 +1,43 @@
+warning: mutation of an interior mutable `const` item with call to `call_once`
+  --> lint_example.rs:9:5
+   |
+ 9 |       INIT.call_once(|| {
+   |       ^---
+   |       |
+   |  _____`INIT` is a interior mutable `const` item of type `std::sync::Once`
+   | |
+10 | |         println!("Once::call_once first call");
+11 | |     });
+   | |______^
+   |
+   = note: each usage of a `const` item creates a new temporary
+   = note: only the temporaries and never the original `const INIT` will be modified
+   = help: for more details on interior mutability see <https://doc.rust-lang.org/reference/interior-mutability.html>
+   = note: `#[warn(const_item_interior_mutations)]` on by default
+help: for a shared instance of `INIT`, consider making it a `static` item instead
+   |
+ 4 - const INIT: Once = Once::new(); // using `INIT` will always create a temporary and
+ 4 + static INIT: Once = Once::new(); // using `INIT` will always create a temporary and
+   |
+
+
+warning: mutation of an interior mutable `const` item with call to `call_once`
+  --> lint_example.rs:12:5
+   |
+12 |       INIT.call_once(|| {                          // this second will also print
+   |       ^---
+   |       |
+   |  _____`INIT` is a interior mutable `const` item of type `std::sync::Once`
+   | |
+13 | |         println!("Once::call_once second call"); // as each call to `INIT` creates
+14 | |     });                                          // new temporary
+   | |______^
+   |
+   = note: each usage of a `const` item creates a new temporary
+   = note: only the temporaries and never the original `const INIT` will be modified
+   = help: for more details on interior mutability see <https://doc.rust-lang.org/reference/interior-mutability.html>
+help: for a shared instance of `INIT`, consider making it a `static` item instead
+   |
+ 4 - const INIT: Once = Once::new(); // using `INIT` will always create a temporary and
+ 4 + static INIT: Once = Once::new(); // using `INIT` will always create a temporary and
+   |

@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/intrinsics/simd/scalable", "topics": [
+  {"topic": "`core::intrinsics::simd::scalable` module", "file": "scalable-module.md", "summary": "Open when it must be clear which types count as a scalable vector for these functions.", "keywords": []},
+  {"topic": "SVE tuples: `sve_tuple_create2`, `sve_tuple_create3` and `sve_tuple_create4`", "file": "sve-tuple-create2-create3-and-create4.md", "summary": "Open when two, three or four scalable vectors are packed into one tuple.", "keywords": ["sve_tuple_create2", "sve_tuple_create3", "sve_tuple_create4"]},
+  {"topic": "SVE tuples: `sve_tuple_get` and `sve_tuple_set`", "file": "sve-tuple-get-and-sve-tuple-set.md", "summary": "Open when one scalable vector is taken out of a packed group or replaced in it.", "keywords": ["sve_tuple_get", "sve_tuple_set"]}
+]}

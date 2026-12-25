@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/std/process/exit-status-error-struct", "topics": [
+  {"topic": "`std::process::ExitStatusError` struct", "file": "exit-status-error-struct.md", "summary": "Open when a first example of turning a failed command into an error with `exit_ok()?` is wanted.", "keywords": []},
+  {"topic": "`ExitStatusError`: `code` and `code_nonzero`", "file": "code-and-code-nonzero.md", "summary": "Open when a failed command's exit code should be reported, or no code exists because a signal ended it.", "keywords": ["code", "code_nonzero"]},
+  {"topic": "`ExitStatusError`: `into_status`", "file": "into-status.md", "summary": "Open when error handling needs the plain `ExitStatus` back.", "keywords": []}
+]}

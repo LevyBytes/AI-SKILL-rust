@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/clippy/development/trait-checking", "topics": [
+  {"topic": "Checking a trait through its diagnostic item", "file": "using-diagnostic-items.md", "summary": "Open when asking which of three ways fits a trait, or testing for `Iterator` with `get_diagnostic_item` and `implements_trait`.", "keywords": []},
+  {"topic": "Checking a trait through its lang item", "file": "using-lang-items.md", "summary": "Open when testing for `Drop`, `Copy` or another trait the compiler itself knows.", "keywords": []},
+  {"topic": "Checking a trait through its path in `clippy_utils::paths`", "file": "using-type-path.md", "summary": "Open when a trait such as `core::iter::Step` has no diagnostic or lang item.", "keywords": []},
+  {"topic": "Checking a generic trait: building its type arguments", "file": "traits-with-type-parameters.md", "summary": "Open when testing whether a type implements `Borrow<[u8]>` or another trait for one specific parameter.", "keywords": []}
+]}

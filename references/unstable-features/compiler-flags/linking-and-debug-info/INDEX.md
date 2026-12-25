@@ -1,0 +1,10 @@
+# Unstable flags: linking, symbols, debug information and dependencies
+
+- Open when dependencies should be passed as private or hidden crates, or a build system links native libraries by itself. [`-Z link-native-libraries`, `--extern` options, `-Z embed-metadata` and `-Z wasm-proc-macros`](native-libraries-extern-options-and-metadata.md).
+- Open when symbols should be hidden or protected by default, or external data should be reached without the global offset table. [`-Z default-visibility` and `-Z direct-access-external-data`: symbols of shared libraries](default-visibility-and-direct-access.md).
+- Open when a nightly build passes `-Z export-executable-symbols`: the `-Zexport-executable-symbols` compiler flag makes `rustc` export symbols from executables. [`-Z export-executable-symbols` compiler flag](export-executable-symbols-flag.md).
+- Open when two Rust static libraries clash in one program, or an object file has too many section names. [`-Z staticlib-hide-internal-symbols`, `-Z staticlib-rename-internal-symbols` and `-Z no-unique-section-names`](symbols-of-static-libraries-and-section-names.md).
+- Open when builds should not contain the local folder, or debug information should carry the source text, a file hash or data for a profiler. [`-Z` flags for debug information: `remap-cwd-prefix`, `embed-source`, `src-hash-algorithm`, `split-dwarf-out-dir`, `debuginfo-for-profiling` and `debug-info-type-line-numbers`](debug-information-contents-and-paths.md).
+- Open when a binary should not contain file names, line numbers or `{:?}` output. [`-Z location-detail` and `-Z fmt-debug`: smaller panic and debug text](location-detail-and-fmt-debug.md).
+- Open when a nightly build needs a `-Z` flag for linking, debug information, metadata and dependencies, for example `-Z binary-dep-depinfo`, `-Z no-link` and `-Z wasi-exec-model`. [Unstable compiler flags: linking, debug information, metadata and dependencies](linking-and-debug-info-flags.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

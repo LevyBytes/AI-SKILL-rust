@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/cargo/cargo-reference/external-tools", "topics": [
+  {"topic": "External tools: information about package structure from `cargo metadata`", "file": "package-structure-with-cargo-metadata.md", "summary": "Open when a program needs a project's packages and dependency graph and should not parse `Cargo.toml` itself.", "keywords": []},
+  {"topic": "JSON messages of a build: compiler, artifact and build-finished messages", "file": "json-messages-from-a-build.md", "summary": "Open when parsing `--message-format=json` to collect errors, find the path of an executable or detect the end of a build.", "keywords": []},
+  {"topic": "Build script output as a JSON message", "file": "build-script-executed-message.md", "summary": "Open when a tool reads the linked libraries, `cfg` values, variables and `OUT_DIR` from `build-script-executed` lines.", "keywords": []},
+  {"topic": "Custom subcommands named `cargo-something`", "file": "custom-subcommands.md", "summary": "Open when adding your own `cargo` command, and asking how it is found, which arguments it gets and how `cargo help` shows it.", "keywords": []}
+]}

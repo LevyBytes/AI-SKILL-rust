@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/language/statements-and-expressions/expressions/block-expressions", "topics": [
+  {"topic": "Block expressions: evaluation, value and labeled blocks", "file": "block-evaluation-and-value.md", "summary": "Open when the value of `{ ... }` is unexpected, or its local items and drop order matter.", "keywords": []},
+  {"topic": "Diverging blocks and block value contexts", "file": "diverging-blocks-and-block-value-contexts.md", "summary": "Open when a block that returns or panics still gets a type, or a block is used where a place is expected.", "keywords": []},
+  {"topic": "`async` blocks", "file": "async-blocks.md", "summary": "Open when creating a future inline, with captures by reference or `move`, and `?` or `return` inside it.", "keywords": []},
+  {"topic": "`const` blocks", "file": "const-blocks.md", "summary": "Open when an expression inside a function must be computed at compile time, or fail the build.", "keywords": []},
+  {"topic": "`unsafe` blocks", "file": "unsafe-blocks.md", "summary": "Open when wrapping an operation such as a raw pointer read in an expression.", "keywords": []},
+  {"topic": "Attributes on block expressions", "file": "attributes-on-block-expressions.md", "summary": "Open when putting `#[cfg]` or a lint attribute on or inside a block.", "keywords": []}
+]}

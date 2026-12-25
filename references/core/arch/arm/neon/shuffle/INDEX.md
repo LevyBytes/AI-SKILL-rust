@@ -1,0 +1,31 @@
+# NEON: shuffles, broadcasts and lane access
+
+- Open when one signed or unsigned integer should fill every lane. [NEON `vdup_n` and `vdupq_n` for integers: broadcast of a scalar](vdup-n-integers.md).
+- Open when one signed byte, halfword or word of a vector should fill every lane. [NEON `vdup_lane` and `vdup_laneq` for `s8`, `s16` and `s32`: broadcast of a lane](vdup-lane-signed-8-to-32-bit.md).
+- Open when one unsigned byte, halfword or word of a vector should fill every lane. [NEON `vdup_lane` and `vdup_laneq` for `u8`, `u16` and `u32`: broadcast of a lane](vdup-lane-unsigned-8-to-32-bit.md).
+- Open when one 64-bit integer of a vector should fill every lane. [NEON `vdup_lane` and `vdup_laneq` for `s64` and `u64`: broadcast of a lane](vdup-lane-s64-and-u64.md).
+- Open when one float, a scalar or a lane of another vector, should fill every lane. [NEON `vdup_n`, `vdup_lane` and `vdup_laneq` for `f16` and `f32`: broadcast](vdup-floats.md).
+- Open when one polynomial, a scalar or a lane of another vector, should fill every lane. [NEON `vdup_n`, `vdup_lane` and `vdup_laneq` for `p8` and `p16`: broadcast](vdup-polynomials.md).
+- Open when code spells the broadcast of a float or polynomial as `vmov_n` instead of `vdup_n`. [NEON `vmov_n` and `vmovq_n` for `f16`, `f32`, `p8` and `p16`: broadcast of a scalar](vmov-n-floats-and-polynomials.md).
+- Open when code spells the broadcast of an integer as `vmov_n` instead of `vdup_n`. [NEON `vmov_n` and `vmovq_n` for integers: broadcast of a scalar](vmov-n-integers.md).
+- Open when one float or polynomial must leave a vector at a constant index. [NEON `vget_lane` and `vgetq_lane` for `f16`, `f32` and polynomials: reading one lane](vget-lane-floats-and-polynomials.md).
+- Open when one signed or unsigned integer must leave a vector at a constant index. [NEON `vget_lane` and `vgetq_lane` for integers: reading one lane](vget-lane-integers.md).
+- Open when a float or signed scalar must go into one lane at a constant index. [NEON `vset_lane` and `vsetq_lane` for floats and signed integers: replacing one lane](vset-lane-floats-and-signed.md).
+- Open when an unsigned or polynomial scalar must go into one lane at a constant index. [NEON `vset_lane` and `vsetq_lane` for unsigned integers and polynomials: replacing one lane](vset-lane-unsigned-and-polynomials.md).
+- Open when a 64-bit constant spells out all lanes of a small vector. [NEON `vcreate`: a D register from the bits of a `u64`](vcreate-vector-from-u64.md).
+- Open when a 128-bit vector is assembled from its low and high 64 bits. [NEON `vcombine`: joining two D registers into a Q register](vcombine-join-two-halves.md).
+- Open when the first 64 bits of a 128-bit vector are processed alone. [NEON `vget_low`: the lower half of a Q register](vget-low-lower-half.md).
+- Open when the last 64 bits of a 128-bit vector are processed alone. [NEON `vget_high`: the upper half of a Q register](vget-high-upper-half.md).
+- Open when a float or signed vector must start inside one register and end in the next. [NEON `vext` and `vextq` for floats and signed integers: extracting from a pair of vectors](vext-floats-and-signed.md).
+- Open when an unsigned or polynomial vector must start inside one register and end in the next. [NEON `vext` and `vextq` for unsigned integers and polynomials: extracting from a pair of vectors](vext-unsigned-and-polynomials.md).
+- Open when the byte order of `u16` data must be swapped. [NEON `vrev16` and `vrev16q`: reversing bytes within 16 bits](vrev16-reverse-bytes-in-halfwords.md).
+- Open when the byte or halfword order of 32-bit data must be swapped. [NEON `vrev32` and `vrev32q`: reversing bytes or halfwords within 32 bits](vrev32-reverse-within-words.md).
+- Open when all lanes of a 64-bit vector must appear in the opposite order. [NEON `vrev64`: reversing lanes of a D register](vrev64-reverse-within-doublewords.md).
+- Open when the lanes in each 64-bit half of a 128-bit vector must appear in the opposite order. [NEON `vrev64q`: reversing lanes within each half of a Q register](vrev64q-reverse-within-doublewords.md).
+- Open when lanes of two float or signed vectors must alternate in the result. [NEON `vzip` and `vzipq` for floats and signed integers: zipping](vzip-floats-and-signed.md).
+- Open when lanes of two unsigned or polynomial vectors must alternate in the result. [NEON `vzip` and `vzipq` for unsigned integers and polynomials: zipping](vzip-unsigned-and-polynomials.md).
+- Open when interleaved float or signed data in two registers must be separated into two vectors. [NEON `vuzp` and `vuzpq` for floats and signed integers: unzipping](vuzp-floats-and-signed.md).
+- Open when interleaved unsigned or polynomial data in two registers must be separated into two vectors. [NEON `vuzp` and `vuzpq` for unsigned integers and polynomials: unzipping](vuzp-unsigned-and-polynomials.md).
+- Open when elements of two float or signed vectors are transposed like rows of a matrix. [NEON `vtrn` and `vtrnq` for floats and signed integers: transposing](vtrn-floats-and-signed.md).
+- Open when elements of two unsigned or polynomial vectors are transposed like rows of a matrix. [NEON `vtrn` and `vtrnq` for unsigned integers and polynomials: transposing](vtrn-unsigned-and-polynomials.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

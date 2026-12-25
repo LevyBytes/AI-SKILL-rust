@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/hash/build-hasher-trait", "topics": [
+  {"topic": "`std::hash::BuildHasher` trait and its `Hasher` type", "file": "build-hasher-trait-and-hasher-type.md", "summary": "Open when a map should use another hash function, or a bound must name the hasher it creates.", "keywords": ["BuildHasher", "Hasher", "build_hasher", "hash_one"]},
+  {"topic": "`BuildHasher`: the `build_hasher` method", "file": "build-hasher-method.md", "summary": "Open when a fresh hasher with the same keys is needed for each value.", "keywords": []},
+  {"topic": "`BuildHasher`: `hash_one`", "file": "hash-one.md", "summary": "Open when the hash of one value should come from the state that a map uses.", "keywords": []}
+]}

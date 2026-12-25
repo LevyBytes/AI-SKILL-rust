@@ -1,0 +1,25 @@
+# `core::intrinsics` module: compiler intrinsics
+
+- Open when an intrinsic is added or made usable at compile time, or it is unclear why programs should not call them. [`core::intrinsics` module: status, fallback bodies and const use](intrinsics-module.md).
+- Open when compiler-level code performs an atomic load, store, swap, read-modify-write or fence. [Atomic intrinsics](atomics/INDEX.md).
+- Open when compiler-level code tells the optimizer which path is likely, impossible or expensive, or warms a cache. [Intrinsics that hint to the optimizer](optimizer-hints/INDEX.md).
+- Open when looking up what `std::process::abort` or `std::panic::catch_unwind` compiles to, or how code stops in a debugger. [Intrinsics that stop or catch: `abort`, `breakpoint` and `catch_unwind`](abort-breakpoint-and-catch-unwind.md).
+- Open when looking up how `#[track_caller]` finds the call, where a function returns to, or how dataflow results are tested. [Intrinsics about the running function: `caller_location`, `return_address` and `rustc_peek`](caller-location-return-address-and-rustc-peek.md).
+- Open when library code asks whether undefined behavior or overflow is checked, enforces a contract or rejects an invalid type. [Intrinsics that guard types and switch runtime checks](runtime-checks/INDEX.md).
+- Open when a const function must behave differently, allocate or test for constants while the compiler evaluates it. [Intrinsics for compile-time evaluation](compile-time-evaluation/INDEX.md).
+- Open when compiler-level code reads, writes, copies, swaps, fills or compares memory, including volatile accesses. [Intrinsics for moving, copying and comparing memory](memory-access/INDEX.md).
+- Open when compiler-level code offsets, masks, compares, builds or takes apart raw pointers. [Pointer intrinsics](pointers/INDEX.md).
+- Open when code reinterprets the bits of one type as another, or a safer replacement for that is wanted. [`transmute` and `transmute_unchecked`](transmute/INDEX.md).
+- Open when compiler-level code adds, subtracts, multiplies, divides or compares integers and must fix what happens on overflow. [Integer arithmetic intrinsics](integer-arithmetic/INDEX.md).
+- Open when compiler-level code counts, reverses, shifts, rotates or merges bits. [Bit manipulation intrinsics](bit-manipulation/INDEX.md).
+- Open when compiler-level code needs a root, power, logarithm, rounding, minimum or relaxed operation on `f16` to `f128`. [Floating-point intrinsics](float-math/INDEX.md).
+- Open when compiler-level code asks for a size, alignment, field offset, variant count, discriminant or drop glue. [Intrinsics that report type layout](type-layout/INDEX.md).
+- Open when compile-time code names a type, compares `TypeId` values or inspects fields, variants and pointees through one. [Intrinsics for type identity and reflection](type-reflection/INDEX.md).
+- Open when `core::simd` or `core::arch` source calls a `simd_` function and its lane rules matter. [`core::intrinsics::simd` module: SIMD intrinsics of the compiler](simd/INDEX.md).
+- Open when a compiler test writes a function body directly in MIR. [`core::intrinsics::mir` module: hand-written MIR](mir/INDEX.md).
+- Open when reading how an intrinsic works on a backend without its own version, or adding one for a new backend. [`std::intrinsics::fallback` traits: `CarryingMulAdd`, `CarrylessMul`, `DisjointBitOr` and `FunnelShift`](fallback-traits-for-carrying-and-carryless-math.md).
+- Open when the expansion of `autodiff_forward` or `autodiff_reverse` is being read, down to the generated derivative body. [`std::intrinsics::autodiff`: derivatives through Enzyme](autodiff-function.md).
+- Open when a kernel is launched on a GPU by compiler-generated code, or the available devices are counted. [Offload intrinsics: `offload` and `offload_get_num_devices`](offload-and-offload-get-num-devices.md).
+- Open when an `extern "C"` function with `...` reads, duplicates or finishes its argument list. [C variadic intrinsics: `va_arg`, `va_copy` and `va_end`](va-arg-va-copy-and-va-end.md).
+- Open when a GPU kernel needs its launch-time workgroup memory or the AMD dispatch packet. [`std::intrinsics::gpu`: `gpu_launch_sized_workgroup_mem` and `amdgpu_dispatch_ptr`](gpu-module.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/std/env/consts", "topics": [
+  {"topic": "`std::env::consts` module", "file": "consts-module.md", "summary": "Open when only the module's path and stability are wanted, not one of its constants.", "keywords": []},
+  {"topic": "`std::env::consts::ARCH` constant", "file": "arch-constant.md", "summary": "Open when code must report or branch at run time on the CPU it was built for, such as `x86_64` or `aarch64`.", "keywords": []},
+  {"topic": "`std::env::consts::FAMILY` constant", "file": "family-constant.md", "summary": "Open when code must tell `unix`, `windows` and `wasm` apart as a string.", "keywords": []},
+  {"topic": "`std::env::consts::OS` constant", "file": "os-constant.md", "summary": "Open when code must report or branch at run time on the operating system, such as `linux`, `macos` or `windows`.", "keywords": []},
+  {"topic": "`std::env::consts`: `DLL_PREFIX`, `DLL_SUFFIX` and `DLL_EXTENSION`", "file": "dll-prefix-suffix-and-extension.md", "summary": "Open when building the platform's file name for a shared library, such as `libfoo.so` or `foo.dll`.", "keywords": ["DLL_PREFIX", "DLL_SUFFIX", "DLL_EXTENSION"]},
+  {"topic": "`std::env::consts`: `EXE_SUFFIX` and `EXE_EXTENSION`", "file": "exe-suffix-and-extension.md", "summary": "Open when building the platform's file name for a program, such as `foo.exe`.", "keywords": ["EXE_SUFFIX", "EXE_EXTENSION"]}
+]}

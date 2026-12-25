@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/rustdoc/unstable-features/doc-attribute", "topics": [
+  {"topic": "`#[doc(notable_trait)]`: the \"Notable traits\" dialog", "file": "notable-trait.md", "summary": "Open when functions that return an implementer should point out a trait such as `Iterator` or `Future`.", "keywords": []},
+  {"topic": "`#[doc(masked)]`: leaving a dependency out of the docs", "file": "masked.md", "summary": "Open when trait implementations from an internal crate appear on public pages.", "keywords": []},
+  {"topic": "Documenting primitives, keywords and builtin attributes, as `std` does", "file": "primitives-keywords-and-builtin-attributes.md", "summary": "Open when asking how the pages for `u8`, `match` or `repr` are made with `rustc_doc_primitive` and `doc(keyword)`.", "keywords": []},
+  {"topic": "`#![doc(rust_logo)]`: the Rust logo on a crate's pages", "file": "rust-logo.md", "summary": "Open when an official project crate should show the built-in branding.", "keywords": []}
+]}

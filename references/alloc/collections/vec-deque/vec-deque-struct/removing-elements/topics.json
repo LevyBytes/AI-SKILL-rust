@@ -1,0 +1,12 @@
+{"schema_version": 1, "owner": "references/alloc/collections/vec-deque/vec-deque-struct/removing-elements", "topics": [
+  {"topic": "`VecDeque`: removing from the ends with `pop_front` and `pop_back`", "file": "pop-front-and-pop-back.md", "summary": "Open when a deque is used as a queue or stack and the next value is taken.", "keywords": ["pop_front", "pop_back"]},
+  {"topic": "`VecDeque`: conditional removal with `pop_front_if` and `pop_back_if`", "file": "pop-front-if-and-pop-back-if.md", "summary": "Open when the element at either end is taken only when it passes a test.", "keywords": ["pop_front_if", "pop_back_if"]},
+  {"topic": "`VecDeque`: `remove`", "file": "remove.md", "summary": "Open when one element in the middle is taken out and the order of the rest must hold.", "keywords": []},
+  {"topic": "`VecDeque`: constant-time removal with `swap_remove_front` and `swap_remove_back`", "file": "swap-remove-front-and-swap-remove-back.md", "summary": "Open when one element at an index is taken out and the order of the rest does not matter.", "keywords": ["swap_remove_front", "swap_remove_back"]},
+  {"topic": "`VecDeque`: `clear`", "file": "clear.md", "summary": "Open when every element of a deque is dropped at once.", "keywords": []},
+  {"topic": "`VecDeque`: `extract_if`", "file": "extract-if.md", "summary": "Open when the elements of a range that match a closure are removed and handed over by an iterator.", "keywords": []},
+  {"topic": "`VecDeque`: shortening with `truncate`, `retain_back` and `truncate_to_range`", "file": "truncate-retain-back-and-truncate-to-range.md", "summary": "Open when only the first, the last or a middle run of elements should stay.", "keywords": ["truncate", "retain_back", "truncate_to_range"]},
+  {"topic": "`VecDeque`: `drain`", "file": "drain.md", "summary": "Open when a range of elements is removed in bulk and consumed through an iterator.", "keywords": []},
+  {"topic": "`VecDeque`: `split_off`", "file": "split-off.md", "summary": "Open when a deque is divided at an index and the tail becomes a deque of its own.", "keywords": []},
+  {"topic": "`VecDeque`: filtering in place with `retain` and `retain_mut`", "file": "retain-and-retain-mut.md", "summary": "Open when elements that fail a test are dropped, and the test may need to change the ones it keeps.", "keywords": ["retain", "retain_mut"]}
+]}

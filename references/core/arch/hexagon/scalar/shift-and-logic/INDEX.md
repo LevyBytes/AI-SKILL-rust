@@ -1,0 +1,33 @@
+# Hexagon scalar: shifts, rotates and bitwise logic
+
+- Open when shifting a register or pair left by an immediate or a register, with saturating 32-bit forms. [Hexagon scalar: arithmetic left shifts with `asl`](asl.md).
+- Open when an arithmetically shifted value should be added to, or taken from, a register or pair in the same instruction. [Hexagon scalar: arithmetic left shift then add or subtract with `aslacc` and `aslnac`](aslacc-and-aslnac.md).
+- Open when an arithmetically shifted value should be merged into a register or pair by a logic operation. [Hexagon scalar: arithmetic left shift then AND, OR or XOR with `asland`, `aslor` and `aslxacc`](asland-aslor-and-aslxacc.md).
+- Open when shifting a signed register or pair right by an immediate or a register, plain, rounded or saturated. [Hexagon scalar: arithmetic right shifts with `asr` and `asrrnd`](asr-and-asrrnd.md).
+- Open when a signed value shifted down should be added to, or taken from, a register or pair in the same instruction. [Hexagon scalar: arithmetic right shift then add or subtract with `asracc` and `asrnac`](asracc-and-asrnac.md).
+- Open when a signed value shifted down should be merged into a register or pair by a logic operation. [Hexagon scalar: arithmetic right shift then AND, OR or XOR with `asrand`, `asror` and `asrxacc`](asrand-asror-and-asrxacc.md).
+- Open when shifting an unsigned register or pair right by an immediate or a register. [Hexagon scalar: logical right shifts with `lsr`](lsr.md).
+- Open when an unsigned value shifted down should be added to, or taken from, a register or pair in the same instruction. [Hexagon scalar: logical right shift then add or subtract with `lsracc` and `lsrnac`](lsracc-and-lsrnac.md).
+- Open when an unsigned value shifted down should be merged into a register or pair by a logic operation. [Hexagon scalar: logical right shift then AND, OR or XOR with `lsrand`, `lsror` and `lsrxacc`](lsrand-lsror-and-lsrxacc.md).
+- Open when a register, a pair or a 6-bit immediate is shifted by an amount held in a register. [Hexagon scalar: logical left shifts by a register with `lsl`](lsl.md).
+- Open when a value shifted by an amount in a register should be added to, or taken from, a register or pair. [Hexagon scalar: logical left shift then add or subtract with `lslacc` and `lslnac`](lslacc-and-lslnac.md).
+- Open when a value shifted by an amount in a register should be merged into a register or pair. [Hexagon scalar: logical left shift then AND, OR or XOR with `lsland`, `lslor` and `lslxacc`](lsland-lslor-and-lslxacc.md).
+- Open when rotating a register or pair left by an immediate on V60 or later. [Hexagon scalar: rotates with `rol`](rol.md).
+- Open when a value rotated by an immediate should be added to, or taken from, a register or pair on V60 or later. [Hexagon scalar: rotate then add or subtract with `rolacc` and `rolnac`](rolacc-and-rolnac.md).
+- Open when a value rotated by an immediate should be merged into a register or pair on V60 or later. [Hexagon scalar: rotate then AND, OR or XOR with `roland`, `rolor` and `rolxacc`](roland-rolor-and-rolxacc.md).
+- Open when a register moves up or down by 16 bits without an amount operand. [Hexagon scalar: shifts by a halfword with `aslh` and `asrh`](aslh-and-asrh.md).
+- Open when one instruction should compute `Rt + (Rs << n)` with a 3-bit immediate as the amount. [Hexagon scalar: adding a shifted register with `addasl`](addasl.md).
+- Open when a register is shifted in place by an immediate and combined with an 8-bit constant by addition or subtraction. [Hexagon scalar: immediate plus or minus a shifted register with `add_asl`, `add_lsr`, `sub_asl` and `sub_lsr`](add-asl-add-lsr-sub-asl-and-sub-lsr.md).
+- Open when a register is shifted in place by an immediate and combined with an 8-bit constant by a logic operation. [Hexagon scalar: immediate ANDed or ORed with a shifted register by `and_asl`, `and_lsr`, `or_asl` and `or_lsr`](and-asl-and-lsr-or-asl-and-or-lsr.md).
+- Open when all halfword or word lanes of a pair shift left by one immediate or register amount. [Hexagon scalar: packed arithmetic left shifts with `vaslh` and `vaslw`](vaslh-and-vaslw.md).
+- Open when all signed halfword or word lanes of a pair shift right, including the word forms with a 32-bit result (`Q6_R_vasrw_PI`) and a rounding halfword form. [Hexagon scalar: packed arithmetic right shifts with `vasrh` and `vasrw`](vasrh-and-vasrw.md).
+- Open when halfword lanes of a pair are shifted by an immediate and narrowed into one register, with optional rounding. [Hexagon scalar: packed right shift saturated to unsigned bytes with `vasrhub`](vasrhub.md).
+- Open when halfword or word lanes of a pair shift left by an amount held in a register. [Hexagon scalar: packed logical left shifts with `vlslh` and `vlslw`](vlslh-and-vlslw.md).
+- Open when unsigned halfword or word lanes of a pair shift right by an immediate or a register. [Hexagon scalar: packed logical right shifts with `vlsrh` and `vlsrw`](vlsrh-and-vlsrw.md).
+- Open when masking a register or pair with another or an immediate, or with the complement of one operand. [Hexagon scalar: bitwise `and`](and.md).
+- Open when merging the bits of two registers or pairs, an immediate, or the complement of one operand. [Hexagon scalar: bitwise `or`](or.md).
+- Open when toggling selected bits of a register or pair, or inverting all of them. [Hexagon scalar: bitwise `xor` and `not`](xor-and-not.md).
+- Open when one instruction should compute `Rx &= Rs op Rt`, where `op` is AND, AND with complement, OR or XOR. [Hexagon scalar: logic result ANDed into a register with `andand`, `orand` and `xorand`](andand-orand-and-xorand.md).
+- Open when one instruction should compute `Rx |= Rs op Rt`, or `Ru | (Rx & #s10)`. [Hexagon scalar: logic result ORed into a register with `andor`, `oror`, `xoror` and `or_and`](andor-oror-xoror-and-or-and.md).
+- Open when one instruction should compute `Rx ^= Rs op Rt`, for XOR also on register pairs. [Hexagon scalar: logic result XORed into a register with `andxacc`, `orxacc` and `xorxacc`](andxacc-orxacc-and-xorxacc.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

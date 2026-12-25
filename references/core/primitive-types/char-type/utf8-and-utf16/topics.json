@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/core/primitive-types/char-type/utf8-and-utf16", "topics": [
+  {"topic": "`char`: `MAX_LEN_UTF8` and `MAX_LEN_UTF16`", "file": "max-len-utf8-and-max-len-utf16.md", "summary": "Open when sizing a buffer that must hold any single encoded character.", "keywords": ["MAX_LEN_UTF8", "MAX_LEN_UTF16"]},
+  {"topic": "`char`: `REPLACEMENT_CHARACTER`", "file": "replacement-character.md", "summary": "Open when decoding text and standing in U+FFFD for what is not valid, or asking where � comes from.", "keywords": []},
+  {"topic": "`char`: `decode_utf16`", "file": "decode-utf16.md", "summary": "Open when turning 16-bit units into characters and handling unpaired surrogates.", "keywords": []},
+  {"topic": "`char`: `len_utf8` and `len_utf16`", "file": "len-utf8-and-len-utf16.md", "summary": "Open when computing how many bytes or 16-bit units one character needs, for example to advance an index.", "keywords": ["len_utf8", "len_utf16"]},
+  {"topic": "`char`: `encode_utf8` and `encode_utf16`", "file": "encode-utf8-and-encode-utf16.md", "summary": "Open when writing one character into a byte or `u16` buffer, or getting a `&str` from it without allocating.", "keywords": ["encode_utf8", "encode_utf16"]}
+]}

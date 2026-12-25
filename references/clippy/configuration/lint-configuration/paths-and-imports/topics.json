@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/clippy/configuration/lint-configuration/paths-and-imports", "topics": [
+  {"topic": "`absolute-paths-max-segments` and `absolute-paths-allowed-crates`", "file": "absolute-paths.md", "summary": "Open when full paths written inline are reported by `absolute_paths`, and longer ones or those from chosen crates should pass.", "keywords": []},
+  {"topic": "`allowed-wildcard-imports` and `warn-on-all-wildcard-imports`", "file": "wildcard-imports.md", "summary": "Open when deciding which glob `use` statements the `wildcard_imports` lint accepts, such as preludes or `super::*` in tests.", "keywords": []},
+  {"topic": "`enforced-import-renames`", "file": "enforced-import-renames.md", "summary": "Open when a path must always be imported under the same `as` name, checked by `missing_enforced_import_renames`.", "keywords": []}
+]}

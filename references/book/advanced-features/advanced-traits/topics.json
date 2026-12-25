@@ -1,0 +1,13 @@
+{"schema_version": 1, "owner": "references/book/advanced-features/advanced-traits", "topics": [
+  {"topic": "Advanced Traits: Defining Traits with Associated Types, as in `Iterator`", "file": "the-associated-type-of-iterator.md", "summary": "Open when a trait leaves a placeholder such as `type Item` for implementors.", "keywords": []},
+  {"topic": "Associated types compared with generics", "file": "associated-types-compared-with-generics.md", "summary": "Open when choosing between `trait Iterator<T>` and `type Item`.", "keywords": []},
+  {"topic": "Using Default Generic Parameters and Operator Overloading: overloading the + operator with `Add`", "file": "overloading-the-operator-with-add.md", "summary": "Open when two `Point` values should be added with `+`.", "keywords": []},
+  {"topic": "Setting the `Rhs` default type parameter of `Add`", "file": "setting-the-rhs-default-type-parameter-of-add.md", "summary": "Open when adding meters to millimeters, or giving a type parameter a default.", "keywords": []},
+  {"topic": "Disambiguating Between Identically Named Methods: Two traits and a type with the same method name", "file": "two-traits-and-a-type-with-the-same-method-name.md", "summary": "Open when `person.fly()` runs the inherent method although two traits define one too.", "keywords": []},
+  {"topic": "Choosing a trait's method with its name", "file": "choosing-a-traits-method-with-its-name.md", "summary": "Open when writing `Pilot::fly(&person)` to pick an implementation.", "keywords": []},
+  {"topic": "Associated functions with the same name", "file": "associated-functions-with-the-same-name.md", "summary": "Open when `Dog::baby_name()` calls the type's own function and the trait's is wanted.", "keywords": []},
+  {"topic": "Fully qualified syntax for associated functions", "file": "fully-qualified-syntax-for-associated-functions.md", "summary": "Open when writing `<Dog as Animal>::baby_name()` after E0790 asks which implementation is meant.", "keywords": []},
+  {"topic": "Using Supertraits: a trait that requires `Display`", "file": "a-trait-that-requires-display.md", "summary": "Open when a trait's default method prints `self` and so relies on another trait being implemented.", "keywords": []},
+  {"topic": "Implementing `Display` to satisfy a supertrait", "file": "implementing-display-to-satisfy-a-supertrait.md", "summary": "Open when the compiler reports E0277 because `Point` lacks the trait that `OutlinePrint` relies on.", "keywords": []},
+  {"topic": "Implementing External Traits with the Newtype Pattern", "file": "implementing-external-traits-with-the-newtype.md", "summary": "Open when `Display` is wanted on `Vec<T>` and the orphan rule forbids it.", "keywords": []}
+]}

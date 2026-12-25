@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/alloc/rc/rc-struct/raw-pointers", "topics": [
+  {"topic": "`Rc`: `from_raw`", "file": "from-raw.md", "summary": "Open when a raw pointer that `into_raw` returned is turned back into an `Rc`.", "keywords": []},
+  {"topic": "`Rc`: getting a raw pointer with `into_raw`, `as_ptr` and `into_raw_with_allocator`", "file": "into-raw-as-ptr-and-into-raw-with-allocator.md", "summary": "Open when code needs the address of a shared value, with or without giving up ownership of one reference.", "keywords": ["into_raw", "into_raw_with_allocator", "as_ptr"]},
+  {"topic": "`Rc`: `increment_strong_count` and `decrement_strong_count` on a raw pointer", "file": "increment-and-decrement-strong-count.md", "summary": "Open when one owner is added or released while only a raw pointer to the shared value is at hand.", "keywords": ["increment_strong_count", "decrement_strong_count"]},
+  {"topic": "`Rc`: `strong_count_from_raw`", "file": "strong-count-from-raw.md", "summary": "Open when only a raw pointer to a shared value is at hand and the number of owners is needed.", "keywords": []},
+  {"topic": "`Rc`: `from_raw_in`", "file": "from-raw-in.md", "summary": "Open when a raw pointer to a shared value in a custom allocator is turned back into an owner.", "keywords": []},
+  {"topic": "`Rc`: `increment_strong_count_in` and `decrement_strong_count_in` on a raw pointer", "file": "increment-and-decrement-strong-count-in.md", "summary": "Open when one owner of a value in a custom allocator is added or released through its raw pointer.", "keywords": ["increment_strong_count_in", "decrement_strong_count_in"]}
+]}

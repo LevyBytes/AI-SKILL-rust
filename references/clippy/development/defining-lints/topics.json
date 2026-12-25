@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/clippy/development/defining-lints", "topics": [
+  {"topic": "Before defining a lint: its type and its name", "file": "lint-types-and-names.md", "summary": "Open when deciding whether a new lint belongs to a group such as `methods` or `loops`, and what to call it.", "keywords": []},
+  {"topic": "Creating a standalone or typed lint with `cargo dev new_lint`", "file": "add-and-register-the-lint.md", "summary": "Open when choosing `--pass`, `--type` and `--category`, and seeing which source files change.", "keywords": []},
+  {"topic": "The `declare_clippy_lint!` macro", "file": "declare-clippy-lint-macro.md", "summary": "Open when a generated declaration has to be filled in with its explanation, version, group and default text.", "keywords": []},
+  {"topic": "Registering a lint by hand: `cargo dev update_lints` and `late_lint_methods!`", "file": "registering-a-lint-by-hand.md", "summary": "Open when a lint was written without the generator and its pass is not being run.", "keywords": []}
+]}

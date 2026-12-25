@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/cargo/cargo-reference/registries/authentication", "topics": [
+  {"topic": "Registry authentication: recommended configuration of credential providers", "file": "choosing-credential-providers.md", "summary": "Open when setting `registry.global-credential-providers` so that tokens go to the operating system's store.", "keywords": []},
+  {"topic": "Built-in providers: `cargo:token`, `cargo:wincred`, `cargo:macos-keychain`, `cargo:libsecret` and `cargo:token-from-stdout`", "file": "built-in-providers.md", "summary": "Open when comparing the credential stores that ship with Cargo on each platform.", "keywords": []},
+  {"topic": "Credential plugins such as `cargo-credential-1password`", "file": "credential-plugins.md", "summary": "Open when installing an external provider and naming it for all registries or for one.", "keywords": []},
+  {"topic": "Credential provider protocol: startup, hello message and registry information", "file": "provider-protocol.md", "summary": "Open when writing an executable that Cargo starts with `--cargo-plugin` and exchanges JSON lines with.", "keywords": []},
+  {"topic": "Requests to a credential provider: login, read and publish", "file": "provider-requests.md", "summary": "Open when a provider must handle the JSON that Cargo sends for each operation.", "keywords": []},
+  {"topic": "Success responses of a credential provider: get, login and logout", "file": "provider-success-responses.md", "summary": "Open when a provider returns a token with its cache rule, or confirms that credentials were stored or erased.", "keywords": []},
+  {"topic": "Failure responses of a credential provider", "file": "provider-failure-responses.md", "summary": "Open when a provider reports `url-not-supported`, `not-found`, `operation-not-supported` or another error.", "keywords": []},
+  {"topic": "Example communication to request a token for reading", "file": "example-token-request.md", "summary": "Open when following one full exchange between Cargo and a credential provider, message by message.", "keywords": []}
+]}

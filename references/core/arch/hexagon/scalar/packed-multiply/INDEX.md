@@ -1,0 +1,17 @@
+# Hexagon scalar: packed multiplies and dot products
+
+- Open when the halfword lanes of two registers are multiplied at once into a pair, rounded into one register, or added to an accumulator pair. [Hexagon scalar: packed halfword products with `vmpyh` and `vmpyhacc`](vmpyh-and-vmpyhacc.md).
+- Open when signed halfword lanes of one register are multiplied by unsigned ones of another, saturated, fresh or accumulated. [Hexagon scalar: packed signed by unsigned halfword products with `vmpyhsu` and `vmpyhsuacc`](vmpyhsu-and-vmpyhsuacc.md).
+- Open when only the even halfword lanes of two register pairs should be multiplied, fresh or accumulated. [Hexagon scalar: even halfword products with `vmpyeh` and `vmpyehacc`](vmpyeh-and-vmpyehacc.md).
+- Open when halfword products of two register pairs are added two by two with saturation, into a pair, a rounded 32-bit register or an accumulator. [Hexagon scalar: dual halfword products with `vdmpy` and `vdmpyacc`](vdmpy-and-vdmpyacc.md).
+- Open when the word lanes of one pair are multiplied by signed halfword lanes of another with saturation and optional rounding. [Hexagon scalar: words by even or odd signed halfwords with `vmpyweh` and `vmpywoh`](vmpyweh-and-vmpywoh.md).
+- Open when products of word lanes and signed halfword lanes are added to a register pair with saturation and optional rounding. [Hexagon scalar: accumulating words by even or odd signed halfwords with `vmpywehacc` and `vmpywohacc`](vmpywehacc-and-vmpywohacc.md).
+- Open when the word lanes of one pair are multiplied by unsigned halfword lanes of another with saturation and optional rounding. [Hexagon scalar: words by even or odd unsigned halfwords with `vmpyweuh` and `vmpywouh`](vmpyweuh-and-vmpywouh.md).
+- Open when products of word lanes and unsigned halfword lanes are added to a register pair with saturation and optional rounding. [Hexagon scalar: accumulating words by even or odd unsigned halfwords with `vmpyweuhacc` and `vmpywouhacc`](vmpyweuhacc-and-vmpywouhacc.md).
+- Open when a dot product of the halfword lanes of two register pairs is needed, fresh or accumulated. [Hexagon scalar: reducing halfword products with `vrmpyh` and `vrmpyhacc`](vrmpyh-and-vrmpyhacc.md).
+- Open when a dot product pairs word lanes with halfword lanes, optionally shifted left by one or accumulated. [Hexagon scalar: reducing products of words and even or odd halfwords with `vrmpyweh`, `vrmpywoh`, `vrmpywehacc` and `vrmpywohacc`](vrmpyweh-vrmpywoh-and-accumulating-forms.md).
+- Open when word products of two register pairs go to a pair or an accumulator pair on V67 with the audio feature. [Hexagon scalar: dual word products with `vdmpyw` and `vdmpywacc`](vdmpyw-and-vdmpywacc.md).
+- Open when the byte lanes of two registers are multiplied into a pair, both unsigned or one signed, fresh or accumulated. [Hexagon scalar: packed byte products with `vmpybsu`, `vmpybu`, `vmpybsuacc` and `vmpybuacc`](vmpybsu-vmpybu-and-accumulating-forms.md).
+- Open when signed by unsigned byte products of two register pairs are added two by two with saturation. [Hexagon scalar: dual byte products with `vdmpybsu` and `vdmpybsuacc`](vdmpybsu-and-vdmpybsuacc.md).
+- Open when a dot product of the byte lanes of two register pairs is needed, both unsigned or one signed, fresh or accumulated. [Hexagon scalar: reducing byte products with `vrmpybsu`, `vrmpybu`, `vrmpybsuacc` and `vrmpybuacc`](vrmpybsu-vrmpybu-and-accumulating-forms.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

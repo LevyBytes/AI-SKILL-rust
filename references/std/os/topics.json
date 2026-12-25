@@ -1,0 +1,11 @@
+{"schema_version": 1, "owner": "references/std/os", "topics": [
+  {"topic": "`std::os::unix` module", "file": "unix/INDEX.md", "summary": "Open when code for Unix systems needs file modes and owners, signals, Unix sockets, descriptors or byte strings.", "keywords": []},
+  {"topic": "`std::os::linux` module", "file": "linux/INDEX.md", "summary": "Open when code for Linux alone needs abstract socket names, process descriptors, `TCP_QUICKACK` or raw `stat` data.", "keywords": []},
+  {"topic": "`std::os::darwin` module", "file": "darwin/INDEX.md", "summary": "Open when code for macOS, iOS or another Apple system needs raw file metadata, creation times or Objective-C types.", "keywords": []},
+  {"topic": "`std::os::windows` module", "file": "windows/INDEX.md", "summary": "Open when code for Windows needs handles, file attributes, process creation flags, wide strings or Unix sockets.", "keywords": []},
+  {"topic": "`std::os::wasi` module", "file": "wasi/INDEX.md", "summary": "Open when code for WASI needs file metadata, positioned reads, descriptors or byte strings.", "keywords": []},
+  {"topic": "`std::os::fd` module", "file": "fd/INDEX.md", "summary": "Open when Unix or WASI code passes file descriptors around as owned, borrowed or raw values.", "keywords": []},
+  {"topic": "`std::os::raw` module", "file": "raw/INDEX.md", "summary": "Open when old code uses `c_int`, `c_char` or another C type through `std::os::raw`.", "keywords": []},
+  {"topic": "`std::os` module", "file": "os-module.md", "summary": "Open when only the module's path and purpose are wanted, not the part for one system.", "keywords": []},
+  {"topic": "`std::os::wasip2` module", "file": "wasip2-module.md", "summary": "Open when code targets WASI Preview 2 and needs to know whether `std` has platform extensions for it; the module is still empty.", "keywords": []}
+]}

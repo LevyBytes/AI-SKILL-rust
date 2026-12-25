@@ -1,0 +1,15 @@
+{"schema_version": 1, "owner": "references/error-codes/retired/names-and-modules", "topics": [
+  {"topic": "Retired error code E0412: a type name that is not in scope", "file": "e0412.md", "summary": "Open when older compiler output shows E0412 for a misspelled, undeclared or not imported type name.", "keywords": []},
+  {"topic": "Retired error code E0429: `self` alone at the end of `use`", "file": "e0429.md", "summary": "Open when older compiler output shows E0429 for `use std::fmt::self;` without braces.", "keywords": []},
+  {"topic": "Retired error code E0430: `self` listed twice in one `use`", "file": "e0430.md", "summary": "Open when older compiler output shows E0430 for a brace list that names `self` two times.", "keywords": []},
+  {"topic": "Retired error code E0431: an invalid `self` import", "file": "e0431.md", "summary": "Open when older compiler output shows E0431 for `use {self};`, which imports the current module into itself.", "keywords": []},
+  {"topic": "Retired error code E0253: importing an item that cannot be imported", "file": "e0253.md", "summary": "Open when older compiler output shows E0253 for a `use` of a type that belongs to a trait.", "keywords": []},
+  {"topic": "Retired error code E0251: two imports with one name", "file": "e0251.md", "summary": "Open when older compiler output shows E0251 for two items of one name imported without `as`.", "keywords": []},
+  {"topic": "Retired error code E0256: an import that clashes with a local type or module", "file": "e0256.md", "summary": "Open when older compiler output shows E0256 for an import whose name a local type or submodule already has.", "keywords": []},
+  {"topic": "Retired error code E0154: `use` after other statements", "file": "e0154.md", "summary": "Open when older compiler output shows E0154 for a `use` that follows a `let` or an expression in the same block.", "keywords": []},
+  {"topic": "Retired error code E0466: a malformed `macro_use` import", "file": "e0466.md", "summary": "Open when older compiler output shows E0466 for `#[macro_use(...)]` with a list that is not plain macro names.", "keywords": []},
+  {"topic": "Retired error code E0445: a private trait in a public bound", "file": "e0445.md", "summary": "Open when older compiler output shows E0445 for a public item whose bound names a private trait.", "keywords": []},
+  {"topic": "Retired error code E0447: `pub` inside a function", "file": "e0447.md", "summary": "Open when older compiler output shows E0447 for `pub` on an item declared in a function body.", "keywords": []},
+  {"topic": "Retired error code E0448: `pub` inside a public enum", "file": "e0448.md", "summary": "Open when older compiler output shows E0448 for `pub` on a variant of a public enum.", "keywords": []},
+  {"topic": "Retired error code E0578: a visibility path whose module cannot be found", "file": "e0578.md", "summary": "Open when older compiler output shows E0578 for `pub(in path)` when a macro hides the module.", "keywords": []}
+]}

@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/cargo/cargo-reference/build-scripts/output-instructions", "topics": [
+  {"topic": "Outputs of the build script: every `cargo::` instruction and `OUT_DIR`", "file": "all-instructions-and-out-dir.md", "summary": "Open when looking for which line to print to stdout, where generated files go, or how to see a script's output.", "keywords": []},
+  {"topic": "`cargo::rustc-link-arg` and its `-cdylib`, `-bin`, `-bins`, `-tests`, `-examples` and `-benches` forms", "file": "rustc-link-arg.md", "summary": "Open when a raw linker option such as a linker script has to reach all targets or only one kind of target.", "keywords": []},
+  {"topic": "Linking a native library: `cargo::rustc-link-lib`, `cargo::rustc-link-search` and `cargo::rustc-flags`", "file": "rustc-link-lib-link-search-and-flags.md", "summary": "Open when a script names a static or dynamic C library and the directory where the linker should look for it.", "keywords": []},
+  {"topic": "Custom `cfg` values: `cargo::rustc-cfg` and `cargo::rustc-check-cfg`", "file": "rustc-cfg-and-rustc-check-cfg.md", "summary": "Open when a script turns on conditional compilation, or when the `unexpected_cfgs` lint complains about a name that the script sets.", "keywords": []},
+  {"topic": "`cargo::rustc-env=VAR=VALUE`: setting a variable for the package's compilation", "file": "rustc-env.md", "summary": "Open when a value found at build time, such as a Git hash, should be read in code with `env!`.", "keywords": []},
+  {"topic": "Messages to the user: `cargo::error` and `cargo::warning`", "file": "error-and-warning-messages.md", "summary": "Open when a script should fail with a readable explanation, or report a problem without stopping the build.", "keywords": []}
+]}

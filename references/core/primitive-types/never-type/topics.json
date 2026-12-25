@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/core/primitive-types/never-type", "topics": [
+  {"topic": "Primitive type `never`: code that does not return", "file": "never-type.md", "summary": "Open when a function is declared with `-> !`, or when asking why `return`, `break` and `panic!` have a type.", "keywords": []},
+  {"topic": "Primitive type `never`: coercion of `!` to any type", "file": "never-to-any-coercion.md", "summary": "Open when asking why a `match` arm that returns, breaks or panics fits beside arms of another type.", "keywords": []},
+  {"topic": "Primitive type `never`: infallible errors with `Result<T, !>` and disabled enum variants", "file": "infallible-errors-and-disabling-enum-variants.md", "summary": "Open when an operation cannot fail but a trait asks for an error type, or a variant should be impossible to build.", "keywords": []},
+  {"topic": "Primitive type `never`: implementing traits for `!`", "file": "implementing-traits.md", "summary": "Open when deciding whether your own trait should cover `!`, and how to write the method bodies.", "keywords": []},
+  {"topic": "Primitive type `never`: `!` as `impl Trait`", "file": "as-impl-trait.md", "summary": "Open when `todo!()` in a function that returns `impl Trait` fails to compile because `!` does not implement it.", "keywords": []},
+  {"topic": "Traits implemented by `never`", "file": "implemented-traits.md", "summary": "Open when a bound or conversion depends on which traits `never` implements.", "keywords": []}
+]}

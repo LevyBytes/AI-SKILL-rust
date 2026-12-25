@@ -1,0 +1,17 @@
+{"schema_version": 1, "owner": "references/rustdoc/how-to-write-documentation/documentation-tests", "topics": [
+  {"topic": "Writing a documentation test, and when it passes", "file": "writing-a-doctest.md", "summary": "Open when a code block in `///` comments should be checked by `rustdoc --test`, or a text block is run by mistake.", "keywords": []},
+  {"topic": "How rustdoc wraps an example: `fn main`, `extern crate` and `allow`", "file": "pre-processing-examples.md", "summary": "Open when asking why an example compiles without `main`, or which code is added before it.", "keywords": []},
+  {"topic": "Hiding setup code with `#`", "file": "hiding-setup-lines.md", "summary": "Open when an example needs imports or a wrapper function to compile and readers should not see them.", "keywords": []},
+  {"topic": "Explaining a program over several blocks with repeated hidden lines", "file": "explaining-code-in-several-blocks.md", "summary": "Open when text and code alternate and each block still has to be tested as a whole.", "keywords": []},
+  {"topic": "Using `?` in doc tests", "file": "question-mark-in-doctests.md", "summary": "Open when an example with error propagation fails with mismatched types.", "keywords": []},
+  {"topic": "Showing compiler warnings from doctests", "file": "showing-warnings.md", "summary": "Open when an example compiles but its warnings are hidden, including `unused` ones.", "keywords": []},
+  {"topic": "Doctests for macros", "file": "documenting-macros.md", "summary": "Open when an example calls an exported `macro_rules!` macro and needs `#[macro_use] extern crate`.", "keywords": []},
+  {"topic": "Code block attributes: `ignore`, `should_panic`, `no_run` and `compile_fail`", "file": "ignore-no-run-should-panic-and-compile-fail.md", "summary": "Open when an example must not run, must panic or must be rejected by the compiler.", "keywords": []},
+  {"topic": "`edition2015` to `edition2024` on a code block", "file": "edition-attributes.md", "summary": "Open when one example needs different language rules than the rest of the crate.", "keywords": []},
+  {"topic": "`standalone_crate`: keeping a doctest out of the merged binary", "file": "standalone-crate.md", "summary": "Open when examples depend on their location or process and break since doctests are combined in the 2024 edition.", "keywords": []},
+  {"topic": "`ignore-x86_64` and similar: skipping a doctest on some targets", "file": "ignore-target-attributes.md", "summary": "Open when an example only fails on one operating system or architecture.", "keywords": []},
+  {"topic": "`custom` and `{class=...}`: CSS classes on code blocks", "file": "custom-css-classes.md", "summary": "Open when a block holds another language and a highlighter should recognize it.", "keywords": []},
+  {"topic": "`test_harness`: running `#[test]` functions in a doctest", "file": "test-harness.md", "summary": "Open when an example shows unit tests and they should be executed in place of `main`.", "keywords": []},
+  {"topic": "Code block syntax, and items that exist only under `cfg(doctest)`", "file": "syntax-reference-and-cfg-doctest.md", "summary": "Open when comparing fenced with indented blocks, or adding tests such as a README's examples without showing them in the docs.", "keywords": []},
+  {"topic": "Compilation and run directories of doctests", "file": "compilation-and-run-directories.md", "summary": "Open when an example reads a file by relative path, or `file!()` and diagnostics show the wrong folder in a workspace.", "keywords": []}
+]}

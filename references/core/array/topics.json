@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/core/array", "topics": [
+  {"topic": "`std::array::IntoIter` struct, with its methods", "file": "into-iter-struct/INDEX.md", "summary": "Open when an array is iterated by value and the iterator is named, built or inspected.", "keywords": []},
+  {"topic": "`std::array::from_fn` function", "file": "from-fn-function.md", "summary": "Open when each array element is computed from its index.", "keywords": []},
+  {"topic": "`std::array::try_from_fn` function", "file": "try-from-fn-function.md", "summary": "Open when computing an array element may fail and the first failure should be returned.", "keywords": []},
+  {"topic": "`std::array::repeat` function", "file": "repeat-function.md", "summary": "Open when a value without `Copy` must fill an array.", "keywords": []},
+  {"topic": "`std::array` module", "file": "array-module.md", "summary": "Open when looking for the module page that leads to the array primitive type.", "keywords": []},
+  {"topic": "`std::array::TryFromSliceError` struct", "file": "try-from-slice-error-struct.md", "summary": "Open when working with `TryFromSliceError`, the error type returned when a conversion from a slice to an array fails.", "keywords": []},
+  {"topic": "`std::array::from_ref` and `from_mut`", "file": "from-ref-and-from-mut-functions.md", "summary": "Open when a reference to one value must be passed where `&[T; 1]` or `&mut [T; 1]` is expected.", "keywords": ["from_ref", "from_mut"]}
+]}

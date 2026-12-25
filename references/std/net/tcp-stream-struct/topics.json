@@ -1,0 +1,18 @@
+{"schema_version": 1, "owner": "references/std/net/tcp-stream-struct", "topics": [
+  {"topic": "`std::net::TcpStream` struct", "file": "tcp-stream-struct.md", "summary": "Open when a first example of a TCP client is wanted, or asking why a write to a closed connection raises no `SIGPIPE`.", "keywords": []},
+  {"topic": "`TcpStream`: `connect` and `connect_timeout`", "file": "connect-and-connect-timeout.md", "summary": "Open when a client opens a connection to a host and port, and must not wait too long for a dead server.", "keywords": ["connect", "connect_timeout"]},
+  {"topic": "`TcpStream`: `local_addr` and `peer_addr`", "file": "local-addr-and-peer-addr.md", "summary": "Open when a server must log who connected, or the address of either end is needed.", "keywords": ["peer_addr", "local_addr"]},
+  {"topic": "`TcpStream`: `shutdown`", "file": "shutdown.md", "summary": "Open when one side should signal that it has finished sending while it still reads the reply.", "keywords": []},
+  {"topic": "`TcpStream`: `try_clone`", "file": "try-clone.md", "summary": "Open when one thread reads from a connection while another writes to it.", "keywords": []},
+  {"topic": "`TcpStream`: `read_timeout` and `set_read_timeout`", "file": "read-timeout-and-set-read-timeout.md", "summary": "Open when a read must not wait forever for a silent peer.", "keywords": ["set_read_timeout", "read_timeout"]},
+  {"topic": "`TcpStream`: `write_timeout` and `set_write_timeout`", "file": "write-timeout-and-set-write-timeout.md", "summary": "Open when a write must not block forever.", "keywords": ["set_write_timeout", "write_timeout"]},
+  {"topic": "`TcpStream`: `peek`", "file": "peek.md", "summary": "Open when looking at received bytes of a TCP connection without taking them out of the stream.", "keywords": []},
+  {"topic": "`TcpStream`: `linger` and `set_linger`", "file": "linger-and-set-linger.md", "summary": "Open when closing a connection should wait for unsent data up to a time limit, through `SO_LINGER`.", "keywords": ["set_linger", "linger"]},
+  {"topic": "`TcpStream`: `keepalive` and `set_keepalive`", "file": "keepalive-and-set-keepalive.md", "summary": "Open when a long idle connection must notice that the peer is gone, through `SO_KEEPALIVE`.", "keywords": ["set_keepalive", "keepalive"]},
+  {"topic": "`TcpStream`: `nodelay` and `set_nodelay`", "file": "nodelay-and-set-nodelay.md", "summary": "Open when small messages arrive late and Nagle's algorithm should be turned off with `TCP_NODELAY`.", "keywords": ["set_nodelay", "nodelay"]},
+  {"topic": "`TcpStream`: `ttl` and `set_ttl`", "file": "ttl-and-set-ttl.md", "summary": "Open when the number of network hops for packets of a connection must be limited or read.", "keywords": ["set_ttl", "ttl"]},
+  {"topic": "`TcpStream`: `take_error`", "file": "take-error.md", "summary": "Open when checking the pending `SO_ERROR` of a connection.", "keywords": []},
+  {"topic": "`TcpStream`: `set_nonblocking`", "file": "set-nonblocking.md", "summary": "Open when reads and writes must return at once with `WouldBlock` instead of blocking, for example with `epoll`.", "keywords": []},
+  {"topic": "`TcpStream`: conversion into `OwnedSocket` and `OwnedFd`", "file": "conversions-to-owned-socket-and-fd.md", "summary": "Open when the connection must be handed to other code as an owned handle or descriptor.", "keywords": ["OwnedSocket", "OwnedFd"]},
+  {"topic": "Traits implemented by `TcpStream`", "file": "implemented-traits.md", "summary": "Open when asking whether `&TcpStream` can read and write, or a bound such as `AsFd` or `AsSocket` depends on this type.", "keywords": []}
+]}

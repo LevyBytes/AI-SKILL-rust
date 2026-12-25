@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/std/os/wasi", "topics": [
+  {"topic": "`std::os::wasi::fs` module", "file": "fs/INDEX.md", "summary": "Open when files on WASI need metadata fields, open flags, symbolic links or reads at an offset.", "keywords": []},
+  {"topic": "`std::os::wasi` module, its `prelude` and `io`", "file": "module-prelude-and-io.md", "summary": "Open when deciding what to import for WASI-only extension methods such as `as_raw_fd`.", "keywords": ["wasi", "prelude", "io"]},
+  {"topic": "`std::os::wasi::ffi`: `OsStrExt` and `OsStringExt`", "file": "os-str-ext-and-os-string-ext-traits.md", "summary": "Open when a file name or argument on WASI must be converted from or to bytes with `from_bytes`, `as_bytes`, `from_vec` or `into_vec`.", "keywords": ["from_vec", "into_vec"]}
+]}

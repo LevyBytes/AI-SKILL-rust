@@ -1,0 +1,13 @@
+{"schema_version": 1, "owner": "references/core/arch/x86/sse2", "topics": [
+  {"topic": "SSE2 loads and stores", "file": "load-and-store/INDEX.md", "summary": "Open when integers or `f64` values move between memory and a 128-bit vector, whole, in part, reversed, masked or non-temporal.", "keywords": []},
+  {"topic": "SSE2 vector construction and casts", "file": "set-and-cast/INDEX.md", "summary": "Open when a `__m128i` or `__m128d` is built from scalars or zeros, or reinterpreted as another vector type.", "keywords": []},
+  {"topic": "SSE2 integer arithmetic", "file": "integer-arithmetic/INDEX.md", "summary": "Open when adding, subtracting, multiplying, averaging or finding extremes of packed integers.", "keywords": []},
+  {"topic": "SSE2 `f64` arithmetic", "file": "float-arithmetic/INDEX.md", "summary": "Open when adding, subtracting, multiplying, dividing, taking roots or finding extremes of double-precision lanes.", "keywords": []},
+  {"topic": "SSE2 bitwise logic and shifts", "file": "logical-and-shift/INDEX.md", "summary": "Open when combining vectors bit by bit, or shifting packed integers or the whole 128-bit register.", "keywords": []},
+  {"topic": "SSE2 compares", "file": "compare/INDEX.md", "summary": "Open when comparing packed integers or `f64` lanes, or turning a lane mask into an integer.", "keywords": []},
+  {"topic": "SSE2 conversions", "file": "convert/INDEX.md", "summary": "Open when lanes change between integer and floating point, between `f32` and `f64`, or are narrowed with saturation.", "keywords": []},
+  {"topic": "SSE2 shuffles, interleaving and lane access", "file": "shuffle-and-unpack/INDEX.md", "summary": "Open when 128-bit vector lanes change position, are zipped, or one lane is read or replaced.", "keywords": []},
+  {"topic": "SSE2: spin-wait hint `_mm_pause`", "file": "mm-pause.md", "summary": "Open when a busy loop waits on another thread and should run faster and use less power.", "keywords": []},
+  {"topic": "SSE2: flushing a cache line with `_mm_clflush`", "file": "mm-clflush.md", "summary": "Open when data must leave every cache level, and the pointer has to meet the safety rules for that.", "keywords": []},
+  {"topic": "SSE2: load and memory fences `_mm_lfence` and `_mm_mfence`", "file": "mm-lfence-and-mm-mfence.md", "summary": "Open when loads, or loads and stores, must complete before later instructions.", "keywords": ["lfence", "_mm_lfence", "mfence", "_mm_mfence"]}
+]}

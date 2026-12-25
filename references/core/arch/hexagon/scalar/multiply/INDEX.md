@@ -1,0 +1,25 @@
+# Hexagon scalar: word, halfword and polynomial multiplication
+
+- Open when multiplying two integers, or an integer by an immediate, into a 32-bit result, or adding the product to or subtracting it from a register. [Hexagon scalar: integer products in one register with `mpyi`, `mpyui`, `mpyiacc` and `mpyinac`](mpyi-mpyui-mpyiacc-and-mpyinac.md).
+- Open when one instruction should compute `Ru + Rs * n` or a constant plus a product, with registers or immediates as factors. [Hexagon scalar: add a product to an operand with `add_mpyi`](add-mpyi.md).
+- Open when one 32-bit factor is signed, the other is unsigned, and the result is a 32-bit register. [Hexagon scalar: signed by unsigned multiplication with `mpysu`](mpysu.md).
+- Open when two signed registers, or a high or low halfword of each, are multiplied into one register without rounding or saturation, optionally shifted left by one. [Hexagon scalar: `mpy` with a 32-bit result, plain (`Q6_R_mpy_RR`, `Q6_R_mpy_RhRl`, `Q6_R_mpy_RhRl_s1`)](mpy-32-bit-result-plain.md).
+- Open when a signed product of registers or halfwords needs `:rnd` without `:sat`. [Hexagon scalar: `mpy` with a 32-bit result, rounding (`Q6_R_mpy_RR_rnd`, `Q6_R_mpy_RhRl_rnd`)](mpy-32-bit-result-rounding.md).
+- Open when a signed product of words, of a word and a halfword, or of two halfwords needs `:sat` without rounding. [Hexagon scalar: `mpy` with a 32-bit result, saturating (`Q6_R_mpy_RR_s1_sat`, `Q6_R_mpy_RRh_s1_sat`, `Q6_R_mpy_RhRl_sat`)](mpy-32-bit-result-saturating.md).
+- Open when a signed product of a word and a halfword, or of two halfwords, needs both `:rnd` and `:sat`. [Hexagon scalar: `mpy` with a 32-bit result, rounding and saturating (`Q6_R_mpy_RRh_s1_rnd_sat`, `Q6_R_mpy_RhRl_rnd_sat`)](mpy-32-bit-result-rounding-saturating.md).
+- Open when the signed product of two registers or two halfwords goes to a register pair, the halfword forms optionally shifted left by one. [Hexagon scalar: `mpy` with a 64-bit result, plain (`Q6_P_mpy_RR`, `Q6_P_mpy_RhRl`)](mpy-64-bit-result-plain.md).
+- Open when a signed halfword product goes to a register pair with `:rnd`. [Hexagon scalar: `mpy` with a 64-bit result, rounding (`Q6_P_mpy_RhRl_rnd`)](mpy-64-bit-result-rounding.md).
+- Open when signed halfword products are added to one register without saturation. [Hexagon scalar: `mpyacc` into 32 bits, plain (`Q6_R_mpyacc_RhRl`)](mpyacc-32-bit-result-plain.md).
+- Open when signed halfword products, or word products shifted left by one, are added to one register and the total must clamp. [Hexagon scalar: `mpyacc` into 32 bits, saturating (`Q6_R_mpyacc_RhRl_sat`, `Q6_R_mpyacc_RR_s1_sat`)](mpyacc-32-bit-result-saturating.md).
+- Open when signed word or halfword products are added to a register pair. [Hexagon scalar: `mpyacc` into 64 bits (`Q6_P_mpyacc_RR`, `Q6_P_mpyacc_RhRl`)](mpyacc-64-bit-result.md).
+- Open when signed halfword products are subtracted from one register without saturation. [Hexagon scalar: `mpynac` from 32 bits, plain (`Q6_R_mpynac_RhRl`)](mpynac-32-bit-result-plain.md).
+- Open when signed halfword products, or word products shifted left by one, are subtracted from one register and the total must clamp. [Hexagon scalar: `mpynac` from 32 bits, saturating (`Q6_R_mpynac_RhRl_sat`, `Q6_R_mpynac_RR_s1_sat`)](mpynac-32-bit-result-saturating.md).
+- Open when signed word or halfword products are subtracted from a register pair. [Hexagon scalar: `mpynac` from 64 bits (`Q6_P_mpynac_RR`, `Q6_P_mpynac_RhRl`)](mpynac-64-bit-result.md).
+- Open when two registers, or a high or low halfword of each, are multiplied as unsigned values into one register. [Hexagon scalar: unsigned `mpyu` with a 32-bit result (`Q6_R_mpyu_RR`, `Q6_R_mpyu_RhRl`)](mpyu-32-bit-result.md).
+- Open when the unsigned product of two registers or two halfwords goes to a register pair. [Hexagon scalar: unsigned `mpyu` with a 64-bit result (`Q6_P_mpyu_RR`, `Q6_P_mpyu_RhRl`)](mpyu-64-bit-result.md).
+- Open when unsigned halfword products are added to one register. [Hexagon scalar: unsigned `mpyuacc` into 32 bits (`Q6_R_mpyuacc_RhRl`)](mpyuacc-32-bit-result.md).
+- Open when unsigned word or halfword products are added to a register pair. [Hexagon scalar: unsigned `mpyuacc` into 64 bits (`Q6_P_mpyuacc_RR`, `Q6_P_mpyuacc_RhRl`)](mpyuacc-64-bit-result.md).
+- Open when unsigned halfword products are subtracted from one register. [Hexagon scalar: unsigned `mpyunac` from 32 bits (`Q6_R_mpyunac_RhRl`)](mpyunac-32-bit-result.md).
+- Open when unsigned word or halfword products are subtracted from a register pair. [Hexagon scalar: unsigned `mpyunac` from 64 bits (`Q6_P_mpyunac_RR`, `Q6_P_mpyunac_RhRl`)](mpyunac-64-bit-result.md).
+- Open when words or packed halfwords are multiplied as polynomials into a pair, plain or XORed into an accumulator. [Hexagon scalar: polynomial products with `pmpyw`, `pmpywxacc`, `vpmpyh` and `vpmpyhxacc`](pmpyw-pmpywxacc-vpmpyh-and-vpmpyhxacc.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

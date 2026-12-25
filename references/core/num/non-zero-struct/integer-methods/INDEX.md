@@ -1,0 +1,57 @@
+# `NonZero` integers: methods
+
+Each method has one page for all types, written out for `i64`, or for `u64` where the types differ.
+
+- Open when the sign must go and the result should keep its type, or become unsigned so that `MIN` fits. [`NonZero` signed integers: absolute value with `abs` and `unsigned_abs`](abs-and-unsigned-abs.md).
+- Open when `NonZero` code must return the bit pattern of `self` reinterpreted as an unsigned integer of the same size. [`NonZero` signed integers: `cast_unsigned`](cast-unsigned.md).
+- Open when the input may be `MIN` and the caller needs `None` or a flag. [`NonZero` signed integers: absolute value that reports overflow with `checked_abs` and `overflowing_abs`](checked-abs-and-overflowing-abs.md).
+- Open when multiplying two non-zero values and overflow gives `None`, clamps at the limit or was ruled out in `unsafe` code: `checked_mul` or `saturating_mul`. [`NonZero` integers: `checked_mul` and `saturating_mul`](checked-mul-and-saturating-mul.md).
+- Open when multiplying two non-zero values and overflow gives `None`, clamps at the limit or was ruled out in `unsafe` code: `unchecked_mul`. [`NonZero` integers: `unchecked_mul`](unchecked-mul.md).
+- Open when a value that may be `MIN` changes sign and the caller needs `None` or a flag. [`NonZero` signed integers: negation that reports overflow with `checked_neg` and `overflowing_neg`](checked-neg-and-overflowing-neg.md).
+- Open when a power may not fit and should give `None` or stop at the limit. [`NonZero` integers: exponentiation with `checked_pow` and `saturating_pow`](checked-pow-and-saturating-pow.md).
+- Open when `NonZero` code must return the number of ones in the binary representation of `self`. [`NonZero` integers: `count_ones`](count-ones.md).
+- Open when digits arrive as `&[u8]` in decimal or another base and zero is an error: `from_ascii_bytes`. [`NonZero` integers: `from_ascii_bytes`](from-ascii-bytes.md).
+- Open when digits arrive as `&[u8]` in decimal or another base and zero is an error: `from_ascii_bytes_radix`. [`NonZero` integers: `from_ascii_bytes_radix`](from-ascii-bytes-radix.md).
+- Open when a non-zero integer was read in a fixed byte order. [`NonZero` integers: from big or little endian to the target's order with `from_be` and `from_le`](from-be-and-from-le.md).
+- Open when an example of `from_be` or `from_le` with values of `i8` or `i16` is needed. [`NonZero` integers: examples of `from_be` and `from_le` for `i8` and `i16`](from-be-and-from-le-examples-i8-to-i16.md).
+- Open when an example of `from_be` or `from_le` with values of `i32` or `i128` is needed. [`NonZero` integers: examples of `from_be` and `from_le` for `i32` and `i128`](from-be-and-from-le-examples-i32-to-i128.md).
+- Open when an example of `from_be` or `from_le` with values of `isize` is needed. [`NonZero` integers: examples of `from_be` and `from_le` for `isize`](from-be-and-from-le-examples-isize.md).
+- Open when an example of `from_be` or `from_le` with values of `u8` or `u16` is needed. [`NonZero` integers: examples of `from_be` and `from_le` for `u8` and `u16`](from-be-and-from-le-examples-u8-to-u16.md).
+- Open when an example of `from_be` or `from_le` with values of `u32` or `u64` is needed. [`NonZero` integers: examples of `from_be` and `from_le` for `u32` and `u64`](from-be-and-from-le-examples-u32-to-u64.md).
+- Open when an example of `from_be` or `from_le` with values of `u128` or `usize` is needed. [`NonZero` integers: examples of `from_be` and `from_le` for `u128` and `usize`](from-be-and-from-le-examples-u128-to-usize.md).
+- Open when text in binary, hexadecimal or another base becomes a value and zero is an error. [`NonZero` integers: parsing a string in a chosen base with `from_str_radix`](from-str-radix.md).
+- Open when code needs a bit position without an `Option`, since at least one bit is set. [`NonZero` integers: index of the outermost set bits with `highest_one` and `lowest_one`](highest-one-and-lowest-one.md).
+- Open when code branches on whether the value is above or below zero, with no third case. [`NonZero` signed integers: testing the sign with `is_positive` and `is_negative`](is-positive-and-is-negative.md).
+- Open when a mask should keep only the most or least significant set bit and stay non-zero. [`NonZero` integers: keeping one outermost set bit with `isolate_highest_one` and `isolate_lowest_one`](isolate-highest-one-and-isolate-lowest-one.md).
+- Open when a bit scan at either end can avoid the special handling of zero that the primitive type needs. [`NonZero` integers: runs of zero bits with `leading_zeros` and `trailing_zeros`](leading-zeros-and-trailing-zeros.md).
+- Open when code needs the smallest or largest value of the non-zero type, or its width: `BITS` or `MIN`. [`NonZero` integers: `BITS` and `MIN`](bits-and-min.md).
+- Open when code needs the smallest or largest value of the non-zero type, or its width: `MAX`. [`NonZero` integers: `MAX`](max.md).
+- Open when `NonZero` code must reverse the order of bits in the integer. [`NonZero` integers: `reverse_bits`](reverse-bits.md).
+- Open when an example of `reverse_bits` with values of `i8`, `i16`, `i32`, `i128`, `u8`, `u16`, `u32` or `u128` is needed. [`NonZero` integers: examples of `reverse_bits` for `i8`, `i16`, `i32`, `i128`, `u8`, `u16`, `u32` and `u128`](reverse-bits-examples.md).
+- Open when bits shifted out at one end must come back in at the other. [`NonZero` integers: rotation with `rotate_left` and `rotate_right`](rotate-left-and-rotate-right.md).
+- Open when an example of `rotate_left` or `rotate_right` with values of `i8`, `i16`, `i32` or `u32` is needed. [`NonZero` integers: examples of `rotate_left` and `rotate_right` for `i8`, `i16`, `i32` and `u32`](rotate-left-and-rotate-right-examples-i8-to-u32.md).
+- Open when an example of `rotate_right` or `rotate_left` with values of `i32`, `i128`, `isize`, `u32` or `u128` is needed. [`NonZero` integers: examples of `rotate_right` and `rotate_left` for `i32`, `i128`, `isize`, `u32` and `u128`](rotate-left-and-rotate-right-examples-i32-to-u128.md).
+- Open when an example of `rotate_left` or `rotate_right` with values of `u8`, `u16` or `u64` is needed. [`NonZero` integers: examples of `rotate_left` and `rotate_right` for `u8`, `u16` and `u64`](rotate-left-and-rotate-right-examples-u8-to-u64.md).
+- Open when an example of `rotate_right` with values of `usize` is needed. [`NonZero` integers: examples of `rotate_right` for `usize`](rotate-left-and-rotate-right-examples-usize.md).
+- Open when `MIN` should become `MAX` or stay `MIN` instead of causing a panic. [`NonZero` signed integers: absolute value that clamps or wraps with `saturating_abs` and `wrapping_abs`](saturating-abs-and-wrapping-abs.md).
+- Open when a value that may be `MIN` changes sign and should become `MAX` or stay `MIN` without a panic. [`NonZero` signed integers: negation that clamps or wraps with `saturating_neg` and `wrapping_neg`](saturating-neg-and-wrapping-neg.md).
+- Open when `NonZero` code must reverse the byte order of the integer. [`NonZero` integers: `swap_bytes`](swap-bytes.md).
+- Open when an example of `swap_bytes` with values of `i8`, `i16`, `i32`, `i128`, `u8`, `u16`, `u32` or `u128` is needed. [`NonZero` integers: examples of `swap_bytes` for `i8`, `i16`, `i32`, `i128`, `u8`, `u16`, `u32` and `u128`](swap-bytes-examples.md).
+- Open when a non-zero integer must be stored in a fixed byte order. [`NonZero` integers: from the target's order to big or little endian with `to_be` and `to_le`](to-be-and-to-le.md).
+- Open when an example of `to_be` or `to_le` with values of `i8` or `i16` is needed. [`NonZero` integers: examples of `to_be` and `to_le` for `i8` and `i16`](to-be-and-to-le-examples-i8-to-i16.md).
+- Open when an example of `to_be` or `to_le` with values of `i32` or `i128` is needed. [`NonZero` integers: examples of `to_be` and `to_le` for `i32` and `i128`](to-be-and-to-le-examples-i32-to-i128.md).
+- Open when an example of `to_be` or `to_le` with values of `isize` is needed. [`NonZero` integers: examples of `to_be` and `to_le` for `isize`](to-be-and-to-le-examples-isize.md).
+- Open when an example of `to_be` or `to_le` with values of `u8` or `u16` is needed. [`NonZero` integers: examples of `to_be` and `to_le` for `u8` and `u16`](to-be-and-to-le-examples-u8-to-u16.md).
+- Open when an example of `to_be` or `to_le` with values of `u32` or `u64` is needed. [`NonZero` integers: examples of `to_be` and `to_le` for `u32` and `u64`](to-be-and-to-le-examples-u32-to-u64.md).
+- Open when an example of `to_be` or `to_le` with values of `u128` or `usize` is needed. [`NonZero` integers: examples of `to_be` and `to_le` for `u128` and `usize`](to-be-and-to-le-examples-u128-to-usize.md).
+- Open when `NonZero` code must return the minimum number of bits required to represent `self`. [`NonZero` unsigned integers: `bit_width`](bit-width.md).
+- Open when `NonZero` code must return the bit pattern of `self` reinterpreted as a signed integer of the same size. [`NonZero` unsigned integers: `cast_signed`](cast-signed.md).
+- Open when a sum should stay non-zero and overflow gives `None`, clamps at `MAX` or was ruled out in `unsafe` code: `checked_add` or `saturating_add`. [`NonZero` unsigned integers: `checked_add` and `saturating_add`](checked-add-and-saturating-add.md).
+- Open when a sum should stay non-zero and overflow gives `None`, clamps at `MAX` or was ruled out in `unsafe` code: `unchecked_add`. [`NonZero` unsigned integers: `unchecked_add`](unchecked-add.md).
+- Open when `NonZero` code must return the smallest power of two greater than or equal to `self`. [`NonZero` unsigned integers: `checked_next_power_of_two`](checked-next-power-of-two.md).
+- Open when `NonZero` code must calculate the quotient of `self` and `rhs`, rounding the result towards positive infinity. [`NonZero` unsigned integers: `div_ceil`](div-ceil.md).
+- Open when a rounded-down base 2 or base 10 exponent is needed without a panic for zero. [`NonZero` unsigned integers: logarithms with `ilog2` and `ilog10`](ilog2-and-ilog10.md).
+- Open when `NonZero` code must return `true` if and only if `self == (1 << k)` for some `k`. [`NonZero` unsigned integers: `is_power_of_two`](is-power-of-two.md).
+- Open when `NonZero` code must return the square root of the number, rounded down. [`NonZero` unsigned integers: `isqrt`](isqrt.md).
+- Open when `NonZero` code must calculate the midpoint (average) between `self` and `rhs`. [`NonZero` unsigned integers: `midpoint`](midpoint.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

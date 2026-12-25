@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/std/path/path-struct/filesystem-queries", "topics": [
+  {"topic": "`Path`: `metadata` and `symlink_metadata`", "file": "metadata-and-symlink-metadata.md", "summary": "Open when asking for the size, times or type of the file at a path, with or without following a symbolic link.", "keywords": ["metadata", "symlink_metadata"]},
+  {"topic": "`Path`: `read_link`", "file": "read-link.md", "summary": "Open when finding out where a symbolic link points.", "keywords": []},
+  {"topic": "`Path`: `read_dir`", "file": "read-dir.md", "summary": "Open when listing the entries of the directory at a path.", "keywords": []},
+  {"topic": "`Path`: `exists` and `try_exists`", "file": "exists-and-try-exists.md", "summary": "Open when testing whether something is at a path, and whether a permission error should count as missing.", "keywords": ["exists", "try_exists"]},
+  {"topic": "`Path`: `is_file`", "file": "is-file.md", "summary": "Open when a path must lead to a regular file, and `false` may also hide an error.", "keywords": []},
+  {"topic": "`Path`: `is_dir`", "file": "is-dir.md", "summary": "Open when a path must lead to a directory, and `false` may also hide an error.", "keywords": []},
+  {"topic": "`Path`: `is_symlink`", "file": "is-symlink.md", "summary": "Open when a path itself must be a symbolic link, even a broken one.", "keywords": []}
+]}

@@ -1,0 +1,22 @@
+# Unstable flags: instrumentation, profiling, dumps and diagnostics
+
+- Open when a nightly build passes `-Z self-profile`: the `-Zself-profile` compiler flag enables rustc's internal profiler. [`-Z self-profile` compiler flag](self-profile-flag.md).
+- Open when a nightly build passes `-Z self-profile-events`: the `-Zself-profile-events` compiler flag controls what events are recorded by the self-profiler. [`-Z self-profile-events` compiler flag](self-profile-events-flag.md).
+- Open when a nightly build passes `-Z coverage-options`: this option controls details of the coverage instrumentation performed by `-C instrument-coverage`. [`-Z coverage-options` compiler flag](coverage-options-flag.md).
+- Open when a nightly build passes `-Z instrument-xray`: enable generation of NOP sleds for XRay function tracing instrumentation. [`-Z instrument-xray` compiler flag](instrument-xray-flag.md).
+- Open when a nightly build passes `-Z instrument-mcount`: insert calls to a counting function at the entry of each function. [`-Z instrument-mcount` compiler flag](instrument-mcount-flag.md).
+- Open when function entries should start with `nop` instructions that can be patched later: how many, how many before the label, and which section records them. [`-Z patchable-function-entry` compiler flag](patchable-function-entry-flag.md).
+- Open when a nightly build passes `-Z annotate-moves`: the `-Z annotate-moves` flag enables annotation of compiler-generated move and copy operations, making them visible in profilers. [`-Z annotate-moves` compiler flag](annotate-moves-flag.md).
+- Open when compile time is spent on monomorphized items, and a list with their size estimates is wanted as Markdown or JSON. [`-Z dump-mono-stats` and `-Z dump-mono-stats-format` compiler flags](dump-mono-stats-flags.md).
+- Open when compile time or code size is suspected to come from macros, and a table should show how much code each one expands to. [`-Z macro-stats` compiler flag](macro-stats-flag.md).
+- Open when a nightly build passes `-Z ls`: option `-Zls` instructs the compiler to list all metadata from a given metadata file (i.e. files with the `.rmeta` extension). [`-Z ls` compiler flag](ls-flag.md).
+- Open when an `unexpected_cfgs` warning is in doubt and `--print=check-cfg` should list the `cfg` names and values that the compiler expects. [`--print=check-cfg` option](print-check-cfg-option.md).
+- Open when it is unclear which level a lint has at the crate root after command line flags and crate attributes, and `--print` should list them all. [`--print=crate-root-lint-levels` option](print-crate-root-lint-levels-option.md).
+- Open when nightly `rustc` runs with `--print=supported-crate-types`: this option of the `--print` flag produces a list of crate types (delimited by newlines) supported for the given target. [`--print=supported-crate-types` option](print-supported-crate-types-option.md).
+- Open when nightly `rustc` runs with `--print=wasm-proc-macro-tuple`: this option of the `--print` flag produces the target for which wasm proc-macros should be compiled. [`--print=wasm-proc-macro-tuple` option](print-wasm-proc-macro-tuple-option.md).
+- Open when debugging `rustc` itself, and a backtrace is needed of the place where the compiler reports a certain error. [`-Z treat-err-as-bug` compiler flag](treat-err-as-bug-flag.md).
+- Open when a nightly build passes `-Z track-diagnostics`: this flag prints the source code span in the compiler where a diagnostic was generated, respecting `#[track_caller]`. [`-Z track-diagnostics` compiler flag](track-diagnostics-flag.md).
+- Open when debugging `rustc` itself, and a delayed bug should stop the compiler where it is reported so that a backtrace can be taken. [`-Z eagerly-emit-delayed-bugs` compiler flag](eagerly-emit-delayed-bugs-flag.md).
+- Open when the generated assembly should carry LLVM's comments, next to the plain output for comparison. [`-Z verbose-asm` compiler flag](verbose-asm-flag.md).
+- Open when a nightly build needs a `-Z` flag for dumping, printing, profiling and diagnostics, for example `-Z check-cfg-all-expected`, `-Z no-profiler-runtime` and `-Z write-long-types-to-disk`. [Unstable compiler flags: dumping, printing, profiling and diagnostics](printing-and-profiling-flags.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

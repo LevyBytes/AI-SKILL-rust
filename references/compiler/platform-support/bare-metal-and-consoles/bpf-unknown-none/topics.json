@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/compiler/platform-support/bare-metal-and-consoles/bpf-unknown-none", "topics": [
+  {"topic": "`bpf*-unknown-none`: maintainers and requirements", "file": "maintainers-and-requirements.md", "summary": "Open when installing `bpf-linker` and `rust-src`, or checking the Linux kernel version that BPF programs need.", "keywords": []},
+  {"topic": "`bpf*-unknown-none`: building the target, Rust programs and the panic handler", "file": "building.md", "summary": "Open when setting the target in Cargo's configuration, or writing the `#[panic_handler]` a BPF program needs.", "keywords": []},
+  {"topic": "`bpf*-unknown-none`: testing on the host", "file": "testing.md", "summary": "Open when unit tests of a BPF crate must run on the build machine.", "keywords": []},
+  {"topic": "`bpf*-unknown-none`: cross-compilation toolchains and C code", "file": "c-code.md", "summary": "Open when the host's endianness or architecture affects a probe, or when linking bitcode that `clang` made from C.", "keywords": []}
+]}

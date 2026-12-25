@@ -1,0 +1,11 @@
+{"schema_version": 1, "owner": "references/std/os/unix", "topics": [
+  {"topic": "`std::os::unix::ffi` module", "file": "ffi/INDEX.md", "summary": "Open when OS strings on Unix must be converted from or to bytes.", "keywords": []},
+  {"topic": "`std::os::unix::fs` module", "file": "fs/INDEX.md", "summary": "Open when files on Unix need modes, owners, inode data, symbolic links, named pipes or reads at an offset.", "keywords": []},
+  {"topic": "`std::os::unix::net` module", "file": "net/INDEX.md", "summary": "Open when processes on one Unix machine talk over a socket file, or pass descriptors to each other.", "keywords": []},
+  {"topic": "`std::os::unix::process` module", "file": "process/INDEX.md", "summary": "Open when a process on Unix needs signals, users and groups, `exec`, sessions or the parent's PID.", "keywords": []},
+  {"topic": "`std::os::unix` module and its `prelude`", "file": "module-and-prelude.md", "summary": "Open when deciding what to import for Unix-only extension methods such as `as_raw_fd`.", "keywords": ["unix", "prelude"]},
+  {"topic": "`std::os::unix::io` module: raw, borrowed and owned file descriptors", "file": "raw-borrowed-and-owned-descriptors.md", "summary": "Open when choosing between `RawFd`, `BorrowedFd` and `OwnedFd` in an API, or asking what I/O safety means for `dup`, `mmap` or `/proc/self/mem`.", "keywords": []},
+  {"topic": "`std::os::unix::io::StdioExt`: `set_fd`, `replace_fd` and `take_fd`", "file": "stdio-ext-trait.md", "summary": "Open when redirecting the process's own stdin, stdout or stderr to another descriptor on Unix.", "keywords": ["set_fd", "replace_fd", "take_fd"]},
+  {"topic": "`std::os::unix::raw`: `uid_t`, `gid_t` and `pid_t`", "file": "uid-gid-and-pid-types.md", "summary": "Open when old Unix code names user, group or process ID types from `std`, which are deprecated in favor of the `libc` crate.", "keywords": []},
+  {"topic": "`std::os::unix::thread`: `JoinHandleExt` and `RawPthread`", "file": "join-handle-ext-trait.md", "summary": "Open when a Rust thread's `pthread_t` must be passed to a pthread call.", "keywords": []}
+]}

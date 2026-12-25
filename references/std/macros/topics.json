@@ -1,0 +1,12 @@
+{"schema_version": 1, "owner": "references/std/macros", "topics": [
+  {"topic": "`std::println` macro", "file": "println-macro.md", "summary": "Open when code must print to the standard output, with a newline.", "keywords": []},
+  {"topic": "`std::print` macro", "file": "print-macro.md", "summary": "Open when code must print to the standard output.", "keywords": []},
+  {"topic": "`std::dbg!` macro", "file": "dbg-macro.md", "summary": "Open when printing an expression with its file and line and still using its value, or asking whether that works in release builds.", "keywords": ["dbg"]},
+  {"topic": "`std::dbg!`: examples with method calls, recursion, moved values and several arguments", "file": "dbg-further-examples.md", "summary": "Open when placing `dbg!` inside an expression, or when it moves a value that is still needed.", "keywords": []},
+  {"topic": "`std::eprint!` and `std::eprintln!`", "file": "eprint-and-eprintln.md", "summary": "Open when writing error or progress messages to stderr instead of the program's normal output.", "keywords": ["eprint", "eprintln"]},
+  {"topic": "`std::thread_local` macro", "file": "thread-local-macro.md", "summary": "Open when using `thread_local`: declare a new thread local storage key of type `std::thread::LocalKey`.", "keywords": []},
+  {"topic": "`std::panic!` macro", "file": "panic-macro.md", "summary": "Open when stopping the current thread with a message, no message or another payload, or asking for the program's exit code.", "keywords": ["panic"]},
+  {"topic": "`panic!` or `Result`: when to use which", "file": "panic-when-to-use-panic-vs-result.md", "summary": "Open when deciding whether a failure is a bug or an expected case that the caller handles.", "keywords": []},
+  {"topic": "`std::panic!`: differences between editions", "file": "panic-editions.md", "summary": "Open when `panic!` with a single argument prints braces literally or fails to compile after an edition change.", "keywords": []},
+  {"topic": "`std::hash_map` macro", "file": "hash-map-macro.md", "summary": "Open when code must create a `HashMap` containing the arguments.", "keywords": []}
+]}

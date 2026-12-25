@@ -1,0 +1,18 @@
+{"schema_version": 1, "owner": "references/book/enums-and-pattern-matching", "topics": [
+  {"topic": "Enums and Pattern Matching: Defining an Enum", "file": "defining-an-enum.md", "summary": "Open when a value can only be one of a fixed set of kinds, such as IP address versions.", "keywords": []},
+  {"topic": "Creating enum values and pairing them with structs", "file": "creating-enum-values-and-pairing-them.md", "summary": "Open when writing `IpAddrKind::V4` and storing the kind next to its data in a struct.", "keywords": []},
+  {"topic": "Attaching data directly to enum variants", "file": "attaching-data-directly-to-enum-variants.md", "summary": "Open when each kind of value should carry its own fields without a separate struct.", "keywords": []},
+  {"topic": "Variants with different data and methods on enums", "file": "variants-with-different-data-and-methods.md", "summary": "Open when an enum such as `Message` mixes unit, struct and tuple variants, or needs an `impl` block.", "keywords": []},
+  {"topic": "The `Option` Enum: Option in place of null values", "file": "option-in-place-of-null-values.md", "summary": "Open when a value may be absent and code from other languages would use null.", "keywords": []},
+  {"topic": "Why `Option<T>` is safer than null", "file": "why-option-t-is-safer-than-null.md", "summary": "Open when the compiler refuses to add an `i8` to an `Option<i8>`.", "keywords": []},
+  {"topic": "The `match` Control Flow Construct", "file": "the-match-control-flow-construct.md", "summary": "Open when returning a different value for each enum variant.", "keywords": []},
+  {"topic": "Patterns That Bind to Values in `match` arms", "file": "patterns-that-bind-to-values.md", "summary": "Open when an arm needs the data stored inside the matched variant.", "keywords": []},
+  {"topic": "The `Option<T>` `match` Pattern: a match on `Option` that adds one", "file": "a-match-on-option-that-adds-one.md", "summary": "Open when writing a function that changes the inside of `Some` and passes `None` through.", "keywords": []},
+  {"topic": "How the `Some` and `None` arms match", "file": "how-the-some-and-none-arms-match.md", "summary": "Open when following step by step which arm runs for `Some(5)` and for `None`.", "keywords": []},
+  {"topic": "Matches Are Exhaustive", "file": "matches-are-exhaustive.md", "summary": "Open when the compiler reports E0004, non-exhaustive patterns.", "keywords": []},
+  {"topic": "Catch-All Patterns and the `_` Placeholder", "file": "catch-all-patterns-and-the-placeholder.md", "summary": "Open when handling a few values specially and all others in one arm, with or without using the value.", "keywords": []},
+  {"topic": "Concise Control Flow with `if let` and `let...else`: Replacing a one-arm match with `if let`", "file": "replacing-a-one-arm-match-with-if-let.md", "summary": "Open when only one pattern matters and the `_ => ()` arm is noise.", "keywords": []},
+  {"topic": "Adding `else` to `if let`", "file": "adding-else-to-if-let.md", "summary": "Open when the values that do not match also need code.", "keywords": []},
+  {"topic": "Staying on the “Happy Path” with `let...else`: Early returns nested in `if let`", "file": "early-returns-nested-in-if-let.md", "summary": "Open when a function returns early when a value is missing and its main work drifts to the right.", "keywords": []},
+  {"topic": "Keeping the happy path with `let...else`", "file": "keeping-the-happy-path-with-let-else.md", "summary": "Open when binding from a pattern or leaving the function at once, without nesting.", "keywords": []}
+]}

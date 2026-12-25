@@ -1,0 +1,24 @@
+# `std::iter` module: iterators
+
+- Open when finding out where the traits, functions and structs of iterators are. [`std::iter` module and how it is organized](iter-module-and-organization.md).
+- Open when a struct such as a counter should become an iterator, or it is unclear what `next` returns at the end. [`std::iter`: the core of `Iterator` and implementing your own](iterator-trait-and-implementing-one.md).
+- Open when a loop consumes a collection that is still needed, or its elements must be changed in place. [`std::iter`: iterating with `iter`, `iter_mut` and `into_iter`](iterating-by-reference-iter-and-iter-mut.md).
+- Open when a `for` loop must be understood in terms of `into_iter` and `next`, or a type should work in one. [`std::iter`: how `for` loops use `IntoIterator`](for-loops-and-into-iterator.md).
+- Open when the term needs explaining, or an adapter panicked and its state is in question. [`std::iter`: iterator adapters](adapters.md).
+- Open when a `map` closure never runs, or the compiler warns that iterators do nothing unless consumed. [`std::iter`: laziness](laziness.md).
+- Open when a chain over `0..` must be limited, or a method such as `min` on it may not end. [`std::iter`: infinite iterators](infinity.md).
+- Open when an iterator method such as `map`, `filter`, `fold` or `collect` is chosen or explained. [`std::iter::Iterator` trait, with its methods](iterator-trait/INDEX.md).
+- Open when a custom collection should work in a `for` loop, or a function should accept anything that can be looped over. [`std::iter::IntoIterator` trait](into-iterator-trait.md).
+- Open when `collect()` should build a custom collection, or an error says a type cannot be built from an iterator. [`std::iter::FromIterator` trait](from-iterator-trait.md).
+- Open when the items of an iterator are added to an existing collection, or a custom collection should support `extend`. [`std::iter::Extend` trait](extend-trait.md).
+- Open when `sum()` or `product()` should work for a custom type, or for items of `Result` and `Option`. [`std::iter::Sum` and `std::iter::Product` traits](sum-and-product-traits.md).
+- Open when an iterator is needed without a collection: from a closure, a coroutine, one value or a repeated value. [Functions that create iterators](sources/INDEX.md).
+- Open when a struct returned by an iterator method, such as `Map` or `Take`, has to be named, stored or checked for its traits. [Iterator adapter types](adapter-types/INDEX.md).
+- Open when implementing, calling or bounding on `DoubleEndedIterator`, an iterator able to yield elements from both ends. [`std::iter::DoubleEndedIterator` trait](double-ended-iterator-trait/INDEX.md).
+- Open when implementing, calling or bounding on `ExactSizeIterator`, an iterator that knows its exact length. [`std::iter::ExactSizeIterator` trait](exact-size-iterator-trait/INDEX.md).
+- Open when a custom type should be the element of a range that can be iterated. [`std::iter::Step` trait, with its methods](step-trait/INDEX.md).
+- Open when implementing, calling or bounding on `FusedIterator`, an iterator that always continues to yield `None` when exhausted. [`std::iter::FusedIterator` trait](fused-iterator-trait.md).
+- Open when implementing, calling or bounding on `TrustedLen`, an iterator that reports an accurate length using size_hint. [`std::iter::TrustedLen` trait](trusted-len-trait.md).
+- Open when implementing, calling or bounding on `TrustedStep`, a type that upholds all invariants of `Step`. [`std::iter::TrustedStep` trait](trusted-step-trait.md).
+- Open when an implementation must name the element and iterator types and return the iterator, or a generic bound uses them. [`IntoIterator`: `Item`, `IntoIter` and `into_iter`](into-iterator-item-and-into-iter.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

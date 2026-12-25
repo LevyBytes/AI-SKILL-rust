@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/std/path/path-struct/splitting", "topics": [
+  {"topic": "`Path`: `parent`", "file": "parent.md", "summary": "Open when the directory that holds a file is needed.", "keywords": []},
+  {"topic": "`Path`: `ancestors`", "file": "ancestors.md", "summary": "Open when searching upwards for a project root or configuration file.", "keywords": []},
+  {"topic": "`Path`: `file_name`", "file": "file-name.md", "summary": "Open when only the last component of a path is wanted, and it may be missing when the path ends in `..`.", "keywords": []},
+  {"topic": "`Path`: `strip_prefix` and `trim_prefix`", "file": "strip-prefix-and-trim-prefix.md", "summary": "Open when a path must be made relative to a base directory.", "keywords": ["strip_prefix", "trim_prefix"]},
+  {"topic": "`Path`: `file_stem`, `file_prefix` and `extension`", "file": "file-stem-file-prefix-and-extension.md", "summary": "Open when a file name must be split at its dots, for example `archive.tar.gz`.", "keywords": ["file_stem", "file_prefix", "extension"]},
+  {"topic": "`Path`: `components` and `iter`", "file": "components-and-iter.md", "summary": "Open when looping over the parts of a path, with repeated slashes and `.` removed.", "keywords": ["components", "iter"]}
+]}

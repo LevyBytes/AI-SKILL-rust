@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/core/arch/x86/avx2", "topics": [
+  {"topic": "AVX2 masked loads, stores and gathers", "file": "load-store-and-gather/INDEX.md", "summary": "Open when lanes are read from scattered indexes, or only selected integers are loaded or stored.", "keywords": []},
+  {"topic": "AVX2 integer arithmetic", "file": "integer-arithmetic/INDEX.md", "summary": "Open when adding, subtracting, multiplying, averaging, or taking extremes, signs or absolute values of 256-bit integer vectors.", "keywords": []},
+  {"topic": "AVX2 bitwise logic and shifts", "file": "logical-and-shift/INDEX.md", "summary": "Open when combining `__m256i` vectors bit by bit, or shifting their lanes by a constant, a shared count or per-lane counts.", "keywords": []},
+  {"topic": "AVX2 compares and integer width conversions", "file": "compare-and-convert/INDEX.md", "summary": "Open when marking equal or greater lanes, reading a mask as bits, or widening and narrowing packed integers.", "keywords": []},
+  {"topic": "AVX2 shuffles, permutes, blends and broadcasts", "file": "shuffle-and-broadcast/INDEX.md", "summary": "Open when integer lanes of 256-bit vectors change position, are repeated, merged, read or replaced.", "keywords": []}
+]}

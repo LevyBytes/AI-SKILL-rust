@@ -1,0 +1,23 @@
+# `std::io` part of `alloc`: `Read`, `BufRead` and buffered readers and writers
+
+- Open when getting an overview of I/O, or reading bytes from a file into a buffer. [`std::io`: the module and its `Read` and `Write` traits](module-and-read-and-write.md).
+- Open when implementing, calling or bounding on `Read`, the `Read` trait allows for reading bytes from a source. [`std::io::Read` trait, with its methods and its trait implementations](read-trait/INDEX.md).
+- Open when implementing, calling or bounding on `BufRead`, a type of `Read`er which has an internal buffer, allowing it to perform extra ways of reading. [`std::io::BufRead` trait, with its methods](buf-read-trait/INDEX.md).
+- Open when working with `BufReader`, the `BufReader<R>` struct adds buffering to any reader. [`std::io::BufReader` struct, with its methods](buf-reader-struct/INDEX.md).
+- Open when working with `BufWriter`, which wraps a writer and buffers its output. [`std::io::BufWriter` struct, with its methods and its trait implementations](buf-writer-struct/INDEX.md).
+- Open when working with `LineWriter`, which wraps a writer and buffers output to it, flushing whenever a newline (`0x0a`, `'\n'`) is detected. [`std::io::LineWriter` struct, with its methods](line-writer-struct/INDEX.md).
+- Open when working with `IntoInnerError`, an error returned by `BufWriter::into_inner` which combines an error that happened while writing out the buffer, and the buffered writer object which may be used. [`std::io::IntoInnerError` struct, with its methods](into-inner-error-struct/INDEX.md).
+- Open when the next read should start at another position in a file. [`std::io`: the traits `Seek` and `BufRead`](seek-and-buf-read.md).
+- Open when many small reads or writes cause near-constant calls to the operating system. [`std::io`: buffering with `BufReader` and `BufWriter`](buf-reader-and-buf-writer.md).
+- Open when a file is processed line by line in a `for` loop. [`std::io`: iterator types such as `Lines`](iterating-over-lines.md).
+- Open when a function that does I/O should pass errors up with `?`. [`std::io`: returning `io::Result`](io-result-as-return-type.md).
+- Open when working with `WriterPanicked`: error returned for the buffered data from `BufWriter::into_parts`, when the underlying writer has previously panicked. [`std::io::WriterPanicked` struct](writer-panicked-struct.md).
+- Open when working with `Bytes`, an iterator over `u8` values of a reader. [`std::io::Bytes` struct](bytes-struct.md).
+- Open when working with `Lines`, an iterator over the lines of an instance of `BufRead`. [`std::io::Lines` struct](lines-struct.md).
+- Open when working with `Split`, an iterator over the contents of an instance of `BufRead` split on a particular byte. [`std::io::Split` struct](split-struct.md).
+- Open when everything that a reader yields should be written to a writer. [`std::io::copy` function](copy-function.md).
+- Open when the whole content of a reader should become a new `String` in one call. [`std::io::read_to_string` function](read-to-string-function.md).
+- Open when a file starts with, or should start with, a glob import of the common I/O traits. [`alloc::io::prelude` module](prelude-module.md).
+- Open when code reports an I/O failure of its own, with an `ErrorKind` or just a message. [`io::Error`: creating one with `new` and `other`](error-new-and-error-other.md).
+- Open when a custom error was wrapped in an I/O error and its concrete type is needed again. [`io::Error`: recovering the payload with `into_inner` and `downcast`](error-into-inner-and-downcast.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

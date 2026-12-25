@@ -1,0 +1,21 @@
+# SVE2: saturating addition, subtraction, negation and absolute value
+
+- Open when SVE2 code adds under a predicate and clamps at the type's limits, for `s8` and `s16` elements. [SVE2: saturating addition with `svqadd` on `s8` and `s16`](svqadd-s8-s16.md).
+- Open when SVE2 code adds under a predicate and clamps at the type's limits, for `s32` and `s64` elements. [SVE2: saturating addition with `svqadd` on `s32` and `s64`](svqadd-s32-s64.md).
+- Open when SVE2 code adds under a predicate and clamps at the type's limits, for `u8` and `u16` elements. [SVE2: saturating addition with `svqadd` on `u8` and `u16`](svqadd-u8-u16.md).
+- Open when SVE2 code adds under a predicate and clamps at the type's limits, for `u32` and `u64` elements. [SVE2: saturating addition with `svqadd` on `u32` and `u64`](svqadd-u32-u64.md).
+- Open when SVE2 code subtracts under a predicate and clamps at the type's limits, for `s8` and `s16` elements. [SVE2: saturating subtraction with `svqsub` on `s8` and `s16`](svqsub-s8-s16.md).
+- Open when SVE2 code subtracts under a predicate and clamps at the type's limits, for `s32` and `s64` elements. [SVE2: saturating subtraction with `svqsub` on `s32` and `s64`](svqsub-s32-s64.md).
+- Open when SVE2 code subtracts under a predicate and clamps at the type's limits, for `u8` and `u16` elements. [SVE2: saturating subtraction with `svqsub` on `u8` and `u16`](svqsub-u8-u16.md).
+- Open when SVE2 code subtracts under a predicate and clamps at the type's limits, for `u32` and `u64` elements. [SVE2: saturating subtraction with `svqsub` on `u32` and `u64`](svqsub-u32-u64.md).
+- Open when SVE2 code takes the first operand away from the second under a predicate and clamps the result, for `s8` and `s16` elements. [SVE2: reversed saturating subtraction with `svqsubr` on `s8` and `s16`](svqsubr-s8-s16.md).
+- Open when SVE2 code takes the first operand away from the second under a predicate and clamps the result, for `s32` and `s64` elements. [SVE2: reversed saturating subtraction with `svqsubr` on `s32` and `s64`](svqsubr-s32-s64.md).
+- Open when SVE2 code takes the first operand away from the second under a predicate and clamps the result, for `u8` and `u16` elements. [SVE2: reversed saturating subtraction with `svqsubr` on `u8` and `u16`](svqsubr-u8-u16.md).
+- Open when SVE2 code takes the first operand away from the second under a predicate and clamps the result, for `u32` and `u64` elements. [SVE2: reversed saturating subtraction with `svqsubr` on `u32` and `u64`](svqsubr-u32-u64.md).
+- Open when SVE2 code adjusts unsigned lanes by a signed amount and clamps at zero and the maximum, for `u8` and `u16` elements. [SVE2: saturating addition of signed to unsigned with `svsqadd` on `u8` and `u16`](svsqadd-u8-u16.md).
+- Open when SVE2 code adjusts unsigned lanes by a signed amount and clamps at zero and the maximum, for `u32` and `u64` elements. [SVE2: saturating addition of signed to unsigned with `svsqadd` on `u32` and `u64`](svsqadd-u32-u64.md).
+- Open when SVE2 code raises signed lanes by an unsigned amount and clamps at the maximum, for `s8` and `s16` elements. [SVE2: saturating addition of unsigned to signed with `svuqadd` on `s8` and `s16`](svuqadd-s8-s16.md).
+- Open when SVE2 code raises signed lanes by an unsigned amount and clamps at the maximum, for `s32` and `s64` elements. [SVE2: saturating addition of unsigned to signed with `svuqadd` on `s32` and `s64`](svuqadd-s32-s64.md).
+- Open when SVE2 code flips the sign of integer lanes and must not wrap at the most negative value. [SVE2: saturating negation with `svqneg`](svqneg.md).
+- Open when SVE2 code drops the sign of integer lanes and must not wrap at the most negative value. [SVE2: saturating absolute value with `svqabs`](svqabs.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

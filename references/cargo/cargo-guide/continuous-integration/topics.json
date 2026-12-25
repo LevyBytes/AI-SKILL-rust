@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/cargo/cargo-guide/continuous-integration", "topics": [
+  {"topic": "GitHub Actions workflow for a Cargo package", "file": "github-actions.md", "summary": "Open when writing `.github/workflows/ci.yml` that builds and tests on the stable, beta and nightly toolchains.", "keywords": []},
+  {"topic": "GitLab CI pipeline for a Cargo package", "file": "gitlab-ci.md", "summary": "Open when writing `.gitlab-ci.yml` with a stable job and a nightly job that may fail.", "keywords": []},
+  {"topic": "builds.sr.ht manifest for a Cargo package", "file": "builds-sr-ht.md", "summary": "Open when a project hosted on SourceHut needs a `.build.yml` that tests several toolchains.", "keywords": []},
+  {"topic": "CircleCI configuration for a Cargo package", "file": "circleci.md", "summary": "Open when writing `.circleci/config.yml` for a Rust project.", "keywords": []},
+  {"topic": "Verifying latest dependencies in CI", "file": "verifying-latest-dependencies.md", "summary": "Open when a job should run `cargo update` and test against the newest matching versions, on a schedule or without blocking merges.", "keywords": []},
+  {"topic": "Verifying `rust-version` in CI", "file": "verifying-rust-version.md", "summary": "Open when a job must prove that a package still compiles on its minimum supported toolchain, for example with `cargo-hack`.", "keywords": []},
+  {"topic": "Checking for warnings in CI with `build.warnings`", "file": "checking-for-warnings.md", "summary": "Open when a job should fail on compiler or lint warnings without making local development strict.", "keywords": []}
+]}

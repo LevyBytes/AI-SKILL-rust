@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/compiler-development/analysis/typing-param-envs", "topics": [
+  {"topic": "`TypingEnv` and `TypingMode`", "file": "typing-env-and-typing-mode.md", "summary": "Open when type system code needs an environment before an `InferCtxt` exists, or behaves differently in coherence, analysis or codegen.", "keywords": []},
+  {"topic": "What a `ParamEnv` is", "file": "what-is-a-param-env.md", "summary": "Open when the where clauses in scope decide whether a trait goal holds or an alias normalizes.", "keywords": []},
+  {"topic": "Acquiring a `ParamEnv`", "file": "acquiring-a-param-env.md", "summary": "Open when a compiler function takes a parameter environment, and an existing field, the `param_env` query or `ParamEnv::empty` could supply it.", "keywords": []},
+  {"topic": "How `ParamEnv`s are constructed: elaboration and normalization", "file": "how-param-envs-are-constructed.md", "summary": "Open when supertraits or unnormalized aliases are missing from an environment built by hand.", "keywords": []}
+]}

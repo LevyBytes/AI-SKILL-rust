@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/compiler-development/analysis/trait-solving/chalk-based-trait-solving/canonicalization", "topics": [
+  {"topic": "Canonicalization: isolating variables and canonicalizing the query", "file": "canonicalizing-the-query.md", "summary": "Open when turning `?A: Foo<'static, ?B>` into a form with numbered variables and `for<T,L,T>`.", "keywords": []},
+  {"topic": "Executing the canonical query", "file": "executing-the-query.md", "summary": "Open when a fresh inference context instantiates the canonical form and tries to solve it.", "keywords": []},
+  {"topic": "Canonicalizing the query result", "file": "canonicalizing-the-query-result.md", "summary": "Open when certainty, `var_values` and region constraints are packed into a reusable answer.", "keywords": []},
+  {"topic": "Processing the canonicalized query result", "file": "processing-the-query-result.md", "summary": "Open when an answer is unified with the caller's original variables.", "keywords": []}
+]}

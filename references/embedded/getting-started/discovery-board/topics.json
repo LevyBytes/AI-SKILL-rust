@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/embedded/getting-started/discovery-board", "topics": [
+  {"topic": "Hardware: Know your hardware", "file": "know-your-hardware.md", "summary": "Open when finding the core, FPU, Flash and RAM addresses of a chip before porting a program.", "keywords": []},
+  {"topic": "Configuring the target and `memory.x`", "file": "configuring.md", "summary": "Open when the project template must be adapted to an STM32F303.", "keywords": []},
+  {"topic": "Debugging: Connecting OpenOCD to the board", "file": "connecting-openocd-to-the-board.md", "summary": "Open when the debugger should reach the chip through OpenOCD on port 3333.", "keywords": []},
+  {"topic": "Flashing and stepping with GDB", "file": "flashing-and-stepping-with-gdb.md", "summary": "Open when loading a program with `load`, enabling semihosting and stepping through `main`.", "keywords": []},
+  {"topic": "Automating the debug session with `openocd.gdb`", "file": "automating-the-debug-session.md", "summary": "Open when the same GDB commands are typed at every start and `cargo run` should do it all.", "keywords": []}
+]}

@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/core/range/range-from-struct", "topics": [
+  {"topic": "`std::range::RangeFrom` struct", "file": "range-from-struct.md", "summary": "Open when working with `RangeFrom`, a range only bounded inclusively below.", "keywords": []},
+  {"topic": "`std::range::RangeFrom`: `iter`", "file": "iter.md", "summary": "Open when the newer `start..` type should be walked through without giving it up.", "keywords": []},
+  {"topic": "`std::range::RangeFrom`: `contains`", "file": "contains.md", "summary": "Open when a value is tested against the newer `start..` type, with integers, floats and `NaN` as examples.", "keywords": []},
+  {"topic": "Traits implemented by `std::range::RangeFrom`, with `RangeBounds` for unsized types", "file": "implemented-traits.md", "summary": "Open when a bound or conversion on the newer `start..` type fails to compile, or its limits are references to an unsized type.", "keywords": ["RangeBounds<T>"]}
+]}

@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/alloc/io/line-writer-struct", "topics": [
+  {"topic": "`std::io::LineWriter` struct", "file": "line-writer-struct.md", "summary": "Open when reading the declaration and main documentation of `LineWriter`, which wraps a writer and buffers output to it, flushing whenever a newline (`0x0a`, `'\\n'`) is detected.", "keywords": []},
+  {"topic": "`LineWriter`: creating one with `new` and `with_capacity`", "file": "new-and-with-capacity.md", "summary": "Open when a writer is wrapped so that output goes out at each newline, with the default or a chosen buffer size.", "keywords": ["new", "with_capacity"]},
+  {"topic": "`LineWriter`: reaching the underlying writer with `get_ref` and `get_mut`", "file": "get-ref-and-get-mut.md", "summary": "Open when a method of the wrapped writer is called while lines are buffered.", "keywords": ["get_mut", "get_ref"]},
+  {"topic": "`LineWriter`: `into_inner`", "file": "into-inner.md", "summary": "Open when line buffering ends and the wrapped writer is needed back.", "keywords": []}
+]}

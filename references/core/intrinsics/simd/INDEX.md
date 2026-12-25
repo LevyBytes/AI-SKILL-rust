@@ -1,0 +1,39 @@
+# `core::intrinsics::simd` module: SIMD intrinsics of the compiler
+
+- Open when it must be clear which types count as a vector for these functions. [`core::intrinsics::simd` module](simd-module.md).
+- Open when a scalar has to be broadcast to a whole vector. [`std::intrinsics::simd::simd_splat`: one value in every lane](simd-splat-function.md).
+- Open when one lane of a vector is read or replaced, by a constant or a runtime index. [SIMD intrinsics: `simd_insert`, `simd_extract`, `simd_insert_dyn` and `simd_extract_dyn`](inserting-and-extracting-elements.md).
+- Open when scalable vectors are grouped into tuples or taken out of them. [`core::intrinsics::simd::scalable` module](scalable/INDEX.md).
+- Open when a masked load or store must state how its pointer is aligned. [`core::intrinsics::simd::SimdAlign` enum](simd-align-enum.md).
+- Open when vectors are combined lane by lane with wrapping integer or float arithmetic. [SIMD intrinsics: `simd_add`, `simd_sub`, `simd_mul` and `simd_neg`](add-sub-mul-and-neg.md).
+- Open when lanes are divided and a zero divisor or `MIN / -1` would be undefined behavior. [SIMD intrinsics: `simd_div` and `simd_rem`](div-and-rem.md).
+- Open when each lane is moved by its own bit count, which must stay below the width. [SIMD intrinsics: `simd_shl` and `simd_shr`](shl-and-shr.md).
+- Open when pairs of lanes are concatenated and shifted, also to build rotations. [SIMD intrinsics: `simd_funnel_shl` and `simd_funnel_shr`](funnel-shl-and-funnel-shr.md).
+- Open when lanes are multiplied as polynomials over `GF(2)`, without carries between the bits. [`std::intrinsics::simd::simd_carryless_mul`: polynomial product per lane](simd-carryless-mul-function.md).
+- Open when two integer or mask vectors are merged bit by bit. [SIMD intrinsics: `simd_and`, `simd_or` and `simd_xor`](and-or-and-xor.md).
+- Open when lanes change their numeric type, and out-of-range floats either are undefined behavior or saturate. [SIMD intrinsics: `simd_cast` and `simd_as`](simd-cast-and-simd-as.md).
+- Open when float lanes must lose their sign. [`std::intrinsics::simd::simd_fabs`: absolute value per lane](simd-fabs-function.md).
+- Open when the smaller or larger lane of two float vectors is kept and NaN lanes are ignored. [SIMD intrinsics: `simd_minimum_number_nsz` and `simd_maximum_number_nsz`](minimum-and-maximum-number-nsz.md).
+- Open when two vectors are compared lane by lane and every lane of the result becomes all zeros or all ones. [SIMD comparisons: `simd_eq`, `simd_ne`, `simd_lt`, `simd_le`, `simd_gt` and `simd_ge`](comparisons-eq-ne-lt-le-gt-and-ge.md).
+- Open when a new vector takes chosen lanes from two inputs and the indices are known at compile time. [`std::intrinsics::simd::simd_shuffle`: rearranging lanes by constant indices](simd-shuffle-function.md).
+- Open when lanes are read from or written to separate addresses held in a pointer vector. [SIMD intrinsics: `simd_gather` and `simd_scatter`](simd-gather-and-simd-scatter.md).
+- Open when contiguous memory is read or written only for the lanes a mask enables. [SIMD intrinsics: `simd_masked_load` and `simd_masked_store`](simd-masked-load-and-masked-store.md).
+- Open when integer lanes should clamp at the type's limits instead of wrapping. [SIMD intrinsics: `simd_saturating_add` and `simd_saturating_sub`](saturating-add-and-sub.md).
+- Open when all lanes are added or multiplied into one scalar, and float order may matter. [SIMD reductions: `simd_reduce_add_ordered`, `simd_reduce_add_unordered`, `simd_reduce_mul_ordered` and `simd_reduce_mul_unordered`](reducing-by-sum-and-product.md).
+- Open when a comparison result has to become one boolean. [SIMD reductions: `simd_reduce_all` and `simd_reduce_any`](reducing-masks-with-all-and-any.md).
+- Open when the largest or smallest lane of one vector is wanted as a scalar. [SIMD reductions: `simd_reduce_max` and `simd_reduce_min`](reducing-to-max-and-min.md).
+- Open when the bits of all lanes are combined into one integer. [SIMD reductions: `simd_reduce_and`, `simd_reduce_or` and `simd_reduce_xor`](reducing-with-and-or-and-xor.md).
+- Open when a vector mask has to become an integer or byte array with one bit per lane, and the bit order depends on endianness. [`std::intrinsics::simd::simd_bitmask`: packing a mask into bits](simd-bitmask-function.md).
+- Open when each lane is taken from one of two vectors, chosen by a vector mask or by integer bits. [SIMD intrinsics: `simd_select` and `simd_select_bitmask`](simd-select-and-simd-select-bitmask.md).
+- Open when every pointer in a vector is moved by its own element count. [`std::intrinsics::simd::simd_arith_offset`: wrapping pointer arithmetic per lane](simd-arith-offset-function.md).
+- Open when a vector of `*const T` is needed as a vector of pointers to another type. [`std::intrinsics::simd::simd_cast_ptr`: changing pointee types per lane](simd-cast-ptr-function.md).
+- Open when a vector of pointers is turned into integer addresses or built back from them. [SIMD intrinsics: `simd_expose_provenance` and `simd_with_exposed_provenance`](expose-and-with-exposed-provenance.md).
+- Open when the byte or bit order inside each integer lane must be turned around. [SIMD intrinsics: `simd_bswap` and `simd_bitreverse`](simd-bswap-and-simd-bitreverse.md).
+- Open when leading zeros, trailing zeros or set bits are counted in every integer lane. [SIMD bit counts: `simd_ctlz`, `simd_cttz` and `simd_ctpop`](counting-bits-ctlz-cttz-and-ctpop.md).
+- Open when float lanes must become whole numbers and the direction has to be picked. [SIMD rounding: `simd_ceil`, `simd_floor`, `simd_round`, `simd_round_ties_even` and `simd_trunc`](rounding-ceil-floor-round-and-trunc.md).
+- Open when each float lane is replaced by its root. [`std::intrinsics::simd::simd_fsqrt`: square root per lane](simd-fsqrt-function.md).
+- Open when lanes compute `x * y + z`, either always rounded once or fused only where that is fast. [SIMD intrinsics: `simd_fma` and `simd_relaxed_fma`](simd-fma-and-simd-relaxed-fma.md).
+- Open when the sine or cosine of every float lane is needed. [SIMD intrinsics: `simd_fsin` and `simd_fcos`](simd-fsin-and-simd-fcos.md).
+- Open when e or two is raised to the power of every float lane. [SIMD intrinsics: `simd_fexp` and `simd_fexp2`](simd-fexp-and-simd-fexp2.md).
+- Open when the natural, binary or decimal logarithm of every float lane is needed. [SIMD intrinsics: `simd_flog`, `simd_flog2` and `simd_flog10`](simd-flog-flog2-and-flog10.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

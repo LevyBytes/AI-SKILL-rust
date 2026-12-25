@@ -1,0 +1,32 @@
+# NEON: shifts, bitwise logic and bit counting
+
+- Open when signed bytes, halfwords or words are shifted by one constant or by signed per-lane counts. [NEON `vshl` and `vshl_n` for signed 8- to 32-bit lanes: shift left](vshl-signed-8-to-32-bit.md).
+- Open when unsigned bytes, halfwords or words are shifted by one constant or by signed per-lane counts. [NEON `vshl` and `vshl_n` for unsigned 8- to 32-bit lanes: shift left](vshl-unsigned-8-to-32-bit.md).
+- Open when 64-bit integers are shifted by one constant or by signed per-lane counts. [NEON `vshl` and `vshl_n` for `s64` and `u64`: shift left](vshl-s64-and-u64.md).
+- Open when integer lanes are scaled down by a power of two without rounding. [NEON `vshr_n` and `vshrq_n`: shift right by a constant](vshr-n-shift-right.md).
+- Open when integer lanes are scaled down and added to a total in one step. [NEON `vsra_n` and `vsraq_n`: shift right by a constant and accumulate](vsra-n-shift-right-accumulate.md).
+- Open when signed per-lane counts shift the lanes and results must be rounded, without saturation. [NEON `vrshl` and `vrshlq`: rounding shift left by a vector](vrshl-rounding-shift.md).
+- Open when integer lanes are scaled down by a power of two and must be rounded. [NEON `vrshr_n` and `vrshrq_n`: rounding shift right by a constant](vrshr-n-rounding-shift-right.md).
+- Open when integer lanes are scaled down, rounded and added to a total in one step. [NEON `vrsra_n` and `vrsraq_n`: rounding shift right by a constant and accumulate](vrsra-n-rounding-shift-right-accumulate.md).
+- Open when signed bytes, halfwords or words are shifted by one constant or by signed per-lane counts and must clamp at the limits of the type. [NEON `vqshl` and `vqshl_n` for signed 8- to 32-bit lanes: saturating shift left](vqshl-signed-8-to-32-bit.md).
+- Open when unsigned bytes, halfwords or words are shifted by one constant or by signed per-lane counts and must clamp at the limits of the type. [NEON `vqshl` and `vqshl_n` for unsigned 8- to 32-bit lanes: saturating shift left](vqshl-unsigned-8-to-32-bit.md).
+- Open when 64-bit integers are shifted by one constant or by signed per-lane counts and must clamp at the limits of the type. [NEON `vqshl` and `vqshl_n` for `s64` and `u64`: saturating shift left](vqshl-s64-and-u64.md).
+- Open when signed per-lane counts shift the lanes, results must be rounded, and they must clamp. [NEON `vqrshl` and `vqrshlq`: saturating rounding shift left by a vector](vqrshl-saturating-rounding-shift.md).
+- Open when signed lanes are scaled up and negative values must become zero. [NEON `vqshlu_n` and `vqshluq_n`: saturating left shift from signed to unsigned](vqshlu-n-signed-to-unsigned-shift.md).
+- Open when narrow integers are widened and scaled in one step without losing bits. [NEON `vshll_n`: left shift into lanes of twice the width](vshll-n-widening-shift-left.md).
+- Open when wide integers are scaled down by a constant and narrowed, without rounding or saturation. [NEON `vshrn_n`: right shift into half the width](vshrn-n-shift-right-narrow.md).
+- Open when wide integers are scaled down by a constant with rounding and narrowed without saturation. [NEON `vrshrn_n`: rounding right shift into half the width](vrshrn-rounding-shift-right-narrow.md).
+- Open when wide integers are scaled down without rounding and must clamp in the narrow signed or unsigned type. [NEON `vqshrn_n` and `vqshrun_n`: truncating right shift with saturating narrowing](vqshrn-and-vqshrun-saturating-narrow.md).
+- Open when wide fixed-point results return to half the width, signed, unsigned or signed to unsigned. [NEON `vqrshrn_n` and `vqrshrun_n`: rounding right shift with saturating narrowing](vqrshrn-and-vqrshrun-saturating-narrow.md).
+- Open when integer lanes are masked by another vector. [NEON `vand` and `vandq`: bitwise AND](vand-bitwise-and.md).
+- Open when the set bits of two integer vectors are merged. [NEON `vorr` and `vorrq`: bitwise OR](vorr-bitwise-or.md).
+- Open when bits of integer lanes are toggled by another vector. [NEON `veor` and `veorq`: bitwise exclusive OR](veor-bitwise-xor.md).
+- Open when the bits set in one integer vector must be cleared in another. [NEON `vbic` and `vbicq`: bitwise bit clear](vbic-bit-clear.md).
+- Open when the inverse of one integer vector is merged into another. [NEON `vorn` and `vornq`: bitwise OR NOT](vorn-or-not.md).
+- Open when every bit of a vector or comparison mask must be inverted. [NEON `vmvn` and `vmvnq`: bitwise NOT](vmvn-bitwise-not.md).
+- Open when the bits of a mask choose between two vectors of floats or polynomials. [NEON `vbsl` and `vbslq` for `f16`, `f32`, `p8` and `p16`: bitwise select](vbsl-floats-and-polynomials.md).
+- Open when the bits of a mask choose between two vectors of integers. [NEON `vbsl` and `vbslq` for signed and unsigned integers: bitwise select](vbsl-integers.md).
+- Open when the population count, or Hamming weight, of every byte is needed. [NEON `vcnt` and `vcntq`: counting set bits per byte](vcnt-population-count.md).
+- Open when the number of zero bits above the highest set bit is needed for every lane. [NEON `vclz` and `vclzq`: counting leading zero bits](vclz-count-leading-zeros.md).
+- Open when the run of bits that repeat the sign is measured in every lane. [NEON `vcls` and `vclsq`: counting leading sign bits](vcls-count-leading-sign-bits.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

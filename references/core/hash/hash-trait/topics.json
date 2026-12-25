@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/hash/hash-trait", "topics": [
+  {"topic": "`std::hash::Hash` trait", "file": "hash-trait.md", "summary": "Open when a type should be hashable and must agree with `Eq`, or its data must not collide with that of its neighbors.", "keywords": []},
+  {"topic": "`Hash`: `hash` and `hash_slice`", "file": "hash-and-hash-slice.md", "summary": "Open when an implementation feeds fields into a hasher, or slices of different lengths must not collide.", "keywords": ["hash", "hash_slice"]},
+  {"topic": "`Hash` derive macro", "file": "hash-macro.md", "summary": "Open when looking up the import path or the first stable version of `#[derive(Hash)]`.", "keywords": []}
+]}

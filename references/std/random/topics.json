@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/std/random", "topics": [
+  {"topic": "`std::random` module", "file": "random-module.md", "summary": "Open when generating random bytes or an identifier with nightly `std`, or avoiding bias from the `%` operator.", "keywords": []},
+  {"topic": "`std::random::SystemRng` struct", "file": "system-rng-struct.md", "summary": "Open when working with `SystemRng`, the system random number generator.", "keywords": []},
+  {"topic": "Traits implemented by `SystemRng`", "file": "system-rng-implemented-traits.md", "summary": "Open when a bound or conversion depends on which traits `SystemRng` implements.", "keywords": []}
+]}

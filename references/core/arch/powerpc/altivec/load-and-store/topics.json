@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/core/arch/powerpc/altivec/load-and-store", "topics": [
+  {"topic": "AltiVec indexed load: `vec_ld` and `vec_ldl`", "file": "vec-ld-and-vec-ldl.md", "summary": "Open when a whole vector is read at a pointer plus an offset, optionally marked least recently used.", "keywords": ["vec_ld", "vec_ldl"]},
+  {"topic": "AltiVec aligned store: `vec_st` and `vec_stl`", "file": "vec-st-and-vec-stl.md", "summary": "Open when 16 bytes are written to an address whose low four bits are ignored, optionally marking the cache line as soon to be replaced.", "keywords": ["vec_st", "vec_stl"]},
+  {"topic": "AltiVec load and store of one element: `vec_lde` and `vec_ste`", "file": "vec-lde-and-vec-ste.md", "summary": "Open when a single byte, halfword or word moves between memory and the lane that its address selects.", "keywords": ["vec_lde", "vec_ste"]},
+  {"topic": "VSX unaligned load and store: `vec_xl` and `vec_xst`", "file": "vec-xl-and-vec-xst.md", "summary": "Open when a vector is read or written at an address that need not be a multiple of 16.", "keywords": ["vec_xl", "vec_xst"]}
+]}

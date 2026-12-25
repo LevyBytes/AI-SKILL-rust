@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/compiler-development/contributing-to-rust/notification-groups", "topics": [
+  {"topic": "Notification groups: purpose, list and suitable issues", "file": "what-notification-groups-are.md", "summary": "Open when asking what joining entails, which groups exist or whether a bug is isolated and urgent enough for them.", "keywords": []},
+  {"topic": "Joining a notification group", "file": "joining-a-notification-group.md", "summary": "Open when adding a GitHub username to the Rust team repository with `cargo run add-person`.", "keywords": []},
+  {"topic": "Tagging an issue for a notification group, and adding a group", "file": "tagging-an-issue-or-adding-a-group.md", "summary": "Open when writing `@rustbot ping` with the right name or alias, or starting a new group through Forge.", "keywords": []},
+  {"topic": "Notification groups for operating systems: Windows, Apple, Fuchsia and Rust for Linux", "file": "operating-system-groups-windows-apple-and-linux.md", "summary": "Open when an issue shows up on one operating system, or in the kernel's Rust code, and its experts should be pinged.", "keywords": []},
+  {"topic": "Notification groups for processors: ARM, LoongArch, RISC-V and GPU targets", "file": "processor-groups-arm-loongarch-risc-v-and-gpu.md", "summary": "Open when an issue concerns one processor family, or somebody with that hardware should test a fix.", "keywords": []},
+  {"topic": "Notification groups for WebAssembly, WASI and Emscripten", "file": "webassembly-emscripten-and-wasi-groups.md", "summary": "Open when an issue concerns a `wasm32` target and its maintainers should be pinged.", "keywords": []}
+]}

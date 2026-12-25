@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/compiler-development/supporting-infrastructure/errors-and-lints/diagnostic-structs", "topics": [
+  {"topic": "Diagnostic and subdiagnostic structs: `#[derive(Diagnostic)]` with `#[diag]`, labels and spans", "file": "derive-diagnostic.md", "summary": "Open when turning an error into a struct with a message, code and annotated fields, or judging whether a manual impl is needed.", "keywords": []},
+  {"topic": "`#[derive(Diagnostic)]`: notes without a span, `#[suggestion]` fields and `emit_err`", "file": "suggestion-attributes-and-emit-err.md", "summary": "Open when adding an optional help text or a code replacement to a diagnostic struct, reading the generated impl or emitting an instance.", "keywords": []},
+  {"topic": "Reference for `#[derive(Diagnostic)]`", "file": "reference-for-derive-diagnostic.md", "summary": "Open when looking up where an attribute such as `#[diag]`, `#[label]` or `#[primary_span]` is allowed and what it takes.", "keywords": []},
+  {"topic": "`#[derive(Subdiagnostic)]`", "file": "derive-subdiagnostic.md", "summary": "Open when a label, note or suggestion is added only under some condition and should be its own type.", "keywords": []},
+  {"topic": "Argument sharing and isolation between subdiagnostics", "file": "argument-sharing-and-isolation.md", "summary": "Open when a message variable shows the value of another part of the same error.", "keywords": []},
+  {"topic": "Reference for `#[derive(Subdiagnostic)]`", "file": "reference-for-derive-subdiagnostic.md", "summary": "Open when looking up `#[multipart_suggestion]`, `#[suggestion_part]` or `#[applicability]` and their fields.", "keywords": []}
+]}

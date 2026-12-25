@@ -1,0 +1,31 @@
+# `clippy::copy_iterator` (pedantic)
+
+Group: `clippy::pedantic`. Default level: allow. Added in: 1.30.0.
+
+Message: implementing `Iterator` on a `Copy` type
+
+## What it does
+
+Checks for types that implement `Copy` as well as
+`Iterator`.
+
+## Why is this bad?
+
+Implicit copies can be confusing when working with
+iterator combinators.
+
+## Example
+
+```rust,ignore
+#[derive(Copy, Clone)]
+struct Countdown(u8);
+
+impl Iterator for Countdown {
+    // ...
+}
+
+let a: Vec<_> = my_iterator.take(1).collect();
+let b: Vec<_> = my_iterator.collect();
+```
+
+Source: [`copy_iterator.rs`](https://github.com/rust-lang/rust/blob/1.100.1/src/tools/clippy/clippy_lints/src/copy_iterator.rs#L7).

@@ -1,0 +1,13 @@
+{"schema_version": 1, "owner": "references/cargo/cargo-reference/registries/running-a-registry", "topics": [
+  {"topic": "Running a registry: the minimal setup and third-party servers", "file": "what-a-registry-needs.md", "summary": "Open when deciding whether a Git index with a file server is enough or publishing support is needed.", "keywords": []},
+  {"topic": "Index format: index configuration in `config.json` and the download endpoint", "file": "index-config-and-download-endpoint.md", "summary": "Open when setting the `dl` template, the `api` URL or `auth-required`, or serving `.crate` files.", "keywords": []},
+  {"topic": "Index files: file paths, name restrictions and version uniqueness", "file": "index-files-and-package-names.md", "summary": "Open when computing where a package's entry is stored, or which names and versions the server should reject.", "keywords": []},
+  {"topic": "JSON schema of a package version in the index", "file": "index-json-schema.md", "summary": "Open when generating or parsing the line for one release: dependencies, checksum, features, `yanked` and `rust_version`, and how it differs from the publish API.", "keywords": []},
+  {"topic": "Index protocols: serving the index over `git` or `sparse` HTTP", "file": "index-protocols.md", "summary": "Open when implementing caching headers, authentication challenges and response codes for index files.", "keywords": []},
+  {"topic": "Web API: authorization, error format and the login URL", "file": "web-api-and-login.md", "summary": "Open when implementing what all endpoints share, such as the `Authorization` header, the `errors` object and the `/me` page.", "keywords": []},
+  {"topic": "Publish: the endpoint that receives a new crate version", "file": "publish-endpoint.md", "summary": "Open when handling `PUT /api/v1/crates/new`, with its length-prefixed JSON metadata and `.crate` bytes.", "keywords": []},
+  {"topic": "Yank and unyank endpoints of a registry", "file": "yank-and-unyank-endpoints.md", "summary": "Open when a server must let `cargo yank` withdraw a version and `--undo` restore it.", "keywords": []},
+  {"topic": "Owners: list endpoint of a registry", "file": "listing-owners.md", "summary": "Open when answering `cargo owner --list` with the users who may publish a crate.", "keywords": []},
+  {"topic": "Owners: add and remove endpoints of a registry", "file": "adding-and-removing-owners.md", "summary": "Open when handling the PUT and DELETE requests behind `cargo owner --add` and `--remove`.", "keywords": []},
+  {"topic": "Search endpoint of a registry", "file": "search-endpoint.md", "summary": "Open when answering `cargo search` with matching crates and a total count.", "keywords": []}
+]}

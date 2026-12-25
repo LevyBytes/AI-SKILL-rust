@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/core/io/error-struct", "topics": [
+  {"topic": "`std::io::Error` struct", "file": "error-struct.md", "summary": "Open when naming the error that reading, writing and seeking return.", "keywords": []},
+  {"topic": "`std::io::Error`: `raw_os_error`", "file": "raw-os-error.md", "summary": "Open when the operating system's number for a failure is needed.", "keywords": []},
+  {"topic": "`std::io::Error`: `get_ref` and `get_mut`", "file": "get-ref-and-get-mut.md", "summary": "Open when a custom payload stored inside an I/O error must be inspected or changed.", "keywords": ["get_ref", "get_mut"]},
+  {"topic": "`std::io::Error`: `kind`", "file": "kind.md", "summary": "Open when code branches on the category of a failure instead of its message.", "keywords": []},
+  {"topic": "`std::io::Error`: `From<ErrorKind>`", "file": "from-error-kind.md", "summary": "Open when returning a cheap I/O error that carries only a kind.", "keywords": []}
+]}

@@ -1,0 +1,22 @@
+# Functional Language Features: Iterators and Closures
+
+- Open when asking which functional ideas Rust borrowed and where each is explained. [Functional Language Features: Iterators and Closures](functional-language-features.md).
+- Open when an anonymous function should use a value from the scope around it, as in `unwrap_or_else`. [Closures: Capturing the Environment](capturing-the-environment.md).
+- Open when annotating closure parameters or comparing closure and function syntax line by line. [Inferring and Annotating Closure Types: Closure type annotations and syntax](closure-type-annotations-and-syntax.md).
+- Open when a closure called with a `String` and then an integer gives a type mismatch. [One inferred type per closure](one-inferred-type-per-closure.md).
+- Open when asking whether a closure holds `&` or `&mut` and when that borrow ends. [Capturing References or Moving Ownership: Closures that borrow immutably or mutably](closures-that-borrow-immutably-or-mutably.md).
+- Open when passing a closure to a new thread that may outlive the data. [Forcing a closure to take ownership with `move`](forcing-a-closure-to-take-ownership-with-move.md).
+- Open when choosing the bound for a parameter that is called once, many times or concurrently. [Moving Captured Values Out of Closures: the `FnOnce`, `FnMut` and `Fn` closure traits](the-fn-once-fn-mut-and-fn-closure-traits.md).
+- Open when sorting structs by one field, or asking why the method takes `FnMut` and not `FnOnce`. [`sort_by_key` and closures that move values out](sort-by-key-and-closures-that-move-values-out.md).
+- Open when the compiler reports E0507, cannot move out of a captured variable, or asking how a closure may count its own calls with an integer. [Counting calls with an `FnMut` closure](counting-calls-with-an-fn-mut-closure.md).
+- Open when asking why `iter()` alone does nothing until something consumes it. [Processing a Series of Items with Iterators](processing-a-series-of-items-with-iterators.md).
+- Open when calling `next` by hand, or choosing between `iter`, `into_iter` and `iter_mut`. [The `Iterator` Trait and the `next` Method](the-iterator-trait-and-the-next-method.md).
+- Open when an iterator can no longer be used after a call that ran it to the end. [Methods That Consume the Iterator, such as `sum`](methods-that-consume-the-iterator.md).
+- Open when the compiler warns that an unused `Map` must be used. [Methods That Produce Other Iterators, such as `map` with `collect`](methods-that-produce-other-iterators.md).
+- Open when keeping only items that match a local variable, such as shoes of one size. [Closures That Capture Their Environment in `filter`](closures-that-capture-their-environment.md).
+- Open when `Config::build` copies strings only because it borrows a slice. [Improving Our I/O Project: Removing a `clone` Using an Iterator](removing-a-clone-using-an-iterator.md).
+- Open when a function should take `impl Iterator<Item = String>` instead of a slice. [Using the Returned Iterator Directly from `env::args`](using-the-returned-iterator-directly.md).
+- Open when reading arguments one after another with `next` and handling a missing one. [Using `Iterator` Trait Methods in place of indexing](using-iterator-trait-methods.md).
+- Open when rewriting a loop with a mutable vector as `filter` and `collect`, or deciding which style is clearer. [Clarifying Code with Iterator Adapters and Choosing Between Loops and Iterators](clarifying-code-with-iterator-adapters.md).
+- Open when asking whether high-level iterator code costs anything at run time. [Performance in Loops vs. Iterators](performance-in-loops-vs-iterators.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

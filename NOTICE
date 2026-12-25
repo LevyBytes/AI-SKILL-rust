@@ -1,0 +1,21 @@
+Copyright 2026 LevyBytes - David Levy
+
+This product includes documentation copied from the Rust project (https://github.com/rust-lang/rust),
+release 1.100.1, commit 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf, Copyright (c) The Rust Project Contributors, and from
+the books bundled with that release: The Rust Programming Language, the Rust Reference, the Rustonomicon,
+the Rust Edition Guide, Copyright (c) The Rust Project Developers; Rust by Example, Copyright (c) 2014
+Jorge Aparicio; the Cargo Book, the Clippy documentation, the rustc Book, the rustdoc Book, the Style
+Guide, the Unstable Book and the Rust Compiler Development Guide. That material is licensed under the
+Apache License, Version 2.0 or the MIT license, at the user's option, and is used here under the Apache
+License, Version 2.0. Its text and code are copied word for word, split into shorter pages with titles,
+indexes and resolved links added; the kinds of change are listed in references/source-provenance.md.
+
+The pages under references/embedded/ and the images under assets/embedded/ are copied and adapted from
+The Embedded Rust Book (https://github.com/rust-embedded/book) by the Rust Embedded Resources team and
+contributors. Its prose is licensed under the Creative Commons Attribution-ShareAlike 4.0 International
+license (https://creativecommons.org/licenses/by-sa/4.0/), and those adapted pages and images are
+distributed under the same license. It covers only those reference files; the Apache License does not apply
+to them. The book's code samples are licensed under the Apache License, Version 2.0 or the MIT license.
+
+Rust and Cargo are trademarks of the Rust Foundation. This product is not affiliated with, or endorsed
+by, the Rust project or the Rust Foundation.

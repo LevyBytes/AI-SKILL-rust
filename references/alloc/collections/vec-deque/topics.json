@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/alloc/collections/vec-deque", "topics": [
+  {"topic": "`std::collections::VecDeque` struct, with its methods and its trait implementations", "file": "vec-deque-struct/INDEX.md", "summary": "Open when calling a method of `VecDeque`: creating, pushing, popping, accessing, searching or rotating.", "keywords": []},
+  {"topic": "`std::collections::vec_deque::IterMut` struct, with its methods and its trait implementations", "file": "iter-mut-struct/INDEX.md", "summary": "Open when working with `IterMut`, a mutable iterator over the elements of a `VecDeque`.", "keywords": []},
+  {"topic": "`std::collections::vec_deque::Drain` struct", "file": "drain-struct.md", "summary": "Open when working with `Drain`, a draining iterator over the elements of a `VecDeque`.", "keywords": []},
+  {"topic": "`std::collections::vec_deque::ExtractIf` struct", "file": "extract-if-struct.md", "summary": "Open when working with `ExtractIf`, an iterator which uses a closure to determine if an element should be removed.", "keywords": ["allocator"]},
+  {"topic": "`std::collections::vec_deque::IntoIter` struct", "file": "into-iter-struct.md", "summary": "Open when working with `IntoIter`, an owning iterator over the elements of a `VecDeque`.", "keywords": []},
+  {"topic": "`std::collections::vec_deque::Iter` struct", "file": "iter-struct.md", "summary": "Open when working with `Iter`, an iterator over the elements of a `VecDeque`.", "keywords": ["as_slices"]},
+  {"topic": "`std::collections::vec_deque::Splice` struct", "file": "splice-struct.md", "summary": "Open when working with `Splice`, a splicing iterator for `VecDeque`.", "keywords": []}
+]}

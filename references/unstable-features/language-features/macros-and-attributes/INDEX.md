@@ -1,0 +1,22 @@
+# Unstable language features: macros, attributes and diagnostics
+
+- Open when a declarative macro must build a new identifier from parts with `${ concat(...) }`. [`macro_metavar_expr_concat` language feature: Overview and syntax](macro-metavar-expr-concat-feature.md).
+- Open when a macro should generate getters or tests whose names join fixed text and arguments. [`macro_metavar_expr_concat` language feature: Examples](macro-metavar-expr-concat-examples.md).
+- Open when following its tracking issue, since the documentation of this feature holds nothing else and joining identifiers is a separate feature. [`macro_metavar_expr` language feature](macro-metavar-expr-feature.md).
+- Open when nightly code uses the `cfi_encoding` feature: the `cfi_encoding` feature allows the user to define a CFI encoding for a type. [`cfi_encoding` language feature](cfi-encoding-feature.md).
+- Open when nightly code uses the `custom_test_frameworks` feature: the `custom_test_frameworks` feature allows the use of `#[test_case]` and `#![test_runner]`. [`custom_test_frameworks` language feature](custom-test-frameworks-feature.md).
+- Open when nightly code uses the `frontmatter` feature: the `frontmatter` feature allows an extra metadata block at the top of files for consumption by external tools. [`frontmatter` language feature](frontmatter-feature.md).
+- Open when a loop should be unrolled fully, by a certain number of iterations or not at all, with `#[rustc_unroll]`. [`loop_hints` language feature](loop-hints-feature.md).
+- Open when a state machine written as `match` inside `loop` should jump straight between states with `#[loop_match]` and `#[const_continue]`. [`loop_match` language feature](loop-match-feature.md).
+- Open when attributes or lints of your own external tool, such as `#[c2rust::src_loc]`, should be accepted by the compiler. [`register_tool` language feature](register-tool-feature.md).
+- Open when nightly code uses the `sanitize` feature: the `sanitize` attribute can be used to selectively disable or enable sanitizer instrumentation in an annotated function. [`sanitize` language feature](sanitize-feature.md).
+- Open when nightly code uses the `coverage_attribute` feature: the `coverage` attribute can be used to selectively disable coverage instrumentation in an annotated function. [`coverage_attribute` language feature](coverage-attribute-feature.md).
+- Open when nightly code uses the `diagnostic_on_move` feature: the `diagnostic_on_move` feature allows use of the `#[diagnostic::on_move]` attribute. [`diagnostic_on_move` language feature](diagnostic-on-move-feature.md).
+- Open when an unresolved import should show your own message: on a `use`, on a module or on the crate root, and the names the text may use. [`diagnostic_on_unknown` language feature: where `#[diagnostic::on_unknown]` may stand](diagnostic-on-unknown-feature.md).
+- Open when a macro relies on an item that another macro generates, and forgetting the first should give a clear error. [`diagnostic_on_unknown` language feature: Example with two cooperating macros](diagnostic-on-unknown-example-with-two-macros.md).
+- Open when a custom message on a module does not appear in the 2015 edition, where `use` paths start at the crate root. [`diagnostic_on_unknown` language feature: Edition differences](diagnostic-on-unknown-edition-differences.md).
+- Open when nightly code uses the `diagnostic_on_unmatched_args` feature: the `diagnostic_on_unmatched_args` feature adds the `#[diagnostic::on_unmatched_args(...)]` attribute for declarative macros. [`diagnostic_on_unmatched_args` language feature](diagnostic-on-unmatched-args-feature.md).
+- Open when printing the size, alignment or backend representation of a type at compile time with `#[rustc_dump_layout(...)]`. [`rustc_attrs` language feature](rustc-attrs-feature.md).
+- Open when nightly code uses the `strict_provenance_lints` feature: the `strict_provenance_lints` feature allows to enable the `implicit_provenance_casts` lint. [`strict_provenance_lints` language feature](strict-provenance-lints-feature.md).
+- Open when nightly code or a feature-gate error involves macros, attributes and diagnostics, for example `allow_internal_unsafe`, `generic_assert` and `where_clause_attrs`. [Unstable language features: macros, attributes and diagnostics](macros-and-attributes-features.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

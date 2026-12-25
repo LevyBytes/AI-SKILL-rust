@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/compiler-development/supporting-infrastructure/errors-and-lints/translation", "topics": [
+  {"topic": "Translation: current status and writing translatable diagnostics", "file": "status-and-writing-diagnostics.md", "summary": "Open when asking whether a new message has to use the translation infrastructure.", "keywords": []},
+  {"topic": "Fluent: messages, naming and typed identifiers", "file": "fluent-messages.md", "summary": "Open when writing a translatable text with arguments and attributes, or the build reports a duplicate message identifier.", "keywords": []},
+  {"topic": "Translation internals: `DiagMessage` and arguments", "file": "diag-message-internals.md", "summary": "Open when asking how a message identifier becomes text inside `rustc_error_messages`.", "keywords": []}
+]}

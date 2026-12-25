@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/unsafe-rust/meet-safe-and-unsafe", "topics": [
+  {"topic": "Meet Safe and Unsafe", "file": "meet-safe-and-unsafe.md", "summary": "Open when explaining why Rust has two languages in one, safe and unsafe.", "keywords": []},
+  {"topic": "How Safe and Unsafe Interact: What the `unsafe` keyword declares", "file": "what-the-unsafe-keyword-declares.md", "summary": "Open when deciding whether a function, trait or block should be marked `unsafe`, and which contract that states.", "keywords": []},
+  {"topic": "Why unsafe code cannot trust safe traits", "file": "why-unsafe-code-cannot-trust-safe-traits.md", "summary": "Open when a wrong `Ord` or other user implementation must not cause memory errors.", "keywords": []},
+  {"topic": "What Unsafe Rust Can Do: undefined behavior", "file": "what-unsafe-rust-can-do.md", "summary": "Open when listing the behaviors that are never allowed, such as dangling pointers, data races and invalid values.", "keywords": []},
+  {"topic": "Working with Unsafe: Soundness of a function that indexes unchecked", "file": "soundness-of-a-function-that-indexes-unchecked.md", "summary": "Open when changing `<` to `<=` in safe code breaks an unsafe block nearby.", "keywords": []},
+  {"topic": "Privacy as the boundary of unsafe code", "file": "privacy-as-the-boundary-of-unsafe-code.md", "summary": "Open when a private field protects an invariant, such as the capacity of a vector, from safe callers.", "keywords": []}
+]}

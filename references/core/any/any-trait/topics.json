@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/core/any/any-trait", "topics": [
+  {"topic": "`std::any::Any` trait and its `type_id` method", "file": "any-trait-and-type-id.md", "summary": "Open when a value of unknown type is held as `dyn Any`, or its runtime type is compared.", "keywords": ["Any", "type_id", "is", "downcast_ref", "downcast_mut", "downcast_unchecked_ref", "downcast_unchecked_mut"]},
+  {"topic": "`dyn Any`: testing the type with `is`", "file": "is.md", "summary": "Open when only a yes or no is needed about what a type-erased value holds, also behind `Send` and `Sync`.", "keywords": ["is"]},
+  {"topic": "`dyn Any`: `downcast_ref`", "file": "downcast-ref.md", "summary": "Open when a shared reference to the concrete type inside a type-erased value is needed, also behind `Send` and `Sync`.", "keywords": ["downcast_ref"]},
+  {"topic": "`dyn Any`: `downcast_mut`", "file": "downcast-mut.md", "summary": "Open when the concrete value inside a type-erased one must be changed in place, also behind `Send` and `Sync`.", "keywords": ["downcast_mut"]},
+  {"topic": "`dyn Any`: `downcast_unchecked_ref`", "file": "downcast-unchecked-ref.md", "summary": "Open when the concrete type is already certain, only reading is needed and the check should be skipped.", "keywords": ["downcast_unchecked_ref"]},
+  {"topic": "`dyn Any`: `downcast_unchecked_mut`", "file": "downcast-unchecked-mut.md", "summary": "Open when the concrete type is already certain, writing is needed and the check should be skipped.", "keywords": ["downcast_unchecked_mut"]}
+]}

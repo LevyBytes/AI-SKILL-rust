@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/compiler-development/high-level-compiler-architecture/serialization-in-rustc", "topics": [
+  {"topic": "Serialization in rustc: the `Encodable` and `Decodable` traits and derive macros", "file": "encodable-and-decodable.md", "summary": "Open when a compiler type should be serializable and the right derive among `TyEncodable` and `MetadataEncodable` must be chosen.", "keywords": []},
+  {"topic": "Encoding and decoding arena allocated types, `Ty` shorthands and `DefId`", "file": "arena-types-shorthands-and-def-id.md", "summary": "Open when a type with `'tcx` data cannot be decoded without the arena, or encoding differs per encoder.", "keywords": []},
+  {"topic": "`LazyValue<T>`, `LazyArray<T>` and `LazyTable<I, T>`", "file": "lazy-value-in-crate-metadata.md", "summary": "Open when part of a crate's metadata should be decoded only when it is read.", "keywords": []}
+]}

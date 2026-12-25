@@ -1,0 +1,26 @@
+# Attributes, `cfg` and macro definitions
+
+- Open when Clippy reports `clippy::allow_attributes`, which flags the `#[allow]` attribute where `#[expect]` could be used. [`clippy::allow_attributes` (restriction)](allow-attributes-lint.md).
+- Open when Clippy reports `clippy::allow_attributes_without_reason`, which flags lint attributes such as `#[allow(...)]` that give no `reason`. [`clippy::allow_attributes_without_reason` (restriction)](allow-attributes-without-reason-lint.md).
+- Open when Clippy reports `clippy::blanket_clippy_restriction_lints`, which flags `warn`, `deny` or `forbid` applied to the whole `clippy::restriction` group. [`clippy::blanket_clippy_restriction_lints` (suspicious)](blanket-clippy-restriction-lints-lint.md).
+- Open when Clippy reports `clippy::useless_attribute`, which flags lint attributes on `extern crate` and `use` items. [`clippy::useless_attribute` (correctness)](useless-attribute-lint.md).
+- Open when Clippy reports `clippy::duplicated_attributes`, which flags attributes that appear two or more times. [`clippy::duplicated_attributes` (suspicious)](duplicated-attributes-lint.md).
+- Open when Clippy reports `clippy::mixed_attributes_style`, which flags an item with both inner `#![..]` and outer `#[..]` attributes of the same kind. [`clippy::mixed_attributes_style` (style)](mixed-attributes-style-lint.md).
+- Open when Clippy reports `clippy::empty_line_after_outer_attr`, which flags an empty line between an outer attribute and its item. [`clippy::empty_line_after_outer_attr` (suspicious)](empty-line-after-outer-attr-lint.md).
+- Open when Clippy reports `clippy::non_minimal_cfg`, which flags `any` and `all` in `cfg` with only one condition. [`clippy::non_minimal_cfg` (style)](non-minimal-cfg-lint.md).
+- Open when Clippy reports `clippy::deprecated_cfg_attr`, which flags `#[cfg_attr(rustfmt, rustfmt_skip)]`, where `#[rustfmt::skip]` would do. [`clippy::deprecated_cfg_attr` (complexity)](deprecated-cfg-attr-lint.md).
+- Open when Clippy reports `clippy::deprecated_clippy_cfg_attr`, which flags `cfg` and `cfg_attr` that test `feature = "cargo-clippy"`, where `clippy` alone is meant. [`clippy::deprecated_clippy_cfg_attr` (suspicious)](deprecated-clippy-cfg-attr-lint.md).
+- Open when Clippy reports `clippy::unnecessary_clippy_cfg`, which flags `#[cfg_attr(clippy, allow(clippy::lint))]`, where `#[allow(clippy::lint)]` would do. [`clippy::unnecessary_clippy_cfg` (suspicious)](unnecessary-clippy-cfg-lint.md).
+- Open when Clippy reports `clippy::must_use_candidate`, which flags public functions without `#[must_use]` whose only effect is their return value. [`clippy::must_use_candidate` (pedantic)](must-use-candidate-lint.md).
+- Open when Clippy reports `clippy::must_use_unit`, which flags a `#[must_use]` attribute on unit-returning functions and methods. [`clippy::must_use_unit` (style)](must-use-unit-lint.md).
+- Open when Clippy reports `clippy::double_must_use`, which flags `#[must_use]` without a message on a function whose return type is already `#[must_use]`. [`clippy::double_must_use` (style)](double-must-use-lint.md).
+- Open when Clippy reports `clippy::return_self_not_must_use`, which flags methods that return `Self` without the `#[must_use]` attribute. [`clippy::return_self_not_must_use` (pedantic)](return-self-not-must-use-lint.md).
+- Open when Clippy reports `clippy::inline_always`, which flags functions marked `#[inline(always)]`. [`clippy::inline_always` (pedantic)](inline-always-lint.md).
+- Open when Clippy reports `clippy::inline_fn_without_body`, which flags `#[inline]` on trait methods without bodies. [`clippy::inline_fn_without_body` (correctness)](inline-fn-without-body-lint.md).
+- Open when Clippy reports `clippy::missing_inline_in_public_items`, which flags exported functions and methods without `#[inline]`. [`clippy::missing_inline_in_public_items` (restriction)](missing-inline-in-public-items-lint.md).
+- Open when Clippy reports `clippy::deprecated_semver`, which flags `#[deprecated]` annotations with a `since` field that is not a valid semantic version. [`clippy::deprecated_semver` (correctness)](deprecated-semver-lint.md).
+- Open when Clippy reports `clippy::repr_packed_without_abi`, which flags `#[repr(packed)]` without `C` or `Rust`. [`clippy::repr_packed_without_abi` (suspicious)](repr-packed-without-abi-lint.md).
+- Open when Clippy reports `clippy::crate_in_macro_def`, which flags `crate` instead of `$crate` in a macro definition. [`clippy::crate_in_macro_def` (suspicious)](crate-in-macro-def-lint.md).
+- Open when Clippy reports `clippy::nonstandard_macro_braces`, which flags macro calls with unusual brackets, such as `vec!{1, 2}`. [`clippy::nonstandard_macro_braces` (style)](nonstandard-macro-braces-lint.md).
+- Open when Clippy reports `clippy::useless_concat`, which flags `concat!` with fewer than two arguments. [`clippy::useless_concat` (complexity)](useless-concat-lint.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

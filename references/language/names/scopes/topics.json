@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/language/names/scopes", "topics": [
+  {"topic": "Scopes: item scopes", "file": "item-scopes.md", "summary": "Open when a function or type is used before its declaration, or inside a nested block.", "keywords": []},
+  {"topic": "Pattern binding scopes", "file": "pattern-binding-scopes.md", "summary": "Open when a variable from `let`, `match`, `if let` or a parameter is not visible where it is used.", "keywords": []},
+  {"topic": "Generic parameter scopes and generic parameter shadowing", "file": "generic-parameter-scopes-and-shadowing.md", "summary": "Open when an inner item cannot use the type parameter of its outer function, or declares one with the same name.", "keywords": []},
+  {"topic": "Lifetime scopes, including `for<'a>` and `impl Trait`", "file": "lifetime-scopes.md", "summary": "Open when a lifetime is undeclared at its use, or comes from a higher-ranked binder.", "keywords": []},
+  {"topic": "Loop label scopes", "file": "loop-label-scopes.md", "summary": "Open when a `break 'a` inside a closure, `async` block or nested loop cannot see its label.", "keywords": []},
+  {"topic": "Prelude scopes, `macro_rules` scopes and derive macro helper attributes", "file": "prelude-macro-and-derive-helper-scopes.md", "summary": "Open when a local name should replace a prelude name, or a helper attribute is visible only on its item.", "keywords": []},
+  {"topic": "`Self` scope", "file": "self-scope.md", "summary": "Open when `Self` is used in the generics, where clause or body of a definition and may not be in scope.", "keywords": []}
+]}

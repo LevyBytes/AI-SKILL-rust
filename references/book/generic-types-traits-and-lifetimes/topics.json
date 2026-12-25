@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/book/generic-types-traits-and-lifetimes", "topics": [
+  {"topic": "Generic types", "file": "generics/INDEX.md", "summary": "Open when removing duplicated code with a type parameter in a function, struct, enum or method.", "keywords": []},
+  {"topic": "Traits", "file": "traits/INDEX.md", "summary": "Open when defining shared behavior, implementing it, or requiring it from a type parameter.", "keywords": []},
+  {"topic": "Lifetimes", "file": "lifetimes/INDEX.md", "summary": "Open when the compiler asks for a lifetime parameter or says a value does not live long enough.", "keywords": []}
+]}

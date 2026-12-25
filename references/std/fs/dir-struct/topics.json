@@ -1,0 +1,13 @@
+{"schema_version": 1, "owner": "references/std/fs/dir-struct", "topics": [
+  {"topic": "`std::fs::Dir` struct", "file": "dir-struct.md", "summary": "Open when a first example of opening a file through a directory handle is wanted, or which platforms protect against races.", "keywords": []},
+  {"topic": "`std::fs::Dir`: `open` and `open_with`", "file": "open-and-open-with.md", "summary": "Open when getting a handle to a directory by path, with default or chosen `OpenOptions`.", "keywords": ["open", "open_with"]},
+  {"topic": "`std::fs::Dir`: `open_for_traversal`", "file": "open-for-traversal.md", "summary": "Open when a directory only needs to be passed through to reach its children, with the fewest permissions.", "keywords": []},
+  {"topic": "`std::fs::Dir`: `metadata`", "file": "metadata.md", "summary": "Open when asking for the times or permissions of a directory that is already open.", "keywords": []},
+  {"topic": "`std::fs::Dir`: `open_file` and `open_file_with`", "file": "open-file-and-open-file-with.md", "summary": "Open when opening or creating a file inside an open directory, safe from the directory being moved.", "keywords": ["open_file", "open_file_with"]},
+  {"topic": "`std::fs::Dir`: `remove_file`", "file": "remove-file.md", "summary": "Open when deleting a file inside an open directory.", "keywords": []},
+  {"topic": "`std::fs::Dir`: `rename`", "file": "rename.md", "summary": "Open when moving a file or directory from one open directory to another.", "keywords": []},
+  {"topic": "`std::fs::Dir`: `create_dir`", "file": "create-dir.md", "summary": "Open when making a subdirectory inside an open directory.", "keywords": []},
+  {"topic": "`std::fs::Dir`: `open_dir` and `open_dir_with`", "file": "open-dir-and-open-dir-with.md", "summary": "Open when opening a subdirectory of an open directory, for example to walk a tree by handles.", "keywords": ["open_dir", "open_dir_with"]},
+  {"topic": "`std::fs::Dir`: `remove_dir`", "file": "remove-dir.md", "summary": "Open when deleting an empty subdirectory inside an open directory.", "keywords": []},
+  {"topic": "`std::fs::Dir`: `try_clone`", "file": "try-clone.md", "summary": "Open when two owners need the same open directory.", "keywords": []}
+]}

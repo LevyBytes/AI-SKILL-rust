@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/by-example/variable-bindings", "topics": [
+  {"topic": "Variable Bindings with `let`", "file": "variable-bindings.md", "summary": "Open when silencing the unused variable warning with a leading underscore.", "keywords": []},
+  {"topic": "Mutability of bindings with `mut`", "file": "mutability.md", "summary": "Open when assigning to a variable a second time does not compile.", "keywords": []},
+  {"topic": "Scope and Shadowing", "file": "scope-and-shadowing.md", "summary": "Open when an inner block redeclares a name and the outer value returns after it.", "keywords": []},
+  {"topic": "Declare first, initialize later", "file": "declare-first.md", "summary": "Open when a variable is set in an inner block after its declaration.", "keywords": []},
+  {"topic": "Freezing a mutable binding", "file": "freezing.md", "summary": "Open when a value should be read-only inside a block by shadowing it with the same name.", "keywords": []}
+]}

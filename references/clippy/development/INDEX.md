@@ -1,0 +1,21 @@
+# Developing Clippy
+
+- Open when a first change to Clippy is planned and it is unclear which chapters, compiler background and lint categories to read. [Contributing to Clippy: where to start](contributing-to-clippy.md).
+- Open when cloning, building, testing or installing Clippy from source, or using its `cargo dev` commands. [Working on the Clippy repository](basics/INDEX.md).
+- Open when building one example lint from the first command to the pull request, or looking up one of its steps. [Adding a lint, step by step](adding-lints/INDEX.md).
+- Open when naming a lint, running `cargo dev new_lint`, or editing `declare_clippy_lint!` by hand. [Defining and registering a lint](defining-lints/INDEX.md).
+- Open when writing or updating UI, `ui-toml`, Cargo or rustfix tests for a lint. [Testing a lint](writing-tests/INDEX.md).
+- Open when a new lint only looks at syntax, or a choice is needed between working on the AST and having type information. [Choosing a lint pass, and `EarlyLintPass`](choosing-a-pass-and-early-lint-pass.md).
+- Open when a new lint must know what an expression evaluates to, or has to look up other nodes by their id. [`LateLintPass`: linting with type information](late-lint-pass.md).
+- Open when a lint has found its target and has to report it with a message, note, help or suggested fix. [Emitting a lint](emitting-lints/INDEX.md).
+- Open when a lint needs the type of an expression or has to compare or build types. [Checking types in a lint](type-checking/INDEX.md).
+- Open when a lint must know whether a type implements a certain trait. [Checking traits in a lint](trait-checking/INDEX.md).
+- Open when a lint should react to a call of a certain name, or to a type that defines it. [Checking for methods: `ExprKind::MethodCall` and `check_impl_item`](method-checking.md).
+- Open when a lint fires inside macro-generated code or has to tell written code from expanded code. [Macro expansions in a lint](macro-expansions/INDEX.md).
+- Open when copying a snippet that gets an expression's type, matches a method call, or tests a type, trait or macro. [Common operations in a lint](common-tools/INDEX.md).
+- Open when a maintainer syncs Clippy with `rust-lang/rust`, backports a fix, releases a version, updates the changelog or edits the book. [Clippy's infrastructure and releases](infrastructure/INDEX.md).
+- Open when asking what long-term changes were planned for Clippy. [Clippy proposals](proposals/INDEX.md).
+- Open when asking who maintains Clippy, how to join, or what members do. [The Clippy team](the-team/INDEX.md).
+- Open when writing or reviewing a Clippy pull request with help from a language model. [LLM usage policy for Clippy contributions](llm-usage.md).
+- Open when checking whether a change makes a lint slower by repeating its UI tests many times. [`SPEEDTEST`: timing a lint](speedtest.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

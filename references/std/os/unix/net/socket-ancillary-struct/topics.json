@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/std/os/unix/net/socket-ancillary-struct", "topics": [
+  {"topic": "`std::os::unix::net::SocketAncillary` struct", "file": "socket-ancillary-struct.md", "summary": "Open when a complete example of receiving file descriptors over a Unix socket is wanted.", "keywords": []},
+  {"topic": "`SocketAncillary`: `new`", "file": "new.md", "summary": "Open when preparing the byte buffer that will hold control messages before a send or receive.", "keywords": []},
+  {"topic": "`SocketAncillary`: `capacity`, `len` and `is_empty`", "file": "capacity-len-and-is-empty.md", "summary": "Open when checking how much of the control message buffer is used.", "keywords": ["capacity", "is_empty", "len"]},
+  {"topic": "`SocketAncillary`: `messages` and `truncated`", "file": "messages-and-truncated.md", "summary": "Open when control messages have arrived and must be read, or the buffer may have been too small for them.", "keywords": ["messages", "truncated"]},
+  {"topic": "`SocketAncillary`: `add_fds` and `add_creds`", "file": "add-fds-and-add-creds.md", "summary": "Open when queueing file descriptors or credentials to send to another process.", "keywords": ["add_fds", "add_creds"]},
+  {"topic": "`SocketAncillary`: `clear`", "file": "clear.md", "summary": "Open when one control message buffer is reused for several receives or sends.", "keywords": []}
+]}

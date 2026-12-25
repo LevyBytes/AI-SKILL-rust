@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/alloc/io/into-inner-error-struct", "topics": [
+  {"topic": "`std::io::IntoInnerError` struct", "file": "into-inner-error-struct.md", "summary": "Open when reading the declaration and main documentation of `IntoInnerError`, an error returned by `BufWriter::into_inner` which combines an error that happened while writing out the buffer, and the buffered writer object which may be used.", "keywords": []},
+  {"topic": "`IntoInnerError`: the cause with `error` and `into_error`", "file": "error-and-into-error.md", "summary": "Open when unwrapping a `BufWriter` failed and the I/O error behind it should be shown or returned.", "keywords": ["error", "into_error"]},
+  {"topic": "`IntoInnerError`: recovering the writer with `into_inner` and `into_parts`", "file": "into-inner-and-into-parts.md", "summary": "Open when unwrapping a `BufWriter` failed and its unwritten data should be retried or rescued.", "keywords": ["into_inner", "into_parts"]}
+]}

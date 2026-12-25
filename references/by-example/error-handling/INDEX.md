@@ -1,0 +1,25 @@
+# Error handling
+
+- Open when choosing between `panic`, `unimplemented`, `unwrap`, `expect` and `Result`. [Error handling: which tool for which failure](error-handling.md).
+- Open when a program should print a message and stop when it meets a value it refuses. [`panic`](panic.md).
+- Open when code should differ by `cfg!(panic = "abort")`, or compiling with `-C panic=abort`. [`abort` and `unwind`](abort-and-unwind.md).
+- Open when comparing explicit handling with `match` against implicit handling that may panic. [`Option` & `unwrap`](option-and-unwrap.md).
+- Open when reaching a phone's area code through several nested optional fields. [Unpacking options with `?`](unpacking-options.md).
+- Open when a step should change the value inside `Some` and leave `None` alone, without a `match`. [Combinators: `map` on `Option`](combinators-map.md).
+- Open when a step returns an `Option` itself and `map` would nest it as `Option<Option<T>>`. [Combinators: `and_then` on `Option`](combinators-and-then.md).
+- Open when a missing value should fall back to another option while the original stays unchanged. [Unpacking options and defaults: `or()` and `or_else()`](option-defaults-with-or-and-or-else.md).
+- Open when an empty option should be filled in place and a mutable reference returned. [Option defaults with `get_or_insert()` and `get_or_insert_with()`](option-defaults-with-get-or-insert.md).
+- Open when `parse` fails with a `ParseIntError`, or `main` should return an error code. [`Result` and `main` returning it](result.md).
+- Open when two strings should be parsed and multiplied without nested `match` blocks. [`map` for `Result`](map-for-result.md).
+- Open when many functions repeat `Result<T, ParseIntError>`. [Aliases for `Result`](aliases-for-result.md).
+- Open when leaving a function on the first parse error without combinators. [Early returns with `match`](early-returns.md).
+- Open when `match` with an early return should shrink to one character, or old code uses `try!`. [Introducing `?`](introducing-the-question-mark-operator.md).
+- Open when one function meets both an empty vector and a parse error. [Multiple error types](multiple-error-types.md).
+- Open when an `Option<Result<T, E>>` should become a `Result<Option<T>, E>`. [Pulling `Result`s out of `Option`s with `transpose`](pulling-results-out-of-options.md).
+- Open when a single custom error such as `DoubleError` should hide the causes. [Defining an error type](defining-an-error-type.md).
+- Open when errors of any type should be returned without naming them. [`Box`ing errors as `Box<dyn Error>`](boxing-errors.md).
+- Open when a `map_err` before each early return looks repetitive. [Other uses of `?`: converting errors with `From`](converting-errors-with-the-question-mark.md).
+- Open when an error type should keep its cause and expose it through `source`. [Wrapping errors in an enum](wrapping-errors.md).
+- Open when parsing a list where some items are invalid, and choosing whether to drop them, log them or stop. [Iterating over `Result`s: skip, collect or fail with `filter_map()` and `collect()`](handling-failures-while-iterating.md).
+- Open when both the parsed numbers and the errors are needed as two vectors. [Collect all valid values and failures with `partition()`](separating-values-and-failures.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

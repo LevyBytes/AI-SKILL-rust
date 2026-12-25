@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/book/smart-pointers/rc", "topics": [
+  {"topic": "`Rc<T>`, the Reference-Counted Smart Pointer", "file": "rc-t-the-reference-counted-smart-pointer.md", "summary": "Open when asking when shared ownership is needed, as with the nodes of a graph.", "keywords": []},
+  {"topic": "Sharing Data: why `Box` cannot share a cons list", "file": "why-box-cannot-share-a-cons-list.md", "summary": "Open when two lists should share a third and E0382 reports a moved value.", "keywords": []},
+  {"topic": "Sharing a list with `Rc::clone`", "file": "sharing-a-list-with-rc-clone.md", "summary": "Open when deciding whether to write `Rc::clone(&a)` or `a.clone()` and what is copied.", "keywords": []},
+  {"topic": "Cloning to Increase the Reference Count", "file": "cloning-to-increase-the-reference-count.md", "summary": "Open when watching `Rc::strong_count` rise and fall with the scopes.", "keywords": []}
+]}

@@ -1,0 +1,50 @@
+# NEON: loads from memory
+
+- Open when consecutive floats fill several 64-bit vectors without de-interleaving. [NEON `vld1_f16_x2` to `x4` and `vld1_f32_x2` to `x4`: loading two to four D registers](vld1-x2-x3-x4-floats.md).
+- Open when consecutive polynomials fill several 64-bit vectors without de-interleaving. [NEON `vld1_p8`, `vld1_p16` and `vld1_p64` as `x2`, `x3` and `x4`: loading two to four D registers](vld1-x2-x3-x4-polynomials.md).
+- Open when consecutive signed bytes, halfwords or words fill several 64-bit vectors without de-interleaving. [NEON `vld1_s8`, `vld1_s16` and `vld1_s32` as `x2`, `x3` and `x4`: loading two to four D registers](vld1-x2-x3-x4-signed.md).
+- Open when consecutive unsigned bytes, halfwords or words fill several 64-bit vectors without de-interleaving. [NEON `vld1_u8`, `vld1_u16` and `vld1_u32` as `x2`, `x3` and `x4`: loading two to four D registers](vld1-x2-x3-x4-unsigned.md).
+- Open when consecutive 64-bit integers fill several 64-bit vectors without de-interleaving. [NEON `vld1_s64` and `vld1_u64` as `x2`, `x3` and `x4`: loading two to four D registers](vld1-x2-x3-x4-s64-and-u64.md).
+- Open when consecutive floats fill several 128-bit vectors without de-interleaving. [NEON `vld1q_f16_x2` to `x4` and `vld1q_f32_x2` to `x4`: loading two to four Q registers](vld1q-x2-x3-x4-floats.md).
+- Open when consecutive polynomials fill several 128-bit vectors without de-interleaving. [NEON `vld1q_p8`, `vld1q_p16` and `vld1q_p64` as `x2`, `x3` and `x4`: loading two to four Q registers](vld1q-x2-x3-x4-polynomials.md).
+- Open when consecutive signed bytes, halfwords or words fill several 128-bit vectors without de-interleaving. [NEON `vld1q_s8`, `vld1q_s16` and `vld1q_s32` as `x2`, `x3` and `x4`: loading two to four Q registers](vld1q-x2-x3-x4-signed.md).
+- Open when consecutive unsigned bytes, halfwords or words fill several 128-bit vectors without de-interleaving. [NEON `vld1q_u8`, `vld1q_u16` and `vld1q_u32` as `x2`, `x3` and `x4`: loading two to four Q registers](vld1q-x2-x3-x4-unsigned.md).
+- Open when consecutive 64-bit integers fill several 128-bit vectors without de-interleaving. [NEON `vld1q_s64` and `vld1q_u64` as `x2`, `x3` and `x4`: loading two to four Q registers](vld1q-x2-x3-x4-s64-and-u64.md).
+- Open when one float or polynomial from memory replaces a single lane of a D register. [NEON `vld1_lane` for `f16`, `f32` and polynomials: loading one lane](vld1-lane-floats-and-polynomials.md).
+- Open when one integer from memory replaces a single lane of a D register. [NEON `vld1_lane` for signed and unsigned integers: loading one lane](vld1-lane-integers.md).
+- Open when one float or polynomial from memory replaces a single lane of a Q register. [NEON `vld1q_lane` for `f16`, `f32` and polynomials: loading one lane](vld1q-lane-floats-and-polynomials.md).
+- Open when one signed integer from memory replaces a single lane of a Q register. [NEON `vld1q_lane` for signed integers: loading one lane](vld1q-lane-signed.md).
+- Open when one unsigned integer from memory replaces a single lane of a Q register. [NEON `vld1q_lane` for unsigned integers: loading one lane](vld1q-lane-unsigned.md).
+- Open when one float, signed integer or polynomial in memory should fill every lane of a 64-bit vector. [NEON `vld1_dup` for floats, signed integers and polynomials: load and broadcast](vld1-dup-floats-signed-and-polynomials.md).
+- Open when one unsigned integer in memory should fill every lane of a 64-bit vector. [NEON `vld1_dup` for unsigned integers: load and broadcast](vld1-dup-unsigned.md).
+- Open when one float, signed integer or polynomial in memory should fill every lane of a 128-bit vector. [NEON `vld1q_dup` for floats, signed integers and polynomials: load and broadcast](vld1q-dup-floats-signed-and-polynomials.md).
+- Open when one unsigned integer in memory should fill every lane of a 128-bit vector. [NEON `vld1q_dup` for unsigned integers: load and broadcast](vld1q-dup-unsigned.md).
+- Open when interleaved data is split into two D registers of floats, signed integers or polynomials. [NEON `vld2` for floats, signed integers and polynomials: two-element structures](vld2-floats-signed-and-polynomials.md).
+- Open when interleaved unsigned data is split into two D registers. [NEON `vld2` for unsigned integers: two-element structures](vld2-unsigned.md).
+- Open when interleaved data is split into two Q registers. [NEON `vld2q` for 8- to 32-bit lanes: two-element structures](vld2q-structures.md).
+- Open when two consecutive floats or integers go into the same lane of two D registers. [NEON `vld2_lane` for floats and integers: one structure into one lane](vld2-lane-floats-and-integers.md).
+- Open when two consecutive polynomials go into the same lane of two D registers. [NEON `vld2_lane_p8` and `vld2_lane_p16`: one structure into one lane](vld2-lane-polynomials.md).
+- Open when two consecutive elements go into the same lane of two Q registers. [NEON `vld2q_lane` for 16- and 32-bit lanes: one structure into one lane](vld2q-lane-structure.md).
+- Open when each of two consecutive floats, signed integers or polynomials should fill its own D register. [NEON `vld2_dup` for floats, signed integers and polynomials: one structure to all lanes](vld2-dup-floats-signed-and-polynomials.md).
+- Open when each of two consecutive unsigned integers should fill its own D register. [NEON `vld2_dup` for unsigned integers: one structure to all lanes](vld2-dup-unsigned.md).
+- Open when both elements of a single structure should each fill a 128-bit vector. [NEON `vld2q_dup`: one pair from memory to all lanes of two Q registers](vld2q-dup-load-pair-to-all-lanes.md).
+- Open when interleaved data is split into three D registers of floats, signed integers or polynomials. [NEON `vld3` for floats, signed integers and polynomials: three-element structures](vld3-floats-signed-and-polynomials.md).
+- Open when interleaved unsigned data, such as RGB pixels, is split into three D registers. [NEON `vld3` for unsigned integers: three-element structures](vld3-unsigned.md).
+- Open when interleaved data, such as RGB pixels, is split into three Q registers. [NEON `vld3q` for 8- to 32-bit lanes: three-element structures](vld3q-structures.md).
+- Open when three consecutive floats or integers go into the same lane of three D registers. [NEON `vld3_lane` for floats and integers: one structure into one lane](vld3-lane-floats-and-integers.md).
+- Open when three consecutive polynomials go into the same lane of three D registers. [NEON `vld3_lane_p8` and `vld3_lane_p16`: one structure into one lane](vld3-lane-polynomials.md).
+- Open when three consecutive elements go into the same lane of three Q registers. [NEON `vld3q_lane` for 16- and 32-bit lanes: one structure into one lane](vld3q-lane-structure.md).
+- Open when each of three consecutive floats, signed integers or polynomials should fill its own D register. [NEON `vld3_dup` for floats, signed integers and polynomials: one structure to all lanes](vld3-dup-floats-signed-and-polynomials.md).
+- Open when each of three consecutive unsigned integers should fill its own D register. [NEON `vld3_dup` for unsigned integers: one structure to all lanes](vld3-dup-unsigned.md).
+- Open when the three elements of a single structure should each fill a 128-bit vector. [NEON `vld3q_dup`: one triple from memory to all lanes of three Q registers](vld3q-dup-load-triple-to-all-lanes.md).
+- Open when interleaved data is split into four D registers of floats, signed integers or polynomials. [NEON `vld4` for floats, signed integers and polynomials: four-element structures](vld4-floats-signed-and-polynomials.md).
+- Open when interleaved unsigned data, such as RGBA pixels, is split into four D registers. [NEON `vld4` for unsigned integers: four-element structures](vld4-unsigned.md).
+- Open when interleaved data, such as RGBA pixels, is split into four Q registers. [NEON `vld4q` for 8- to 32-bit lanes: four-element structures](vld4q-structures.md).
+- Open when four consecutive floats or integers go into the same lane of four D registers. [NEON `vld4_lane` for floats and integers: one structure into one lane](vld4-lane-floats-and-integers.md).
+- Open when four consecutive polynomials go into the same lane of four D registers. [NEON `vld4_lane_p8` and `vld4_lane_p16`: one structure into one lane](vld4-lane-polynomials.md).
+- Open when four consecutive elements go into the same lane of four Q registers. [NEON `vld4q_lane` for 16- and 32-bit lanes: one structure into one lane](vld4q-lane-structure.md).
+- Open when each of four consecutive floats, signed integers or polynomials should fill its own D register. [NEON `vld4_dup` for floats, signed integers and polynomials: one structure to all lanes](vld4-dup-floats-signed-and-polynomials.md).
+- Open when each of four consecutive unsigned integers should fill its own D register. [NEON `vld4_dup` for unsigned integers: one structure to all lanes](vld4-dup-unsigned.md).
+- Open when the four elements of a single structure should each fill a 128-bit vector. [NEON `vld4q_dup`: one group of four from memory to all lanes of four Q registers](vld4q-dup-load-quad-to-all-lanes.md).
+- Open when a `p128` value must be read from memory. [NEON `vldrq_p128`: loading a 128-bit polynomial](vldrq-p128-load.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

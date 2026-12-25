@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/by-example/modules", "topics": [
+  {"topic": "Visibility of items and struct fields, and paths with `super` and `self`", "file": "visibility-of-items-structs-super-and-self.md", "summary": "Open when an item or a struct field of a module cannot be used from outside, or a path should start at the parent or the current module.", "keywords": []},
+  {"topic": "The `use` declaration", "file": "the-use-declaration.md", "summary": "Open when importing a function under another name with `as`, or shadowing one inside a block.", "keywords": []},
+  {"topic": "File hierarchy for modules", "file": "file-hierarchy.md", "summary": "Open when splitting nested modules into files and folders.", "keywords": []}
+]}

@@ -1,0 +1,12 @@
+{"schema_version": 1, "owner": "references/cargo", "topics": [
+  {"topic": "Cargo guide", "file": "cargo-guide/INDEX.md", "summary": "Open when learning everyday Cargo work: creating a package, adding dependencies, laying out files, testing, setting up CI, publishing a crate or making builds faster.", "keywords": []},
+  {"topic": "Cargo reference", "file": "cargo-reference/INDEX.md", "summary": "Open when exact behavior of Cargo matters: a `Cargo.toml` field, a `config.toml` key, an environment variable, dependency resolution, features, profiles, build scripts, registries, SemVer rules, lints or nightly flags.", "keywords": []},
+  {"topic": "Cargo commands", "file": "cargo-commands/INDEX.md", "summary": "Open when running a `cargo` subcommand or looking up one of its flags, defaults, examples or return codes.", "keywords": []},
+  {"topic": "Cargo FAQ", "file": "faq/INDEX.md", "summary": "Open when asking why Cargo behaves or was designed in a certain way: rebuilds, version conflicts, the lock file in Git, offline use or disk space.", "keywords": []},
+  {"topic": "Cargo changelog", "file": "changelog/INDEX.md", "summary": "Open when finding the Cargo version that added, changed or fixed something", "keywords": []},
+  {"topic": "Glossary of Cargo terms", "file": "appendix-glossary/INDEX.md", "summary": "Open when a word in the Cargo documentation, such as crate, package, target, feature or registry, needs its exact meaning.", "keywords": []},
+  {"topic": "The Cargo Book: what Cargo does and what each part covers", "file": "the-cargo-book.md", "summary": "Open when choosing which part of the official Cargo documentation answers a question, or when explaining what the package manager is for.", "keywords": []},
+  {"topic": "Getting started: installation of Cargo with rustup or from source", "file": "installation.md", "summary": "Open when `cargo` is missing on a machine and the Rust toolchain has to be set up on Linux, macOS or Windows.", "keywords": []},
+  {"topic": "First steps with Cargo: `cargo new`, `cargo build` and `cargo run`", "file": "first-steps-with-cargo.md", "summary": "Open when generating a hello world package, compiling it and running the binary for the first time.", "keywords": []},
+  {"topic": "Git authentication for dependencies and registries over HTTPS and SSH", "file": "git-authentication.md", "summary": "Open when Cargo cannot fetch a private repository and a credential helper or `ssh-agent` has to be set up.", "keywords": []}
+]}

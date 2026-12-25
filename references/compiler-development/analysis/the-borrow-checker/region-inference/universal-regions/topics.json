@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/compiler-development/analysis/the-borrow-checker/region-inference/universal-regions", "topics": [
+  {"topic": "`UniversalRegions` and `UniversalRegionRelations`", "file": "universal-regions-struct.md", "summary": "Open when code needs the free regions of a MIR body and the `'a: 'b` relations known from where clauses.", "keywords": []},
+  {"topic": "Universal regions as region variables: index range, `end('a)` and liveness", "file": "values-and-liveness.md", "summary": "Open when asking why every lifetime is an `ReVar` and what the inferred value of a lifetime parameter stands for.", "keywords": []},
+  {"topic": "Detecting undeclared outlives relations: `check_universal_regions`", "file": "detecting-errors.md", "summary": "Open when a function body needs `'a: 'b` but its signature does not declare it.", "keywords": []}
+]}

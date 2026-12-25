@@ -1,0 +1,21 @@
+{"schema_version": 1, "owner": "references/compiler-development/supporting-infrastructure/errors-and-lints", "topics": [
+  {"topic": "Diagnostic and subdiagnostic structs", "file": "diagnostic-structs/INDEX.md", "summary": "Open when defining a compiler message as a type with `#[derive(Diagnostic)]` or `#[derive(Subdiagnostic)]`.", "keywords": []},
+  {"topic": "Lints in the compiler", "file": "lints/INDEX.md", "summary": "Open when declaring, naming, registering, gating, grouping or retiring a compiler lint, or asking when it runs.", "keywords": []},
+  {"topic": "Diagnostic items", "file": "diagnostic-items/INDEX.md", "summary": "Open when a lint must recognize a certain type, trait or function of the standard library.", "keywords": []},
+  {"topic": "Translation of diagnostics", "file": "translation/INDEX.md", "summary": "Open when asking whether compiler messages must be translatable and how Fluent takes part.", "keywords": []},
+  {"topic": "Errors and lints: diagnostic structure", "file": "diagnostic-structure.md", "summary": "Open when naming the parts of a compiler message: level, code, primary and secondary labels, notes and help.", "keywords": []},
+  {"topic": "Diagnostic levels: error, warning, note and help", "file": "diagnostic-levels.md", "summary": "Open when deciding how severe a new compiler message should be.", "keywords": []},
+  {"topic": "Lints versus fixed diagnostics", "file": "lints-versus-fixed-diagnostics.md", "summary": "Open when deciding whether users should be able to change the level of a message.", "keywords": []},
+  {"topic": "`Span` and error messages: `DiagCtxt` and `Diag`", "file": "span-and-error-messages.md", "summary": "Open when emitting an error from compiler code with `span_err` or `struct_span_err` at a source location.", "keywords": []},
+  {"topic": "Diagnostic output style guide", "file": "diagnostic-output-style-guide.md", "summary": "Open when wording an error message: capitals, punctuation, length, spans and words to avoid.", "keywords": []},
+  {"topic": "Suggestions: `span_suggestion` and `Applicability`", "file": "suggestions.md", "summary": "Open when a diagnostic should offer replacement code that `rustfix` or an editor can apply.", "keywords": []},
+  {"topic": "Suggestion style guide", "file": "suggestion-style-guide.md", "summary": "Open when wording the text of a proposed fix without questions or phrases like \"the following\".", "keywords": []},
+  {"topic": "Error codes and explanations: when an error needs one", "file": "error-codes-and-explanations.md", "summary": "Open when deciding whether a new error deserves an `--explain` text.", "keywords": []},
+  {"topic": "Error codes: explanations, allocating a fresh code and doctests", "file": "allocating-error-codes.md", "summary": "Open when adding an `E0123` style code to `rustc_error_codes` with its Markdown file and tests.", "keywords": []},
+  {"topic": "Helpful tips and options: finding the source of errors", "file": "finding-the-source-of-errors.md", "summary": "Open when asking which compiler code emits a message, with grep, `-Z treat-err-as-bug` or `-Z track-diagnostics`.", "keywords": []},
+  {"topic": "JSON diagnostic output: `--error-format json`", "file": "json-diagnostic-output.md", "summary": "Open when a tool such as `cargo fix` must read compiler messages and suggestions as data.", "keywords": []},
+  {"topic": "`#[rustc_on_unimplemented]`: custom messages for missing trait implementations", "file": "rustc-on-unimplemented.md", "summary": "Open when a library trait should explain in `message`, `label` and `note` why a type does not satisfy it.", "keywords": []},
+  {"topic": "`#[rustc_on_unimplemented]`: filtering with `on(...)`", "file": "rustc-on-unimplemented-filtering.md", "summary": "Open when a missing-implementation message should appear only for certain types, desugarings or local crates.", "keywords": []},
+  {"topic": "`#[rustc_on_unimplemented]`: formatting parameters", "file": "rustc-on-unimplemented-formatting.md", "summary": "Open when inserting `{Self}`, `{This}` or `{ItemContext}` into the message text.", "keywords": []},
+  {"topic": "`ErrorGuaranteed`: proof that an error was emitted", "file": "error-guaranteed.md", "summary": "Open when compiler code continues after an error and must show that compilation will fail.", "keywords": []}
+]}

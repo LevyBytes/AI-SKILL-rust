@@ -1,0 +1,30 @@
+# AArch64 NEON: shuffles, broadcasts and lane access
+
+- Open when one double or 64-bit polynomial should fill every lane. [AArch64 NEON `vdup_n`, `vdupq_n`, `vmov_n` and `vmovq_n` for `f64` and `p64`: broadcast of a scalar](vdup-n-and-vmov-n-f64-p64-broadcast.md).
+- Open when one double or 64-bit polynomial lane should fill a whole vector. [AArch64 NEON `vdup_lane`, `vdup_laneq` and their `q` forms for `f64` and `p64`: broadcast of a lane](vdup-lane-f64-and-p64-broadcast.md).
+- Open when a byte, halfword or `f16` must be taken out of a vector for a scalar intrinsic. [AArch64 NEON `vdupb_lane` and `vduph_lane`: one 8- or 16-bit lane as a scalar](vdupb-and-vduph-lane-to-scalar.md).
+- Open when a word, doubleword, `f32` or `f64` must be taken out of a vector for a scalar intrinsic. [AArch64 NEON `vdups_lane` and `vdupd_lane`: one 32- or 64-bit lane as a scalar](vdups-and-vdupd-lane-to-scalar.md).
+- Open when a single double moves between a scalar and a vector. [AArch64 NEON `vget_lane`, `vgetq_lane`, `vset_lane` and `vsetq_lane` for `f64`: reading and replacing one lane](vget-lane-and-vset-lane-f64.md).
+- Open when one float of a vector must overwrite a lane of another vector. [AArch64 NEON `vcopy_lane`, `vcopy_laneq` and their `vcopyq` forms for `f32` and `f64`: copying one lane](vcopy-lane-f32-and-f64.md).
+- Open when one byte of a vector must overwrite a lane of another vector. [AArch64 NEON `vcopy_lane`, `vcopy_laneq` and their `vcopyq` forms for `s8` and `u8`: copying one lane](vcopy-lane-s8-and-u8.md).
+- Open when one halfword of a vector must overwrite a lane of another vector. [AArch64 NEON `vcopy_lane`, `vcopy_laneq` and their `vcopyq` forms for `s16` and `u16`: copying one lane](vcopy-lane-s16-and-u16.md).
+- Open when one word of a vector must overwrite a lane of another vector. [AArch64 NEON `vcopy_lane`, `vcopy_laneq` and their `vcopyq` forms for `s32` and `u32`: copying one lane](vcopy-lane-s32-and-u32.md).
+- Open when one 64-bit integer of a vector must overwrite a lane of another vector. [AArch64 NEON `vcopy_lane`, `vcopy_laneq` and their `vcopyq` forms for `s64` and `u64`: copying one lane](vcopy-lane-s64-and-u64.md).
+- Open when one 8- or 16-bit polynomial of a vector must overwrite a lane of another vector. [AArch64 NEON `vcopy_lane`, `vcopy_laneq` and their `vcopyq` forms for `p8` and `p16`: copying one lane](vcopy-lane-p8-and-p16.md).
+- Open when one 64-bit polynomial of a vector must overwrite a lane of another vector. [AArch64 NEON `vcopy_lane`, `vcopy_laneq` and their `vcopyq` forms for `p64`: copying one lane](vcopy-lane-p64.md).
+- Open when a double is given by its bit pattern. [AArch64 NEON `vcreate_f64`: `float64x1_t` from the bits of a `u64`](vcreate-f64-from-u64.md).
+- Open when two one-lane vectors of doubles are joined, or a two-lane vector is split. [AArch64 NEON `vcombine_f64`, `vget_low_f64` and `vget_high_f64`: halves of `float64x2_t`](vcombine-vget-low-vget-high-f64.md).
+- Open when a vector of 64-bit lanes must start inside one register and end in the next. [AArch64 NEON `vext` and `vextq` for `f64` and `p64`: extracting from a pair of vectors](vext-f64-and-p64.md).
+- Open when two 64-bit vectors should alternate lane by lane and only the first of the two result vectors is needed. [AArch64 NEON `vzip1`: zipping two D registers, first result](vzip1-first-result.md).
+- Open when two 128-bit vectors should alternate lane by lane and only the first of the two result vectors is needed. [AArch64 NEON `vzip1q`: zipping two Q registers, first result](vzip1q-first-result.md).
+- Open when two 64-bit vectors should alternate lane by lane and only the second of the two result vectors is needed. [AArch64 NEON `vzip2`: zipping two D registers, second result](vzip2-second-result.md).
+- Open when two 128-bit vectors should alternate lane by lane and only the second of the two result vectors is needed. [AArch64 NEON `vzip2q`: zipping two Q registers, second result](vzip2q-second-result.md).
+- Open when two 64-bit vectors hold interleaved data to be separated and only the first of the two result vectors is needed. [AArch64 NEON `vuzp1`: unzipping two D registers, first result](vuzp1-first-result.md).
+- Open when two 128-bit vectors hold interleaved data to be separated and only the first of the two result vectors is needed. [AArch64 NEON `vuzp1q`: unzipping two Q registers, first result](vuzp1q-first-result.md).
+- Open when two 64-bit vectors hold interleaved data to be separated and only the second of the two result vectors is needed. [AArch64 NEON `vuzp2`: unzipping two D registers, second result](vuzp2-second-result.md).
+- Open when two 128-bit vectors hold interleaved data to be separated and only the second of the two result vectors is needed. [AArch64 NEON `vuzp2q`: unzipping two Q registers, second result](vuzp2q-second-result.md).
+- Open when two 64-bit vectors are transposed and only the first of the two result vectors is needed. [AArch64 NEON `vtrn1`: transposing two D registers, first result](vtrn1-first-result.md).
+- Open when two 128-bit vectors are transposed and only the first of the two result vectors is needed. [AArch64 NEON `vtrn1q`: transposing two Q registers, first result](vtrn1q-first-result.md).
+- Open when two 64-bit vectors are transposed and only the second of the two result vectors is needed. [AArch64 NEON `vtrn2`: transposing two D registers, second result](vtrn2-second-result.md).
+- Open when two 128-bit vectors are transposed and only the second of the two result vectors is needed. [AArch64 NEON `vtrn2q`: transposing two Q registers, second result](vtrn2q-second-result.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

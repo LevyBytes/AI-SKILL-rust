@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/std/os/unix/ffi", "topics": [
+  {"topic": "`std::os::unix::ffi` module", "file": "ffi-module.md", "summary": "Open when wanting short examples of turning bytes into `OsString` and `OsStr` and back on Unix.", "keywords": []},
+  {"topic": "`std::os::unix::ffi::OsStrExt`: `from_bytes` and `as_bytes`", "file": "os-str-ext-trait.md", "summary": "Open when a file name or argument on Unix must be viewed as a byte slice, or a byte slice as an `OsStr`.", "keywords": ["from_bytes", "as_bytes"]},
+  {"topic": "`std::os::unix::ffi::OsStringExt`: `from_vec` and `into_vec`", "file": "os-string-ext-trait.md", "summary": "Open when an owned byte vector on Unix must become an `OsString` without copying, or the reverse.", "keywords": ["from_vec", "into_vec"]}
+]}

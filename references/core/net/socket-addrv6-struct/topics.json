@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/core/net/socket-addrv6-struct", "topics": [
+  {"topic": "`std::net::SocketAddrV6` struct", "file": "socket-addrv6-struct.md", "summary": "Open when an endpoint is always IPv6, or its bracketed text form with scope and port must be parsed.", "keywords": []},
+  {"topic": "`SocketAddrV6`: `new`", "file": "new.md", "summary": "Open when an IPv6 endpoint is built from an address, port, flow information and scope ID.", "keywords": []},
+  {"topic": "`SocketAddrV6`: `ip` and `set_ip`", "file": "ip-and-set-ip.md", "summary": "Open when the IPv6 host part of an endpoint is read or replaced.", "keywords": ["ip", "set_ip"]},
+  {"topic": "`SocketAddrV6`: `port` and `set_port`", "file": "port-and-set-port.md", "summary": "Open when the port of an IPv6 endpoint is read or replaced.", "keywords": ["port", "set_port"]},
+  {"topic": "`SocketAddrV6`: `parse_ascii`", "file": "parse-ascii.md", "summary": "Open when text such as `[2001:db8::1]:8080` is read from bytes.", "keywords": []},
+  {"topic": "`SocketAddrV6`: `flowinfo` and `set_flowinfo`", "file": "flowinfo-and-set-flowinfo.md", "summary": "Open when traffic class and flow label bits are read or set.", "keywords": ["flowinfo", "set_flowinfo"]},
+  {"topic": "`SocketAddrV6`: `scope_id` and `set_scope_id`", "file": "scope-id-and-set-scope-id.md", "summary": "Open when the value of the C field `sin6_scope_id` is read or replaced.", "keywords": ["scope_id", "set_scope_id"]},
+  {"topic": "`From<SocketAddrV6>` for `SocketAddr`", "file": "from-into-socket-addr.md", "summary": "Open when an IPv6 endpoint must become the version-independent enum.", "keywords": ["SocketAddr"]}
+]}

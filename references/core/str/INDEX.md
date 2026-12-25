@@ -1,0 +1,31 @@
+# `std::str` module: iterator types, UTF-8 conversion, `FromStr` and patterns
+
+- Open when choosing what to use from `std::str`: string manipulation. [`core::str` module](str-module.md).
+- Open when calling the module function on bytes that may not be valid UTF-8; it is an alias of the function on `str`. [`std::str::from_utf8` function](from-utf8-function.md).
+- Open when calling the module function on a mutable byte buffer; it is an alias of the function on `str`. [`std::str::from_utf8_mut` function](from-utf8-mut-function.md).
+- Open when unsafe code treats bytes as text without validating them. [`std::str::from_utf8_unchecked` and `from_utf8_unchecked_mut` functions](from-utf8-unchecked-and-unchecked-mut-functions.md).
+- Open when unsafe code builds a string slice from a pointer and a byte length. [`std::str::from_raw_parts` and `from_raw_parts_mut` functions](from-raw-parts-and-from-raw-parts-mut-functions.md).
+- Open when writing your own pattern for methods such as `find` and `split`, or naming the searcher behind one. [`std::str::pattern` module: the string pattern API](pattern/INDEX.md).
+- Open when working with `ParseBoolError`, an error returned when parsing a `bool` using `from_str` fails. [`std::str::ParseBoolError` struct](parse-bool-error-struct.md).
+- Open when working with `EncodeUtf16`, an iterator of `u16` over the string encoded as UTF-16. [`std::str::EncodeUtf16` struct](encode-utf16-struct.md).
+- Open when naming or storing the iterator over lines, or taking the text it has not read yet. [`std::str::Lines` struct and the deprecated `LinesAny`](lines-and-lines-any-structs.md).
+- Open when working with `SplitAsciiWhitespace`, an iterator over the non-ASCII-whitespace substrings of a string, separated by any amount of ASCII whitespace. [`std::str::SplitAsciiWhitespace` struct](split-ascii-whitespace-struct.md).
+- Open when naming the iterator that `split_inclusive` returns, or taking the text it has not split yet. [`std::str::SplitInclusive` struct](split-inclusive-struct.md).
+- Open when working with `Bytes`, an iterator over the bytes of a string slice. [`std::str::Bytes` struct](bytes-struct.md).
+- Open when working with `CharIndices`, an iterator over the `char`s of a string slice, and their positions. [`std::str::CharIndices` struct](char-indices-struct.md).
+- Open when working with `Chars`, an iterator over the `char`s of a string slice. [`std::str::Chars` struct](chars-struct.md).
+- Open when working with `SplitWhitespace`, an iterator over the non-whitespace substrings of a string, separated by any amount of whitespace. [`std::str::SplitWhitespace` struct](split-whitespace-struct.md).
+- Open when naming, storing or printing the value that an escaping method of `str` returns. [`std::str::EscapeDebug`, `EscapeDefault` and `EscapeUnicode` structs](escape-debug-escape-default-and-escape-unicode.md).
+- Open when naming or storing the iterator that yields each match with its position. [`std::str::MatchIndices` and `RMatchIndices` structs](match-indices-and-rmatch-indices-structs.md).
+- Open when naming or storing the iterator that yields each matching substring. [`std::str::Matches` and `RMatches` structs](matches-and-rmatches-structs.md).
+- Open when naming the iterator that `split` or `rsplit` returns, or taking the text it has not split yet. [`std::str::Split` and `RSplit` structs](split-and-rsplit-structs.md).
+- Open when naming the iterator that `split_terminator` or `rsplit_terminator` returns, or taking the text it has not split yet. [`std::str::SplitTerminator` and `RSplitTerminator` structs](split-terminator-and-rsplit-terminator-structs.md).
+- Open when naming the iterator that `splitn` or `rsplitn` returns, or taking the text it has not split yet. [`std::str::SplitN` and `RSplitN` structs](splitn-and-rsplitn-structs.md).
+- Open when working with `Utf8Chunk`, an item returned by the `Utf8Chunks` iterator. [`std::str::Utf8Chunk` struct](utf8-chunk-struct.md).
+- Open when working with `Utf8Chunks`, an iterator used to decode a slice of mostly UTF-8 bytes to string slices (`&str`) and byte slices (`&[u8]`). [`std::str::Utf8Chunks` struct](utf8-chunks-struct.md).
+- Open when nightly code decodes a byte iterator by hand or needs the length of a sequence from its first byte. [`core::str::next_code_point` and `utf8_char_width`: internal UTF-8 decoding helpers](next-code-point-and-utf8-char-width-functions.md).
+- Open when `from_utf8` returned an error, or when replacing invalid bytes without allocating. [`std::str::Utf8Error` struct, with a lossy decoder as example](utf8-error-struct.md).
+- Open when decoding a stream of text and finding how much was valid, how many bytes to skip, or whether more input is needed. [`Utf8Error`: `valid_up_to` and `error_len`](utf8-error-valid-up-to-and-error-len.md).
+- Open when making `parse` work for your own type, or asking why a type with a borrowed field cannot be parsed. [`std::str::FromStr` trait: parsing your own type from text](from-str-trait.md).
+- Open when writing the body of an implementation that parses text, or choosing its associated error. [`FromStr`: the method `from_str` and the error type `Err`](from-str-and-err.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

@@ -1,0 +1,18 @@
+{"schema_version": 1, "owner": "references/core/primitive-types/integer-types/ascii", "topics": [
+  {"topic": "`u8`: comparison without case with `eq_ignore_ascii_case`", "file": "eq-ignore-ascii-case.md", "summary": "Open when `a` and `A` should count as equal.", "keywords": []},
+  {"topic": "`u8`: escaped output with `escape_ascii`", "file": "escape-ascii.md", "summary": "Open when a byte should print as itself or as an escape such as `\\t`.", "keywords": []},
+  {"topic": "`u8`: `is_ascii_alphabetic`", "file": "is-ascii-alphabetic.md", "summary": "Open when `u8` code must check if the value is an ASCII alphabetic character.", "keywords": []},
+  {"topic": "`u8`: `is_ascii_alphanumeric`", "file": "is-ascii-alphanumeric.md", "summary": "Open when `u8` code must check if the value is an ASCII alphanumeric character.", "keywords": []},
+  {"topic": "`u8`: testing for ASCII and converting to `ascii::Char` with `is_ascii`, `as_ascii` and `as_ascii_unchecked`", "file": "is-ascii-as-ascii-and-as-ascii-unchecked.md", "summary": "Open when a byte may lie outside the 7-bit range and the code needs a yes or no, an `Option`, or an unchecked character.", "keywords": ["is_ascii", "as_ascii", "as_ascii_unchecked"]},
+  {"topic": "`u8`: `is_ascii_control`", "file": "is-ascii-control.md", "summary": "Open when testing for a NUL, an escape or another control character, or DELETE.", "keywords": []},
+  {"topic": "`u8`: `is_ascii_digit`", "file": "is-ascii-digit.md", "summary": "Open when `u8` code must check if the value is an ASCII decimal digit: U+0030 '0' ..= U+0039 '9'.", "keywords": []},
+  {"topic": "`u8`: `is_ascii_graphic`", "file": "is-ascii-graphic.md", "summary": "Open when `u8` code must check if the value is an ASCII graphic character (i.e. not whitespace or control).", "keywords": []},
+  {"topic": "`u8`: `is_ascii_hexdigit`", "file": "is-ascii-hexdigit.md", "summary": "Open when `u8` code must check if the value is an ASCII hexadecimal digit.", "keywords": []},
+  {"topic": "`u8`: `is_ascii_lowercase`", "file": "is-ascii-lowercase.md", "summary": "Open when `u8` code must check if the value is an ASCII lowercase character: U+0061 'a' ..= U+007A 'z'.", "keywords": []},
+  {"topic": "`u8`: `is_ascii_octdigit`", "file": "is-ascii-octdigit.md", "summary": "Open when `u8` code must check if the value is an ASCII octal digit: U+0030 '0' ..= U+0037 '7'.", "keywords": []},
+  {"topic": "`u8`: `is_ascii_punctuation`", "file": "is-ascii-punctuation.md", "summary": "Open when `u8` code must check if the value is an ASCII punctuation or symbol character.", "keywords": []},
+  {"topic": "`u8`: `is_ascii_uppercase`", "file": "is-ascii-uppercase.md", "summary": "Open when `u8` code must check if the value is an ASCII uppercase character: U+0041 'A' ..= U+005A 'Z'.", "keywords": []},
+  {"topic": "`u8`: `is_ascii_whitespace`", "file": "is-ascii-whitespace.md", "summary": "Open when testing for a space, tab, line feed, form feed or carriage return, or when another definition also counts the vertical tab.", "keywords": []},
+  {"topic": "`u8`: changing case in place with `make_ascii_uppercase` and `make_ascii_lowercase`", "file": "make-ascii-uppercase-and-make-ascii-lowercase.md", "summary": "Open when a letter byte is overwritten through `&mut` instead of copied.", "keywords": ["make_ascii_uppercase", "make_ascii_lowercase"]},
+  {"topic": "`u8`: a copy in the other case with `to_ascii_uppercase` and `to_ascii_lowercase`", "file": "to-ascii-uppercase-and-to-ascii-lowercase.md", "summary": "Open when a letter byte should change case and the original stays as it is.", "keywords": ["to_ascii_uppercase", "to_ascii_lowercase"]}
+]}

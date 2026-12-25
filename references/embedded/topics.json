@@ -1,0 +1,14 @@
+{"schema_version": 1, "owner": "references/embedded", "topics": [
+  {"topic": "Introduction and setup", "file": "introduction/INDEX.md", "summary": "Open when preparing a machine and board for embedded Rust, or asking what `no_std` and the tools are for.", "keywords": []},
+  {"topic": "Getting Started", "file": "getting-started/INDEX.md", "summary": "Open when writing, building, emulating, flashing and debugging a first microcontroller program, then registers, panics and interrupts.", "keywords": []},
+  {"topic": "Peripherals", "file": "peripherals/INDEX.md", "summary": "Open when accessing memory-mapped hardware safely: register structs, volatile reads and one owner per peripheral.", "keywords": []},
+  {"topic": "Static Guarantees", "file": "static-guarantees/INDEX.md", "summary": "Open when the compiler should refuse wrong pin or peripheral configurations through types.", "keywords": []},
+  {"topic": "Concurrency on microcontrollers", "file": "concurrency/INDEX.md", "summary": "Open when main code and interrupt handlers share data, or choosing between critical sections, atomics, mutexes and frameworks.", "keywords": []},
+  {"topic": "Collections without the standard library", "file": "collections/INDEX.md", "summary": "Open when a `no_std` program needs vectors, strings or maps.", "keywords": []},
+  {"topic": "HAL Design Patterns", "file": "design-patterns/INDEX.md", "summary": "Open when writing or reviewing a hardware abstraction layer crate.", "keywords": []},
+  {"topic": "Tips for embedded C developers", "file": "tips-for-embedded-c-developers/INDEX.md", "summary": "Open when bringing C habits such as `#ifdef`, macros, `volatile` or packed structs to Rust.", "keywords": []},
+  {"topic": "Interoperability with C", "file": "interoperability/INDEX.md", "summary": "Open when an embedded project mixes C or C++ with Rust in either direction.", "keywords": []},
+  {"topic": "Optimization and math on embedded targets", "file": "optimization-and-math/INDEX.md", "summary": "Open when choosing optimization levels for size or speed, or calling math functions without `std`.", "keywords": []},
+  {"topic": "Portability with `embedded-hal`", "file": "portability.md", "summary": "Open when a driver should run on microcontrollers of several vendors, or choosing between HAL implementations, drivers and applications.", "keywords": []},
+  {"topic": "Appendix A: Glossary", "file": "appendix-a-glossary.md", "summary": "Open when an abbreviation such as BSP, PAC, SVD or USART needs its meaning.", "keywords": []}
+]}

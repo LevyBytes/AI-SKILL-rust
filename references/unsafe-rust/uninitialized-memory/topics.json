@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/unsafe-rust/uninitialized-memory", "topics": [
+  {"topic": "Working With Uninitialized Memory: Checked Uninitialized Memory", "file": "reads-before-initialization.md", "summary": "Open when the compiler reports use of a possibly uninitialized variable, or a `let` gets its value in later branches.", "keywords": []},
+  {"topic": "Conditional initialization and moved values", "file": "conditional-initialization-and-moved-values.md", "summary": "Open when a variable is assigned in one branch or in a loop, or reinitialized after a move.", "keywords": []},
+  {"topic": "Drop Flags", "file": "drop-flags.md", "summary": "Open when asking how the program knows at run time whether a conditionally moved value must be dropped.", "keywords": []},
+  {"topic": "Unchecked Uninitialized Memory: initializing an array with `MaybeUninit`", "file": "initializing-an-array-with-maybe-uninit.md", "summary": "Open when elements should be written one by one before the array is read.", "keywords": []},
+  {"topic": "Writing uninitialized memory with `ptr` functions", "file": "writing-uninitialized-memory-with-ptr-functions.md", "summary": "Open when choosing between `ptr::write`, `ptr::copy` and `ptr::copy_nonoverlapping`, or making a field pointer with `&raw mut`.", "keywords": []}
+]}

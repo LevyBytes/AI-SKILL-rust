@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/alloc/string/string-struct/capacity", "topics": [
+  {"topic": "`String`: `capacity`", "file": "capacity.md", "summary": "Open when code asks how many bytes a string can hold before it reallocates.", "keywords": []},
+  {"topic": "`String`: `reserve`", "file": "reserve.md", "summary": "Open when a string should grow once before many appends, with room to spare for later ones.", "keywords": []},
+  {"topic": "`String`: `reserve_exact`", "file": "reserve-exact.md", "summary": "Open when a string should grow by a known number of bytes without deliberate over-allocation.", "keywords": []},
+  {"topic": "`String`: fallible reservation with `try_reserve` and `try_reserve_exact`", "file": "try-reserve-and-try-reserve-exact.md", "summary": "Open when running out of memory while text grows must return a `TryReserveError` instead of aborting.", "keywords": ["try_reserve", "try_reserve_exact"]},
+  {"topic": "`String`: releasing capacity with `shrink_to_fit` and `shrink_to`", "file": "shrink-to-fit-and-shrink-to.md", "summary": "Open when a string holds more memory than its text needs and the excess should go.", "keywords": ["shrink_to_fit", "shrink_to"]}
+]}

@@ -1,0 +1,25 @@
+# Primitive type `array`: `[T; N]`
+
+- Open when writing `[x, y, z]` or `[expr; N]`, or asking which traits and slice methods an array has. [Primitive type `array`: creation, implemented traits and coercion to slices](array-type.md).
+- Open when looping over an array, moving elements out of it, or building one from a slice or tuple. [Primitive type `array`: examples of iteration, slicing, patterns and conversion](examples.md).
+- Open when `array.into_iter()` yields references in one crate and values in another, or the `array_into_iter` lint fires. [Primitive type `array`: `into_iter` in the 2015, 2018 and 2021 editions](into-iter-by-edition.md).
+- Open when a crate on edition 2015 or 2018 iterates over arrays and must not break when that behavior changes. [Primitive type `array`: writing `into_iter` code that works in every edition](keeping-into-iter-code-working-across-editions.md).
+- Open when moving the wrapper from every element to the whole array. [`array`: `transpose` on `[MaybeUninit<T>; N]` and `[Option<T>; N]`](transpose-arrays-of-option-and-maybe-uninit.md).
+- Open when viewing a byte array as an array of `ascii::Char`, with or without a check. [`[u8; N]`: `as_ascii` and `as_ascii_unchecked`](as-ascii-and-as-ascii-unchecked.md).
+- Open when converting every element and getting an array of the same length, or when a large one uses too much stack. [`array`: `map`](map.md).
+- Open when converting every element with a closure that returns `Result` or `Option`, stopping at the first failure. [`array`: `try_map`](try-map.md).
+- Open when borrowing a whole array as a slice without writing `&array[..]`. [`array`: `as_slice` and `as_mut_slice`](as-slice-and-as-mut-slice.md).
+- Open when calling `map` on borrowed elements, without moving them out of the array. [`array`: `each_ref` and `each_mut`](each-ref-and-each-mut.md).
+- Open when taking the leading `M` elements as an array reference and the rest as a slice. [`array`: `split_array_ref` and `split_array_mut`](split-array-ref-and-split-array-mut.md).
+- Open when taking the trailing `M` elements as an array reference and what comes before as a slice. [`array`: `rsplit_array_ref` and `rsplit_array_mut`](rsplit-array-ref-and-rsplit-array-mut.md).
+- Open when a `for` loop over an array should own each element, or when the array is needed again after the loop. [`array`: `IntoIterator` by value](impl-into-iterator.md).
+- Open when `try_into` builds an array from a slice, or fails because the length differs. [`array`: `TryFrom` slices for `[T; N]` and `&[T; N]`](try-from-slices-for-arrays.md).
+- Open when looking up array keys in a map by a borrowed slice. [`array`: `Hash` agrees with the slice](impl-hash.md).
+- Open when comparing two arrays with `<` or `cmp`, which goes element by element. [`array`: `Ord` and `PartialOrd`](impl-ord-and-partial-ord.md).
+- Open when building an IP address from its octets. [`array`: `From<[u8; 4]>` for `Ipv4Addr` and `IpAddr`, and `From<[u8; 16]>` for `Ipv6Addr`](from-byte-arrays-for-ip-addresses.md).
+- Open when building an IPv6 address from eight 16-bit segments, or a general address from sixteen octets. [`array`: `From<[u16; 8]>` for `Ipv6Addr` and `From<[u8; 16]>` for `IpAddr`](from-arrays-for-ipv6-addr-and-ip-addr.md).
+- Open when building an `IpAddr` from eight segments, or converting an array of up to twelve elements to a tuple and back. [`array`: `From<[u16; 8]>` for `IpAddr`, and `From` between arrays and tuples](from-u16-segments-for-ip-addr-and-from-tuples.md).
+- Open when a string method such as `find` or `split` should match any of a few fixed characters. [`array`: `Pattern` for `[char; N]` and `&[char; N]`](impl-pattern-for-char-arrays.md).
+- Open when a bound needs `Index`, `AsRef`, `Borrow` or a `From` conversion for an array. [Traits implemented by `array`: indexing and conversion](index-and-conversion-impls.md).
+- Open when a bound needs `PartialEq`, `Copy`, `Debug` or `IntoIterator` for an array, or `Default` fails for more than 32 elements. [Traits implemented by `array`: comparison, `Default`, formatting and iteration](comparison-default-and-iterator-impls.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

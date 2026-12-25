@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/clippy/lint-list/retired-and-renamed", "topics": [
+  {"topic": "Deprecated Clippy lints", "file": "deprecated-lints.md", "summary": "Open when Clippy says that a lint such as `clippy::string_to_string`, `clippy::replace_consts` or `clippy::match_on_vec_items` has been removed, and the reason or the lint that covers it now matters.", "keywords": ["deprecated"]},
+  {"topic": "Clippy lints with a new name", "file": "renamed-lints.md", "summary": "Open when an attribute or `Cargo.toml` uses an old Clippy name such as `clippy::blacklisted_name`, `clippy::cyclomatic_complexity` or `clippy::stutter` and needs the current one.", "keywords": ["renamed"]},
+  {"topic": "Clippy lints that moved into `rustc`", "file": "lints-renamed-into-rustc.md", "summary": "Open when a `clippy::` name such as `clippy::drop_ref`, `clippy::cmp_nan` or `clippy::invalid_ref` is reported as renamed to a lint without the prefix.", "keywords": ["renamed"]}
+]}

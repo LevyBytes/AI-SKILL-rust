@@ -1,0 +1,15 @@
+{"schema_version": 1, "owner": "references/core/fmt/formatter-struct", "topics": [
+  {"topic": "`std::fmt::Formatter` struct", "file": "formatter-struct.md", "summary": "Open when learning what the `f` argument of a `fmt` method represents.", "keywords": []},
+  {"topic": "`Formatter`: `new`, `with_options` and `options`", "file": "new-with-options-and-options.md", "summary": "Open when a formatter must be created or rebuilt with other settings, or its current settings read as one value.", "keywords": ["new", "with_options", "options"]},
+  {"topic": "`Formatter`: padding with `pad` and `pad_integral`", "file": "pad-and-pad-integral.md", "summary": "Open when a custom `Display` impl should respect the width, fill and precision a caller writes in the format string.", "keywords": ["pad_integral", "pad"]},
+  {"topic": "`Formatter`: `write_str` and `write_fmt`", "file": "write-str-and-write-fmt.md", "summary": "Open when a `fmt` method writes raw text or uses `write!` on its formatter.", "keywords": ["write_str", "write_fmt"]},
+  {"topic": "`Formatter`: the `#` and `0` flags with `alternate`, `sign_aware_zero_pad` and deprecated `flags`", "file": "alternate-and-sign-aware-zero-pad.md", "summary": "Open when a custom impl prints differently for `{:#}` or fills with zeros for `{:08}`.", "keywords": ["flags", "alternate", "sign_aware_zero_pad"]},
+  {"topic": "`Formatter`: reading `fill` and `align`", "file": "fill-and-align.md", "summary": "Open when a custom impl aligns its own output and needs the requested padding character and side.", "keywords": ["fill", "align"]},
+  {"topic": "`Formatter`: reading `width` and `precision`", "file": "width-and-precision.md", "summary": "Open when a custom impl reacts to numbers such as `{:10.2}` in the format string.", "keywords": ["width", "precision"]},
+  {"topic": "`Formatter`: `sign`, `sign_plus` and `sign_minus`", "file": "sign-sign-plus-and-sign-minus.md", "summary": "Open when a custom numeric impl should print a leading `+` when `{:+}` was requested.", "keywords": ["sign_plus", "sign_minus", "sign"]},
+  {"topic": "`Formatter`: `debug_struct`", "file": "debug-struct.md", "summary": "Open when a handwritten `Debug` impl should print named fields the way the derive does.", "keywords": []},
+  {"topic": "`Formatter`: `debug_tuple`", "file": "debug-tuple.md", "summary": "Open when a handwritten `Debug` impl should print unnamed fields in parentheses.", "keywords": []},
+  {"topic": "`Formatter`: `debug_list`", "file": "debug-list.md", "summary": "Open when a handwritten `Debug` impl should print a sequence in square brackets.", "keywords": []},
+  {"topic": "`Formatter`: `debug_set`", "file": "debug-set.md", "summary": "Open when a handwritten `Debug` impl should print items in braces, or mimic a `match` with nested builders.", "keywords": []},
+  {"topic": "`Formatter`: `debug_map`", "file": "debug-map.md", "summary": "Open when a handwritten `Debug` impl should print key and value pairs in braces.", "keywords": []}
+]}

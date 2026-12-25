@@ -1,0 +1,17 @@
+{"schema_version": 1, "owner": "references/language/type-system/type-layout", "topics": [
+  {"topic": "Type layout: size and alignment", "file": "size-and-alignment.md", "summary": "Open when starting on how a type is stored in memory, and what `size_of` and `align_of` guarantee.", "keywords": []},
+  {"topic": "Primitive data layout", "file": "primitive-data-layout.md", "summary": "Open when code relies on the size or alignment of an integer, float, `char` or `usize`.", "keywords": []},
+  {"topic": "Pointers and references layout, and trait object layout", "file": "pointer-reference-and-trait-object-layout.md", "summary": "Open when casting between thin and wide pointers, or asking what a `dyn Trait` value itself occupies.", "keywords": []},
+  {"topic": "Array layout, slice layout and `str` layout", "file": "array-slice-and-str-layout.md", "summary": "Open when computing offsets of elements, or viewing strings and slices as bytes.", "keywords": []},
+  {"topic": "Tuple layout and closure layout", "file": "tuple-and-closure-layout.md", "summary": "Open when asking whether `(A, B)` or a closure has a guaranteed field order.", "keywords": []},
+  {"topic": "Representations: the `repr` attribute", "file": "representations.md", "summary": "Open when choosing between the default, `C`, primitive and `transparent` forms, or combining them with `align` and `packed`.", "keywords": []},
+  {"topic": "The `Rust` representation", "file": "the-rust-representation.md", "summary": "Open when code without `repr` depends on field order, padding or overlap.", "keywords": []},
+  {"topic": "The `C` representation: `#[repr(C)]` Structs", "file": "repr-c-structs.md", "summary": "Open when a struct is shared with C, and its field offsets and padding must be computed.", "keywords": []},
+  {"topic": "`#[repr(C)]` Unions", "file": "repr-c-unions.md", "summary": "Open when a union is shared with C, and its size and alignment must be computed.", "keywords": []},
+  {"topic": "`#[repr(C)]` Field-less Enums", "file": "repr-c-field-less-enums.md", "summary": "Open when a C enum is mirrored in Rust, and an unknown value coming from C would be undefined behavior.", "keywords": []},
+  {"topic": "`#[repr(C)]` Enums With Fields", "file": "repr-c-enums-with-fields.md", "summary": "Open when an enum with data is shared with C as a tagged union.", "keywords": []},
+  {"topic": "Primitive representations of field-less enums and enums with fields", "file": "primitive-representations-of-enums.md", "summary": "Open when `#[repr(u8)]` or a similar attribute fixes the tag of an enum and its position.", "keywords": []},
+  {"topic": "Combining primitive representations of enums with fields and `#[repr(C)]`", "file": "combining-primitive-representations-with-repr-c.md", "summary": "Open when `#[repr(C, u8)]` and `#[repr(u8)]` give different layouts.", "keywords": []},
+  {"topic": "The alignment modifiers `align` and `packed`", "file": "the-alignment-modifiers.md", "summary": "Open when raising the alignment of a struct, or removing padding and then borrowing an unaligned field.", "keywords": []},
+  {"topic": "The `transparent` representation", "file": "the-transparent-representation.md", "summary": "Open when a newtype must have the same ABI as the single field it wraps.", "keywords": []}
+]}

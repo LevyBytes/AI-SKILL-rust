@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/core/arch/aarch64/neon/reinterpret", "topics": [
+  {"topic": "AArch64 NEON `vreinterpret_f64`: reading a D register as `f64`", "file": "vreinterpret-to-f64.md", "summary": "Open when the bits of a 64-bit vector of any other lane type should be used as a double.", "keywords": []},
+  {"topic": "AArch64 NEON `vreinterpretq_f64`: reading a Q register as `f64` lanes", "file": "vreinterpretq-to-f64.md", "summary": "Open when the bits of a 128-bit vector of any other lane type should be used as two doubles.", "keywords": []},
+  {"topic": "AArch64 NEON `vreinterpret` from `f64` to `f16`, `s64` and `u64`, and from `p64` to `s64` and `u64`: bit casts", "file": "vreinterpret-f64-to-f16-s64-u64.md", "summary": "Open when the bits of doubles or 64-bit polynomials should be used as 64-bit integers, or doubles as `f16` lanes.", "keywords": []},
+  {"topic": "AArch64 NEON `vreinterpret` to `p64`, from `f64` and `p64` to `f32`, and from `f64` to `s8`: bit casts", "file": "vreinterpret-to-p64-f32-and-s8.md", "summary": "Open when 64-bit integers, doubles or `f32` lanes should be used as 64-bit polynomials, or doubles as `f32` or signed bytes.", "keywords": []},
+  {"topic": "AArch64 NEON `vreinterpret` from `f64` to `s16`, `s32`, `u8`, `u16`, `u32`, `p8`, `p16` and `p128`: bit casts", "file": "vreinterpret-f64-to-small-integers.md", "summary": "Open when the bits of doubles should be used as bytes, halfwords, words or one 128-bit polynomial.", "keywords": []}
+]}

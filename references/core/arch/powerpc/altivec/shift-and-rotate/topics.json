@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/core/arch/powerpc/altivec/shift-and-rotate", "topics": [
+  {"topic": "AltiVec lane shifts: `vec_sl`, `vec_sr` and `vec_sra`", "file": "vec-sl-vec-sr-and-vec-sra.md", "summary": "Open when integer lanes move left, right with zeros or right with sign copies, by a count for each lane.", "keywords": ["vec_sl", "vec_sr", "vec_sra"]},
+  {"topic": "AltiVec lane rotate: `vec_rl`", "file": "vec-rl-rotate-left.md", "summary": "Open when bits that leave an integer lane at the top must return at the bottom.", "keywords": []},
+  {"topic": "AltiVec long shifts: `vec_sll` and `vec_srl`", "file": "vec-sll-and-vec-srl.md", "summary": "Open when code that uses the long shifts moves between big-endian and little-endian targets.", "keywords": ["vec_sll", "vec_srl"]},
+  {"topic": "AltiVec shifts by octets: `vec_slo` and `vec_sro`", "file": "vec-slo-and-vec-sro.md", "summary": "Open when a vector moves by whole bytes and the place of the shift count on big-endian and little-endian targets matters.", "keywords": ["vec_slo", "vec_sro"]},
+  {"topic": "AltiVec shift by a different count for each byte: `vec_slv` and `vec_srv`", "file": "vec-slv-and-vec-srv.md", "summary": "Open when every byte moves by its own number of bits and the `power9-altivec` feature is available.", "keywords": ["vec_slv", "vec_srv"]},
+  {"topic": "AltiVec shift of two joined vectors: `vec_sld` and `vec_sldw`", "file": "vec-sld-and-vec-sldw.md", "summary": "Open when 16 bytes are taken from the middle of a pair, at a constant byte or word offset.", "keywords": ["vec_sld", "vec_sldw"]}
+]}

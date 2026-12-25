@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/ops/ranges/range-bounds-trait", "topics": [
+  {"topic": "`RangeBounds` trait with `start_bound` and `end_bound`", "file": "range-bounds-trait-with-start-and-end-bound.md", "summary": "Open when a parameter is written as `impl RangeBounds<usize>` and its two limits must be read.", "keywords": ["RangeBounds", "start_bound", "end_bound", "contains", "is_empty"]},
+  {"topic": "`RangeBounds`: `contains`", "file": "contains.md", "summary": "Open when a value is tested against a range of any kind.", "keywords": []},
+  {"topic": "`RangeBounds`: `is_empty`", "file": "is-empty.md", "summary": "Open when a range of any kind may hold nothing, with caveats for excluded integer bounds.", "keywords": []}
+]}

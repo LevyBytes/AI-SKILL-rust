@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/compiler-development/mir-to-binaries/code-generation/backend-agnostic-codegen", "topics": [
+  {"topic": "Refactoring `rustc_codegen_llvm`: the code before and after", "file": "refactoring-before-and-after.md", "summary": "Open when asking what moved to `rustc_codegen_ssa` in 2018 and which parts stayed LLVM specific.", "keywords": []},
+  {"topic": "Backend agnostic codegen: `CodegenCx`, `Builder` and generic values", "file": "generic-types-and-structures.md", "summary": "Open when `Value`, `BasicBlock` or `Type` is a type parameter in shared codegen code.", "keywords": []},
+  {"topic": "Backend agnostic codegen: traits a backend implements", "file": "traits-and-interface.md", "summary": "Open when writing a new backend, or a function generic over `BuilderMethods` must be understood.", "keywords": []}
+]}

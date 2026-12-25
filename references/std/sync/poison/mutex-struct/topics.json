@@ -1,0 +1,11 @@
+{"schema_version": 1, "owner": "references/std/sync/poison/mutex-struct", "topics": [
+  {"topic": "`std::sync::Mutex`: declaration and examples", "file": "mutex-struct-and-examples.md", "summary": "Open when sharing data between threads with `Arc`, using a poisoned mutex or releasing a guard early.", "keywords": ["Mutex"]},
+  {"topic": "`std::sync::Mutex`: poisoning", "file": "poisoning.md", "summary": "Open when `lock` returns an error after a panic, or asking which panics go unnoticed and why `unsafe` code cannot rely on it.", "keywords": []},
+  {"topic": "`Mutex`: `new`, `Default` and `From`", "file": "new-default-and-from.md", "summary": "Open when creating a mutex, including one in a `static`.", "keywords": ["new", "From<T>", "Default"]},
+  {"topic": "`Mutex`: `get_cloned`, `set` and `replace`", "file": "get-cloned-set-and-replace.md", "summary": "Open when copying out, overwriting or swapping the whole value behind a mutex without keeping a guard.", "keywords": ["get_cloned", "set", "replace"]},
+  {"topic": "`Mutex`: `lock` and `try_lock`", "file": "lock-and-try-lock.md", "summary": "Open when entering a critical section, and a busy lock should be waited for or skipped.", "keywords": ["lock", "try_lock"]},
+  {"topic": "`Mutex`: `is_poisoned` and `clear_poison`", "file": "is-poisoned-and-clear-poison.md", "summary": "Open when a thread panicked while holding a mutex and later users must detect or repair that.", "keywords": ["is_poisoned", "clear_poison"]},
+  {"topic": "`Mutex`: `into_inner`, `get_mut` and `data_ptr`", "file": "into-inner-get-mut-and-data-ptr.md", "summary": "Open when reaching the data in a mutex without locking, through ownership, `&mut` or a raw pointer.", "keywords": ["into_inner", "get_mut", "data_ptr"]},
+  {"topic": "`Mutex`: `Send` and `Sync`", "file": "impl-send-and-sync.md", "summary": "Open when the compiler rejects sharing a mutex between threads because of the type inside it.", "keywords": ["Send", "Sync"]},
+  {"topic": "Traits implemented by `Mutex`", "file": "implemented-traits.md", "summary": "Open when a bound or conversion depends on which traits `Mutex` implements.", "keywords": []}
+]}

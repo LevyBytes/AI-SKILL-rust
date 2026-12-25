@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/compiler/remap-source-paths", "topics": [
+  {"topic": "Remap source paths with `--remap-path-prefix`", "file": "remap-path-prefix.md", "summary": "Open when replacing a folder prefix in compiler output, with several rules or an empty replacement.", "keywords": []},
+  {"topic": "`--remap-path-scope`: where remapping applies", "file": "remap-path-scope.md", "summary": "Open when only macros, diagnostics, debug information or object files should show the new paths.", "keywords": []},
+  {"topic": "Caveats and Limitations of remapping source paths", "file": "caveats-and-limitations.md", "summary": "Open when a real path still appears in a binary after remapping, for example from the linker or a build script.", "keywords": []}
+]}

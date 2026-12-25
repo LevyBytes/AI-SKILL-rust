@@ -1,0 +1,18 @@
+{"schema_version": 1, "owner": "references/std/env", "topics": [
+  {"topic": "`std::env::consts` module", "file": "consts/INDEX.md", "summary": "Open when a program must know the operating system, CPU or file name endings it was built for.", "keywords": []},
+  {"topic": "`std::env` module", "file": "env-module.md", "summary": "Open when asking why functions such as `var` and `args` have a twin that ends in `_os`.", "keywords": []},
+  {"topic": "`std::env`: `args` and `args_os`", "file": "args-and-args-os.md", "summary": "Open when reading the command line, and an argument that is not valid Unicode must not panic.", "keywords": ["args", "args_os"]},
+  {"topic": "`std::env`: `Args` and `ArgsOs` structs", "file": "args-and-args-os-structs.md", "summary": "Open when naming or storing the command line iterators, or using their length and reverse order.", "keywords": ["Args", "ArgsOs"]},
+  {"topic": "`std::env`: `var` and `var_os`", "file": "var-and-var-os.md", "summary": "Open when reading one environment variable that may be missing or not valid Unicode.", "keywords": ["var", "var_os"]},
+  {"topic": "`std::env::VarError` enum", "file": "var-error-enum.md", "summary": "Open when telling a missing variable (`NotPresent`) from one that is not valid Unicode (`NotUnicode`).", "keywords": []},
+  {"topic": "`std::env`: `vars` and `vars_os`", "file": "vars-and-vars-os.md", "summary": "Open when looping over the whole environment, and a value that is not valid Unicode must not panic.", "keywords": ["vars", "vars_os"]},
+  {"topic": "`std::env`: `Vars` and `VarsOs` structs", "file": "vars-and-vars-os-structs.md", "summary": "Open when naming or storing the environment iterators, which hold a snapshot.", "keywords": ["Vars", "VarsOs"]},
+  {"topic": "`std::env::set_var` function", "file": "set-var-function.md", "summary": "Open when changing the program's own environment, which is unsafe while other threads run outside Windows.", "keywords": []},
+  {"topic": "`std::env::remove_var` function", "file": "remove-var-function.md", "summary": "Open when deleting a variable from the program's own environment, which is unsafe while other threads run outside Windows.", "keywords": []},
+  {"topic": "`std::env`: `split_paths` and the `SplitPaths` iterator", "file": "split-paths-function-and-iterator.md", "summary": "Open when searching the directories listed in `PATH`.", "keywords": ["split_paths", "SplitPaths"]},
+  {"topic": "`std::env`: `join_paths` and `JoinPathsError`", "file": "join-paths-function-and-error.md", "summary": "Open when adding a directory to `PATH`, where a separator or quote inside a path is an error.", "keywords": ["join_paths", "JoinPathsError"]},
+  {"topic": "`std::env`: `current_dir` and `set_current_dir`", "file": "current-dir-and-set-current-dir.md", "summary": "Open when reading or changing the working directory of the whole process.", "keywords": ["current_dir", "set_current_dir"]},
+  {"topic": "`std::env::home_dir` function", "file": "home-dir-function.md", "summary": "Open when finding the user's home directory from `HOME`, `USERPROFILE` or the user database.", "keywords": []},
+  {"topic": "`std::env::temp_dir` function", "file": "temp-dir-function.md", "summary": "Open when placing temporary files, where a shared directory and guessable names are a security risk.", "keywords": []},
+  {"topic": "`std::env::current_exe` function", "file": "current-exe-function.md", "summary": "Open when a program must find its own executable or files next to it, and trusting that path can be a security risk.", "keywords": []}
+]}

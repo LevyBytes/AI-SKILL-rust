@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/cargo/cargo-reference/sem-ver-compatibility/toolchain-features-and-dependencies", "topics": [
+  {"topic": "Requirements on the environment: switching from `no_std` support to requiring `std`, and changing the platform", "file": "no-std-and-platform-requirements.md", "summary": "Open when a release stops working without the standard library or needs a newer operating system.", "keywords": []},
+  {"topic": "Possibly-breaking: changing the minimum version of Rust required", "file": "minimum-rust-version.md", "summary": "Open when raising the MSRV and choosing between a minor and a major release.", "keywords": []},
+  {"topic": "Minor: introducing new lints", "file": "introducing-new-lints.md", "summary": "Open when a change such as `#[deprecated]` or `#[must_use]` causes warnings in crates that depend on yours.", "keywords": []},
+  {"topic": "Cargo features: adding one is minor, removing one or shrinking its list is major", "file": "adding-and-removing-cargo-features.md", "summary": "Open when the `[features]` table changes between two releases.", "keywords": []},
+  {"topic": "Possibly-breaking: removing an optional dependency", "file": "removing-an-optional-dependency.md", "summary": "Open when an optional crate is dropped whose implicit feature users may have enabled, and `dep:` or an empty feature could avoid the break.", "keywords": []},
+  {"topic": "Minor: adding dependencies and changing dependency features", "file": "adding-dependencies-and-their-features.md", "summary": "Open when a release pulls in another crate or enables more of an existing one.", "keywords": []}
+]}

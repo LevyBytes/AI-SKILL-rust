@@ -1,0 +1,32 @@
+# NEON: addition, subtraction, negation and absolute difference
+
+- Open when lanes of `f16`, `f32` or signed integers, or two `f16` scalars, are summed. [NEON `vadd` and `vaddq` for floats and signed integers, and `vaddh_f16`: add](vadd-floats-signed-and-vaddh.md).
+- Open when lanes of `u8` to `u64`, `p8` to `p64` or a whole `p128` are summed. [NEON `vadd` and `vaddq` for unsigned integers and polynomials: add](vadd-unsigned-and-polynomials.md).
+- Open when lanes of `f16`, `f32` or signed integers are taken from another vector. [NEON `vsub` and `vsubq` for floats and signed integers: subtract](vsub-floats-signed.md).
+- Open when lanes of `u8`, `u16`, `u32` or `u64` are taken from another vector. [NEON `vsub` and `vsubq` for unsigned integers: subtract](vsub-unsigned.md).
+- Open when integer sums must clamp at the limits of the lane type. [NEON `vqadd` and `vqaddq`: saturating add](vqadd-saturating-add.md).
+- Open when integer differences must clamp at the limits of the lane type. [NEON `vqsub` and `vqsubq`: saturating subtract](vqsub-saturating-subtract.md).
+- Open when half of the sum of two integer vectors is wanted, without the rounding of `vrhadd`. [NEON `vhadd` and `vhaddq`: halving add](vhadd-halving-add.md).
+- Open when half of the sum of two integer vectors is wanted and must be rounded, unlike with `vhadd`. [NEON `vrhadd` and `vrhaddq`: rounding halving add](vrhadd-rounding-halving-add.md).
+- Open when half of the difference of two integer vectors is wanted. [NEON `vhsub` and `vhsubq`: halving subtract](vhsub-halving-subtract.md).
+- Open when sums of two narrow vectors should go into lanes twice as wide. [NEON `vaddl` and `vaddl_high`: widening add](vaddl-and-vaddl-high-widening-add.md).
+- Open when a running total in wide lanes takes in lanes of half the width. [NEON `vaddw` and `vaddw_high`: adding a narrow vector to a wide one](vaddw-and-vaddw-high-wide-plus-narrow.md).
+- Open when the difference of two narrow vectors needs lanes of twice the width. [NEON `vsubl`: widening subtract](vsubl-widening-subtract.md).
+- Open when a total in wide lanes must lose the value of lanes half as wide. [NEON `vsubw`: subtracting a narrow vector from a wide one](vsubw-wide-minus-narrow.md).
+- Open when a sum of wide lanes should be truncated to its upper bits, into a new or an existing vector. [NEON `vaddhn` and `vaddhn_high`: add and keep the high half of each lane](vaddhn-and-vaddhn-high-narrowing-add.md).
+- Open when a sum of wide lanes is rounded when it is reduced to its upper half. [NEON `vraddhn` and `vraddhn_high`: rounding add that keeps the high half](vraddhn-and-vraddhn-high-rounding-narrow.md).
+- Open when a difference of wide lanes is truncated to its upper bits, into a new or an existing vector. [NEON `vsubhn` and `vsubhn_high`: subtract and keep the high half](vsubhn-and-vsubhn-high-narrowing-subtract.md).
+- Open when a difference of wide lanes is rounded when it is reduced to its upper half. [NEON `vrsubhn`: rounding subtract that keeps the high half](vrsubhn-rounding-subtract-narrow.md).
+- Open when horizontal sums are built by collapsing adjacent pairs from two D registers. [NEON `vpadd`: adding neighbouring lanes of 64-bit vectors](vpadd-pairwise-add.md).
+- Open when neighbouring integers of one vector should be summed into half as many lanes of twice the width. [NEON `vpaddl` and `vpaddlq`: pairwise add into wider lanes](vpaddl-pairwise-widening-add.md).
+- Open when adjacent narrow integers feed a total in lanes of twice the width. [NEON `vpadal` and `vpadalq`: pairwise widening add onto an accumulator](vpadal-pairwise-add-accumulate.md).
+- Open when the sign of `f16`, `f32` or signed integer lanes must flip. [NEON `vneg` and `vnegq`: negation](vneg-negate.md).
+- Open when signed integers change their sign and must saturate instead of overflowing. [NEON `vqneg` and `vqnegq`: saturating negation](vqneg-saturating-negate.md).
+- Open when the sign of `f16`, `f32` or signed integer lanes must be dropped. [NEON `vabs`, `vabsq` and `vabsh_f16`: absolute value](vabs-and-vabsh-absolute-value.md).
+- Open when magnitudes of signed integers must saturate instead of overflowing. [NEON `vqabs` and `vqabsq`: saturating absolute value](vqabs-saturating-absolute-value.md).
+- Open when the distance between two vectors of `f16`, `f32` or signed integers is needed. [NEON `vabd` and `vabdq` for floats and signed integers: absolute difference](vabd-floats-signed.md).
+- Open when the distance between two vectors of `u8`, `u16` or `u32` is needed. [NEON `vabd` and `vabdq` for unsigned integers: absolute difference](vabd-unsigned.md).
+- Open when distances between narrow integers need lanes of twice the width. [NEON `vabdl`: absolute difference into wider lanes](vabdl-widening-absolute-difference.md).
+- Open when a sum of absolute differences is accumulated in lanes of the same width. [NEON `vaba` and `vabaq`: adding absolute differences to a vector](vaba-absolute-difference-accumulate.md).
+- Open when absolute differences of narrow integers feed a total in lanes of twice the width. [NEON `vabal`: adding absolute differences to a wider vector](vabal-widening-difference-accumulate.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/core/pin/unsafe-pinned-struct", "topics": [
+  {"topic": "`std::pin::UnsafePinned` struct and why it is not `Unpin`", "file": "unsafe-pinned-struct.md", "summary": "Open when a self-referential type must keep pointers valid while a `&mut` to the whole value exists.", "keywords": ["UnsafePinned", "new", "into_inner", "get_mut_pinned", "get_mut_unchecked", "get", "raw_get", "raw_get_mut", "Unpin"]},
+  {"topic": "`UnsafePinned`: `new`, `Default`, `From` and `into_inner`", "file": "creating-and-into-inner.md", "summary": "Open when a value goes into the wrapper or is taken back out.", "keywords": ["new", "into_inner", "Default", "From<T>"]},
+  {"topic": "`UnsafePinned`: `get_mut_pinned` and `get_mut_unchecked`", "file": "get-mut-pinned-and-get-mut-unchecked.md", "summary": "Open when an exclusive reference to the wrapper must become a raw pointer to its contents.", "keywords": ["get_mut_pinned", "get_mut_unchecked"]},
+  {"topic": "`UnsafePinned`: `get`, `raw_get` and `raw_get_mut`", "file": "get-raw-get-and-raw-get-mut.md", "summary": "Open when a pointer to the contents is taken from a shared reference or from a raw pointer to the wrapper.", "keywords": ["get", "raw_get", "raw_get_mut"]}
+]}

@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/unsafe-rust/ownership", "topics": [
+  {"topic": "References and aliasing", "file": "aliasing/INDEX.md", "summary": "Open when asking when two pointers may overlap and which optimizations depend on it.", "keywords": []},
+  {"topic": "Lifetimes", "file": "lifetimes/INDEX.md", "summary": "Open when the borrow checker rejects code, a lifetime is unbounded, or a closure bound needs `for<'a>`.", "keywords": []},
+  {"topic": "Subtyping and variance", "file": "variance/INDEX.md", "summary": "Open when asking whether a longer lifetime may be used in place of a shorter one inside a type.", "keywords": []},
+  {"topic": "Drop check", "file": "drop-check/INDEX.md", "summary": "Open when a destructor makes a borrow fail with `does not live long enough`, or `#[may_dangle]` is considered.", "keywords": []},
+  {"topic": "`PhantomData`", "file": "phantom-data/INDEX.md", "summary": "Open when a type has an unused lifetime or type parameter, or must act as if it owned `T`.", "keywords": []},
+  {"topic": "Splitting borrows", "file": "splitting-borrows/INDEX.md", "summary": "Open when several parts of one value must be borrowed mutably at the same time.", "keywords": []},
+  {"topic": "Ownership and Lifetimes: why Rust tracks them", "file": "ownership-and-lifetimes.md", "summary": "Open when seeing the use-after-free bugs that ownership and borrowing prevent.", "keywords": []}
+]}

@@ -1,0 +1,21 @@
+{"schema_version": 1, "owner": "references/unsafe-rust/ffi", "topics": [
+  {"topic": "Foreign Function Interface: Introduction, `libc` and the build script", "file": "binding-setup-with-libc-and-a-build-script.md", "summary": "Open when starting bindings for a C library such as snappy and linking it.", "keywords": []},
+  {"topic": "Calling foreign functions in an `unsafe extern` block", "file": "calling-foreign-functions.md", "summary": "Open when declaring C signatures by hand and calling one.", "keywords": []},
+  {"topic": "Creating a safe interface: Wrapping snappy in a safe interface", "file": "wrapping-snappy-in-a-safe-interface.md", "summary": "Open when raw pointers and lengths should be hidden behind slices and `Vec<u8>`.", "keywords": []},
+  {"topic": "Tests for the safe snappy wrapper", "file": "tests-for-the-safe-snappy-wrapper.md", "summary": "Open when checking that compressed data decompresses to the same bytes.", "keywords": []},
+  {"topic": "Foreign Function Interface: Destructors", "file": "destructors.md", "summary": "Open when a C library hands over a resource that Rust must release.", "keywords": []},
+  {"topic": "Calling Rust code from C with a `cdylib` or `staticlib`", "file": "calling-rust-code-from-c.md", "summary": "Open when a header, `#[unsafe(no_mangle)]` and a C compiler command are needed.", "keywords": []},
+  {"topic": "Callbacks from C code to Rust functions", "file": "callbacks-from-c-code-to-rust-functions.md", "summary": "Open when a C library should call an `extern \"C\" fn` when an event occurs.", "keywords": []},
+  {"topic": "Foreign Function Interface: Targeting callbacks to Rust objects", "file": "targeting-callbacks-to-rust-objects.md", "summary": "Open when a callback receives a raw pointer to the struct it should update.", "keywords": []},
+  {"topic": "Asynchronous callbacks from foreign threads", "file": "asynchronous-callbacks.md", "summary": "Open when a C library calls back from threads of its own, or after the Rust object is gone.", "keywords": []},
+  {"topic": "Linking with `#[link]`", "file": "linking.md", "summary": "Open when naming a dynamic library, static library or framework and its kind.", "keywords": []},
+  {"topic": "Unsafe blocks and unsafe functions", "file": "unsafe-blocks.md", "summary": "Open when deciding whether a wrapper keeps the danger inside or passes it to its caller.", "keywords": []},
+  {"topic": "Accessing foreign globals", "file": "accessing-foreign-globals.md", "summary": "Open when a C library exposes a `static` variable that Rust should read or set.", "keywords": []},
+  {"topic": "Foreign calling conventions", "file": "foreign-calling-conventions.md", "summary": "Open when a Windows function needs `extern \"system\"` or another ABI string.", "keywords": []},
+  {"topic": "Interoperability with foreign code: strings and layout", "file": "interoperability-with-foreign-code.md", "summary": "Open when passing `CString`, or asking which types share C's representation.", "keywords": []},
+  {"topic": "Variadic functions such as `printf`", "file": "variadic-functions.md", "summary": "Open when a C signature ends in `...`.", "keywords": []},
+  {"topic": "The \"nullable pointer optimization\"", "file": "the-nullable-pointer-optimization.md", "summary": "Open when a C callback parameter may be null and should be `Option<extern \"C\" fn>`.", "keywords": []},
+  {"topic": "FFI and unwinding: Rust `panic` and C++ `throw` with `\"C-unwind\"`", "file": "unwinding-with-c-unwind.md", "summary": "Open when a panic or exception must cross between languages, and the ABI and panic strategy decide the result.", "keywords": []},
+  {"topic": "`panic` can be stopped at an ABI boundary, and Catching `panic` preemptively", "file": "stopping-a-panic-at-the-ffi-boundary.md", "summary": "Open when a Rust function called from C may panic and should abort or return an error code.", "keywords": []},
+  {"topic": "Representing opaque structs", "file": "representing-opaque-structs.md", "summary": "Open when C exposes only a pointer such as `struct Foo*` and its kinds must not be mixed up.", "keywords": []}
+]}

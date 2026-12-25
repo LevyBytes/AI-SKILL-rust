@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/book/smart-pointers", "topics": [
+  {"topic": "`Box<T>` and recursive types", "file": "box/INDEX.md", "summary": "Open when putting a value on the heap or giving a recursive type a known size.", "keywords": []},
+  {"topic": "The `Deref` trait and deref coercion", "file": "deref/INDEX.md", "summary": "Open when a custom pointer should work with `*`, or asking how `&String` becomes `&str`.", "keywords": []},
+  {"topic": "The `Drop` trait", "file": "drop/INDEX.md", "summary": "Open when running cleanup code when a value goes away, or earlier.", "keywords": []},
+  {"topic": "`Rc<T>`", "file": "rc/INDEX.md", "summary": "Open when several parts of a single-threaded program should own the same value.", "keywords": []},
+  {"topic": "`RefCell<T>` and interior mutability", "file": "refcell/INDEX.md", "summary": "Open when data must change behind an immutable reference, or a program panics with already borrowed.", "keywords": []},
+  {"topic": "Reference cycles and `Weak<T>`", "file": "reference-cycles/INDEX.md", "summary": "Open when memory leaks through `Rc<T>`, or children should point back to their parent.", "keywords": []},
+  {"topic": "Smart Pointers compared with references", "file": "what-smart-pointers-are.md", "summary": "Open when asking what `Box<T>`, `Rc<T>` and `RefCell<T>` add to a plain pointer.", "keywords": []}
+]}

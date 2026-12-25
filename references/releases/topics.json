@@ -1,0 +1,17 @@
+{"schema_version": 1, "owner": "references/releases", "topics": [
+  {"topic": "Rust releases of 2026", "file": "rust-in-2026/INDEX.md", "summary": "Open when the change shipped in 2026, in Rust 1.93.0 to 1.100.1", "keywords": []},
+  {"topic": "Rust releases of 2025", "file": "rust-in-2025/INDEX.md", "summary": "Open when the change shipped in 2025, in Rust 1.84.0 to 1.92.0", "keywords": []},
+  {"topic": "Rust releases of 2024", "file": "rust-in-2024/INDEX.md", "summary": "Open when the change shipped in 2024, in Rust 1.76.0 to 1.83.0", "keywords": []},
+  {"topic": "Rust releases of 2023", "file": "rust-in-2023/INDEX.md", "summary": "Open when the change shipped in 2023, in Rust 1.66.1 to 1.75.0", "keywords": []},
+  {"topic": "Rust releases of 2022", "file": "rust-in-2022/INDEX.md", "summary": "Open when the change shipped in 2022, in Rust 1.58.0 to 1.66.0", "keywords": []},
+  {"topic": "Rust releases of 2021", "file": "rust-in-2021/INDEX.md", "summary": "Open when the change shipped in 2021, in Rust 1.50.0 to 1.57.0", "keywords": []},
+  {"topic": "Rust releases of 2020", "file": "rust-in-2020/INDEX.md", "summary": "Open when the change shipped in 2020, in Rust 1.41.0 to 1.49.0", "keywords": []},
+  {"topic": "Rust releases of 2019", "file": "rust-in-2019/INDEX.md", "summary": "Open when the change shipped in 2019, in Rust 1.32.0 to 1.40.0", "keywords": []},
+  {"topic": "Rust releases of 2018", "file": "rust-in-2018/INDEX.md", "summary": "Open when the change shipped in 2018, in Rust 1.23.0 to 1.31.1", "keywords": []},
+  {"topic": "Rust releases of 2017", "file": "rust-in-2017/INDEX.md", "summary": "Open when the change shipped in 2017, in Rust 1.15.0 to 1.22.1", "keywords": []},
+  {"topic": "Rust releases of 2016", "file": "rust-in-2016/INDEX.md", "summary": "Open when the change shipped in 2016, in Rust 1.6.0 to 1.14.0", "keywords": []},
+  {"topic": "Rust releases of 2015", "file": "rust-in-2015/INDEX.md", "summary": "Open when the change shipped in 2015, in Rust 1.0.0 to 1.5.0", "keywords": []},
+  {"topic": "Rust releases of 2014", "file": "rust-in-2014/INDEX.md", "summary": "Open when the change shipped in 2014, in Rust 0.9 to 0.12.0", "keywords": []},
+  {"topic": "Rust releases of 2013", "file": "rust-in-2013/INDEX.md", "summary": "Open when the change shipped in 2013, in Rust 0.6 to 0.8", "keywords": []},
+  {"topic": "Rust releases of 2012", "file": "rust-in-2012/INDEX.md", "summary": "Open when the change shipped in 2012, in Rust 0.1 to 0.5", "keywords": []}
+]}

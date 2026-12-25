@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/book/writing-automated-tests/test-organization", "topics": [
+  {"topic": "Test Organization: unit tests compared with integration tests", "file": "unit-tests-compared-with-integration-tests.md", "summary": "Open when choosing which of the two kinds a check belongs to.", "keywords": []},
+  {"topic": "Unit Tests in a `#[cfg(test)]` module", "file": "unit-tests.md", "summary": "Open when placing tests next to the code, or testing a private function.", "keywords": []},
+  {"topic": "Integration Tests: The `tests` Directory", "file": "writing-an-integration-test-in-tests.md", "summary": "Open when a library should be tested through its public API in separate files.", "keywords": []},
+  {"topic": "Running one integration test file with `--test`", "file": "running-one-integration-test-file.md", "summary": "Open when only the tests of one file in `tests` should run, or a section is missing after a failed unit test.", "keywords": []},
+  {"topic": "Submodules in Integration Tests: Shared helper code that shows up as a test", "file": "shared-helper-code-that-shows-up-as-a-test.md", "summary": "Open when a `common.rs` helper file appears in the results with `running 0 tests`.", "keywords": []},
+  {"topic": "Moving shared test helpers to `common/mod.rs`", "file": "moving-shared-test-helpers-to-common-mod-rs.md", "summary": "Open when setup code should be used by several test files without being a test crate.", "keywords": []},
+  {"topic": "Integration Tests for Binary Crates", "file": "integration-tests-for-binary-crates.md", "summary": "Open when a project has only `src/main.rs` and tests cannot import its functions.", "keywords": []}
+]}

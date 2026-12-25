@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/core/range/range-toinclusive-struct", "topics": [
+  {"topic": "`std::range::RangeToInclusive` struct", "file": "range-toinclusive-struct.md", "summary": "Open when working with `RangeToInclusive`, a range only bounded inclusively above.", "keywords": []},
+  {"topic": "`std::range::RangeToInclusive`: `contains`", "file": "contains.md", "summary": "Open when a value is tested against the newer `..=last` type, with integers, floats and `NaN` as examples.", "keywords": []},
+  {"topic": "`std::range::RangeToInclusive`: indexing slices and `str`", "file": "slice-index-for-slices-and-str.md", "summary": "Open when slicing with the newer `..=last` type panics because the end is out of bounds.", "keywords": ["RangeToInclusive<usize>"]},
+  {"topic": "Traits implemented by `std::range::RangeToInclusive`", "file": "implemented-traits.md", "summary": "Open when a bound or conversion depends on which traits `RangeToInclusive` implements.", "keywords": []}
+]}

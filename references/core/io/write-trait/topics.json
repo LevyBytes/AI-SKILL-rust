@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/core/io/write-trait", "topics": [
+  {"topic": "`std::io::Write` trait", "file": "write-trait.md", "summary": "Open when a type should accept bytes, or a function should take any file, socket or buffer to write to.", "keywords": []},
+  {"topic": "`Write`: the `write` method and the count it returns", "file": "write.md", "summary": "Open when a sink is implemented, or only a part of the buffer may be accepted in one call.", "keywords": []},
+  {"topic": "`Write`: `write_vectored` and `is_write_vectored`", "file": "write-vectored-and-is-write-vectored.md", "summary": "Open when several buffers should go out in one call and the writer may or may not support that efficiently.", "keywords": ["write_vectored", "is_write_vectored"]},
+  {"topic": "`Write`: `flush`", "file": "flush.md", "summary": "Open when buffered output must reach its destination now.", "keywords": []},
+  {"topic": "`Write`: `write_all`", "file": "write-all.md", "summary": "Open when every byte must be written and partial writes should be retried.", "keywords": []},
+  {"topic": "`Write`: `write_all_vectored`", "file": "write-all-vectored.md", "summary": "Open when several buffers must be written completely, with retries after partial writes.", "keywords": []},
+  {"topic": "`std::io::Write`: `write_fmt`", "file": "write-fmt.md", "summary": "Open when `write!` is used with a byte stream and the call it expands to matters.", "keywords": []},
+  {"topic": "`Write`: `by_ref`", "file": "by-ref.md", "summary": "Open when a writer is passed by value to an adapter or function and needed again afterwards.", "keywords": []}
+]}

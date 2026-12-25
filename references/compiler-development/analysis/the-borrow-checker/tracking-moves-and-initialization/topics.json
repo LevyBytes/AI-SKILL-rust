@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/compiler-development/analysis/the-borrow-checker/tracking-moves-and-initialization", "topics": [
+  {"topic": "Tracking initialization and moves", "file": "initialization-and-moves.md", "summary": "Open when asking how the borrow checker knows a variable was moved out of or never assigned.", "keywords": []},
+  {"topic": "Move paths: `MovePath`, `MovePathIndex` and lookup", "file": "move-paths-and-move-path-index.md", "summary": "Open when code needs the move path of a `Place` or `Local`, or walks parent and child paths such as `a.b.c`.", "keywords": []},
+  {"topic": "Building move paths: `gather_moves` and projections", "file": "building-move-paths.md", "summary": "Open when a move out of a field, index or reference is illegal, or `MoveSubPath` projections are created.", "keywords": []}
+]}

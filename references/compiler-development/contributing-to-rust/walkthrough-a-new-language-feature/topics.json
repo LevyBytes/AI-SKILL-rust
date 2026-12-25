@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/compiler-development/contributing-to-rust/walkthrough-a-new-language-feature", "topics": [
+  {"topic": "Walkthrough: a new language feature, from design to stabilization: overview", "file": "overview-of-the-stages.md", "summary": "Open when listing the stages between an idea and a stable feature, with the `$(...)?` matcher as example.", "keywords": []},
+  {"topic": "Walkthrough: Pre-RFC, RFC and experimental RFC (eRFC)", "file": "pre-rfc-rfc-and-erfc.md", "summary": "Open when writing a design proposal, answering its discussion and reaching a merged document.", "keywords": []},
+  {"topic": "Walkthrough: implementation, refining and stabilization", "file": "implementation-to-stabilization.md", "summary": "Open when an accepted proposal is being coded behind a gate, adjusted after nightly use and finally stabilized.", "keywords": []}
+]}

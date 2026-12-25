@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/core/ops/ranges/range-struct", "topics": [
+  {"topic": "`std::ops::Range` struct", "file": "range-struct.md", "summary": "Open when working with `Range`, a (half-open) range bounded inclusively below and exclusively above (`start..end`).", "keywords": []},
+  {"topic": "`Range`: `contains`", "file": "contains.md", "summary": "Open when code tests whether a value lies in `start..end`, with integers, floats and `NaN` as examples.", "keywords": []},
+  {"topic": "`Range`: `is_empty`", "file": "is-empty.md", "summary": "Open when a half-open range may hold nothing because its limits are equal, reversed or incomparable.", "keywords": []},
+  {"topic": "Traits implemented by `Range`, with `RangeBounds` for unsized types", "file": "implemented-traits.md", "summary": "Open when a bound or conversion on `start..end` fails to compile, or its limits are references to an unsized type.", "keywords": ["RangeBounds<T>"]},
+  {"topic": "`Range`: indexing slices and `str` with `[start..end]`", "file": "slice-index-for-slices-and-str.md", "summary": "Open when slicing panics because a limit is out of bounds or the start is past the end, or a string is cut inside a character.", "keywords": ["Range<usize>"]}
+]}

@@ -1,0 +1,25 @@
+# AVX-512DQ: conversions between 64-bit integers and floating point
+
+- Open when signed 64-bit integers are converted to `f64` elements, in 128-, 256- or 512-bit vectors, with or without a mask. [AVX-512DQ: `cvtepi64_pd`, signed 64-bit integers to `f64`](cvtepi64-pd.md).
+- Open when signed 64-bit integers are converted to `f32` elements, in 128-, 256- or 512-bit vectors, with or without a mask. [AVX-512DQ: `cvtepi64_ps`, signed 64-bit integers to `f32`](cvtepi64-ps.md).
+- Open when unsigned 64-bit integers are converted to `f64` elements, in 128-, 256- or 512-bit vectors, with or without a mask. [AVX-512DQ: `cvtepu64_pd`, unsigned 64-bit integers to `f64`](cvtepu64-pd.md).
+- Open when unsigned 64-bit integers are converted to `f32` elements, in 128-, 256- or 512-bit vectors, with or without a mask. [AVX-512DQ: `cvtepu64_ps`, unsigned 64-bit integers to `f32`](cvtepu64-ps.md).
+- Open when `f64` elements are converted to signed 64-bit integers, in 128-, 256- or 512-bit vectors, with or without a mask. [AVX-512DQ: `cvtpd_epi64`, `f64` to signed 64-bit integers](cvtpd-epi64.md).
+- Open when `f64` elements are converted to unsigned 64-bit integers, in 128-, 256- or 512-bit vectors, with or without a mask. [AVX-512DQ: `cvtpd_epu64`, `f64` to unsigned 64-bit integers](cvtpd-epu64.md).
+- Open when `f32` elements are converted to signed 64-bit integers, in 128-, 256- or 512-bit vectors, with or without a mask. [AVX-512DQ: `cvtps_epi64`, `f32` to signed 64-bit integers](cvtps-epi64.md).
+- Open when `f32` elements are converted to unsigned 64-bit integers, in 128-, 256- or 512-bit vectors, with or without a mask. [AVX-512DQ: `cvtps_epu64`, `f32` to unsigned 64-bit integers](cvtps-epu64.md).
+- Open when `f64` elements lose their fraction and become signed 64-bit integers, in 128-, 256- or 512-bit vectors, with or without a mask. [AVX-512DQ: `cvttpd_epi64`, `f64` to signed 64-bit integers with truncation](cvttpd-epi64.md).
+- Open when `f64` elements lose their fraction and become unsigned 64-bit integers, in 128-, 256- or 512-bit vectors, with or without a mask. [AVX-512DQ: `cvttpd_epu64`, `f64` to unsigned 64-bit integers with truncation](cvttpd-epu64.md).
+- Open when `f32` elements lose their fraction and become signed 64-bit integers, in 128-, 256- or 512-bit vectors, with or without a mask. [AVX-512DQ: `cvttps_epi64`, `f32` to signed 64-bit integers with truncation](cvttps-epi64.md).
+- Open when `f32` elements lose their fraction and become unsigned 64-bit integers, in 128-, 256- or 512-bit vectors, with or without a mask. [AVX-512DQ: `cvttps_epu64`, `f32` to unsigned 64-bit integers with truncation](cvttps-epu64.md).
+- Open when a 512-bit conversion of signed 64-bit integers to `f64` must fix its own rounding mode. [AVX-512DQ: `cvt_roundepi64_pd`, signed 64-bit integers to `f64` with explicit rounding](cvt-roundepi64-pd.md).
+- Open when a 512-bit conversion of signed 64-bit integers to `f32` must fix its own rounding mode. [AVX-512DQ: `cvt_roundepi64_ps`, signed 64-bit integers to `f32` with explicit rounding](cvt-roundepi64-ps.md).
+- Open when a 512-bit conversion of unsigned 64-bit integers to `f64` must fix its own rounding mode. [AVX-512DQ: `cvt_roundepu64_pd`, unsigned 64-bit integers to `f64` with explicit rounding](cvt-roundepu64-pd.md).
+- Open when a 512-bit conversion of unsigned 64-bit integers to `f32` must fix its own rounding mode. [AVX-512DQ: `cvt_roundepu64_ps`, unsigned 64-bit integers to `f32` with explicit rounding](cvt-roundepu64-ps.md).
+- Open when a 512-bit conversion of `f64` elements to signed 64-bit integers must fix its own rounding mode. [AVX-512DQ: `cvt_roundpd_epi64`, `f64` to signed 64-bit integers with explicit rounding](cvt-roundpd-epi64.md).
+- Open when a 512-bit conversion of `f64` elements to unsigned 64-bit integers must fix its own rounding mode. [AVX-512DQ: `cvt_roundpd_epu64`, `f64` to unsigned 64-bit integers with explicit rounding](cvt-roundpd-epu64.md).
+- Open when a 512-bit conversion of `f32` elements to signed 64-bit integers must fix its own rounding mode. [AVX-512DQ: `cvt_roundps_epi64`, `f32` to signed 64-bit integers with explicit rounding](cvt-roundps-epi64.md).
+- Open when a 512-bit conversion of `f32` elements to unsigned 64-bit integers must fix its own rounding mode. [AVX-512DQ: `cvt_roundps_epu64`, `f32` to unsigned 64-bit integers with explicit rounding](cvt-roundps-epu64.md).
+- Open when a 512-bit truncation of `f64` to signed or unsigned 64-bit integers must suppress floating-point exceptions. [AVX-512DQ: `cvtt_roundpd_epi64` and `cvtt_roundpd_epu64`, truncation with exception control](cvtt-roundpd-epi64-and-epu64.md).
+- Open when a 512-bit truncation of `f32` to signed or unsigned 64-bit integers must suppress floating-point exceptions. [AVX-512DQ: `cvtt_roundps_epi64` and `cvtt_roundps_epu64`, truncation with exception control](cvtt-roundps-epi64-and-epu64.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

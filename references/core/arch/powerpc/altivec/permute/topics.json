@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/core/arch/powerpc/altivec/permute", "topics": [
+  {"topic": "AltiVec byte permute: `vec_perm`", "file": "vec-perm-permute-bytes.md", "summary": "Open when a third vector decides which bytes of two others go where.", "keywords": []},
+  {"topic": "AltiVec merge of high or low halves: `vec_mergeh` and `vec_mergel`", "file": "vec-mergeh-and-vec-mergel.md", "summary": "Open when the high or low halves of two vectors are combined into one.", "keywords": ["vec_mergeh", "vec_mergel"]},
+  {"topic": "AltiVec broadcast: `vec_splat` and `vec_splats`", "file": "vec-splat-and-vec-splats.md", "summary": "Open when one element of a vector, or a scalar variable, must fill every lane.", "keywords": ["vec_splat", "vec_splats"]},
+  {"topic": "AltiVec constant vectors: `vec_splat_s8`, `vec_splat_u8` and the 16-bit and 32-bit forms", "file": "vec-splat-constant-forms.md", "summary": "Open when every lane gets the same constant, given as an immediate.", "keywords": ["vec_splat_u8", "vec_splat_s8", "vec_splat_u16", "vec_splat_s16", "vec_splat_u32", "vec_splat_s32"]},
+  {"topic": "AltiVec access to one element: `vec_insert` and `vec_extract`", "file": "vec-insert-and-vec-extract.md", "summary": "Open when a single lane is replaced by a scalar or read out as one, and an index beyond the vector wraps.", "keywords": ["vec_insert", "vec_extract"]},
+  {"topic": "VSX merge of even or odd elements: `vec_mergee` and `vec_mergeo`", "file": "vec-mergee-and-vec-mergeo.md", "summary": "Open when the even-numbered or odd-numbered elements of two vectors are combined into one.", "keywords": ["vec_mergee", "vec_mergeo"]},
+  {"topic": "VSX doubleword permute: `vec_xxpermdi`", "file": "vec-xxpermdi-permute-doublewords.md", "summary": "Open when two vectors are combined under the constant `DM` selector.", "keywords": []}
+]}

@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/rustdoc/unstable-features", "topics": [
+  {"topic": "Unstable command-line flags", "file": "command-line-flags/INDEX.md", "summary": "Open when looking up a rustdoc flag that needs `-Z unstable-options`.", "keywords": []},
+  {"topic": "`doc(cfg)`: showing where an item is available", "file": "doc-cfg/INDEX.md", "summary": "Open when generated docs should tell which feature or platform an item needs, or tell less about it.", "keywords": []},
+  {"topic": "Unstable `#[doc]` attributes", "file": "doc-attribute/INDEX.md", "summary": "Open when a crate marks a notable trait, masks a dependency or documents language items as `std` does.", "keywords": []},
+  {"topic": "What needs a nightly rustdoc: `compile_fail` error numbers and the code example lint", "file": "nightly-gated-functionality.md", "summary": "Open when an example should fail with one exact error such as `E0044`, or a feature behaves differently on stable.", "keywords": []},
+  {"topic": "`#[fundamental]` types: methods shown on the inner type's page", "file": "fundamental-types.md", "summary": "Open when asking why methods on `Pin<&mut T>` appear with `T`.", "keywords": []}
+]}

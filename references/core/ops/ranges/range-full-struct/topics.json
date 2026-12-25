@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/ops/ranges/range-full-struct", "topics": [
+  {"topic": "`std::ops::RangeFull` struct", "file": "range-full-struct.md", "summary": "Open when working with `RangeFull`, an unbounded range (`..`).", "keywords": []},
+  {"topic": "`RangeFull`: slicing a `str` with `[..]`", "file": "slice-index-for-str.md", "summary": "Open when a whole string is reborrowed with `&s[..]` or `&mut s[..]`.", "keywords": []},
+  {"topic": "Traits implemented by `RangeFull`", "file": "implemented-traits.md", "summary": "Open when a bound or conversion depends on which traits `RangeFull` implements.", "keywords": []}
+]}

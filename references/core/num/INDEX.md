@@ -1,0 +1,28 @@
+# `std::num` module: `NonZero`, `Wrapping`, `Saturating` and number errors
+
+- Open when an integer must never be zero: `NonZeroU32` and its siblings, `Option` without extra size, division without a check for zero. [`std::num::NonZero` struct, with its methods and trait implementations](non-zero-struct/INDEX.md).
+- Open when all arithmetic on an integer should stop at the limits with the plain operators. [`std::num::Saturating` struct, with its methods and trait implementations](saturating-struct/INDEX.md).
+- Open when all arithmetic on an integer should wrap around with the plain operators. [`std::num::Wrapping` struct, with its methods and trait implementations](wrapping-struct/INDEX.md).
+- Open when choosing what to use from `core::num`: numeric traits and functions for the built-in numeric types. [`core::num` module](num-module.md).
+- Open when implementing, calling or bounding on `ZeroablePrimitive`, a marker trait for primitive types which can be zero. [`std::num::ZeroablePrimitive` trait](zeroable-primitive-trait.md).
+- Open when working with `Complex`, a complex number, for example `new`, `conjugate` and `re`. [`std::num::Complex` struct](complex-struct.md).
+- Open when working with `IntErrorKind`: enum to store the various types of errors that can cause parsing or converting an integer to fail. [`std::num::IntErrorKind` enum](int-error-kind-enum.md).
+- Open when working with `ParseIntError`, an error which can be returned when parsing an integer. [`std::num::ParseIntError` struct](parse-int-error-struct.md).
+- Open when working with `TryFromIntError`, the error type returned when a checked integral type conversion fails. [`std::num::TryFromIntError` struct](try-from-int-error-struct.md).
+- Open when working with `ParseFloatError`, an error which can be returned when parsing a float. [`std::num::ParseFloatError` struct](parse-float-error-struct.md).
+- Open when a field, constant or FFI signature uses `NonZeroI8` and its layout, or the size of `Option<NonZeroI8>`, matters. [`std::num::NonZeroI8`: the alias of `NonZero<i8>`](non-zero-i8-alias.md).
+- Open when a field, constant or FFI signature uses `NonZeroI16` and its layout, or the size of `Option<NonZeroI16>`, matters. [`std::num::NonZeroI16`: the alias of `NonZero<i16>`](non-zero-i16-alias.md).
+- Open when a field, constant or FFI signature uses `NonZeroI32` and its layout, or the size of `Option<NonZeroI32>`, matters. [`std::num::NonZeroI32`: the alias of `NonZero<i32>`](non-zero-i32-alias.md).
+- Open when a field, constant or FFI signature uses `NonZeroI64` and its layout, or the size of `Option<NonZeroI64>`, matters. [`std::num::NonZeroI64`: the alias of `NonZero<i64>`](non-zero-i64-alias.md).
+- Open when a field, constant or FFI signature uses `NonZeroI128` and its layout, or the size of `Option<NonZeroI128>`, matters. [`std::num::NonZeroI128`: the alias of `NonZero<i128>`](non-zero-i128-alias.md).
+- Open when a field, constant or FFI signature uses `NonZeroIsize` and its layout, or the size of `Option<NonZeroIsize>`, matters. [`std::num::NonZeroIsize`: the alias of `NonZero<isize>`](non-zero-isize-alias.md).
+- Open when a field, constant or FFI signature uses `NonZeroU8` and its layout, or the size of `Option<NonZeroU8>`, matters. [`std::num::NonZeroU8`: the alias of `NonZero<u8>`](non-zero-u8-alias.md).
+- Open when a field, constant or FFI signature uses `NonZeroU16` and its layout, or the size of `Option<NonZeroU16>`, matters. [`std::num::NonZeroU16`: the alias of `NonZero<u16>`](non-zero-u16-alias.md).
+- Open when a field, constant or FFI signature uses `NonZeroU32` and its layout, or the size of `Option<NonZeroU32>`, matters. [`std::num::NonZeroU32`: the alias of `NonZero<u32>`](non-zero-u32-alias.md).
+- Open when a field, constant or FFI signature uses `NonZeroU64` and its layout, or the size of `Option<NonZeroU64>`, matters. [`std::num::NonZeroU64`: the alias of `NonZero<u64>`](non-zero-u64-alias.md).
+- Open when a field, constant or FFI signature uses `NonZeroU128` and its layout, or the size of `Option<NonZeroU128>`, matters. [`std::num::NonZeroU128`: the alias of `NonZero<u128>`](non-zero-u128-alias.md).
+- Open when a field, constant or FFI signature uses `NonZeroUsize` and its layout, or the size of `Option<NonZeroUsize>`, matters. [`std::num::NonZeroUsize`: the alias of `NonZero<usize>`](non-zero-usize-alias.md).
+- Open when working with `FpCategory`, a classification of floating point numbers. [`std::num::FpCategory` enum](fp-category-enum.md).
+- Open when working with `f16b`, a 16-bit brain floating-point value. [`core::num::f16b` struct](f16b-struct.md).
+- Open when a bfloat16 value is built from or stored as a `u16`, including how NaN payloads survive between platforms. [`f16b`: raw bits with `from_bits` and `to_bits`](f16b-from-bits-and-to-bits.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

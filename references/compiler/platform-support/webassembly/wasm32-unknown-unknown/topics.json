@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/compiler/platform-support/webassembly/wasm32-unknown-unknown", "topics": [
+  {"topic": "`wasm32-unknown-unknown`: maintainers and requirements", "file": "maintainers-and-requirements.md", "summary": "Open when asking why `std` functions fail on this target, or why C code should use another one.", "keywords": []},
+  {"topic": "`wasm32-unknown-unknown`: building and testing", "file": "building-and-testing.md", "summary": "Open when installing the target with `rustup`, or asking why its tests do not run in CI.", "keywords": []},
+  {"topic": "`wasm32-unknown-unknown`: conditionally compiling code, Enabled WebAssembly features, and turning them off with `-Ctarget-cpu=mvp`", "file": "cfg-and-web-assembly-features.md", "summary": "Open when checking whether `reference-types`, `multivalue` or `bulk-memory` is on, or when an older engine needs a module and a `std` built without them.", "keywords": []},
+  {"topic": "`wasm32-unknown-unknown`: Enabled WebAssembly features: turning single ones on, and those that crates enable per function", "file": "enabling-single-features-and-features-in-crates.md", "summary": "Open when passing `-Ctarget-feature=+foo` for WebAssembly, or when SIMD instructions remain in a binary built with the `mvp` CPU.", "keywords": []},
+  {"topic": "`wasm32-unknown-unknown`: Unwinding", "file": "unwinding.md", "summary": "Open when panics should be caught in WebAssembly with `-Cpanic=unwind`, `-Zbuild-std` and the exception-handling proposal.", "keywords": []}
+]}

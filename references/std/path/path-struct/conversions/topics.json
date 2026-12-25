@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/std/path/path-struct/conversions", "topics": [
+  {"topic": "`Path`: `as_os_str` and `as_mut_os_str`", "file": "as-os-str-and-as-mut-os-str.md", "summary": "Open when the text of a path is needed as an `OsStr`, to read or to change in place.", "keywords": ["as_os_str", "as_mut_os_str"]},
+  {"topic": "`Path`: `to_str` and `to_string_lossy`", "file": "to-str-and-to-string-lossy.md", "summary": "Open when a path must become text, and a name that is not valid Unicode should be reported or replaced.", "keywords": ["to_str", "to_string_lossy"]},
+  {"topic": "`Path`: `to_path_buf` and `into_path_buf`", "file": "to-path-buf-and-into-path-buf.md", "summary": "Open when a borrowed or boxed path must become an owned `PathBuf`.", "keywords": ["to_path_buf", "into_path_buf"]},
+  {"topic": "`Path`: `display`", "file": "display.md", "summary": "Open when printing a path in a message with `{}`.", "keywords": []},
+  {"topic": "`Path`: `as_path`", "file": "as-path.md", "summary": "Open when a `Box<Path>` or `Arc<Path>` must be passed as a plain `&Path`.", "keywords": []},
+  {"topic": "`Path`: conversions with `Box<Path>`", "file": "to-boxed-path.md", "summary": "Open when a borrowed path or a `PathBuf` should be stored in a box.", "keywords": ["From<PathBuf>", "Box<Path>", "PathBuf"]},
+  {"topic": "`Path`: conversions into `Cow<Path>`, `Arc<Path>` and `Rc<Path>`", "file": "to-cow-arc-and-rc.md", "summary": "Open when a borrowed path should be shared between owners or threads.", "keywords": ["Cow<'a, Path>", "Arc<Path>", "Rc<Path>"]}
+]}

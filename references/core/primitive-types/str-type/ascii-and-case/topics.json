@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/core/primitive-types/str-type/ascii-and-case", "topics": [
+  {"topic": "`str`: `is_ascii`, `as_ascii` and `as_ascii_unchecked`", "file": "is-ascii-as-ascii-and-as-ascii-unchecked.md", "summary": "Open when testing whether every character is below 128, or viewing the text as a slice of `ascii::Char`.", "keywords": ["is_ascii", "as_ascii", "as_ascii_unchecked"]},
+  {"topic": "`str`: `eq_ignore_ascii_case`", "file": "eq-ignore-ascii-case.md", "summary": "Open when comparing two strings without regard to the case of the letters A to Z.", "keywords": []},
+  {"topic": "`str`: `eq_ignore_case_unnormalized`", "file": "eq-ignore-case-unnormalized.md", "summary": "Open when comparing text in any script through Unicode case folding, without allocating.", "keywords": []},
+  {"topic": "`str`: `make_ascii_uppercase` and `make_ascii_lowercase`", "file": "make-ascii-uppercase-and-make-ascii-lowercase.md", "summary": "Open when changing the letters A to Z of a mutable string in place.", "keywords": ["make_ascii_uppercase", "make_ascii_lowercase"]}
+]}

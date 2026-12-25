@@ -1,0 +1,17 @@
+{"schema_version": 1, "owner": "references/compiler-development/mir-to-binaries", "topics": [
+  {"topic": "Constant evaluation and the interpreter", "file": "constant-evaluation/INDEX.md", "summary": "Open when compile-time values are computed by the MIR interpreter that is shared with Miri.", "keywords": []},
+  {"topic": "Code generation and LLVM", "file": "code-generation/INDEX.md", "summary": "Open when running, updating or debugging LLVM, writing a codegen backend or changing how `#[track_caller]` works.", "keywords": []},
+  {"topic": "Libraries and metadata", "file": "libraries-and-metadata/INDEX.md", "summary": "Open when rustc writes or loads `rlib`, `dylib` and `rmeta` files of dependencies.", "keywords": []},
+  {"topic": "Debug info and debuggers", "file": "debug-info/INDEX.md", "summary": "Open when GDB, LLDB or CDB show Rust values wrongly, or DWARF and PDB output must change.", "keywords": []},
+  {"topic": "LLVM source-based code coverage", "file": "llvm-source-based-code-coverage/INDEX.md", "summary": "Open when working on `-C instrument-coverage` in the compiler, its runtime or its tests.", "keywords": []},
+  {"topic": "Sanitizers support", "file": "sanitizers-support/INDEX.md", "summary": "Open when AddressSanitizer, ThreadSanitizer, CFI or a related tool must work with rustc or a new target.", "keywords": []},
+  {"topic": "Background topics for compiler readers", "file": "background-topics/INDEX.md", "summary": "Open when general concepts such as control-flow graphs, dataflow or quantifiers need an introduction.", "keywords": []},
+  {"topic": "Compiler glossary, code index and reading lists", "file": "glossary-and-reading/INDEX.md", "summary": "Open when a compiler term, abbreviation or key type needs a definition, or background talks, papers and books are wanted.", "keywords": []},
+  {"topic": "From MIR to binaries: the codegen stages", "file": "from-mir-to-binaries.md", "summary": "Open when wanting the path from optimized MIR through `codegen_crate` to a linked executable.", "keywords": []},
+  {"topic": "MIR optimizations: adding a pass, pass lists and `mir-opt-level`", "file": "mir-optimizations.md", "summary": "Open when writing an optimization that runs before LLVM, or tuning when one is enabled.", "keywords": []},
+  {"topic": "MIR debugging: `-Z dump-mir` and its filters", "file": "mir-debugging.md", "summary": "Open when printing the MIR of a function before or after a pass, or reading the dump file names.", "keywords": []},
+  {"topic": "Monomorphization: collection and codegen unit partitioning", "file": "monomorphization.md", "summary": "Open when asking which instances of generic functions are compiled and into which CGU of which crate.", "keywords": []},
+  {"topic": "Lowering MIR to a codegen IR: `codegen_mir`", "file": "lowering-mir-to-codegen-ir.md", "summary": "Open when following how locals, operands and statements become LLVM IR.", "keywords": []},
+  {"topic": "Profile-guided optimization (PGO): what it is and how it is tested", "file": "profile-guided-optimization.md", "summary": "Open when asking what profile data is for, or which run-make and codegen tests cover it.", "keywords": []},
+  {"topic": "How PGO is implemented in `rustc`", "file": "pgo-implementation-in-rustc.md", "summary": "Open when following `-C profile-generate` and `-C profile-use` from flags to LLVM passes and the runtime.", "keywords": []}
+]}

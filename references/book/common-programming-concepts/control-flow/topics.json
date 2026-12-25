@@ -1,0 +1,12 @@
+{"schema_version": 1, "owner": "references/book/common-programming-concepts/control-flow", "topics": [
+  {"topic": "Control Flow: `if` Expressions and `else`", "file": "branching-with-if-and-else.md", "summary": "Open when running one of two blocks depending on a condition.", "keywords": []},
+  {"topic": "Why an `if` condition must be a `bool`", "file": "why-an-if-condition-must-be-a-bool.md", "summary": "Open when an integer in an `if` condition gives E0308, as Rust does not treat numbers as true or false.", "keywords": []},
+  {"topic": "Handling Multiple Conditions with `else if`", "file": "handling-multiple-conditions-with-else-if.md", "summary": "Open when testing several conditions in turn and only the first true one should run.", "keywords": []},
+  {"topic": "Using `if` in a `let` Statement", "file": "using-if-in-a-let-statement.md", "summary": "Open when assigning the result of a condition to a variable, or its branches have different types.", "keywords": []},
+  {"topic": "Repetition with Loops: Repeating Code with `loop`", "file": "repeating-code-with-loop.md", "summary": "Open when code should run until `break` or an interrupt stops it.", "keywords": []},
+  {"topic": "Returning Values from Loops with `break`", "file": "returning-values-from-loops.md", "summary": "Open when a retry loop should hand its result to a variable.", "keywords": []},
+  {"topic": "Disambiguating with Loop Labels", "file": "disambiguating-with-loop-labels.md", "summary": "Open when `break` or `continue` should act on an outer loop.", "keywords": []},
+  {"topic": "Streamlining Conditional Loops with `while`", "file": "streamlining-conditional-loops-with-while.md", "summary": "Open when a loop should end as soon as its condition is false.", "keywords": []},
+  {"topic": "Looping Through a Collection with `for`: Looping over a collection by index", "file": "looping-over-a-collection-by-index.md", "summary": "Open when walking an array with a `while` counter and weighing its bounds checks and panics.", "keywords": []},
+  {"topic": "Looping over a collection with `for` and ranges", "file": "looping-with-for-and-ranges.md", "summary": "Open when visiting each element without an index, counting down with `rev`, or wanting control flow exercises.", "keywords": []}
+]}

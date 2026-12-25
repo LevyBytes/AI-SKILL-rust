@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/alloc/sync/arc-struct/inner-value", "topics": [
+  {"topic": "`Arc`: `try_unwrap`", "file": "try-unwrap.md", "summary": "Open when the last owner wants the value itself and should keep the `Arc` when others still share it.", "keywords": []},
+  {"topic": "`Arc`: `into_inner`", "file": "into-inner.md", "summary": "Open when the last owner wants the value itself and the `Arc` may be dropped when others still share it.", "keywords": []},
+  {"topic": "`Arc`: transforming the value with `map` and `try_map`", "file": "map-and-try-map.md", "summary": "Open when a closure, possibly fallible, computes a new shared value from the old one and may reuse the allocation.", "keywords": ["map", "try_map"]},
+  {"topic": "`Arc`: `make_mut`", "file": "make-mut.md", "summary": "Open when a shared value is changed copy-on-write, cloning it when others still point to it.", "keywords": []},
+  {"topic": "`Arc`: `unwrap_or_clone`", "file": "unwrap-or-clone.md", "summary": "Open when code needs an owned value and accepts a clone when the pointer is shared.", "keywords": []},
+  {"topic": "`Arc`: `get_mut`", "file": "get-mut.md", "summary": "Open when a shared value is changed only if nobody else points to it.", "keywords": []},
+  {"topic": "`Arc`: `get_mut_unchecked`", "file": "get-mut-unchecked.md", "summary": "Open when unsafe code changes a shared value without checking for other pointers.", "keywords": []}
+]}

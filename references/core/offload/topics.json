@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/offload", "topics": [
+  {"topic": "`core::offload` module: general usage", "file": "offload-module.md", "summary": "Open when a first complete example of a GPU kernel and its launch is wanted.", "keywords": []},
+  {"topic": "`core::offload::offload_kernel` attribute macro", "file": "offload-kernel-macro.md", "summary": "Open when a function should be compiled as a GPU kernel together with its host-side wrapper.", "keywords": []},
+  {"topic": "`offload!` macro", "file": "offload-macro.md", "summary": "Open when a kernel is launched and its dimensions, device and arguments must be given.", "keywords": []}
+]}

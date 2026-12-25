@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/unstable-features/language-features/cfg-options", "topics": [
+  {"topic": "`cfg_sanitize` language feature", "file": "cfg-sanitize-feature.md", "summary": "Open when code must differ while AddressSanitizer, ThreadSanitizer or another sanitizer is on.", "keywords": []},
+  {"topic": "`cfg_target_object_format` language feature", "file": "cfg-target-object-format-feature.md", "summary": "Open when code must differ by object file format, for example between `elf` and `mach-o` targets.", "keywords": []},
+  {"topic": "`cfg_version` language feature", "file": "cfg-version-feature.md", "summary": "Open when code must differ by compiler version, with `#[cfg(version(\"...\"))]`.", "keywords": []},
+  {"topic": "Unstable language features: `cfg` predicates", "file": "cfg-options-features.md", "summary": "Open when nightly code or a feature-gate error involves `cfg` predicates, for example `cfg_contract_checks`, `cfg_target_has_atomic` and `cfg_ub_checks`.", "keywords": []}
+]}

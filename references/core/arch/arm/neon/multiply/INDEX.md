@@ -1,0 +1,38 @@
+# NEON: multiplication, dot products and reciprocal estimates
+
+- Open when float vectors are multiplied by a vector, a scalar or one lane. [NEON `vmul`, `vmul_n` and `vmul_lane` for `f16` and `f32`: multiply](vmul-f16-and-f32.md).
+- Open when 16- or 32-bit integers are all multiplied by one lane of another vector. [NEON `vmul_lane` and `vmul_laneq` for integers: multiply by a lane](vmul-lane-integers.md).
+- Open when signed lanes are multiplied by a vector or by one scalar, at the same width. [NEON `vmul` and `vmul_n` for signed integers: multiply](vmul-signed-and-n.md).
+- Open when unsigned lanes are multiplied by a vector or by one scalar, at the same width. [NEON `vmul` and `vmul_n` for unsigned integers: multiply](vmul-unsigned-and-n.md).
+- Open when polynomials in byte lanes are multiplied at the same width. [NEON `vmul_p8` and `vmulq_p8`: polynomial multiply](vmul-p8-polynomials.md).
+- Open when products of signed integers need lanes of twice the width. [NEON `vmull`, `vmull_n` and `vmull_lane` for signed integers: widening multiply](vmull-signed-widening.md).
+- Open when products of unsigned integers or polynomial bytes need lanes of twice the width. [NEON `vmull`, `vmull_n` and `vmull_lane` for unsigned integers, and `vmull_p8`: widening multiply](vmull-unsigned-and-p8-widening.md).
+- Open when `f32` products by a vector, a scalar or one lane are added to a total. [NEON `vmla`, `vmla_n` and `vmla_lane` for `f32`: multiply-accumulate](vmla-f32.md).
+- Open when products of signed lanes with a vector or one scalar are added to a total of the same width. [NEON `vmla` and `vmla_n` for signed integers: multiply-accumulate](vmla-signed-and-n.md).
+- Open when products of signed halfwords or words with one lane of another vector are added to a total. [NEON `vmla_lane` and `vmla_laneq` for signed integers: multiply-accumulate by a lane](vmla-lane-signed.md).
+- Open when products of unsigned lanes with a vector or one scalar are added to a total of the same width. [NEON `vmla` and `vmla_n` for unsigned integers: multiply-accumulate](vmla-unsigned-and-n.md).
+- Open when products of unsigned halfwords or words with one lane of another vector are added to a total. [NEON `vmla_lane` and `vmla_laneq` for unsigned integers: multiply-accumulate by a lane](vmla-lane-unsigned.md).
+- Open when `f32` products by a vector, a scalar or one lane are taken from a total. [NEON `vmls`, `vmls_n` and `vmls_lane` for `f32`: multiply-subtract](vmls-f32.md).
+- Open when products of signed lanes with a vector or one scalar are taken from a total of the same width. [NEON `vmls` and `vmls_n` for signed integers: multiply-subtract](vmls-signed-and-n.md).
+- Open when products of signed halfwords or words with one lane of another vector are taken from a total. [NEON `vmls_lane` and `vmls_laneq` for signed integers: multiply-subtract by a lane](vmls-lane-signed.md).
+- Open when products of unsigned lanes with a vector or one scalar are taken from a total of the same width. [NEON `vmls` and `vmls_n` for unsigned integers: multiply-subtract](vmls-unsigned-and-n.md).
+- Open when products of unsigned halfwords or words with one lane of another vector are taken from a total. [NEON `vmls_lane` and `vmls_laneq` for unsigned integers: multiply-subtract by a lane](vmls-lane-unsigned.md).
+- Open when products of narrow signed integers are added to a total in lanes of twice the width. [NEON `vmlal`, `vmlal_n` and `vmlal_lane` for signed integers: widening multiply-accumulate](vmlal-signed-widening.md).
+- Open when products of narrow unsigned integers are added to a total in lanes of twice the width. [NEON `vmlal`, `vmlal_n` and `vmlal_lane` for unsigned integers: widening multiply-accumulate](vmlal-unsigned-widening.md).
+- Open when products of narrow signed integers are taken from a total in lanes of twice the width. [NEON `vmlsl`, `vmlsl_n` and `vmlsl_lane` for signed integers: widening multiply-subtract](vmlsl-signed-widening.md).
+- Open when products of narrow unsigned integers are taken from a total in lanes of twice the width. [NEON `vmlsl`, `vmlsl_n` and `vmlsl_lane` for unsigned integers: widening multiply-subtract](vmlsl-unsigned-widening.md).
+- Open when float products are added to an accumulator with a single rounding. [NEON `vfma`, `vfmaq` and `vfma_n_f32`: fused multiply-add](vfma-fused-multiply-add.md).
+- Open when float products are taken from an accumulator with a single rounding. [NEON `vfms`, `vfmsq` and `vfms_n_f32`: fused multiply-subtract](vfms-fused-multiply-subtract.md).
+- Open when groups of four `i8` products, by a vector or by one group of a lane, are summed into `i32` lanes. [NEON `vdot` and `vdot_lane` for signed bytes: dot product](vdot-signed-dot-product.md).
+- Open when groups of four `u8` products, by a vector or by one group of a lane, are summed into `u32` lanes. [NEON `vdot` and `vdot_lane` for unsigned bytes: dot product](vdot-unsigned-dot-product.md).
+- Open when unsigned bytes meet signed bytes in groups of four and the products are summed into 32-bit lanes. [NEON `vusdot` and `vusdot_lane`: dot product of unsigned and signed bytes](vusdot-unsigned-by-signed-dot-product.md).
+- Open when signed bytes are multiplied by one group of four unsigned bytes and summed into 32-bit lanes. [NEON `vsudot_lane` and `vsudot_laneq`: dot product of signed bytes and an unsigned lane](vsudot-signed-by-unsigned-dot-product.md).
+- Open when matrices of bytes are multiplied and the results are accumulated in 32-bit lanes. [NEON `vmmlaq_s32`, `vmmlaq_u32` and `vusmmlaq_s32`: 8-bit matrix multiply-accumulate](vmmlaq-and-vusmmlaq-matrix-multiply.md).
+- Open when signed 16- or 32-bit fixed-point lanes are multiplied and only the upper half of each doubled product is kept. [NEON `vqdmulh`, `vqdmulh_n` and `vqdmulh_laneq`: saturating doubling multiply, high half](vqdmulh-saturating-doubling-high-half.md).
+- Open when signed 16- or 32-bit fixed-point lanes are multiplied by a vector, scalar or lane and the kept upper half must be rounded. [NEON `vqrdmulh`, `vqrdmulh_n` and `vqrdmulh_lane`: saturating doubling multiply, rounded high half](vqrdmulh-rounding-doubling-high-half.md).
+- Open when doubled products of signed integers are needed in full, in lanes of twice the width. [NEON `vqdmull`, `vqdmull_n` and `vqdmull_lane`: saturating doubling multiply long](vqdmull-saturating-doubling-long.md).
+- Open when doubled products of signed integers are added to a wider total that must clamp. [NEON `vqdmlal`, `vqdmlal_n` and `vqdmlal_lane`: saturating doubling multiply-accumulate long](vqdmlal-saturating-doubling-accumulate.md).
+- Open when doubled products of signed integers are taken from a wider total that must clamp. [NEON `vqdmlsl`, `vqdmlsl_n` and `vqdmlsl_lane`: saturating doubling multiply-subtract long](vqdmlsl-saturating-doubling-subtract.md).
+- Open when a division is replaced with an estimate of `1/x` that the step operation refines. [NEON `vrecpe` and `vrecps`: reciprocal estimate and refinement step](vrecpe-and-vrecps-reciprocal.md).
+- Open when an estimate of `1/sqrt(x)` is needed and the step operation should refine it. [NEON `vrsqrte` and `vrsqrts`: reciprocal square root estimate and refinement step](vrsqrte-and-vrsqrts-reciprocal-square-root.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

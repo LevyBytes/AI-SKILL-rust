@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/compiler-development/analysis/trait-solving/next-gen-trait-solving/candidate-preference", "topics": [
+  {"topic": "Candidate preference and `BuiltinImpl` candidates for `Trait` goals", "file": "builtin-impl-candidates.md", "summary": "Open when several candidates apply in `merge_trait_candidates`, including trivial `Sized` impls or trait object impls.", "keywords": []},
+  {"topic": "`ParamEnv` candidates: preference over `Impl` candidates", "file": "param-env-over-impl-candidates.md", "summary": "Open when a where-bound shadows an applicable impl and causes a region or inference error.", "keywords": []},
+  {"topic": "`ParamEnv` candidates: preference over `AliasBound` candidates", "file": "param-env-over-alias-bound-candidates.md", "summary": "Open when an associated type has both an item bound and a matching where-bound.", "keywords": []},
+  {"topic": "Global where-bounds: why they get no preference but are considered", "file": "global-where-bounds.md", "summary": "Open when a where clause without generic parameters, possibly with `'static`, changes inference or is ignored.", "keywords": []},
+  {"topic": "`CandidateSource::AliasBound`: guiding inference with item bounds", "file": "alias-bound-over-impl-candidates.md", "summary": "Open when a bound on an associated type picks the target of an otherwise ambiguous call such as `into()`.", "keywords": []},
+  {"topic": "`NormalizesTo` goals: `AliasBound` candidates and `ParamEnv` preference", "file": "normalizes-to-alias-bounds.md", "summary": "Open when normalizing a projection whose where-bound may or may not specify the associated type.", "keywords": []},
+  {"topic": "`NormalizesTo` goals: always considering where-bounds", "file": "normalizes-to-where-bounds.md", "summary": "Open when an \"orphaned\" or global projection bound competes with an impl during normalization.", "keywords": []},
+  {"topic": "`NormalizesTo` goals: trait where-bounds shadow impls", "file": "trait-where-bounds-shadow-impls.md", "summary": "Open when an associated type stays rigid although an impl defines it.", "keywords": []}
+]}

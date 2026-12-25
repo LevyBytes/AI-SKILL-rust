@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/core/arch/x86/sse/shuffle-and-unpack", "topics": [
+  {"topic": "SSE: shuffling floats with `_mm_shuffle_ps` and the control helper `_MM_SHUFFLE`", "file": "shuffle-ps-and-mm-shuffle.md", "summary": "Open when choosing any two lanes from each of two `__m128` vectors, or when building the immediate for a shuffle or permute.", "keywords": ["shuffle_ps", "_mm_shuffle_ps", "MM_SHUFFLE", "_MM_SHUFFLE"]},
+  {"topic": "SSE: interleaving floats with `_mm_unpackhi_ps` and `_mm_unpacklo_ps`", "file": "unpackhi-ps-and-unpacklo-ps.md", "summary": "Open when the upper or lower halves of two vectors are zipped lane by lane.", "keywords": ["unpackhi_ps", "_mm_unpackhi_ps", "unpacklo_ps", "_mm_unpacklo_ps"]},
+  {"topic": "SSE: combining vector halves with `_mm_movehl_ps` and `_mm_movelh_ps`", "file": "movehl-ps-and-movelh-ps.md", "summary": "Open when the upper two or lower two floats of two vectors form one result.", "keywords": ["movehl_ps", "_mm_movehl_ps", "movelh_ps", "_mm_movelh_ps"]},
+  {"topic": "SSE: replacing the lowest float with `_mm_move_ss`", "file": "move-ss.md", "summary": "Open when the first lane comes from one vector and the other three from another.", "keywords": []},
+  {"topic": "SSE: transposing a 4x4 matrix with `_MM_TRANSPOSE4_PS`", "file": "mm-transpose4-ps.md", "summary": "Open when four `__m128` rows become columns in place.", "keywords": []}
+]}

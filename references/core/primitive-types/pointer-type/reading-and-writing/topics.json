@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/core/primitive-types/pointer-type/reading-and-writing", "topics": [
+  {"topic": "`pointer`: `read` and `read_unaligned`", "file": "read-and-read-unaligned.md", "summary": "Open when copying a value out of memory behind a pointer, including from a packed or unaligned address.", "keywords": ["read", "read_unaligned"]},
+  {"topic": "`pointer`: `read_volatile` and `write_volatile`", "file": "read-volatile-and-write-volatile.md", "summary": "Open when accessing I/O memory, where the compiler must not leave out or reorder the access.", "keywords": ["read_volatile", "write_volatile"]},
+  {"topic": "`pointer`: `copy_to` and `copy_from`", "file": "copy-to-and-copy-from.md", "summary": "Open when copying `count` elements between two pointers whose regions may overlap.", "keywords": ["copy_to", "copy_from"]},
+  {"topic": "`pointer`: `copy_to_nonoverlapping` and `copy_from_nonoverlapping`", "file": "copy-to-and-copy-from-nonoverlapping.md", "summary": "Open when copying `count` elements between two pointers whose regions are known not to overlap.", "keywords": ["copy_to_nonoverlapping", "copy_from_nonoverlapping"]},
+  {"topic": "`*mut T`: `drop_in_place`", "file": "drop-in-place.md", "summary": "Open when running the destructor of a value that is stored behind a raw pointer.", "keywords": []},
+  {"topic": "`*mut T`: `write` and `write_unaligned`", "file": "write-and-write-unaligned.md", "summary": "Open when storing a value through a pointer without dropping the old one, for example into uninitialized memory.", "keywords": ["write", "write_unaligned"]},
+  {"topic": "`*mut T`: `write_bytes`", "file": "write-bytes.md", "summary": "Open when setting every byte of a memory region to one value, as `memset` does.", "keywords": []},
+  {"topic": "`*mut T`: `replace` and `swap`", "file": "replace-and-swap.md", "summary": "Open when exchanging a value behind a pointer with a new one or with the value at another location, without a drop.", "keywords": ["replace", "swap"]}
+]}

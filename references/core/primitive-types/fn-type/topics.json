@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/core/primitive-types/fn-type", "topics": [
+  {"topic": "Primitive type `fn`: safe and unsafe function pointers", "file": "fn-type.md", "summary": "Open when passing a function or a closure without captures as a pointer, or a nullable callback as `Option<fn()>`.", "keywords": []},
+  {"topic": "Primitive type `fn`: the ABI in a function pointer type", "file": "abi.md", "summary": "Open when writing the type of a pointer to a C function, or asking which ABI applies when `extern` names none.", "keywords": []},
+  {"topic": "Primitive type `fn`: variadic functions", "file": "variadic-functions.md", "summary": "Open when declaring a foreign function that takes a variable number of arguments.", "keywords": []},
+  {"topic": "Primitive type `fn`: creating function pointers from function names", "file": "creating-function-pointers.md", "summary": "Open when asking why a function name or `&bar` is not a pointer yet, or why the value that the name denotes has size zero.", "keywords": []},
+  {"topic": "Primitive type `fn`: casting to and from integers", "file": "casting-to-and-from-integers.md", "summary": "Open when storing the address of a function as `usize`, or making such an address callable again.", "keywords": []},
+  {"topic": "Primitive type `fn`: ABI compatibility between two signatures", "file": "abi-compatibility.md", "summary": "Open when calling a function through a pointer of another signature and checking whether that is undefined behavior.", "keywords": []},
+  {"topic": "Primitive type `fn`: general properties of ABI compatibility and types that lack it", "file": "general-properties-of-abi-compatibility.md", "summary": "Open when a cast between signatures differs only in types such as `u32` and `i32`, `bool` and `u8`, or a wrapper struct.", "keywords": []},
+  {"topic": "Primitive type `fn`: trait implementations and comparing function pointers", "file": "trait-implementations.md", "summary": "Open when a bound needs `Copy`, `Debug` or `Fn` for a function pointer, or `==` between two of them is unreliable.", "keywords": []}
+]}

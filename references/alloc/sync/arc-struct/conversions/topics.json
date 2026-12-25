@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/alloc/sync/arc-struct/conversions", "topics": [
+  {"topic": "`Arc`: `into_array`", "file": "into-array.md", "summary": "Open when an `Arc<[T]>` should become an `Arc<[T; N]>` of an exact length.", "keywords": []},
+  {"topic": "`Arc`: `downcast` and `downcast_unchecked` of a shared `dyn Any`", "file": "downcast-and-downcast-unchecked.md", "summary": "Open when a type-erased shared value should be used as its concrete type again.", "keywords": ["downcast", "downcast_unchecked"]},
+  {"topic": "`Arc`: `From` C strings, a plain value and an array", "file": "from-c-string-value-and-array.md", "summary": "Open when `into()` should make a shared `CStr`, value or slice.", "keywords": ["From<[T; N]>", "Arc<CStr>", "Arc<T>", "Arc<[T]>"]},
+  {"topic": "`Arc`: `From<&[T]>`, `From<&mut [T]>`, `From<&str>` and `From<&mut str>`", "file": "from-slices-and-str.md", "summary": "Open when borrowed elements or text are copied into a new shared allocation.", "keywords": ["Arc<[T]>", "Arc<str>"]},
+  {"topic": "`Arc`: `From<String>`, `From<Box<T>>`, `From<Vec<T>>` and `From<Cow<B>>`", "file": "from-string-box-vec-and-cow.md", "summary": "Open when an owned heap value moves into shared ownership.", "keywords": ["Arc<str>", "Arc<T, A>", "Arc<[T], A>"]},
+  {"topic": "`Arc`: `From` into `Arc<[u8]>`, `Waker` and `RawWaker`", "file": "into-bytes-and-wakers.md", "summary": "Open when shared text is needed as bytes, or a type that implements `Wake` becomes a waker.", "keywords": ["Arc<[u8]>", "Waker", "RawWaker"]}
+]}

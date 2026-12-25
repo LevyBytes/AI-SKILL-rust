@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/core/primitive-types/integer-types/shifts/u16", "topics": [
+  {"topic": "`u16`: shifting it with `Shl` and `ShlAssign`", "file": "shl-and-shl-assign-impls.md", "summary": "Open when a generic bound or a type error concerns a `u16` moved to the left by an amount of any integer type.", "keywords": ["Shl", "ShlAssign"]},
+  {"topic": "Shifting other integers by a `u16` with `Shl` and `ShlAssign`", "file": "shl-and-shl-assign-other-types-impls.md", "summary": "Open when a value of another integer type or a `Simd<u16, N>` moves to the left and the amount is a `u16`.", "keywords": []},
+  {"topic": "`u16`: shifting it with `Shr` and `ShrAssign`", "file": "shr-and-shr-assign-impls.md", "summary": "Open when a generic bound or a type error concerns a `u16` moved to the right by an amount of any integer type.", "keywords": ["Shr", "ShrAssign"]},
+  {"topic": "Shifting other integers by a `u16` with `Shr` and `ShrAssign`", "file": "shr-and-shr-assign-other-types-impls.md", "summary": "Open when a value of another integer type or a `Simd<u16, N>` moves to the right and the amount is a `u16`.", "keywords": []}
+]}

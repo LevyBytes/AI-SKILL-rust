@@ -1,0 +1,49 @@
+# Standard library (`std`)
+
+[Area overview](README.md).
+
+- Open when a keyword such as `dyn`, `impl`, `move`, `ref`, `unsafe` or `where` needs its meaning and an example. [Rust keywords](keywords/INDEX.md).
+- Open when a built-in attribute such as `#[inline]`, `#[must_use]` or `#[cfg]` needs its meaning and an example. [Built-in attributes](attributes/INDEX.md).
+- Open when printing to stdout or stderr, debugging with `dbg!`, panicking, or declaring a thread-local value. [Macros of `std`](macros/INDEX.md).
+- Open when calling a floating-point method that needs the platform's math library, such as `sqrt`, `powf`, `sin` or `exp`. [Methods std adds to primitive types](primitive-types/INDEX.md).
+- Open when choosing a collection, comparing the cost of its operations, or using `HashMap` and `HashSet`. [`std::collections` module](collections/INDEX.md).
+- Open when deciding between `Result` and a panic, wording `expect` messages, or printing an error with its sources. [`std::error` module](error/INDEX.md).
+- Open when a program reads standard input, writes standard output or error, passes data through a pipe, or needs the ideas behind readers and writers. [`std::io` module](io/INDEX.md).
+- Open when files or directories must be read, written, created, listed, copied, moved, locked or removed. [`std::fs` module](fs/INDEX.md).
+- Open when a file path must be built, taken apart, compared, made absolute or printed. [`std::path` module](path/INDEX.md).
+- Open when a program reads or changes its environment: variables, command line arguments, working directory, home and temporary folders, or its own path. [`std::env` module](env/INDEX.md).
+- Open when a program starts another program, exchanges data with it, reads its exit status, or ends itself. [`std::process` module](process/INDEX.md).
+- Open when a program talks over TCP or UDP, or resolves a host name. [`std::net` module](net/INDEX.md).
+- Open when strings cross into C or the operating system, through `CString`, `CStr`, `OsString` or `OsStr`. [`std::ffi` module](ffi/INDEX.md).
+- Open when code needs what only one operating system offers: raw descriptors and handles, file modes, signals, Unix sockets or process flags. [`std::os` module](os/INDEX.md).
+- Open when starting, joining, naming, pausing or parking threads, or keeping data for each thread. [`std::thread` module](thread/INDEX.md).
+- Open when threads share data or pass messages: locks, channels, condition variables, barriers and one-time initialization. [`std::sync` module](sync/INDEX.md).
+- Open when measuring elapsed time, reading the system clock or computing with timestamps. [`std::time` module](time/INDEX.md).
+- Open when catching a panic, passing one on, replacing the panic hook or controlling the backtrace it prints. [`std::panic` module](panic/INDEX.md).
+- Open when capturing a stack trace of the current thread, or finding out why it is empty. [`std::backtrace` module](backtrace/INDEX.md).
+- Open when generating random bytes or numbers with nightly `std`. [`std::random` module](random/INDEX.md).
+- Open when replacing the global allocator or handling an allocation failure. [`std::alloc` module](alloc/INDEX.md).
+- Open when calling SIMD or other processor intrinsics, and the right architecture and CPU features must be ensured. [`std::arch` module: using vendor intrinsics safely](arch/INDEX.md).
+- Open when choosing a code path at run time with `is_x86_feature_detected!` or its counterpart for another architecture. [CPU feature detection macros](cpu-feature-detection-macros/INDEX.md).
+- Open when computing roots, powers, logarithms, sines or rounding on every lane of a SIMD vector. [`std::simd::StdFloat` trait, with its methods](std-float-trait/INDEX.md).
+- Open when nightly code should compute the derivative of a function automatically. [`std::autodiff` module](autodiff/INDEX.md).
+- Open when old code calls `is_ascii` or changes ASCII case through a trait instead of an inherent method. [`std::ascii::AsciiExt` trait, deprecated](ascii-ext-trait/INDEX.md).
+- Open when asking what the standard library offers, or why a type has both a primitive page and a module page. [`std` crate: purpose and what its documentation contains](std-crate-and-what-its-documentation-contains.md).
+- Open when surveying which module handles vectors, strings, maps, threads, files or networking. [`std` crate: tour of containers, collections, platform abstractions and I/O](tour-of-the-standard-library.md).
+- Open when asking which names are in scope without `use`, or what an edition adds to them. [`std::prelude` module](prelude-module.md).
+- Open when importing the names of a specific edition by path. [`std::prelude`: `v1`, `rust_2015`, `rust_2018`, `rust_2021` and `rust_2024`](edition-preludes.md).
+- Open when making a type hashable with a derive or by hand, or computing the hash of a value. [`std::hash` module](hash-module.md).
+- Open when choosing what to use from `std::ascii`: operations on ASCII strings and characters. [`std::ascii` module](ascii-module.md).
+- Open when looking for mathematical constants of a floating-point type, or choosing between a module constant and the one on the type. [`std::f16`, `std::f32`, `std::f64` and `std::f128` modules](float-constant-modules.md).
+- Open when choosing what to use from `std::num`: additional functionality for numerics. [`std::num` module](num-module.md).
+- Open when choosing what to use from `std::task`: types and Traits for working with asynchronous tasks. [`std::task` module](task-module.md).
+- Open when choosing what to use from `std::simd`: portable SIMD module. [`std::simd` module](simd-module.md).
+- Open when a program must find out at run time which CPU features it may use. [`std_detect` crate](std-detect-crate.md).
+- Open when code imports `std::vec`, `std::string`, `std::iter`, `std::option`, `std::fmt`, `std::mem` or another module whose pages sit under `core` or `alloc`. [Modules `std` re-exports from `core` and `alloc`](reexported-modules.md).
+- Open when finding a known item by search, or reaching the source code behind an item. [`std` crate: how to read this documentation](how-to-read-this-documentation.md).
+- Open when a mistake in the standard library's own text should be reported or fixed upstream. [`std` crate: contributing changes to the documentation](contributing-changes-to-the-documentation.md).
+- Open when code that runs before `main` starts or after it ends calls the standard library. [`std` crate: use before and after `main()`](use-before-and-after-main.md).
+- Open when choosing what to use from `std::bstr`: the `ByteStr` and `ByteString` types and trait implementations. [`std::bstr` module](bstr-module.md).
+- Open when nightly code imports `pattern_type`, `view_types` or the `From` derive macro and needs its path. [`std::pat`, `std::view` and `std::from` modules](macro-export-modules.md).
+- Open when running a function on a GPU from nightly Rust with `offload_kernel` and `offload!`. [`std::offload` module](offload-module.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

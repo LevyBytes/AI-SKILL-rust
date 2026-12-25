@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/core/panic", "topics": [
+  {"topic": "`core::panic::PanicInfo` struct and its methods", "file": "panic-info-struct/INDEX.md", "summary": "Open when a `#[panic_handler]` reads the message and location of a panic.", "keywords": []},
+  {"topic": "`std::panic::Location` struct and its methods", "file": "location-struct/INDEX.md", "summary": "Open when a function or panic hook reports a file, line and column.", "keywords": []},
+  {"topic": "`std::panic`: `UnwindSafe` and `RefUnwindSafe`", "file": "unwind-safe-and-ref-unwind-safe.md", "summary": "Open when `catch_unwind` rejects a closure because a captured type may be left in a broken state.", "keywords": ["RefUnwindSafe", "UnwindSafe"]},
+  {"topic": "`std::panic::AssertUnwindSafe` struct", "file": "assert-unwind-safe-struct.md", "summary": "Open when a captured `&mut` or other variable is known to be fine after a caught panic and the compiler should accept it.", "keywords": []},
+  {"topic": "`std::panic::abort_on_unwind` function", "file": "abort-on-unwind-function.md", "summary": "Open when a panic inside a closure must end the process instead of leaving broken state.", "keywords": []}
+]}

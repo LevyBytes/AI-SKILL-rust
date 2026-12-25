@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/core/iter/iterator-trait/comparing", "topics": [
+  {"topic": "`Iterator`: `cmp` and `cmp_by`", "file": "cmp-and-cmp-by.md", "summary": "Open when two sequences with a total order need an `Ordering`, lexicographically or with a custom comparison.", "keywords": ["cmp", "cmp_by"]},
+  {"topic": "`Iterator`: `partial_cmp` and `partial_cmp_by`", "file": "partial-cmp-and-partial-cmp-by.md", "summary": "Open when two sequences hold floats or other values that may not be comparable.", "keywords": ["partial_cmp", "partial_cmp_by"]},
+  {"topic": "`Iterator`: `eq`, `eq_by` and `ne`", "file": "eq-eq-by-and-ne.md", "summary": "Open when two sequences are tested for the same items and length without collecting them.", "keywords": ["eq", "eq_by", "ne"]},
+  {"topic": "`Iterator`: `lt`, `le`, `gt` and `ge`", "file": "lt-le-gt-and-ge.md", "summary": "Open when one sequence must sort before or after another and a boolean is enough.", "keywords": ["lt", "le", "gt", "ge"]},
+  {"topic": "`Iterator`: `is_sorted`, `is_sorted_by` and `is_sorted_by_key`", "file": "is-sorted-is-sorted-by-and-by-key.md", "summary": "Open when items are checked for ascending order, directly or through a comparator or key.", "keywords": ["is_sorted", "is_sorted_by", "is_sorted_by_key"]}
+]}

@@ -1,0 +1,37 @@
+# Macros available everywhere
+
+- Open when a program reaches a state it cannot recover from, and a message, the exit code or the forms of the call matter. [`panic!` macro](panic-macro-and-examples.md).
+- Open when a function meets a failure and may either stop the thread or report the error to its caller. [`panic!` or `Result`: which one to use](panic-when-to-use-panic-vs-result.md).
+- Open when a call with a single argument that is not a format string changes its meaning in Rust 2021. [`panic!`: differences between editions](panic-editions.md).
+- Open when a function body is planned but the code should already type-check. [`todo!` macro](todo-macro.md).
+- Open when a trait requires a method that is not going to be supported. [`unimplemented!` macro](unimplemented-macro.md).
+- Open when the compiler demands a branch that logic rules out, and reaching it should panic. [`unreachable!` macro](unreachable-macro.md).
+- Open when a condition must hold in every build and a custom message may help. [`assert!` macro](assert-macro.md).
+- Open when a test compares two expressions and should print both values on failure. [`assert_eq!` and `assert_ne!` macros](assert-eq-and-assert-ne.md).
+- Open when a value must fit a pattern, optionally with a guard, and be printed if it does not. [`assert_matches!` macro](assert-matches-macro.md).
+- Open when a costly condition should be tested only in builds with debug assertions. [`debug_assert!` macro](debug-assert-macro.md).
+- Open when two expressions are compared only in builds with debug assertions. [`debug_assert_eq!` and `debug_assert_ne!` macros](debug-assert-eq-and-debug-assert-ne.md).
+- Open when a value is held against a pattern only in builds with debug assertions. [`debug_assert_matches!` macro](debug-assert-matches-macro.md).
+- Open when a boolean is wanted for whether a value fits a pattern, optionally with a guard. [`matches!` macro](matches-macro.md).
+- Open when formatted text goes into a `String`, file or other writer, and both `fmt::Write` and `io::Write` may be in scope. [`write!` macro](write-macro.md).
+- Open when a formatted line with its newline goes into a string or writer. [`writeln!` macro](writeln-macro.md).
+- Open when formatted text is passed on without allocating a `String`. [`format_args!` and `const_format_args!` macros](format-args-and-const-format-args.md).
+- Open when a configuration flag is needed as a boolean while both branches must still compile. [`cfg!` macro](cfg-macro.md).
+- Open when one of several items or expressions is kept by platform or feature, in place of stacked `#[cfg]` attributes. [`cfg_select!` macro](cfg-select-macro.md).
+- Open when a macro or feature combination should be rejected with a readable message. [`compile_error!` macro](compile-error-macro.md).
+- Open when an environment variable of the build is embedded in the program, and a missing one is an error or `None`. [`env!` and `option_env!` macros](env-and-option-env.md).
+- Open when a text or binary asset should be embedded in the executable. [`include_str!` and `include_bytes!` macros](include-str-and-include-bytes.md).
+- Open when a file with Rust code, such as build script output, must be pasted in as source. [`include!` macro](include-macro.md).
+- Open when literals must be joined into one static string or byte array at compile time. [`concat!` and `concat_bytes!` macros](concat-and-concat-bytes.md).
+- Open when a macro should print the source text of an expression that it received. [`stringify!` macro](stringify-macro.md).
+- Open when a message should name its source file, and the path depends on how the compiler was invoked. [`file!` macro](file-macro.md).
+- Open when a log or error message should carry its source position. [`line!` and `column!` macros](line-and-column.md).
+- Open when a log target or test name should contain the path of the current module. [`module_path!` macro](module-path-macro.md).
+- Open when looking up the declaration of the attribute that applies derive macros. [`#[derive]` attribute macro](derive-macro.md).
+- Open when old code uses `r#try!` and should be moved to the `?` operator. [`try!` macro (deprecated)](try-macro.md).
+- Open when a `macro_rules!` expansion misbehaves and its tokens or steps should be printed. [`log_syntax!` and `trace_macros!` macros](log-syntax-and-trace-macros.md).
+- Open when an integer type should be restricted to a range such as `1..` through unstable syntax. [`pattern_type!` macro](pattern-type-macro.md).
+- Open when this name turns up in compiler tests, where it is permanently unstable and not meant for use. [`test_binder_constraints!` macro](test-binder-constraints-macro.md).
+- Open when a const item or argument is written with a generic parameter through unstable syntax. [`gca!` macro](gca-macro.md).
+- Open when a type should expose only some fields of a struct through unstable syntax. [`view_type!` macro](view-type-macro.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

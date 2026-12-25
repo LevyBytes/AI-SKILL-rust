@@ -1,0 +1,25 @@
+# Panics, `unwrap`, `expect` and error types
+
+- Open when Clippy reports `clippy::unwrap_used`, which flags `.unwrap()` and `.unwrap_err()` on an `Option` or `Result`. [`clippy::unwrap_used` (restriction)](unwrap-used-lint.md).
+- Open when Clippy reports `clippy::expect_used`, which flags `.expect()` and `.expect_err()` on an `Option` or `Result`. [`clippy::expect_used` (restriction)](expect-used-lint.md).
+- Open when Clippy reports `clippy::get_unwrap`, which flags `.get().unwrap()` and `.get_mut().unwrap()` on a type that can be indexed. [`clippy::get_unwrap` (restriction)](get-unwrap-lint.md).
+- Open when Clippy reports `clippy::panicking_unwrap`, which flags calls of `unwrap[_err]()` that will always fail. [`clippy::panicking_unwrap` (correctness)](panicking-unwrap-lint.md).
+- Open when Clippy reports `clippy::unwrap_in_result`, which flags functions of type `Result` that contain `expect()` or `unwrap()`. [`clippy::unwrap_in_result` (restriction)](unwrap-in-result-lint.md).
+- Open when Clippy reports `clippy::panic_in_result_fn`, which flags `panic!` or assertions in a function whose return type is `Result`. [`clippy::panic_in_result_fn` (restriction)](panic-in-result-fn-lint.md).
+- Open when Clippy reports `clippy::expect_fun_call`, which flags `.expect(&format!(...))` and other function calls inside `expect`, where `unwrap_or_else` would do. [`clippy::expect_fun_call` (perf)](expect-fun-call-lint.md).
+- Open when Clippy reports `clippy::ok_expect`, which flags `ok().expect(..)`, where `expect` on the `Result` itself would do. [`clippy::ok_expect` (style)](ok-expect-lint.md).
+- Open when Clippy reports `clippy::err_expect`, which flags `.err().expect()` calls on the `Result` type. [`clippy::err_expect` (style)](err-expect-lint.md).
+- Open when Clippy reports `clippy::panic`, which flags every `panic!`, for production code that must not panic. [`clippy::panic` (restriction)](panic-lint.md).
+- Open when Clippy reports `clippy::todo`, which flags every `todo!`, a sign of unfinished code that should not reach production. [`clippy::todo` (restriction)](todo-lint.md).
+- Open when Clippy reports `clippy::unimplemented`, which flags every `unimplemented!`, for production code that must not panic. [`clippy::unimplemented` (restriction)](unimplemented-lint.md).
+- Open when Clippy reports `clippy::unreachable`, which flags every `unreachable!`, for production code that must not panic. [`clippy::unreachable` (restriction)](unreachable-lint.md).
+- Open when Clippy reports `clippy::exit`, which flags calls to the `exit()` function that are not in the `main` function. [`clippy::exit` (restriction)](exit-lint.md).
+- Open when Clippy reports `clippy::question_mark_used`, which flags every use of the `?` operator. [`clippy::question_mark_used` (restriction)](question-mark-used-lint.md).
+- Open when Clippy reports `clippy::try_err`, which flags `Err(x)?`, where `return Err(x)` would do. [`clippy::try_err` (restriction)](try-err-lint.md).
+- Open when Clippy reports `clippy::map_err_ignore`, which flags `map_err(|_| ...)` that throws the original error away. [`clippy::map_err_ignore` (restriction)](map-err-ignore-lint.md).
+- Open when Clippy reports `clippy::match_wild_err_arm`, which flags a `match` arm `Err(_)` that ends in `panic!` or something similar. [`clippy::match_wild_err_arm` (pedantic)](match-wild-err-arm-lint.md).
+- Open when Clippy reports `clippy::result_unit_err`, which flags public functions that return a `Result` whose error type is `()`. [`clippy::result_unit_err` (style)](result-unit-err-lint.md).
+- Open when Clippy reports `clippy::result_large_err`, which flags functions that return a `Result` with a large error type. [`clippy::result_large_err` (perf)](result-large-err-lint.md).
+- Open when Clippy reports `clippy::error_impl_error`, which flags types named `Error` that implement the `Error` trait. [`clippy::error_impl_error` (restriction)](error-impl-error-lint.md).
+- Open when Clippy reports `clippy::option_env_unwrap`, which flags `option_env!(...).unwrap()`, where `env!` would do. [`clippy::option_env_unwrap` (correctness)](option-env-unwrap-lint.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

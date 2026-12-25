@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/std/collections/hash-set/vacant-entry-struct", "topics": [
+  {"topic": "`std::collections::hash_set::VacantEntry` struct", "file": "vacant-entry-struct.md", "summary": "Open when reading the declaration and main documentation of `VacantEntry`, a view into a vacant entry in a `HashSet`.", "keywords": []},
+  {"topic": "`hash_set::VacantEntry`: `get` and `into_value`", "file": "get-and-into-value.md", "summary": "Open when looking at the element that is missing or taking it back without inserting.", "keywords": ["get", "into_value"]},
+  {"topic": "`std::collections::hash_set::VacantEntry`: `insert`", "file": "insert.md", "summary": "Open when `VacantEntry` code must set the value of the entry with the VacantEntry's value.", "keywords": []}
+]}

@@ -1,0 +1,36 @@
+# `std::ptr::NonNull` struct and its methods
+
+- Open when a container stores a raw pointer and `Option` around it should cost no space, or covariance is a concern. [`std::ptr::NonNull` struct](non-null-struct.md).
+- Open when a `*mut T` must be checked for null or is promised not to be. [`NonNull`: `new` and `new_unchecked`](new-and-new-unchecked.md).
+- Open when a `&T` or `&mut T` should become a non-null raw pointer. [`NonNull`: `from_ref`, `from_mut` and `From` a reference](from-references.md).
+- Open when a type that allocates lazily needs an aligned placeholder before its first allocation. [`NonNull`: `dangling`](dangling.md).
+- Open when a function or operation needs the plain `*mut T`. [`NonNull`: `as_ptr`](as-ptr.md).
+- Open when the pointer is turned into a reference and the aliasing rules must hold. [`NonNull`: `as_ref` and `as_mut`](as-ref-and-as-mut.md).
+- Open when the numeric address is read, changed or tagged while the access rights of the pointer are kept. [`NonNull`: `addr`, `with_addr`, `map_addr` and `without_provenance`](strict-provenance-addresses.md).
+- Open when a pointer passes through a plain integer and must be recovered. [`NonNull`: `expose_provenance` and `with_exposed_provenance`](exposed-provenance.md).
+- Open when a reference is needed to memory that may not be initialized yet. [`NonNull`: `as_uninit_ref` and `as_uninit_mut`](as-uninit-ref-and-as-uninit-mut.md).
+- Open when the pointee type changes, with an optional alignment check, or one element becomes an array. [`NonNull`: `cast`, `try_cast_aligned` and `cast_array`](casting-to-another-type.md).
+- Open when a slice or trait object pointer is split into address and metadata or put together again. [`NonNull`: `from_raw_parts` and `to_raw_parts`](from-raw-parts-and-to-raw-parts.md).
+- Open when a pointer moves by a signed number of elements or bytes. [`NonNull`: `offset` and `byte_offset`](offset-and-byte-offset.md).
+- Open when a pointer moves forward by an unsigned number of elements or bytes. [`NonNull`: `add` and `byte_add`](add-and-byte-add.md).
+- Open when a pointer moves backward by an unsigned number of elements or bytes. [`NonNull`: `sub` and `byte_sub`](sub-and-byte-sub.md).
+- Open when the signed number of elements between two pointers into one allocation is wanted. [`NonNull`: `offset_from`](offset-from.md).
+- Open when the distance between two pointers is wanted in bytes, even for different pointee types. [`NonNull`: `byte_offset_from` and `byte_offset_from_unsigned`](byte-offset-from.md).
+- Open when the number of elements between two pointers is known to be zero or positive. [`NonNull`: `offset_from_unsigned`](offset-from-unsigned.md).
+- Open when the value is copied out of raw memory, also at unaligned addresses or in I/O memory. [`NonNull`: `read`, `read_volatile` and `read_unaligned`](read-methods.md).
+- Open when several elements move between two regions that may or may not overlap. [`NonNull`: `copy_to`, `copy_from` and their nonoverlapping forms](copying-between-pointers.md).
+- Open when a container destroys an element without moving it. [`NonNull`: `drop_in_place`](drop-in-place.md).
+- Open when raw memory is overwritten without dropping what was there. [`NonNull`: `write`, `write_bytes`, `write_volatile` and `write_unaligned`](write-methods.md).
+- Open when the pointed-to value is exchanged for a new one or for the value behind another pointer. [`NonNull`: `replace` and `swap`](replace-and-swap.md).
+- Open when code wants to know how many elements to skip to reach an aligned address. [`NonNull`: `align_offset`](align-offset.md).
+- Open when code tests the address against the alignment of the type or a given power of two. [`NonNull`: `is_aligned` and `is_aligned_to`](is-aligned-and-is-aligned-to.md).
+- Open when a pointer switches between `T` and `MaybeUninit<T>`. [`NonNull`: `cast_uninit` and `cast_init`](cast-uninit-and-cast-init.md).
+- Open when an element pointer and a count should become `NonNull<[T]>`. [`NonNull`: `cast_slice` and `slice_from_raw_parts`](creating-a-slice-pointer.md).
+- Open when the element count of a `NonNull<[T]>` is read without dereferencing it. [`NonNull`: `len` and `is_empty` for slices](len-and-is-empty.md).
+- Open when the pointer to the first element of a `NonNull<[T]>` is needed. [`NonNull`: `as_non_null_ptr` and `as_mut_ptr` for slices](as-non-null-ptr-and-as-mut-ptr.md).
+- Open when allocated memory should be read as `&[MaybeUninit<T>]`. [`NonNull`: `as_uninit_slice`](as-uninit-slice.md).
+- Open when allocated memory should be filled through `&mut [MaybeUninit<T>]`. [`NonNull`: `as_uninit_slice_mut`](as-uninit-slice-mut.md).
+- Open when a pointer to one element or range of a `NonNull<[T]>` is needed and the index is known to be valid. [`NonNull`: `get_unchecked_mut`](get-unchecked-mut.md).
+- Open when a struct that holds the pointer cannot be moved or shared between threads. [`NonNull`: why it is not `Send` or `Sync`](why-not-send-or-sync.md).
+- Open when a bound or conversion depends on which traits `NonNull` implements. [Traits implemented by `NonNull`](implemented-traits.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

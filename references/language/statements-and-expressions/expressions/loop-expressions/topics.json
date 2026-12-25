@@ -1,0 +1,11 @@
+{"schema_version": 1, "owner": "references/language/statements-and-expressions/expressions/loop-expressions", "topics": [
+  {"topic": "Loops and other breakable expressions, and infinite loops with `loop`", "file": "loops-and-infinite-loops.md", "summary": "Open when choosing a loop form, or when `loop` without `break` has the type `!`.", "keywords": []},
+  {"topic": "Predicate loops with `while`, and `while` condition chains", "file": "predicate-loops-and-condition-chains.md", "summary": "Open when repeating a block while boolean conditions and `let` tests joined by `&&` hold.", "keywords": []},
+  {"topic": "`while let` patterns", "file": "while-let-patterns.md", "summary": "Open when popping values from a vector until a pattern no longer matches, or when rewriting such a loop with `loop` and `match`.", "keywords": []},
+  {"topic": "Iterator loops with `for`", "file": "iterator-loops.md", "summary": "Open when a `for` loop is expanded into its `IntoIterator` and `next` calls.", "keywords": []},
+  {"topic": "Loop labels", "file": "loop-labels.md", "summary": "Open when `break` or `continue` must reach an outer loop.", "keywords": []},
+  {"topic": "`break` expressions", "file": "break-expressions.md", "summary": "Open when leaving a loop, and asking which loop is left and where the keyword is allowed.", "keywords": []},
+  {"topic": "Loops and other breakable expressions: labeled block expressions", "file": "labeled-block-expressions.md", "summary": "Open when leaving a plain block early with a value through `break 'label value`.", "keywords": []},
+  {"topic": "`continue` expressions", "file": "continue-expressions.md", "summary": "Open when skipping to the next iteration, also of an outer loop.", "keywords": []},
+  {"topic": "`break` and loop values", "file": "break-and-loop-values.md", "summary": "Open when a `loop` returns a result, and all its `break` values must agree in type.", "keywords": []}
+]}

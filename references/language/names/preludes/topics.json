@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/language/names/preludes", "topics": [
+  {"topic": "Preludes: the standard library prelude", "file": "standard-library-prelude.md", "summary": "Open when asking which module the names in scope without an import come from, and how edition and `no_std` change that.", "keywords": []},
+  {"topic": "Extern prelude, and the `no_std` attribute", "file": "extern-prelude-and-no-std.md", "summary": "Open when a dependency can be named without `extern crate`, or when building without the standard library.", "keywords": []},
+  {"topic": "Language prelude, `macro_use` prelude and tool prelude", "file": "language-macro-use-and-tool-preludes.md", "summary": "Open when asking where `u8`, built-in attributes, names of external tools or macros of an `extern crate` come from.", "keywords": []},
+  {"topic": "The `no_implicit_prelude` attribute", "file": "the-no-implicit-prelude-attribute.md", "summary": "Open when a module or a whole crate must import every name itself.", "keywords": []}
+]}

@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/core/primitive-types/char-type/unicode-properties", "topics": [
+  {"topic": "`char`: `UNICODE_VERSION`", "file": "unicode-version.md", "summary": "Open when asking which release of Unicode these tests follow, or why a result changed after a Rust update.", "keywords": []},
+  {"topic": "`char`: `is_alphabetic`, `is_numeric` and `is_alphanumeric`", "file": "is-alphabetic-is-numeric-and-is-alphanumeric.md", "summary": "Open when validating names or words in any script, or asking which characters beyond 0 to 9 count as numbers.", "keywords": ["is_alphabetic", "is_numeric", "is_alphanumeric"]},
+  {"topic": "`char`: `is_whitespace`", "file": "is-whitespace.md", "summary": "Open when testing for spaces, line ends and other blanks of any script.", "keywords": []},
+  {"topic": "`char`: `is_control`", "file": "is-control.md", "summary": "Open when testing for the control codes U+0000 to U+001F and U+007F to U+009F.", "keywords": []},
+  {"topic": "`char`: `is_private_use` and `is_assigned`", "file": "is-private-use-and-is-assigned.md", "summary": "Open when asking whether Unicode gives a code point a meaning, now or in a later version.", "keywords": ["is_private_use", "is_assigned"]},
+  {"topic": "`char`: `is_default_ignorable`", "file": "is-default-ignorable.md", "summary": "Open when finding invisible characters such as a soft hyphen or a zero width space in text.", "keywords": []}
+]}

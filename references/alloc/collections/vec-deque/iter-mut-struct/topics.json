@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/alloc/collections/vec-deque/iter-mut-struct", "topics": [
+  {"topic": "`std::collections::vec_deque::IterMut` struct", "file": "iter-mut-struct.md", "summary": "Open when reading the declaration and main documentation of `IterMut`, a mutable iterator over the elements of a `VecDeque`.", "keywords": []},
+  {"topic": "`std::collections::vec_deque::IterMut`: `into_slices`", "file": "into-slices.md", "summary": "Open when a mutable deque iterator is given up for two `&mut` slices with the full lifetime.", "keywords": []},
+  {"topic": "`std::collections::vec_deque::IterMut`: the remaining elements with `as_slices` and `as_mut_slices`", "file": "as-slices-and-as-mut-slices.md", "summary": "Open when elements of a deque that the iterator has not yielded yet are viewed as two slices, keeping the iterator.", "keywords": ["as_slices", "as_mut_slices"]},
+  {"topic": "`std::collections::vec_deque::IterMut` implementations of `Default`", "file": "impl-default.md", "summary": "Open when a mutable deque iterator that yields nothing is needed.", "keywords": ["IterMut<'_, T>"]}
+]}

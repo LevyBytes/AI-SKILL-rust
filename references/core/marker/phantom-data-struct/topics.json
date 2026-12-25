@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/core/marker/phantom-data-struct", "topics": [
+  {"topic": "`std::marker::PhantomData` struct: purpose and layout", "file": "phantom-data-struct-and-layout.md", "summary": "Open when the compiler rejects an unused parameter, or the size and alignment of the marker matter.", "keywords": ["PhantomData"]},
+  {"topic": "`PhantomData`: unused lifetime parameters", "file": "unused-lifetime-parameters.md", "summary": "Open when a struct holds raw pointers and must carry the lifetime of the data they refer to.", "keywords": []},
+  {"topic": "`PhantomData`: unused type parameters", "file": "unused-type-parameters.md", "summary": "Open when a foreign handle is typed by a parameter that the struct does not store.", "keywords": []},
+  {"topic": "`PhantomData`: ownership and the drop check", "file": "ownership-and-the-drop-check.md", "summary": "Open when it is unclear whether `PhantomData<T>` makes a struct count as an owner of `T`.", "keywords": []},
+  {"topic": "Traits implemented by `PhantomData`", "file": "implemented-traits.md", "summary": "Open when a bound or conversion depends on which traits `PhantomData` implements.", "keywords": []}
+]}

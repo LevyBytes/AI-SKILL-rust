@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/core/ops/ranges/range-toinclusive-struct", "topics": [
+  {"topic": "`std::ops::RangeToInclusive` struct", "file": "range-toinclusive-struct.md", "summary": "Open when working with `RangeToInclusive`, a range only bounded inclusively above (`..=end`).", "keywords": []},
+  {"topic": "`RangeToInclusive`: `contains`", "file": "contains.md", "summary": "Open when code tests membership in `..=end`, with integers, floats and `NaN` as examples.", "keywords": []},
+  {"topic": "Traits implemented by `RangeToInclusive`, with `RangeBounds` for unsized types", "file": "implemented-traits.md", "summary": "Open when a bound or conversion on `..=end` fails to compile, or its limits are references to an unsized type.", "keywords": ["RangeBounds<T>"]},
+  {"topic": "`RangeToInclusive`: indexing slices and `str` with `[..=end]`", "file": "slice-index-for-slices-and-str.md", "summary": "Open when slicing panics because the end is out of bounds, or a string is cut inside a character.", "keywords": ["RangeToInclusive<usize>"]}
+]}

@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/std/os/unix/net/socket-addr-struct", "topics": [
+  {"topic": "`std::os::unix::net::SocketAddr` struct", "file": "socket-addr-struct.md", "summary": "Open when a first example of reading a listener's own Unix socket address is wanted.", "keywords": []},
+  {"topic": "`std::os::unix::net::SocketAddr`: `from_pathname` and `as_pathname`", "file": "from-pathname-and-as-pathname.md", "summary": "Open when building a Unix domain socket address from a path on Unix, or reading the path back from an address.", "keywords": ["from_pathname", "as_pathname"]},
+  {"topic": "`std::os::unix::net::SocketAddr`: `is_unnamed`", "file": "is-unnamed.md", "summary": "Open when a peer or local address on Unix may belong to a socket that was never bound to a path.", "keywords": []}
+]}

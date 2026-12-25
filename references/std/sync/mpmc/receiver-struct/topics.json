@@ -1,0 +1,12 @@
+{"schema_version": 1, "owner": "references/std/sync/mpmc/receiver-struct", "topics": [
+  {"topic": "`std::sync::mpmc::Receiver` struct", "file": "receiver-struct.md", "summary": "Open when reading the declaration and main documentation of `Receiver`, the receiving half of Rust's `channel` (or `sync_channel`) type.", "keywords": []},
+  {"topic": "`mpmc::Receiver`: `try_recv`", "file": "try-recv.md", "summary": "Open when polling a channel inside another loop without waiting.", "keywords": []},
+  {"topic": "`mpmc::Receiver`: `recv`", "file": "recv.md", "summary": "Open when a thread should block until the next message arrives or every sender is gone.", "keywords": []},
+  {"topic": "`mpmc::Receiver`: `recv_timeout`", "file": "recv-timeout.md", "summary": "Open when waiting for a message for at most a given `Duration`.", "keywords": []},
+  {"topic": "`mpmc::Receiver`: `recv_deadline`", "file": "recv-deadline.md", "summary": "Open when waiting for messages until a fixed `Instant`, for example across several receives.", "keywords": []},
+  {"topic": "`mpmc::Receiver`: `iter` and `try_iter`", "file": "iter-and-try-iter.md", "summary": "Open when processing messages in a `for` loop until the channel closes, or only those already waiting.", "keywords": ["iter", "try_iter"]},
+  {"topic": "`mpmc::Receiver`: `is_empty` and `is_full`", "file": "is-empty-and-is-full.md", "summary": "Open when a consumer checks whether messages are waiting or the buffer has no room left.", "keywords": ["is_empty", "is_full"]},
+  {"topic": "`mpmc::Receiver`: `len` and `capacity`", "file": "len-and-capacity.md", "summary": "Open when a consumer reports how many messages are queued and how many fit.", "keywords": ["len", "capacity"]},
+  {"topic": "`mpmc::Receiver`: `same_channel`", "file": "same-channel.md", "summary": "Open when checking whether two receivers were cloned from one another.", "keywords": []},
+  {"topic": "`mpmc::Receiver`: `is_disconnected`", "file": "is-disconnected.md", "summary": "Open when checking whether all senders were dropped without receiving.", "keywords": []}
+]}

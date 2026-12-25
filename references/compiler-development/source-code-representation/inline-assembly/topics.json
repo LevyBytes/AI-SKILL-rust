@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/compiler-development/source-code-representation/inline-assembly", "topics": [
+  {"topic": "Inline assembly: template pieces, operands and options", "file": "operands-options-and-template.md", "summary": "Open when reading `InlineAsm` data as it passes from `asm!` through the compiler.", "keywords": []},
+  {"topic": "Inline assembly from AST to MIR", "file": "from-ast-to-mir.md", "summary": "Open when finding the stage that validates registers, checks operand types or splits `inout`.", "keywords": []},
+  {"topic": "Inline assembly codegen: LLVM operands and constraint codes", "file": "codegen.md", "summary": "Open when an `asm!` block produces wrong constraints, clobbers or attributes in LLVM IR.", "keywords": []},
+  {"topic": "Inline assembly: adding an architecture and its tests", "file": "new-architectures-and-tests.md", "summary": "Open when defining registers and register classes for a target in `rustc_target`.", "keywords": []}
+]}

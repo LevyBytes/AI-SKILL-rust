@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/editions/rust-2024", "topics": [
+  {"topic": "Rust 2024: language changes", "file": "language/INDEX.md", "summary": "Open when code stops compiling or drops values at another time in the 2024 edition, or when a lint such as `if_let_rescope` or `static_mut_refs` fires.", "keywords": []},
+  {"topic": "Rust 2024: standard library changes", "file": "standard-library/INDEX.md", "summary": "Open when `Future` is in the prelude, `into_iter()` on a boxed slice yields values, or `set_var` needs `unsafe` in the 2024 edition.", "keywords": []},
+  {"topic": "Rust 2024: Cargo changes", "file": "cargo/INDEX.md", "summary": "Open when a manifest or dependency versions behave differently in the 2024 edition: `resolver = \"3\"`, renamed keys or inherited `default-features`.", "keywords": []},
+  {"topic": "Rust 2024: `rustfmt` changes", "file": "rustfmt/INDEX.md", "summary": "Open when `cargo fmt` lays out code differently in the 2024 style edition, such as comments, import order, long strings or `match` arms.", "keywords": []},
+  {"topic": "Rust 2024: release version", "file": "rust-2024-release.md", "summary": "Open when asking from which toolchain on `edition = \"2024\"` works, or for its RFC.", "keywords": []},
+  {"topic": "Rustdoc combined tests and the `standalone_crate` tag", "file": "rustdoc-combined-tests.md", "summary": "Open when documentation tests run in one binary, and one of them fails because of line numbers or global state.", "keywords": []},
+  {"topic": "Rustdoc nested `include!` change", "file": "rustdoc-nested-include-change.md", "summary": "Open when a doctest in an included Markdown file no longer finds the file it includes.", "keywords": []}
+]}

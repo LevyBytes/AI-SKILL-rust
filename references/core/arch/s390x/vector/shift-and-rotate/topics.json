@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/arch/s390x/vector/shift-and-rotate", "topics": [
+  {"topic": "s390x lane shifts and rotates: `vec_sl`, `vec_sr`, `vec_sra`, `vec_rl` and `vec_rli`", "file": "lane-shifts-and-rotates.md", "summary": "Open when each lane should be shifted or rotated by its own count or by one constant.", "keywords": ["vec_sl", "vec_sr", "vec_sra", "vec_rl", "vec_rli"]},
+  {"topic": "s390x whole-vector shifts: `vec_sll`, `vec_srl`, `vec_sral`, `vec_slb`, `vec_srb` and `vec_srab`", "file": "whole-vector-shifts-by-bits-and-bytes.md", "summary": "Open when all 128 bits should move together, by up to seven bits or by whole bytes.", "keywords": ["vec_sll", "vec_srl", "vec_sral", "vec_slb", "vec_srb", "vec_srab"]},
+  {"topic": "s390x shifts of two joined vectors: `vec_sld`, `vec_sldw`, `vec_sldb` and `vec_srdb`", "file": "vec-sld-vec-sldw-vec-sldb-and-vec-srdb.md", "summary": "Open when 16 bytes are taken from the middle of a pair, at a constant byte, word or bit offset.", "keywords": ["vec_sld", "vec_sldw", "vec_sldb", "vec_srdb"]}
+]}

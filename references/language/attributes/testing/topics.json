@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/language/attributes/testing", "topics": [
+  {"topic": "Testing attributes: the `test` attribute", "file": "the-test-attribute.md", "summary": "Open when a test function has parameters or a return type and the accepted signatures are in question.", "keywords": []},
+  {"topic": "The `ignore` attribute", "file": "the-ignore-attribute.md", "summary": "Open when a slow or environment-dependent test should be compiled but skipped by default, with a reason.", "keywords": []},
+  {"topic": "The `should_panic` attribute", "file": "the-should-panic-attribute.md", "summary": "Open when a test must fail unless the code panics, optionally with an `expected` message.", "keywords": []}
+]}

@@ -1,0 +1,133 @@
+warning: creating a shared reference to mutable static
+ --> lint_example.rs:6:17
+  |
+6 |         let y = &X;
+  |                 ^^ shared reference to mutable static
+  |
+  = note: shared references to mutable statics are dangerous; it's undefined behavior if the static is mutated or if a mutable reference is created for it while the shared reference lives
+  = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+  = note: `#[warn(static_mut_refs)]` (part of `#[warn(rust_2024_compatibility)]`) on by default
+help: use `&raw const` instead to create a raw pointer
+  |
+6 |         let y = &raw const X;
+  |                  +++++++++
+
+
+warning: creating a shared reference to mutable static
+ --> lint_example.rs:7:21
+  |
+7 |         let ref x = X;
+  |                     ^ shared reference to mutable static
+  |
+  = note: shared references to mutable statics are dangerous; it's undefined behavior if the static is mutated or if a mutable reference is created for it while the shared reference lives
+  = help: use a type that relies on "interior mutability" instead; to read more on this, visit <https://doc.rust-lang.org/reference/interior-mutability.html>
+  = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+
+
+warning: creating a shared reference to mutable static
+ --> lint_example.rs:8:23
+  |
+8 |         let (x, y) = (&X, &Y);
+  |                       ^^ shared reference to mutable static
+  |
+  = note: shared references to mutable statics are dangerous; it's undefined behavior if the static is mutated or if a mutable reference is created for it while the shared reference lives
+  = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+help: use `&raw const` instead to create a raw pointer
+  |
+8 |         let (x, y) = (&raw const X, &Y);
+  |                        +++++++++
+
+
+warning: creating a shared reference to mutable static
+ --> lint_example.rs:8:27
+  |
+8 |         let (x, y) = (&X, &Y);
+  |                           ^^ shared reference to mutable static
+  |
+  = note: shared references to mutable statics are dangerous; it's undefined behavior if the static is mutated or if a mutable reference is created for it while the shared reference lives
+  = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+help: use `&raw const` instead to create a raw pointer
+  |
+8 |         let (x, y) = (&X, &raw const Y);
+  |                            +++++++++
+
+
+warning: creating a shared reference to mutable static
+ --> lint_example.rs:9:13
+  |
+9 |         foo(&X);
+  |             ^^ shared reference to mutable static
+  |
+  = note: shared references to mutable statics are dangerous; it's undefined behavior if the static is mutated or if a mutable reference is created for it while the shared reference lives
+  = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+help: use `&raw const` instead to create a raw pointer
+  |
+9 |         foo(&raw const X);
+  |              +++++++++
+
+
+warning: creating a shared reference to mutable static
+  --> lint_example.rs:17:13
+   |
+17 |     let y = &X;
+   |             ^^ shared reference to mutable static
+   |
+   = note: shared references to mutable statics are dangerous; it's undefined behavior if the static is mutated or if a mutable reference is created for it while the shared reference lives
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+help: use `&raw const` instead to create a raw pointer
+   |
+17 |     let y = &raw const X;
+   |              +++++++++
+
+
+warning: creating a shared reference to mutable static
+  --> lint_example.rs:18:17
+   |
+18 |     let ref x = X;
+   |                 ^ shared reference to mutable static
+   |
+   = note: shared references to mutable statics are dangerous; it's undefined behavior if the static is mutated or if a mutable reference is created for it while the shared reference lives
+   = help: use a type that relies on "interior mutability" instead; to read more on this, visit <https://doc.rust-lang.org/reference/interior-mutability.html>
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+
+
+warning: creating a shared reference to mutable static
+  --> lint_example.rs:19:19
+   |
+19 |     let (x, y) = (&X, &Y);
+   |                   ^^ shared reference to mutable static
+   |
+   = note: shared references to mutable statics are dangerous; it's undefined behavior if the static is mutated or if a mutable reference is created for it while the shared reference lives
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+help: use `&raw const` instead to create a raw pointer
+   |
+19 |     let (x, y) = (&raw const X, &Y);
+   |                    +++++++++
+
+
+warning: creating a shared reference to mutable static
+  --> lint_example.rs:19:23
+   |
+19 |     let (x, y) = (&X, &Y);
+   |                       ^^ shared reference to mutable static
+   |
+   = note: shared references to mutable statics are dangerous; it's undefined behavior if the static is mutated or if a mutable reference is created for it while the shared reference lives
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+help: use `&raw const` instead to create a raw pointer
+   |
+19 |     let (x, y) = (&X, &raw const Y);
+   |                        +++++++++
+
+
+warning: creating a shared reference to mutable static
+  --> lint_example.rs:20:9
+   |
+20 |     foo(&X);
+   |         ^^ shared reference to mutable static
+   |
+   = note: shared references to mutable statics are dangerous; it's undefined behavior if the static is mutated or if a mutable reference is created for it while the shared reference lives
+   = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+help: use `&raw const` instead to create a raw pointer
+   |
+20 |     foo(&raw const X);
+   |          +++++++++

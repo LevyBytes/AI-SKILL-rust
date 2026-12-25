@@ -1,0 +1,39 @@
+# `std::simd::Simd` struct
+
+- Open when starting with a vector of a chosen lane count, and learning how its operators act on each lane. [`std::simd::Simd` struct](simd-struct.md).
+- Open when a vector is transmuted to an array, or read and written with unsafe code. [`Simd`: layout, alignment and access through raw pointers](layout-and-raw-pointer-access.md).
+- Open when a small function takes or returns a vector and its call overhead matters. [`Simd`: passing it to functions, and `#[inline]`](passing-vectors-to-functions.md).
+- Open when the last lane of a vector must become the first. [`Simd`: `reverse`](reverse.md).
+- Open when lanes pushed out at one end must return at the other. [`Simd`: rotating with `rotate_elements_left` and `rotate_elements_right`](rotate-elements-left-and-right.md).
+- Open when whole lanes move by a constant offset and the gap is filled with a padding value. [`Simd`: shifting with `shift_elements_left` and `shift_elements_right`](shift-elements-left-and-right.md).
+- Open when two vectors are zipped lane by lane, or a zipped pair is separated again. [`Simd`: `interleave` and `deinterleave`](interleave-and-deinterleave.md).
+- Open when a vector needs more or fewer lanes, with new ones set to a given value. [`Simd`: `resize`](resize.md).
+- Open when a shorter run of neighboring lanes is cut out of a vector. [`Simd`: `extract`](extract.md).
+- Open when bytes are rearranged by indices known only at runtime, and an index out of range gives zero. [`Simd`: `swizzle_dyn`](swizzle-dyn.md).
+- Open when a loop or generic code needs the number of lanes. [`Simd`: `len` and `LEN`](len-method-and-constant.md).
+- Open when one scalar must fill every lane, for example a constant to multiply by. [`Simd`: `splat`](splat.md).
+- Open when lanes are built from `[T; N]`, copied back or viewed in place. [`Simd`: `from_array`, `to_array`, `as_array` and `as_mut_array`](converting-to-and-from-arrays.md).
+- Open when a full vector is loaded from or written to a slice that must be long enough. [`Simd`: `from_slice` and `copy_to_slice`](from-slice-and-copy-to-slice.md).
+- Open when the tail of a slice is shorter than a vector and missing lanes need a fallback value. [`Simd`: `load_or` and `load_or_default`](load-or-and-load-or-default.md).
+- Open when a mask decides which contiguous slice elements are read, with safe bounds handling. [`Simd`: masked loading with `load_select` and `load_select_or_default`](load-select-and-load-select-or-default.md).
+- Open when enabled lanes are known to be in bounds or only a raw pointer to contiguous data exists. [`Simd`: unsafe masked loading with `load_select_unchecked` and `load_select_ptr`](load-select-unchecked-and-load-select-ptr.md).
+- Open when lanes are looked up at scattered slice indices and an index out of bounds needs a fallback. [`Simd`: `gather_or` and `gather_or_default`](gather-or-and-gather-or-default.md).
+- Open when only enabled lanes are looked up at scattered slice indices. [`Simd`: masked gathering with `gather_select` and `gather_select_unchecked`](gather-select-and-gather-select-unchecked.md).
+- Open when each lane is read from its own raw address. [`Simd`: gathering through pointers with `gather_ptr` and `gather_select_ptr`](gather-ptr-and-gather-select-ptr.md).
+- Open when only enabled lanes are written to contiguous memory, such as the tail of a slice. [`Simd`: `store_select`, `store_select_unchecked` and `store_select_ptr`](masked-stores-with-store-select.md).
+- Open when lanes are written to scattered slice indices, some of them out of bounds or repeated. [`Simd`: `scatter`](scatter.md).
+- Open when only enabled lanes are written to scattered slice indices. [`Simd`: masked scattering with `scatter_select` and `scatter_select_unchecked`](scatter-select-and-scatter-select-unchecked.md).
+- Open when each lane is written to its own raw address. [`Simd`: scattering through pointers with `scatter_ptr` and `scatter_select_ptr`](scatter-ptr-and-scatter-select-ptr.md).
+- Open when a vector is printed with `{:?}` and looks like an array. [`Simd`: `Debug` output](debug-format.md).
+- Open when `<` or `max` on whole vectors gives one answer where a comparison per lane was expected. [`Simd`: lexicographic `Ord` and `PartialOrd`](lexicographic-ord-and-partial-ord.md).
+- Open when checking which element types and reference forms support `+`, `-`, `*` or `+=`. [Traits implemented by `Simd`: `Add`, `Sub`, `Mul`, `Neg` and their assignment forms](add-sub-mul-and-neg-impls.md).
+- Open when dividing vectors, and checking which element types and references allow it. [Traits implemented by `Simd`: `Div`, `Rem` and their assignment forms](div-and-rem-impls.md).
+- Open when checking which element types support `&`, `|`, `^` or `!`. [Traits implemented by `Simd`: `BitAnd`, `BitOr`, `BitXor`, `Not` and their assignment forms](bitand-bitor-bitxor-and-not-impls.md).
+- Open when checking whether `<<` accepts a scalar, a reference or another vector on the right. [Traits implemented by `Simd`: `Shl` and `ShlAssign`](shl-impls.md).
+- Open when shifting lanes right, and checking what may stand on the right of `>>`. [Traits implemented by `Simd`: `Shr` and `ShrAssign`](shr-impls.md).
+- Open when one lane or a range of lanes is reached with `v[i]`. [Traits implemented by `Simd`: `Index` and `IndexMut`](index-and-index-mut-impls.md).
+- Open when a vector converts to or from an array, a slice or an architecture type such as `__m256i`. [Traits implemented by `Simd`: conversions, comparison, `Default` and `Debug`](conversion-comparison-and-debug-impls.md).
+- Open when checking which element types and lane counts can be viewed as bytes. [Traits implemented by `Simd`: `ToBytes`](to-bytes-impls.md).
+- Open when checking which SIMD trait an element type has, for example `SimdOrd` on pointers. [Traits implemented by `Simd`: `Select`, `SimdFloat`, `SimdInt`, `SimdUint`, the pointer traits and the comparison traits](select-numeric-pointer-and-comparison-impls.md).
+- Open when an iterator of vectors is totaled with `sum()` or `product()`. [Traits implemented by `Simd`: `Sum` and `Product`](sum-and-product-impls.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

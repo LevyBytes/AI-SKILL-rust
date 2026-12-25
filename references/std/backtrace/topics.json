@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/std/backtrace", "topics": [
+  {"topic": "`std::backtrace` module", "file": "backtrace-module.md", "summary": "Open when setting `RUST_BACKTRACE` or `RUST_LIB_BACKTRACE`, or when a trace lacks file names and line numbers.", "keywords": []},
+  {"topic": "`std::backtrace::BacktraceStatus` enum", "file": "backtrace-status-enum.md", "summary": "Open when working with `BacktraceStatus`, the current status of a backtrace, indicating whether it was captured or whether it is empty for some other reason.", "keywords": []},
+  {"topic": "`std::backtrace::BacktraceFrame` struct", "file": "backtrace-frame-struct.md", "summary": "Open when working with `BacktraceFrame`, a single frame of a backtrace.", "keywords": []},
+  {"topic": "`std::backtrace::Backtrace` struct", "file": "backtrace-struct.md", "summary": "Open when working with `Backtrace`, a captured OS thread stack backtrace.", "keywords": []},
+  {"topic": "`Backtrace`: `capture`, `force_capture`, `disabled`, `status` and `frames`", "file": "backtrace-capture-status-and-frames.md", "summary": "Open when recording a stack trace in an error, also when `RUST_BACKTRACE` is not set, or checking whether one was taken.", "keywords": ["capture", "force_capture", "disabled", "status", "frames"]}
+]}

@@ -1,0 +1,55 @@
+# `std::fs::set_permissions` function
+
+```rust
+pub fn set_permissions<P: AsRef<Path>>(path: P, perm: Permissions) -> Result<()>
+```
+
+`std::fs::set_permissions`. Stable since 1.1.0.
+
+Changes the permissions found on a file or a directory.
+
+## Platform-specific behavior
+
+This function currently corresponds to the `chmod` function on Unix
+and the `SetFileAttributes` function on Windows.
+Note that, this [may change in the future](../io/platform-specific-behavior.md#platform-specific-behavior).
+
+### Symlinks
+
+On UNIX-like systems, this function will update the permission bits
+of the file pointed to by the symlink.
+
+Note that this behavior can lead to privilege escalation vulnerabilities,
+where the ability to create a symlink in one directory allows you to
+cause the permissions of another file or directory to be modified.
+
+For this reason, using this function with symlinks should be avoided.
+When possible, permissions should be set at creation time instead.
+
+## Rationale
+
+POSIX does not specify an `lchmod` function,
+and symlinks can be followed regardless of what permission bits are set.
+
+## Errors
+
+This function will return an error in the following situations, but is not
+limited to just these cases:
+
+* `path` does not exist.
+* The user lacks the permission to change attributes of the file.
+
+## Examples
+
+```rust,no_run
+use std::fs;
+
+fn main() -> std::io::Result<()> {
+    let mut perms = fs::metadata("foo.txt")?.permissions();
+    perms.set_readonly(true);
+    fs::set_permissions("foo.txt", perms)?;
+    Ok(())
+}
+```
+
+Source: [`fs.rs`](https://github.com/rust-lang/rust/blob/1.100.1/library/std/src/fs.rs#L3632).

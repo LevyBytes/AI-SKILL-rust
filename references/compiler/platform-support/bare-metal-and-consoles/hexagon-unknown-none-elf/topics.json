@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/compiler/platform-support/bare-metal-and-consoles/hexagon-unknown-none-elf", "topics": [
+  {"topic": "`hexagon-unknown-none-elf`: maintainers, requirements and linking", "file": "maintainers-and-requirements.md", "summary": "Open when choosing the Hexagon version with `-Ctarget-cpu`, or `rust-lld` against `eld`.", "keywords": []},
+  {"topic": "`hexagon-unknown-none-elf`: building, testing and C code", "file": "building-and-testing.md", "summary": "Open when adding the target to `bootstrap.toml`, or linking a Rust library with the Hexagon SDK's libraries.", "keywords": []},
+  {"topic": "`hexagon-unknown-none-elf`: Standalone OS example", "file": "standalone-os-example.md", "summary": "Open when a complete program and build script for the Hexagon standalone OS and `qemu-system-hexagon` is needed.", "keywords": []},
+  {"topic": "`hexagon-unknown-none-elf`: QuRT OS example", "file": "qurt-os-example.md", "summary": "Open when a Rust library with inline assembly must be called from a C program on QuRT.", "keywords": []}
+]}

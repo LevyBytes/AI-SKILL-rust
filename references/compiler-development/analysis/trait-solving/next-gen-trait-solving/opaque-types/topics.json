@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/compiler-development/analysis/trait-solving/next-gen-trait-solving/opaque-types", "topics": [
+  {"topic": "New solver: defining and non-defining uses, anywhere in the scope", "file": "defining-and-non-defining-uses.md", "summary": "Open when deciding whether a use reveals the hidden type or keeps the opaque type rigid.", "keywords": []},
+  {"topic": "New solver: opaques are alias types", "file": "opaques-are-alias-types.md", "summary": "Open when `normalizes-to` runs on an opaque type, or its item bounds are used as candidates.", "keywords": []},
+  {"topic": "New solver: higher ranked opaque types and member constraints", "file": "placeholders-and-member-constraints.md", "summary": "Open when an opaque type in its defining scope mentions placeholders, or its regions are constrained.", "keywords": []},
+  {"topic": "New solver: calling methods on opaque types", "file": "calling-methods-on-opaque-types.md", "summary": "Open when a recursive function calls a method on its own `impl Future` before the hidden type is known.", "keywords": []}
+]}

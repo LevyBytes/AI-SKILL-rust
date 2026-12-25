@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/embedded/static-guarantees", "topics": [
+  {"topic": "Static Guarantees: which hardware mistakes the compiler can catch", "file": "static-guarantees.md", "summary": "Open when asking what types can check before a program runs on a chip.", "keywords": []},
+  {"topic": "Typestate Programming with a builder", "file": "typestate-programming.md", "summary": "Open when an object's state should be part of its type, as in `FooBuilder` and `Foo`.", "keywords": []},
+  {"topic": "Peripherals as State Machines", "file": "peripherals-as-state-machines.md", "summary": "Open when a GPIO pin has input and output modes and only some register writes are valid in each.", "keywords": []},
+  {"topic": "Design Contracts enforced by types", "file": "design-contracts.md", "summary": "Open when invalid pin configurations should fail to compile and not be tested at run time.", "keywords": []},
+  {"topic": "Zero Cost Abstractions with zero-sized state types", "file": "zero-cost-abstractions.md", "summary": "Open when asking whether pin states in the type system take memory or time.", "keywords": []}
+]}

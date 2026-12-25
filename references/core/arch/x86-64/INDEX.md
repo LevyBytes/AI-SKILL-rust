@@ -1,0 +1,24 @@
+# x86-64 only intrinsics
+
+- Open when an `i64` moves into or out of a 128-bit vector, is converted to or from `f64`, or is stored without filling the cache. [SSE2 intrinsics with 64-bit integers](sse2/INDEX.md).
+- Open when the lowest `f32` or `f64` lane is converted to or from `i64` or `u64`, with a rounding mode or exception control if needed. [AVX-512F conversions between floats and 64-bit integers](avx512f/INDEX.md).
+- Open when the lowest half-precision lane is converted to or from `i64` or `u64`. [AVX-512 FP16 conversions between `f16` and 64-bit integers](avx512fp16/INDEX.md).
+- Open when code configures, loads or stores AMX tiles, multiplies matrices of small integers or floats with them, or moves tile rows into vectors. [AMX tile intrinsics](amx/INDEX.md).
+- Open when a `u64` value needs its lowest set bit, trailing zeros, a bit field or an AND with a complement. [BMI1 intrinsics on `u64`](bmi/INDEX.md).
+- Open when a `u64` value has bits scattered, gathered or cut off, or is multiplied without changing the flags. [BMI2 intrinsics on `u64`](bmi2/INDEX.md).
+- Open when code manipulates the lowest zero bit, the lowest set bit or the trailing bits of a `u64` value. [TBM intrinsics on `u64`](tbm/INDEX.md).
+- Open when saving or restoring extended processor state such as AVX registers through the 64-bit forms. [XSAVE intrinsics in 64-bit form](xsave/INDEX.md).
+- Open when choosing what to use from `core::arch::x86_64`: platform-specific intrinsics for the `x86_64` platform. [`core::arch::x86_64` module](x86-64-module.md).
+- Open when the lowest float becomes a 64-bit integer, rounded or truncated, or is set from one. [SSE: `f32` and `i64` with `_mm_cvtss_si64`, `_mm_cvttss_si64` and `_mm_cvtsi64_ss`](cvtss-si64-cvttss-si64-and-cvtsi64-ss.md).
+- Open when a single `i64` element is read from or replaced in a `__m128i` or `__m256i`. [SSE4.1 and AVX: one 64-bit lane with `_mm_extract_epi64`, `_mm_insert_epi64`, `_mm256_extract_epi64` and `_mm256_insert_epi64`](insert-epi64-and-extract-epi64.md).
+- Open when a checksum is accumulated one 64-bit word at a time. [SSE4.2: CRC32-C over 8 bytes with `_mm_crc32_u64`](crc32-u64.md).
+- Open when a byte mask is inspected as an integer, or built from one. [AVX-512BW: between `__mmask64` and `u64` with `_cvtmask64_u64` and `_cvtu64_mask64`](cvtmask64-u64-and-cvtu64-mask64.md).
+- Open when a 64-bit integer needs its leading zeros or its number of set bits from the CPU instruction. [Counting bits with `_lzcnt_u64` and `_popcnt64`](lzcnt-u64-and-popcnt64.md).
+- Open when converting an `i64` between little and big endian. [Reversing byte order with `_bswap64`](bswap64.md).
+- Open when one bit of a value in memory is read, and optionally set, cleared or inverted in the same call. [Bit test: `_bittest64`, `_bittestandset64`, `_bittestandreset64` and `_bittestandcomplement64`](bittest64-and-set-reset-or-complement.md).
+- Open when big integers are added or subtracted limb by limb and the carry flag passes from one call to the next. [ADX: add with carry and subtract with borrow, `_addcarry_u64`, `_addcarryx_u64` and `_subborrow_u64`](addcarry-addcarryx-and-subborrow-u64.md).
+- Open when entropy comes from the CPU and the return value must be checked for failure. [Hardware random numbers of 64 bits: `_rdrand64_step` and `_rdseed64_step`](rdrand64-step-and-rdseed64-step.md).
+- Open when a value is read that several processors will read before anyone writes it. [MOVRS: read-shared loads `_movrs_i8`, `_movrs_i16`, `_movrs_i32` and `_movrs_i64`](movrs-i8-to-i64.md).
+- Open when a 128-bit value is swapped atomically, with its alignment, memory orderings and CPU feature. [`cmpxchg16b`: atomic compare and exchange of 16 bytes](cmpxchg16b.md).
+- Open when a 64-bit context switch keeps floating-point registers and `MXCSR` in a 512-byte area. [FXSR: saving and restoring x87, MMX and XMM state with `_fxsave64` and `_fxrstor64`](fxsave64-and-fxrstor64.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

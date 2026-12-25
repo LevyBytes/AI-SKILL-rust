@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/fmt/debug-tuple-struct", "topics": [
+  {"topic": "`std::fmt::DebugTuple` struct", "file": "debug-tuple-struct.md", "summary": "Open when a complete example of printing a tuple struct from a handwritten `Debug` impl is wanted.", "keywords": []},
+  {"topic": "`DebugTuple`: `field` and `field_with`", "file": "field-and-field-with.md", "summary": "Open when a manual debug impl adds a field from a value or from a formatting closure.", "keywords": ["field", "field_with"]},
+  {"topic": "`DebugTuple`: `finish` and `finish_non_exhaustive`", "file": "finish-and-finish-non-exhaustive.md", "summary": "Open when closing the builder's output, with `..` where some fields are hidden.", "keywords": ["finish_non_exhaustive", "finish"]}
+]}

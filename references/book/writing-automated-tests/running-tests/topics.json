@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/book/writing-automated-tests/running-tests", "topics": [
+  {"topic": "Controlling How Tests Are Run: Running Tests in Parallel or Consecutively", "file": "parallel-or-consecutive-tests.md", "summary": "Open when tests share a file or other state and need `--test-threads=1`, or an option belongs before or after `--`.", "keywords": []},
+  {"topic": "Showing Function Output: output captured from passing tests", "file": "output-captured-from-passing-tests.md", "summary": "Open when `println!` text is missing for tests that succeed.", "keywords": []},
+  {"topic": "Printing output of passing tests with `--show-output`", "file": "printing-output-with-show-output.md", "summary": "Open when printed values of successful tests should appear in the report.", "keywords": []},
+  {"topic": "Running a Subset of Tests by Name", "file": "running-a-subset-of-tests-by-name.md", "summary": "Open when a full test run takes too long, and seeing the three example tests that the filters are tried on.", "keywords": []},
+  {"topic": "Running Single Tests and Filtering to Run Multiple Tests", "file": "filtering-tests-by-name.md", "summary": "Open when passing one test's name, or part of a name or module, to `cargo test`.", "keywords": []},
+  {"topic": "Ignoring Tests Unless Specifically Requested with `#[ignore]`", "file": "ignoring-tests-unless-specifically-requested.md", "summary": "Open when slow tests should be skipped by default and run with `-- --ignored`.", "keywords": []}
+]}

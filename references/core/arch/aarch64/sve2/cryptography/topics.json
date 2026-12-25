@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/arch/aarch64/sve2/cryptography", "topics": [
+  {"topic": "SVE2: rotate left by one and exclusive OR with `svrax1`", "file": "svrax1.md", "summary": "Open when SVE2 code mixes 64-bit lanes in SHA-3 code with the `sve2-sha3` feature.", "keywords": []},
+  {"topic": "SVE2: AES rounds with `svaese`, `svaesmc`, `svaesd` and `svaesimc`", "file": "svaese-svaesmc-svaesd-svaesimc.md", "summary": "Open when SVE2 code encrypts or decrypts blocks with round keys and the mix columns step, with the `sve2-aes` feature.", "keywords": ["svaese", "svaese_u8", "svaesmc", "svaesmc_u8", "svaesd", "svaesd_u8", "svaesimc", "svaesimc_u8"]},
+  {"topic": "SVE2: SM4 encryption and key expansion with `svsm4e` and `svsm4ekey`", "file": "svsm4e-svsm4ekey.md", "summary": "Open when SVE2 code encrypts SM4 blocks or derives their round keys with the `sve2-sm4` feature.", "keywords": ["svsm4e", "svsm4e_u32", "svsm4ekey", "svsm4ekey_u32"]}
+]}

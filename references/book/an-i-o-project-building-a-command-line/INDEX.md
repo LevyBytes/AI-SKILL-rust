@@ -1,0 +1,31 @@
+# An I/O Project: Building a Command Line Program
+
+- Open when starting `minigrep` and asking which concepts it practices. [An I/O Project: Building a Command Line Program that accepts arguments](accepting-command-line-arguments.md).
+- Open when collecting command line arguments into a vector, or an argument may hold invalid Unicode. [Reading the Argument Values with `std::env::args`](reading-the-argument-values.md).
+- Open when taking the query and the file path from `args[1]` and `args[2]`. [Saving the Argument Values in Variables](saving-the-argument-values-in-variables.md).
+- Open when loading a text file into a `String` with `fs::read_to_string` and printing it. [Reading a File](reading-a-file.md).
+- Open when deciding what belongs in `main.rs` and what in `lib.rs` as a program grows. [Refactoring to Improve Modularity and Error Handling: Separating Concerns in Binary Projects](separating-concerns-in-binary-projects.md).
+- Open when `main` still interprets the arguments itself. [Extracting the Argument Parser into `parse_config`](extracting-the-argument-parser.md).
+- Open when a function returns a tuple whose parts belong together, or weighing `clone` against lifetimes. [Grouping Configuration Values in a `Config` struct](grouping-configuration-values.md).
+- Open when a free function that builds a struct should become `Config::new`. [Creating a Constructor for `Config`](creating-a-constructor-for-config.md).
+- Open when users see `index out of bounds` after running the program with no input. [Fixing the Error Handling: the panic when arguments are missing](index-out-of-bounds-without-arguments.md).
+- Open when checking `args.len()` and calling `panic!` with text for a person. [Improving the Error Message for too few arguments](improving-the-error-message.md).
+- Open when a constructor that can fail should be named `build` and give `Err` back. [Returning a `Result` Instead of Calling `panic!`](returning-a-result-instead-of-calling-panic.md).
+- Open when a program should print one clean message and call `process::exit(1)`. [Calling `Config::build` and Handling Errors with `unwrap_or_else`](calling-config-build-and-handling-errors.md).
+- Open when everything that is not setup or error handling should leave `main`. [Extracting Logic from `main` into `run`](extracting-logic-from-main.md).
+- Open when replacing `expect` by `?` in the program's main function, and the unused `Result` warning. [Returning Errors from `run` as `Box<dyn Error>`](returning-errors-from-run.md).
+- Open when printing an application error with `if let Err(e)` and leaving with a status code. [Handling Errors Returned from `run` in `main`](handling-errors-returned-from-run-in-main.md).
+- Open when moving logic from `src/main.rs` to `src/lib.rs` so that it can be tested. [Splitting Code into a Library Crate](splitting-code-into-a-library-crate.md).
+- Open when wanting the order of steps: failing test, code that passes, refactoring. [Adding Functionality with Test-Driven Development](test-driven-development-steps.md).
+- Open when writing the first test of `search` and a stub that returns an empty vector. [Writing a Failing Test: A failing test for the search function](a-failing-test-for-the-search-function.md).
+- Open when the compiler asks which of two `&str` parameters the returned slices borrow from. [Why `search` needs an explicit lifetime](why-search-needs-an-explicit-lifetime.md).
+- Open when finding the lines of a text that hold a word. [Writing Code to Pass the Test: iterating with `lines` and searching with `contains`](searching-each-line-for-the-query.md).
+- Open when pushing each match into a `Vec<&str>` and returning it so that the test passes. [Storing Matching Lines: Collecting matching lines in a vector](collecting-matching-lines-in-a-vector.md).
+- Open when printing every match and trying the finished tool on a poem. [Calling `search` from `run`](calling-search-from-run.md).
+- Open when starting a second search function next to the case-sensitive one. [Working with Environment Variables: Writing a Failing Test for Case-Insensitive Search](writing-a-failing-test-for-case-insensitive.md).
+- Open when comparing text without regard to case with `to_lowercase`. [Implementing the `search_case_insensitive` Function: Lowercasing the query and each line](lowercasing-the-query-and-each-line.md).
+- Open when a `bool` field of `Config` should choose between two search functions. [Calling the case-insensitive search from `run`](calling-the-case-insensitive-search-from-run.md).
+- Open when checking whether a variable is set with `env::var` and setting it in a shell or PowerShell. [Reading `IGNORE_CASE` from the environment](reading-ignore-case-from-the-environment.md).
+- Open when an error message lands in the output file after `> output.txt`. [Redirecting Errors to Standard Error: Checking Where Errors Are Written](checking-where-errors-are-written.md).
+- Open when keeping normal output and messages in separate streams. [Printing Errors to Standard Error with `eprintln!`](printing-errors-to-standard-error.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

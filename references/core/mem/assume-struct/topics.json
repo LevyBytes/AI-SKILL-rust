@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/core/mem/assume-struct", "topics": [
+  {"topic": "`std::mem::Assume` struct and its `alignment`, `lifetimes` and `safety` fields", "file": "assume-struct-and-fields.md", "summary": "Open when a `TransmuteFrom` bound fails and one of the compiler's checks must be taken over by the caller.", "keywords": ["Assume"]},
+  {"topic": "`Assume`: overriding the `safety` and `validity` checks", "file": "safety-and-validity-examples.md", "summary": "Open when transmuting into a type with its own invariant or with invalid bit patterns, after checking the source value.", "keywords": []},
+  {"topic": "`Assume`: `NOTHING`, `ALIGNMENT`, `LIFETIMES`, `SAFETY` and `VALIDITY`", "file": "preset-constants.md", "summary": "Open when naming a single assumption, or none, as the const argument of a transmute.", "keywords": ["NOTHING", "ALIGNMENT", "LIFETIMES", "SAFETY", "VALIDITY"]},
+  {"topic": "`Assume`: combining with `and` and `but_not`", "file": "and-and-but-not.md", "summary": "Open when several assumptions must be merged, or one removed from a set in a generic bound.", "keywords": ["and", "but_not"]},
+  {"topic": "Traits implemented by `Assume`", "file": "implemented-traits.md", "summary": "Open when a bound or conversion depends on which traits `Assume` implements.", "keywords": []}
+]}

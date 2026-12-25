@@ -1,0 +1,89 @@
+# `std::ptr::read_volatile` function
+
+```rust
+pub unsafe fn read_volatile<T>(src: *const T) -> T
+```
+
+`std::ptr::read_volatile`, also `core::ptr::read_volatile`. Stable since 1.9.0; const is nightly-only: `const_volatile`.
+
+Performs a volatile read of the value from `src` without moving it.
+
+Volatile operations are intended to act on I/O memory. As such, they are considered externally
+observable events (just like syscalls, but less opaque), and are guaranteed to not be elided or
+reordered by the compiler across other externally observable events. With this in mind, there
+are two cases of usage that need to be distinguished:
+
+- When a volatile operation is used for memory inside an [allocation](ptr-module-validity-and-alignment.md), it behaves exactly like
+  [`read`](read-function.md), except for the additional guarantee that it won't be elided or reordered across
+  other externally observable events (see above). This implies that the operation will actually
+  access memory and not e.g. be lowered to reusing data from a previous read. Other than that,
+  all the usual rules for memory accesses apply (including provenance). In particular, just
+  like in C, whether an operation is volatile has no bearing whatsoever on questions involving
+  concurrent accesses from multiple threads. Volatile accesses behave exactly like non-atomic
+  accesses in that regard.
+
+- Volatile operations, however, may also be used to access memory that is _outside_ of any Rust
+  allocation. In this use-case, the pointer does *not* have to be [valid](ptr-module-validity-and-alignment.md#safety) for reads. This is
+  typically used for CPU and peripheral registers that must be accessed via an I/O memory
+  mapping, most commonly at fixed addresses reserved by the hardware. These often have special
+  semantics associated to their manipulation, and cannot be used as general purpose memory.
+  Here, any address value is possible, including 0 and [`usize::MAX`](../primitive-types/integer-types/max.md#max), so long as the semantics
+  of such a read are well-defined by the target hardware. The provenance of the pointer is
+  irrelevant, and it can be created with [`without_provenance`](without-provenance.md#without_provenance). The access is allowed to trap,
+  which must immediately abort the process. It can also cause other side-effects, but those
+  must not affect Rust-allocated memory in any way. This access is still not considered
+  [atomic](../sync/atomic/memory-model-for-atomic-accesses.md#memory-model-for-atomic-accesses), and as such it cannot be used for inter-thread synchronization.
+
+Note that volatile memory operations where T is a zero-sized type are noops and may be ignored.
+
+When invoked during const evaluation, this behaves like a regular read. In particular, such
+reads must always follow the first of the two cases above.
+
+## Load splitting
+
+Exactly which hardware loads are performed by this function is, in general, highly target-dependent.
+
+For a simple scalar, such as when `T` is a thin pointer, this will typically be one load assuming
+your target supports a load of exactly that size and alignment.
+
+For anything else, it will be split into multiple loads in some unspecified way.
+This can happen even for scalars: notably, on many targets loading a `u128` will still need to be split,
+despite being "one" scalar.  On many targets loading anything larger than a pointer will need to be split.
+On all current targets a load larger than 64 bytes will need to be split.
+Any load whose size is not a power of two will also almost certainly need to be split.
+
+There is no stability guarantee on how that splitting happens.  It may change at any point.
+
+## Safety
+
+Like [`read`](read-function.md), `read_volatile` creates a bitwise copy of `T`, regardless of whether `T` is
+[`Copy`](../marker/copy-trait/copy-trait.md). If `T` is not [`Copy`](../marker/copy-trait/copy-trait.md), using both the returned value and the value at `*src` can
+[violate memory safety](read-ownership-and-examples.md#ownership-of-the-returned-value). However, storing non-[`Copy`](../marker/copy-trait/copy-trait.md) types in volatile memory
+is almost certainly incorrect.
+
+Behavior is undefined if any of the following conditions are violated:
+
+* `src` must be either [valid](ptr-module-validity-and-alignment.md#safety) for reads, or `T` must be a ZST, or `src` must point to memory
+  outside of all Rust allocations and reading from that memory must not cause any memory inside
+  a Rust allocation to be modified.
+
+* `src` must be properly aligned.
+
+* Reading from `src` must produce a properly initialized value of type `T`.
+
+Note that even if `T` has size `0`, the pointer must be properly aligned.
+
+## Examples
+
+Basic usage:
+
+```rust
+let x = 12;
+let y = &x as *const i32;
+
+unsafe {
+    assert_eq!(std::ptr::read_volatile(y), 12);
+}
+```
+
+Source: [`ptr`](https://github.com/rust-lang/rust/blob/1.100.1/library/core/src/ptr/mod.rs#L2152).

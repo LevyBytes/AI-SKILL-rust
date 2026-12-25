@@ -1,0 +1,23 @@
+# `std::io` in `core`: `Write`, `Seek`, `Cursor` and I/O errors
+
+- Open when checking which I/O traits a `no_std` crate can import from `core`. [`core::io` and `core::io::prelude` modules](io-and-prelude-modules.md).
+- Open when bytes or formatted text go to a file, socket or buffer, or a new sink is implemented. [`std::io::Write` trait and its methods](write-trait/INDEX.md).
+- Open when the position in a file or stream is moved or read. [`std::io::Seek` trait and its methods](seek-trait/INDEX.md).
+- Open when a jump in a file is given from the start, the end or the present position. [`std::io::SeekFrom` enum](seek-from-enum.md).
+- Open when bytes in memory should be read, written or seeked like a file. [`std::io::Cursor` struct and its methods](cursor-struct/INDEX.md).
+- Open when a failed read or write is inspected for its kind, system error number or inner error. [`std::io::Error` struct and its methods](error-struct/INDEX.md).
+- Open when code reacts to one category of I/O failure, such as a missing file or a timeout. [`std::io::ErrorKind` enum and its variants](error-kind-enum/INDEX.md).
+- Open when a fixed I/O error message should be a constant that does not allocate. [`std::io::const_error` macro](const-error-macro.md).
+- Open when a signature holds an operating system error number and its integer type may differ on future platforms. [`std::io::RawOsError` type alias](raw-os-error-alias.md).
+- Open when a function that reads or writes should return the short form without naming the error type. [`std::io::Result` type alias](result-alias.md).
+- Open when a reader fills memory that need not be initialized first. [`std::io::BorrowedBuf` struct and its methods](borrowed-buf-struct/INDEX.md).
+- Open when a reader writes into the unfilled part of a `BorrowedBuf`. [`std::io::BorrowedCursor` struct and its methods](borrowed-cursor-struct/INDEX.md).
+- Open when buffers for one vectored transfer are wrapped or advanced with `IoSlice`. [`std::io::IoSlice` struct and its methods](io-slice-struct/INDEX.md).
+- Open when buffers for one vectored transfer are wrapped or advanced with `IoSliceMut`. [`std::io::IoSliceMut` struct and its methods](io-slice-mut-struct/INDEX.md).
+- Open when a reader should stop after a fixed number of bytes. [`std::io::Take` struct and its methods](take-struct/INDEX.md).
+- Open when naming the reader that `Read::chain` returns. [`std::io::Chain` struct](chain-struct.md).
+- Open when the readers joined by `Read::chain` must be inspected or taken back. [`Chain`: reaching the two readers with `into_inner`, `get_ref` and `get_mut`](chain-wrapped-readers.md).
+- Open when a reader that is at the end from the start or a stream that ignores writes is needed. [`std::io`: `empty` and `Empty`](empty.md).
+- Open when a reader should supply the same byte without end, for example to fill a buffer. [`std::io`: `repeat` and `Repeat`](repeat.md).
+- Open when written data should be thrown away while every write succeeds. [`std::io`: `sink` and `Sink`](sink.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

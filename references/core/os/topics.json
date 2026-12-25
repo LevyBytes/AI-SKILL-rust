@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/os", "topics": [
+  {"topic": "`core::os`, `core::os::darwin` and `core::os::darwin::objc` modules", "file": "os-darwin-and-objc-modules.md", "summary": "Open when checking which Apple operating systems the platform-specific part of `core` covers.", "keywords": ["os", "darwin", "objc"]},
+  {"topic": "`core::os::darwin::objc`: `Class`, `objc_class` and `class!`", "file": "objc-classes.md", "summary": "Open when Rust code on Apple platforms refers to an Objective-C class by name.", "keywords": ["objc_class", "Class", "class"]},
+  {"topic": "`core::os::darwin::objc`: `SEL`, `objc_selector` and `selector!`", "file": "objc-selectors.md", "summary": "Open when Rust code on Apple platforms needs a method selector for a message send.", "keywords": ["objc_selector", "SEL", "selector"]}
+]}

@@ -1,0 +1,22 @@
+# AVX-512F: addition, subtraction and absolute value
+
+- Open when summing two `i32` vectors lane by lane, optionally keeping or zeroing lanes by mask. [AVX-512F: adding packed 32-bit integers with `add_epi32`](add-epi32.md).
+- Open when summing two `i64` vectors lane by lane, optionally keeping or zeroing lanes by mask. [AVX-512F: adding packed 64-bit integers with `add_epi64`](add-epi64.md).
+- Open when summing two `f32` vectors lane by lane, optionally keeping or zeroing lanes by mask. [AVX-512F: adding packed single-precision floats with `add_ps`](add-ps.md).
+- Open when summing two `f64` vectors lane by lane, optionally keeping or zeroing lanes by mask. [AVX-512F: adding packed double-precision floats with `add_pd`](add-pd.md).
+- Open when taking the lane-by-lane difference of two `i32` vectors, optionally keeping or zeroing lanes by mask. [AVX-512F: subtracting packed 32-bit integers with `sub_epi32`](sub-epi32.md).
+- Open when taking the lane-by-lane difference of two `i64` vectors, optionally keeping or zeroing lanes by mask. [AVX-512F: subtracting packed 64-bit integers with `sub_epi64`](sub-epi64.md).
+- Open when taking the lane-by-lane difference of two `f32` vectors, optionally keeping or zeroing lanes by mask. [AVX-512F: subtracting packed single-precision floats with `sub_ps`](sub-ps.md).
+- Open when taking the lane-by-lane difference of two `f64` vectors, optionally keeping or zeroing lanes by mask. [AVX-512F: subtracting packed double-precision floats with `sub_pd`](sub-pd.md).
+- Open when removing the sign from every `i32` lane, optionally keeping or zeroing lanes by mask. [AVX-512F: absolute values of packed 32-bit integers with `abs_epi32`](abs-epi32.md).
+- Open when removing the sign from every `i64` lane, optionally keeping or zeroing lanes by mask. [AVX-512F: absolute values of packed signed 64-bit integers with `abs_epi64`](abs-epi64.md).
+- Open when removing the sign from every `f32` or `f64` lane of a 512-bit vector, optionally under a write mask. [AVX-512F: absolute values of packed floats with `abs_ps` and `abs_pd`](abs-ps-and-abs-pd.md).
+- Open when a 512-bit `f32` sum needs a rounding mode passed as a parameter instead of the one in `MXCSR`. [AVX-512F: adding packed single-precision floats with a chosen rounding mode, `add_round_ps`](add-round-ps.md).
+- Open when a 512-bit `f64` sum needs a rounding mode passed as a parameter instead of the one in `MXCSR`. [AVX-512F: adding packed double-precision floats with a chosen rounding mode, `add_round_pd`](add-round-pd.md).
+- Open when a 512-bit `f32` difference needs a rounding mode passed as a parameter instead of the one in `MXCSR`. [AVX-512F: subtracting packed single-precision floats with a chosen rounding mode, `sub_round_ps`](sub-round-ps.md).
+- Open when a 512-bit `f64` difference needs a rounding mode passed as a parameter instead of the one in `MXCSR`. [AVX-512F: subtracting packed double-precision floats with a chosen rounding mode, `sub_round_pd`](sub-round-pd.md).
+- Open when only the scalar `f32` in lane 0 is summed, under a mask or with an explicit rounding mode. [AVX-512F: adding the lowest single-precision float with `add_ss` and `add_round_ss`](add-ss-and-add-round-ss.md).
+- Open when only the scalar `f64` in lane 0 is summed, under a mask or with an explicit rounding mode. [AVX-512F: adding the lowest double-precision float with `add_sd` and `add_round_sd`](add-sd-and-add-round-sd.md).
+- Open when only the scalar `f32` in lane 0 is reduced by another, under a mask or with an explicit rounding mode. [AVX-512F: subtracting the lowest single-precision float with `sub_ss` and `sub_round_ss`](sub-ss-and-sub-round-ss.md).
+- Open when only the scalar `f64` in lane 0 is reduced by another, under a mask or with an explicit rounding mode. [AVX-512F: subtracting the lowest double-precision float with `sub_sd` and `sub_round_sd`](sub-sd-and-sub-round-sd.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

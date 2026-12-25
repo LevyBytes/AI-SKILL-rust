@@ -1,0 +1,16 @@
+{"schema_version": 1, "owner": "references/compiler-development/analysis/trait-solving", "topics": [
+  {"topic": "Next-gen trait solving", "file": "next-gen-trait-solving/INDEX.md", "summary": "Open when working on the new solver: evaluation, caching, candidate choice, invariants or opaque types.", "keywords": []},
+  {"topic": "Chalk-based trait solving", "file": "chalk-based-trait-solving/INDEX.md", "summary": "Open when the logic behind trait queries is needed: Horn clauses, goals, canonical queries.", "keywords": []},
+  {"topic": "Trait resolution (old-style): concepts, selection, fulfillment and evaluation", "file": "trait-resolution-overview.md", "summary": "Open when new to the current solver and asking what an obligation is and which part resolves it.", "keywords": []},
+  {"topic": "Selection: candidate assembly and winnowing", "file": "selection-and-candidate-assembly.md", "summary": "Open when `select()` returns an ambiguity or picks an unexpected impl for an obligation.", "keywords": []},
+  {"topic": "`where` clauses as candidates in selection", "file": "where-clauses-in-selection.md", "summary": "Open when an obligation is satisfied by a bound in the parameter environment instead of an impl.", "keywords": []},
+  {"topic": "Confirmation: unifying output type parameters", "file": "confirmation.md", "summary": "Open when an impl was selected but its trait arguments still mismatch the obligation and raise a type error.", "keywords": []},
+  {"topic": "Selection during codegen: `codegen_select_candidate`", "file": "selection-during-codegen.md", "summary": "Open when each monomorphized method call must resolve to one particular impl.", "keywords": []},
+  {"topic": "Higher-ranked trait bounds: matching and placeholder leaks", "file": "hrtb-matching-and-placeholder-leaks.md", "summary": "Open when an impl for `Foo<&'static isize>` is tested against a `for<'a> Foo<&'a isize>` bound.", "keywords": []},
+  {"topic": "Higher-ranked trait obligations: nested impl obligations", "file": "higher-ranked-trait-obligations.md", "summary": "Open when where clauses of an impl selected for a `for<'a>` bound still mention its placeholder.", "keywords": []},
+  {"topic": "Caching trait selection: local vs global cache", "file": "caching-trait-selection.md", "summary": "Open when results are replayed for types with inference variables, or depend on the where clauses in scope.", "keywords": []},
+  {"topic": "Implied bounds: explicit and implicit", "file": "implied-bounds.md", "summary": "Open when a function assumes `T: 'a` without writing it, or `inferred_outlives_of` and `assumed_wf_types` matter.", "keywords": []},
+  {"topic": "Specialization: the specialization graph", "file": "specialization.md", "summary": "Open when overlapping impls with `default` items are placed in a hierarchy and the most specific one is chosen.", "keywords": []},
+  {"topic": "`CoerceUnsized` and `Unsize`: unsizing and trait upcasting", "file": "coerce-unsized-and-unsize.md", "summary": "Open when a smart pointer converts to a slice or `dyn Trait`, or one trait object upcasts to its supertrait.", "keywords": []},
+  {"topic": "Having separate `Trait` and `Projection` bounds", "file": "separate-trait-and-projection-bounds.md", "summary": "Open when asking why `T: Foo<AssocA = u32>` is lowered to several clauses instead of one.", "keywords": []}
+]}

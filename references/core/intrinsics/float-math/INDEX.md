@@ -1,0 +1,25 @@
+# Floating-point intrinsics
+
+- Open when looking for the intrinsic behind a float's `sqrt` method at a given width. [Square root intrinsics: `sqrtf16`, `sqrtf32`, `sqrtf64` and `sqrtf128`](square-root-sqrtf16-to-sqrtf128.md).
+- Open when a float is raised to an `i32` exponent and the intrinsic behind `powi` is wanted. [Integer power intrinsics: `powif16`, `powif32`, `powif64` and `powif128`](integer-power-powif16-to-powif128.md).
+- Open when looking for the intrinsic behind a float's `sin` or `cos` method. [Trigonometric intrinsics: `sin` and `cos`](sin-and-cos.md).
+- Open when both base and exponent are floats and the intrinsic behind the `powf` method is wanted. [Float power intrinsics: `powf16`, `powf32`, `powf64` and `powf128`](float-power-powf16-to-powf128.md).
+- Open when e or two is raised to a float power below the level of the `f32` and `f64` methods. [Exponential intrinsics: `exp` and `exp2`](exp-and-exp2.md).
+- Open when the natural, binary or decimal logarithm of a generic float is needed, the intrinsic side of `ln`. [Logarithm intrinsics: `log`, `log2` and `log10`](log-log2-and-log10.md).
+- Open when a product and a sum must be computed with a single rounding, the intrinsic behind `mul_add`. [Fused multiply-add intrinsics: `fmaf16`, `fmaf32`, `fmaf64` and `fmaf128`](fused-multiply-add-fmaf16-to-fmaf128.md).
+- Open when the compiler may choose between a fused step and two separately rounded ones. [Maybe-fused multiply-add intrinsics: `fmuladdf16`, `fmuladdf32`, `fmuladdf64` and `fmuladdf128`](maybe-fused-multiply-add-fmuladd.md).
+- Open when a float must go to the next integer toward negative infinity through an intrinsic. [Rounding down: `floorf16`, `floorf32`, `floorf64` and `floorf128`](floor-floorf16-to-floorf128.md).
+- Open when a float must go to the next integer toward positive infinity through an intrinsic. [Rounding up: `ceilf16`, `ceilf32`, `ceilf64` and `ceilf128`](ceil-ceilf16-to-ceilf128.md).
+- Open when the fractional part of a float must be dropped through an intrinsic. [Rounding toward zero: `truncf16`, `truncf32`, `truncf64` and `truncf128`](truncate-truncf16-to-truncf128.md).
+- Open when a value halfway between two integers must go to the even one. [Rounding halves to even: `round_ties_even_f16`, `round_ties_even_f32`, `round_ties_even_f64` and `round_ties_even_f128`](round-ties-even-f16-to-f128.md).
+- Open when a halfway value must move away from zero, as the `round` method does. [Rounding halves away from zero: `roundf16`, `roundf32`, `roundf64` and `roundf128`](round-roundf16-to-roundf128.md).
+- Open when float arithmetic may be optimized by algebraic rules and every input and output is known to be finite, since anything else is undefined behavior. [Fast-math intrinsics: `fadd_fast`, `fsub_fast`, `fmul_fast`, `fdiv_fast` and `frem_fast`](finite-only-fadd-fast-to-frem-fast.md).
+- Open when a float is known to fit the integer type, since a value out of range may give undef. [`std::intrinsics::float_to_int_unchecked`: converting without a range check](float-to-int-unchecked-function.md).
+- Open when float arithmetic may be optimized by algebraic rules, the intrinsics behind `algebraic_add` and its siblings. [Algebraic float intrinsics: `fadd_algebraic`, `fsub_algebraic`, `fmul_algebraic`, `fdiv_algebraic` and `frem_algebraic`](algebraic-fadd-to-frem.md).
+- Open when the smaller of two floats is wanted and a NaN operand should lose to the number, as in the `min` method. [Minimum ignoring NaN: `minimum_number_nsz_f16`, `minimum_number_nsz_f32`, `minimum_number_nsz_f64` and `minimum_number_nsz_f128`](minimum-number-nsz-f16-to-f128.md).
+- Open when the smaller of two floats is wanted and a NaN operand must make the result NaN. [Minimum propagating NaN: `minimumf16`, `minimumf32`, `minimumf64` and `minimumf128`](minimum-f16-to-f128.md).
+- Open when the larger of two floats is wanted and a NaN operand should lose to the number, as in the `max` method. [Maximum ignoring NaN: `maximum_number_nsz_f16`, `maximum_number_nsz_f32`, `maximum_number_nsz_f64` and `maximum_number_nsz_f128`](maximum-number-nsz-f16-to-f128.md).
+- Open when the larger of two floats is wanted and a NaN operand must make the result NaN. [Maximum propagating NaN: `maximumf16`, `maximumf32`, `maximumf64` and `maximumf128`](maximum-f16-to-f128.md).
+- Open when a generic float must lose its sign, the intrinsic behind `abs`. [`std::intrinsics::fabs`: absolute value](fabs-function.md).
+- Open when one float supplies the magnitude and another supplies the sign bit. [Copying a sign: `copysignf16`, `copysignf32`, `copysignf64` and `copysignf128`](copysign-f16-to-f128.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

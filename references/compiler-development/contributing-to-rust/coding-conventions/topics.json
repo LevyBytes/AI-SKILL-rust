@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/compiler-development/contributing-to-rust/coding-conventions", "topics": [
+  {"topic": "Coding conventions: formatting and the tidy script", "file": "formatting-and-the-tidy-script.md", "summary": "Open when running `./x fmt`, formatting C++ or Python files, or tidy rejects a line length, tab or copyright notice.", "keywords": []},
+  {"topic": "Coding for correctness: exhaustive matches, `TODO` comments and types that enforce invariants", "file": "coding-for-correctness.md", "summary": "Open when deciding on a `_` arm, a duplicated fact, a useful comment or an external dependency in compiler code.", "keywords": []},
+  {"topic": "How to structure your PR into commits", "file": "how-to-structure-your-pr.md", "summary": "Open when splitting refactorings, renames and behavior changes so that a reviewer can follow them.", "keywords": []},
+  {"topic": "Naming conventions: `cx`, `'tcx` and `krate`", "file": "naming-conventions.md", "summary": "Open when choosing or reading short identifiers that are common in compiler source.", "keywords": []}
+]}

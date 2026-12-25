@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/rustdoc/how-to-write-documentation/re-exports", "topics": [
+  {"topic": "How re-exports appear in the documentation", "file": "how-re-exports-appear.md", "summary": "Open when asking what `pub use` does for users of a library and how the page lists it.", "keywords": []},
+  {"topic": "When a re-export is inlined", "file": "inlining-rules.md", "summary": "Open when private modules, `#[doc(hidden)]` ancestors or glob imports decide whether a full copy or a `pub use` line is shown.", "keywords": []},
+  {"topic": "Forcing or preventing inlining: `#[doc(inline)]` and `#[doc(no_inline)]`", "file": "doc-inline-and-doc-no-inline.md", "summary": "Open when the default choice for a `pub use` is wrong and has to be overridden.", "keywords": []},
+  {"topic": "Which attributes and comments an inlined item keeps", "file": "attributes-and-doc-comments.md", "summary": "Open when comments on the item and on its `pub use` are combined, or a `cfg` or link in them resolves unexpectedly.", "keywords": []}
+]}

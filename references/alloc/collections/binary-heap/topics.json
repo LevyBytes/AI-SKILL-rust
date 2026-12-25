@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/alloc/collections/binary-heap", "topics": [
+  {"topic": "`std::collections::BinaryHeap` struct, with its methods and its trait implementations", "file": "binary-heap-struct/INDEX.md", "summary": "Open when calling a method of `BinaryHeap`: creating, pushing, popping, peeking, iterating or converting.", "keywords": []},
+  {"topic": "`std::collections::binary_heap::PeekMut` struct", "file": "peek-mut-struct.md", "summary": "Open when working with `PeekMut`: structure wrapping a mutable reference to the greatest item on a `BinaryHeap`.", "keywords": ["refresh", "pop"]},
+  {"topic": "`std::collections::binary_heap::Iter` struct", "file": "iter-struct.md", "summary": "Open when working with `Iter`, an iterator over the elements of a `BinaryHeap`.", "keywords": []},
+  {"topic": "`std::collections::binary_heap::IntoIter` struct", "file": "into-iter-struct.md", "summary": "Open when working with `IntoIter`, an owning iterator over the elements of a `BinaryHeap`.", "keywords": ["allocator"]},
+  {"topic": "`std::collections::binary_heap::IntoIterSorted` struct", "file": "into-iter-sorted-struct.md", "summary": "Open when naming the iterator that yields a consumed `BinaryHeap` in heap order, or asking for its allocator.", "keywords": ["allocator"]},
+  {"topic": "`std::collections::binary_heap::Drain` struct", "file": "drain-struct.md", "summary": "Open when working with `Drain`, a draining iterator over the elements of a `BinaryHeap`.", "keywords": ["allocator"]},
+  {"topic": "`std::collections::binary_heap::DrainSorted` struct", "file": "drain-sorted-struct.md", "summary": "Open when working with `DrainSorted`, a draining iterator over the elements of a `BinaryHeap`.", "keywords": ["allocator"]}
+]}

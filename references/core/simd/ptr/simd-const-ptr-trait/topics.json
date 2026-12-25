@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/core/simd/ptr/simd-const-ptr-trait", "topics": [
+  {"topic": "`SimdConstPtr` trait with `Usize`, `Isize` and `Mask`", "file": "simd-const-ptr-trait-and-associated-types.md", "summary": "Open when generic code is written over vectors of `*const T` and needs the address, offset or mask vector types.", "keywords": ["SimdConstPtr", "Usize", "Isize", "CastPtr", "MutPtr", "Mask", "is_null", "cast", "cast_mut", "addr", "with_addr", "expose_provenance", "wrapping_offset", "wrapping_add", "wrapping_sub"]},
+  {"topic": "`SimdConstPtr`: `cast` and `cast_mut` with `CastPtr` and `MutPtr`", "file": "cast-and-cast-mut.md", "summary": "Open when a vector of `*const T` changes its pointee type or must allow writes.", "keywords": ["cast", "CastPtr", "cast_mut", "MutPtr"]},
+  {"topic": "`SimdConstPtr`: `is_null`", "file": "is-null.md", "summary": "Open when lanes of a `*const T` vector are tested for null before a gather.", "keywords": []},
+  {"topic": "`SimdConstPtr`: `addr`, `with_addr` and `expose_provenance`", "file": "addr-with-addr-and-expose-provenance.md", "summary": "Open when integer addresses are taken from a vector of `*const T`, or replaced while provenance is kept.", "keywords": ["addr", "with_addr", "expose_provenance"]},
+  {"topic": "`SimdConstPtr`: `wrapping_offset`, `wrapping_add` and `wrapping_sub`", "file": "wrapping-offset-add-and-sub.md", "summary": "Open when every `*const T` in a vector moves by its own number of elements.", "keywords": ["wrapping_offset", "wrapping_add", "wrapping_sub"]}
+]}

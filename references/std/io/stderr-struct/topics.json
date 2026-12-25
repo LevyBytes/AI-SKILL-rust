@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/std/io/stderr-struct", "topics": [
+  {"topic": "`std::io::Stderr` struct", "file": "stderr-struct.md", "summary": "Open when writes to the error stream do nothing in a Windows process without a console, or its traits matter.", "keywords": []},
+  {"topic": "`Stderr`: `lock`", "file": "lock.md", "summary": "Open when several writes to the error stream should share one lock.", "keywords": []},
+  {"topic": "`Stderr`: conversion into `Stdio`", "file": "into-stdio.md", "summary": "Open when a child's output should go to the parent's error stream.", "keywords": ["Stdio"]}
+]}

@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/by-example/types", "topics": [
+  {"topic": "Types: Casting with `as`", "file": "casting.md", "summary": "Open when converting between integers, floats and `char`, and asking how out-of-range values wrap or saturate.", "keywords": []},
+  {"topic": "Literals with type suffixes", "file": "literals.md", "summary": "Open when a number should be `u8` or `f32` without an annotation, or its size in memory is wanted.", "keywords": []},
+  {"topic": "Inference of types from later use", "file": "inference.md", "summary": "Open when an empty `Vec::new()` gets its element type from a later `push`.", "keywords": []},
+  {"topic": "Aliasing a type with `type`", "file": "aliasing.md", "summary": "Open when an existing type should get a second name, such as `NanoSecond` for `u64`.", "keywords": []}
+]}

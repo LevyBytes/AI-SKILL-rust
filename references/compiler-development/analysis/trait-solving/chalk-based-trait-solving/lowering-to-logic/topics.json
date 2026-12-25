@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/compiler-development/analysis/trait-solving/chalk-based-trait-solving/lowering-to-logic", "topics": [
+  {"topic": "Rust traits as inference rules, with associated types", "file": "rust-traits-as-inference-rules.md", "summary": "Open when declarations such as `impl Clone for Vec<T>` should be read as Horn clauses.", "keywords": []},
+  {"topic": "Type-checking normal functions with Horn clauses", "file": "type-checking-normal-functions.md", "summary": "Open when asking which goals a call in a non-generic function body gives the solver.", "keywords": []},
+  {"topic": "Type-checking generic functions beyond Horn clauses", "file": "type-checking-generic-functions.md", "summary": "Open when goals with `forall` and implications are needed to assume a function's where clauses.", "keywords": []}
+]}

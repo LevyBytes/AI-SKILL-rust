@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/alloc/vec/vec-struct/construction", "topics": [
+  {"topic": "`Vec`: creating an empty vector with `new` and `Default`", "file": "new-and-default.md", "summary": "Open when a vector starts without elements and should not allocate until the first push.", "keywords": ["new", "Default"]},
+  {"topic": "`Vec`: preallocating with `with_capacity` and `try_with_capacity`", "file": "with-capacity-and-try-with-capacity.md", "summary": "Open when the number of elements is known up front, or a failed allocation should return an error.", "keywords": ["with_capacity", "try_with_capacity"]},
+  {"topic": "`Vec`: `from_fn`", "file": "from-fn.md", "summary": "Open when each element of a new vector is computed from its index by a closure.", "keywords": []},
+  {"topic": "`Vec`: preallocating in a custom allocator with `with_capacity_in` and `try_with_capacity_in`", "file": "with-capacity-in-and-try-with-capacity-in.md", "summary": "Open when a vector backed by a given allocator should have room for a known number of elements.", "keywords": ["with_capacity_in", "try_with_capacity_in"]},
+  {"topic": "`Vec`: using a custom allocator with `new_in` and `allocator`", "file": "new-in-and-allocator.md", "summary": "Open when an empty vector should take its memory from an allocator other than the global one, or code needs the allocator it holds.", "keywords": ["new_in", "allocator"]},
+  {"topic": "`Vec`: copying with `Clone` and `clone_from`", "file": "impl-clone.md", "summary": "Open when a vector is duplicated, or overwritten with another vector's contents while its allocation is reused.", "keywords": ["Vec<T, A>"]},
+  {"topic": "`Vec`: collecting an iterator with `FromIterator`", "file": "impl-from-iterator.md", "summary": "Open when `collect` gathers items into a vector, or the collected vector keeps more memory than it needs.", "keywords": ["Vec<T>"]}
+]}

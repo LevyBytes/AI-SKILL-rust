@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/compiler/platform-support/webassembly/wasm32-unknown-emscripten", "topics": [
+  {"topic": "`wasm32-unknown-emscripten`: maintainers and requirements", "file": "maintainers-and-requirements.md", "summary": "Open when deciding whether Emscripten fits better than `wasm32-unknown-unknown`, or installing `emcc`.", "keywords": []},
+  {"topic": "`wasm32-unknown-emscripten`: building and testing", "file": "building-and-testing.md", "summary": "Open when adding the target with `rustup`, configuring `bootstrap.toml`, or running tests with `node`.", "keywords": []},
+  {"topic": "`wasm32-unknown-emscripten`: Emscripten ABI Compatibility", "file": "abi-compatibility.md", "summary": "Open when the Emscripten version or linker flags differ from those used for the shipped `std`.", "keywords": []},
+  {"topic": "`wasm32-unknown-emscripten`: conditionally compiling code and enabled WebAssembly features", "file": "cfg-and-web-assembly-features.md", "summary": "Open when code must differ between Emscripten and other WebAssembly targets, or a feature must match what `emcc` links.", "keywords": []}
+]}

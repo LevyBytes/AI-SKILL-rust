@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/unsafe-rust/ownership/phantom-data", "topics": [
+  {"topic": "`PhantomData` and the Table of `PhantomData` patterns", "file": "phantom-data.md", "summary": "Open when the compiler reports an unused parameter, or a marker is needed with a certain variance, `Send` and drop behavior.", "keywords": []},
+  {"topic": "Generic parameters and drop-checking", "file": "generic-parameters-and-drop-checking.md", "summary": "Open when asking whether `Vec<T>` still needs a marker to say that it owns its elements.", "keywords": []},
+  {"topic": "How std `Vec` uses `may_dangle` with `PhantomData`", "file": "how-std-vec-uses-may-dangle-with-phantom-data.md", "summary": "Open when reading why the standard library's destructor accepts dangling references.", "keywords": []},
+  {"topic": "Drop glue of `T` under `may_dangle`", "file": "drop-glue-of-t-under-may-dangle.md", "summary": "Open when a container drops elements whose own destructors read borrowed data.", "keywords": []}
+]}

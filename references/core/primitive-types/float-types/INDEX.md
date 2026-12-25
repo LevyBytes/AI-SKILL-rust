@@ -1,0 +1,57 @@
+# Float types
+
+Each method has one page for all types, written out for `f64`, or for `f32` where the types differ.
+
+- Open when float code needs a limit, a special value, the precision or the bit layout of the type as an associated constant. [Float constants](constants/INDEX.md).
+- Open when turning a float into an integer, another float type, raw bits or bytes, or building one from them. [Float conversions](conversion/INDEX.md).
+- Open when ordering float values, picking the smaller or larger one, or limiting a value to a range. [Float comparison, minimum, maximum and clamping](comparison-and-clamping/INDEX.md).
+- Open when dropping the sign of a float. [Float types: `abs`](abs.md).
+- Open when letting the compiler optimize float arithmetic by algebraic rules instead of exactly as written: `algebraic_add`, `algebraic_sub`, `algebraic_mul` or `algebraic_div`. [Float types: `algebraic_add`, `algebraic_sub`, `algebraic_mul` and `algebraic_div`](algebraic-add-to-algebraic-div.md).
+- Open when letting the compiler optimize float arithmetic by algebraic rules instead of exactly as written: `algebraic_rem`. [Float types: `algebraic_rem`](algebraic-rem.md).
+- Open when a bound needs `Add`, `Neg` or an assigning operator for a float type. [Float types: operator traits](operator-traits.md).
+- Open when checking which types `From` and `Into` turn into `f16` or `f32`. [Float types: conversion traits of `f16` and `f32`](conversion-traits-f16-to-f32.md).
+- Open when checking which types `From` and `Into` turn into `f64` or `f128`. [Float types: conversion traits of `f64` and `f128`](conversion-traits-f64-to-f128.md).
+- Open when a bound needs `PartialOrd`, `Clone` or `Copy` for a float type. [Float types: comparison, cloning and marker traits](comparison-cloning-and-marker-traits.md).
+- Open when a bound needs `Display`, `Debug` or `LowerExp` for `f16` or `f128`. [Float types: formatting traits](formatting-traits.md).
+- Open when giving one float the sign of another. [Float types: `copysign`](copysign.md).
+- Open when a generic or derived default gives a float its starting value. [Float types: `Default` is 0.0](impl-default.md).
+- Open when using `%` on float values and asking which sign the remainder has. [Float types: the remainder operator `%`](impl-rem.md).
+- Open when testing whether a computed float is still an ordinary number before using it: `is_nan`. [Float types: `is_nan`](is-nan.md).
+- Open when testing whether a computed float is still an ordinary number before using it: `is_infinite`. [Float types: `is_infinite`](is-infinite.md).
+- Open when testing whether a computed float is still an ordinary number before using it: `is_finite`. [Float types: `is_finite`](is-finite.md).
+- Open when an example of `is_finite` with values of `f16`, `f32` or `f128` is needed. [Float types: examples of `is_finite` for `f16`, `f32` and `f128`](is-finite-examples.md).
+- Open when telling zero, very small and ordinary float values apart, or matching on `FpCategory`: `is_subnormal` or `is_normal`. [Float types: `is_subnormal` and `is_normal`](is-subnormal-and-is-normal.md).
+- Open when an example of `is_subnormal` or `is_normal` with values of `f16` or `f32` is needed. [Float types: examples of `is_subnormal` and `is_normal` for `f16` and `f32`](is-subnormal-and-is-normal-examples-f16-to-f32.md).
+- Open when an example of `is_subnormal` or `is_normal` with values of `f128` is needed. [Float types: examples of `is_subnormal` and `is_normal` for `f128`](is-subnormal-and-is-normal-examples-f128.md).
+- Open when telling zero, very small and ordinary float values apart, or matching on `FpCategory`: `classify`. [Float types: `classify`](classify.md).
+- Open when checking the sign bit of a float, including that of -0.0 or a NaN. [Float types: `is_sign_positive` and `is_sign_negative`](is-sign-positive-and-is-sign-negative.md).
+- Open when an example of `is_sign_positive` or `is_sign_negative` with values of `f16`, `f32` or `f128` is needed. [Float types: examples of `is_sign_positive` and `is_sign_negative` for `f16`, `f32` and `f128`](is-sign-positive-and-is-sign-negative-examples.md).
+- Open when averaging two float values. [Float types: `midpoint`](midpoint.md).
+- Open when replacing a NaN by a default value and keeping every other float. [Float types: `nan_to`](nan-to.md).
+- Open when stepping a float to the nearest representable value above or below it: `next_up`. [Float types: `next_up`](next-up.md).
+- Open when an example of `next_up` with values of `f16`, `f32` or `f128` is needed. [Float types: examples of `next_up` for `f16`, `f32` and `f128`](next-up-examples.md).
+- Open when stepping a float to the nearest representable value above or below it: `next_down`. [Float types: `next_down`](next-down.md).
+- Open when computing `1/x` for a float. [Float types: `recip`](recip.md).
+- Open when an example of `recip` with values of `f16`, `f32` or `f128` is needed. [Float types: examples of `recip` for `f16`, `f32` and `f128`](recip-examples.md).
+- Open when turning the sign of a float into 1.0 or -1.0, where zero also counts as positive or negative. [Float types: `signum`](signum.md).
+- Open when an iterator over float values should be summed or multiplied. [Float types: `Sum`, `Product` and the traits listed beside them](sum-product-and-simd-impls.md).
+- Open when converting a float angle from one unit to the other. [Float types: `to_degrees` and `to_radians`](to-degrees-and-to-radians.md).
+- Open when an example of `to_degrees` or `to_radians` with values of `f16`, `f32` or `f128` is needed. [Float types: examples of `to_degrees` and `to_radians` for `f16`, `f32` and `f128`](to-degrees-and-to-radians-examples.md).
+- Open when dividing two float values where the remainder must not be negative: `div_euclid`. [Float types: `div_euclid`](div-euclid.md).
+- Open when dividing two float values where the remainder must not be negative: `rem_euclid`. [Float types: `rem_euclid`](rem-euclid.md).
+- Open when rounding a float down or up to an integer value. [Float types: `floor` and `ceil`](floor-and-ceil.md).
+- Open when computing `(self * a) + b` on float values with one rounding, or asking whether that is faster. [Float types: `mul_add`](mul-add.md).
+- Open when raising a float to an integer power. [Float types: `powi`](powi.md).
+- Open when rounding a float to the nearest integer and the treatment of halves matters: `round`. [Float types: `round`](round.md).
+- Open when rounding a float to the nearest integer and the treatment of halves matters: `round_ties_even`. [Float types: `round_ties_even`](round-ties-even.md).
+- Open when taking a square root of a float, including a negative one. [Float types: `sqrt`](sqrt.md).
+- Open when separating the integer part of a float from its fractional part: `trunc`. [Float types: `trunc`](trunc.md).
+- Open when separating the integer part of a float from its fractional part: `fract`. [Float types: `fract`](fract.md).
+- Open when deciding whether `algebraic_add` and its siblings are safe for a calculation, since their results may differ between runs. [Primitive type `f32`: algebraic operators and what the compiler may reorder](algebraic-operators.md).
+- Open when a float calculation gives a rounded result, -0.0, an infinity or NaN, or when asking why floats implement neither `Eq` nor `Ord`. [Primitive type `f32`: precision, -0.0, infinity, NaN and rounding](f32-type.md).
+- Open when code depends on the sign, the quiet bit or the payload of a NaN, for any float type. [Primitive type `f32`: which NaN bit patterns float operations return](nan-bit-patterns.md).
+- Open when asking how `f64` differs from `f32`, whose page explains rounding and special values. [Primitive type `f64`: a 64-bit float](f64-type.md).
+- Open when taking a cube root of an `f16`. [`f16`: `cbrt`](cbrt.md).
+- Open when asking how `f16` differs from `f32`, or which processors support it in hardware. [Primitive type `f16`: a 16-bit float](f16-type.md).
+- Open when asking how `f128` differs from `f64`, or why it is slow or fails to link on a platform. [Primitive type `f128`: a 128-bit float](f128-type.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

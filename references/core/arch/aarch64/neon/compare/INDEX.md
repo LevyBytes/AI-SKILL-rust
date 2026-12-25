@@ -1,0 +1,25 @@
+# AArch64 NEON: comparisons and bit tests
+
+- Open when doubles or 64-bit integers are compared for equal lanes. [AArch64 NEON `vceq` and `vceqq` for `f64`, `s64`, `u64` and `p64`: equality](vceq-64-bit-lanes-equal.md).
+- Open when two scalars are compared and the result is needed as a mask. [AArch64 NEON `vceqd`, `vceqs_f32` and `vceqh_f16`: equality of scalars](vceqd-vceqs-vceqh-scalar-equal.md).
+- Open when doubles, 64-bit integers or scalars are tested for being strictly larger. [AArch64 NEON `vcgt` and `vcgtq` for 64-bit lanes, `vcgtd`, `vcgts` and `vcgth`: greater than](vcgt-64-bit-and-scalar.md).
+- Open when doubles, 64-bit integers or scalars are tested against a lower bound that may be met. [AArch64 NEON `vcge` and `vcgeq` for 64-bit lanes, `vcged`, `vcges` and `vcgeh`: greater than or equal](vcge-64-bit-and-scalar.md).
+- Open when doubles, 64-bit integers or scalars are tested for being strictly smaller. [AArch64 NEON `vclt` and `vcltq` for 64-bit lanes, `vcltd`, `vclts` and `vclth`: less than](vclt-64-bit-and-scalar.md).
+- Open when doubles, 64-bit integers or scalars are tested against an upper bound that may be met. [AArch64 NEON `vcle` and `vcleq` for 64-bit lanes, `vcled`, `vcles` and `vcleh`: less than or equal](vcle-64-bit-and-scalar.md).
+- Open when a mask must show the float or signed lanes that are zero. [AArch64 NEON `vceqz` and `vceqzq` for floats and signed integers: comparison with zero](vceqz-floats-signed.md).
+- Open when a mask must show the unsigned or polynomial lanes that are zero. [AArch64 NEON `vceqz` and `vceqzq` for unsigned integers and polynomials: comparison with zero](vceqz-unsigned-and-polynomials.md).
+- Open when one scalar is tested for zero and the result is needed as a mask. [AArch64 NEON `vceqzd`, `vceqzs_f32` and `vceqzh_f16`: scalar equal to zero](vceqzd-vceqzs-vceqzh-scalar-zero.md).
+- Open when strictly positive `f32`, `f64` or signed integer lanes must become a mask. [AArch64 NEON `vcgtz` and `vcgtzq`: lanes above zero](vcgtz-greater-than-zero.md).
+- Open when nonnegative `f32`, `f64` or signed integer lanes must become a mask. [AArch64 NEON `vcgez` and `vcgezq`: lanes at or above zero](vcgez-greater-or-equal-zero.md).
+- Open when negative `f32`, `f64` or signed integer lanes must become a mask. [AArch64 NEON `vcltz` and `vcltzq`: lanes below zero](vcltz-less-than-zero.md).
+- Open when `f32`, `f64` or signed integer lanes that are not positive must become a mask. [AArch64 NEON `vclez` and `vclezq`: lanes at or below zero](vclez-less-or-equal-zero.md).
+- Open when one float or `i64` must give a mask when it is strictly positive. [AArch64 NEON `vcgtzd`, `vcgtzs_f32` and `vcgtzh_f16`: scalar above zero](vcgtzd-vcgtzs-vcgtzh-scalar.md).
+- Open when one float or `i64` must give a mask when it is nonnegative. [AArch64 NEON `vcgezd`, `vcgezs_f32` and `vcgezh_f16`: scalar at or above zero](vcgezd-vcgezs-vcgezh-scalar.md).
+- Open when one float or `i64` must give a mask when it is negative. [AArch64 NEON `vcltzd`, `vcltzs_f32` and `vcltzh_f16`: scalar below zero](vcltzd-vcltzs-vcltzh-scalar.md).
+- Open when one float or `i64` must give a mask when it is not positive. [AArch64 NEON `vclezd`, `vclezs_f32` and `vclezh_f16`: scalar at or below zero](vclezd-vclezs-vclezh-scalar.md).
+- Open when absolute values of doubles or float scalars are tested for being strictly larger. [AArch64 NEON `vcagt_f64`, `vcagtq_f64`, `vcagtd`, `vcagts` and `vcagth`: magnitude greater than](vcagt-f64-and-scalar-absolute.md).
+- Open when absolute values of doubles or float scalars are tested against a bound that may be met. [AArch64 NEON `vcage_f64`, `vcageq_f64`, `vcaged`, `vcages` and `vcageh`: magnitude greater than or equal](vcage-f64-and-scalar-absolute.md).
+- Open when doubles or float scalars must lie strictly within an absolute tolerance. [AArch64 NEON `vcalt_f64`, `vcaltq_f64`, `vcaltd`, `vcalts` and `vcalth`: magnitude less than](vcalt-f64-and-scalar-absolute.md).
+- Open when doubles or float scalars must lie within an absolute tolerance that may be met. [AArch64 NEON `vcale_f64`, `vcaleq_f64`, `vcaled`, `vcales` and `vcaleh`: magnitude less than or equal](vcale-f64-and-scalar-absolute.md).
+- Open when 64-bit lanes or one scalar are checked for set bits in common with a second operand. [AArch64 NEON `vtst` and `vtstq` for `s64`, `u64` and `p64`, and `vtstd`: testing for common bits](vtst-64-bit-and-vtstd-test-bits.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/cargo/cargo-reference/specifying-dependencies/source-replacement", "topics": [
+  {"topic": "Source replacement: mirroring and vendoring", "file": "when-to-replace-a-source.md", "summary": "Open when builds must use a mirror or a local copy instead of the public registry, or when checking what such a copy has to contain.", "keywords": []},
+  {"topic": "Configuration of source replacement in `.cargo/config.toml`", "file": "configuration.md", "summary": "Open when writing `[source.crates-io]` with `replace-with` and the table for the new source.", "keywords": []},
+  {"topic": "Registry sources, local registry sources, directory sources and Git sources", "file": "kinds-of-sources.md", "summary": "Open when choosing between a vendored directory from `cargo vendor`, a `cargo-local-registry` copy and a remote mirror.", "keywords": []}
+]}

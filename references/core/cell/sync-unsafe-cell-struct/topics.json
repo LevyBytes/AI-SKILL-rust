@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/cell/sync-unsafe-cell-struct", "topics": [
+  {"topic": "`std::cell::SyncUnsafeCell` struct", "file": "sync-unsafe-cell-struct.md", "summary": "Open when an `UnsafeCell` must be shared between threads and the code brings its own synchronization.", "keywords": []},
+  {"topic": "`SyncUnsafeCell`: `new`, `Default`, `From` and `into_inner`", "file": "creating-and-into-inner.md", "summary": "Open when a value that unsafe code will share is wrapped or taken back out.", "keywords": ["new", "into_inner", "Default", "From<T>"]},
+  {"topic": "`SyncUnsafeCell`: access with `get`, `get_mut` and `raw_get`", "file": "get-get-mut-and-raw-get.md", "summary": "Open when unsafe code reads or writes the contents and must choose a pointer or a reference.", "keywords": ["get", "get_mut", "raw_get"]}
+]}

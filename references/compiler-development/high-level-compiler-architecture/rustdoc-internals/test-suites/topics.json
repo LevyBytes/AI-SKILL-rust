@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/compiler-development/high-level-compiler-architecture/rustdoc-internals/test-suites", "topics": [
+  {"topic": "The `rustdoc-html` test suite: HtmlDocCk and compiletest directives", "file": "rustdoc-html-directives.md", "summary": "Open when writing a first test of generated HTML with `PATH`, `XPATH` and `PATTERN` arguments or documented auxiliary crates.", "keywords": []},
+  {"topic": "HtmlDocCk checks: `has`, `hasraw`, `matches`, `matchesraw`, `count`, `snapshot`, `has-dir` and `files`", "file": "htmldocck-checks.md", "summary": "Open when looking up the arguments of one assertion about a generated page.", "keywords": []},
+  {"topic": "The `rustdoc-html` test suite: caveats and limitations", "file": "rustdoc-html-caveats-and-limitations.md", "summary": "Open when a negated check may pass for the wrong reason, or an XPath expression is not supported.", "keywords": []},
+  {"topic": "Testing the search engine with `rustdoc-js` and `rustdoc-js-std`", "file": "rustdoc-js-search-tests.md", "summary": "Open when a search query and its expected results should be written as a `.js` file run by NodeJS.", "keywords": []},
+  {"topic": "The `rustdoc-gui` test suite", "file": "rustdoc-gui.md", "summary": "Open when rendering or interaction in a headless browser should be tested with a `.goml` file.", "keywords": []},
+  {"topic": "The `rustdoc-json` test suite: jsondoclint and jsondocck", "file": "rustdoc-json.md", "summary": "Open when asserting values in the JSON output with `//@ is`, `//@ has` or similar directives.", "keywords": []}
+]}

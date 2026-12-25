@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/compiler-development/mir-to-binaries/debug-info/debugger-internals", "topics": [
+  {"topic": "Debugger internals: overview, and GDB's Rust support", "file": "overview-and-gdb-internals.md", "summary": "Open when asking what a debugger does with debug info, or where GDB parses Rust expressions.", "keywords": []},
+  {"topic": "LLDB internals: plugins, Rust support and `TypeSystemClang`", "file": "lldb-plugins-and-type-system-clang.md", "summary": "Open when asking why LLDB treats Rust types as C++ and what a `TypeSystemRust` would take.", "keywords": []},
+  {"topic": "LLDB internals: DWARF vs PDB and debug node parsing", "file": "lldb-debug-node-parsing.md", "summary": "Open when `DWARFASTParser` or `PdbAstBuilder` produces a wrong type, field or enum variant.", "keywords": []},
+  {"topic": "LLDB internals: type systems", "file": "lldb-type-systems.md", "summary": "Open when implementing the `TypeSystem` interface that owns types and reports their fields and children.", "keywords": []},
+  {"topic": "LLDB internals: expression parsing and `Language` plugins", "file": "lldb-expression-and-language-plugins.md", "summary": "Open when an expression typed at the prompt fails, or built-in C++ formatters could replace Python scripts.", "keywords": []}
+]}

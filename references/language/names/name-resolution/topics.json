@@ -1,0 +1,11 @@
+{"schema_version": 1, "owner": "references/language/names/name-resolution", "topics": [
+  {"topic": "Name resolution: general rules, primary and type-relative stages", "file": "stages-of-name-resolution.md", "summary": "Open when asking at which point of compilation imports, ordinary names and associated items are looked up.", "keywords": []},
+  {"topic": "Expansion-time name resolution: stability and time travel errors", "file": "expansion-time-name-resolution.md", "summary": "Open when a macro expansion introduces a name that changes the meaning of its own path.", "keywords": []},
+  {"topic": "Expansion-time name resolution: imports and shadowing", "file": "imports.md", "summary": "Open when an inner scope has an item with the same name as a `use` declaration outside it.", "keywords": []},
+  {"topic": "Expansion-time name resolution: macros and the order of scopes", "file": "macros.md", "summary": "Open when tracing whether a derive helper, a textual macro, the prelude or a built-in attribute is chosen.", "keywords": []},
+  {"topic": "Ambiguities: names from several glob imports", "file": "ambiguous-names-from-glob-imports.md", "summary": "Open when E0659 reports that two `use m::*` lines provide the same name.", "keywords": []},
+  {"topic": "Ambiguities: glob imports against outer names", "file": "ambiguity-between-glob-imports-and-outer-names.md", "summary": "Open when E0659 names an import inside a block or module and another candidate further out.", "keywords": []},
+  {"topic": "Ambiguities: macro reexports against textual macros", "file": "ambiguous-macro-reexports.md", "summary": "Open when a re-exported macro shadows a `macro_rules` macro with the same name, or when such errors do not apply later on.", "keywords": []},
+  {"topic": "Ambiguities: shadowing inside macro expansions", "file": "shadowing-inside-macro-expansions.md", "summary": "Open when E0659 appears because a macro defines a name that also exists outside it.", "keywords": []},
+  {"topic": "Ambiguities: names from the same macro, and helpers that shadow built-in attributes", "file": "ambiguous-macro-names-and-built-in-attributes.md", "summary": "Open when nested expansions of one macro clash, or a derive helper is named like `inline` or `non_exhaustive`.", "keywords": []}
+]}

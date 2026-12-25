@@ -1,0 +1,21 @@
+# `std::net::UdpSocket` struct and its methods
+
+- Open when a first example of receiving a datagram and sending a reply is wanted. [`std::net::UdpSocket` struct](udp-socket-struct.md).
+- Open when opening a UDP socket on a port, letting the system pick a free one, or trying several addresses. [`UdpSocket`: `bind`](bind.md).
+- Open when waiting for one datagram, with or without the sender's address, into a buffer that may be too small. [`UdpSocket`: `recv` and `recv_from`](recv-and-recv-from.md).
+- Open when looking at the next datagram without removing it from the queue. [`UdpSocket`: `peek` and `peek_from`](peek-and-peek-from.md).
+- Open when sending one datagram to the connected peer or to a given address. [`UdpSocket`: `send` and `send_to`](send-and-send-to.md).
+- Open when the socket's own address, or the peer it is connected to, must be known. [`UdpSocket`: `local_addr` and `peer_addr`](local-addr-and-peer-addr.md).
+- Open when one thread sends and another receives on the same UDP socket. [`UdpSocket`: `try_clone`](try-clone.md).
+- Open when a receive must not wait forever for a datagram. [`UdpSocket`: `read_timeout` and `set_read_timeout`](read-timeout-and-set-read-timeout.md).
+- Open when a send must not block forever. [`UdpSocket`: `write_timeout` and `set_write_timeout`](write-timeout-and-set-write-timeout.md).
+- Open when datagrams must be sent to a broadcast address, which needs `SO_BROADCAST`. [`UdpSocket`: `broadcast` and `set_broadcast`](broadcast-and-set-broadcast.md).
+- Open when a sender should or should not receive its own multicast packets. [`UdpSocket`: `multicast_loop_v4`, `multicast_loop_v6` and their setters](multicast-loopback.md).
+- Open when multicast packets must stay in the local network or cross a number of routers. [`UdpSocket`: `multicast_ttl_v4` and `set_multicast_ttl_v4`](multicast-ttl.md).
+- Open when the number of network hops for unicast packets must be limited or read. [`UdpSocket`: `ttl` and `set_ttl`](ttl-and-set-ttl.md).
+- Open when a socket must start or stop receiving the packets sent to a group address on an interface. [`UdpSocket`: `join_multicast_v4`, `join_multicast_v6`, `leave_multicast_v4` and `leave_multicast_v6`](join-and-leave-multicast-groups.md).
+- Open when checking the pending `SO_ERROR` of a UDP socket. [`UdpSocket`: `take_error`](take-error.md).
+- Open when a UDP socket should talk to one peer only and drop datagrams from others. [`UdpSocket`: `connect`](connect.md).
+- Open when sends and receives must return at once with `WouldBlock` instead of blocking, for example with `epoll`. [`UdpSocket`: `set_nonblocking`](set-nonblocking.md).
+- Open when the UDP socket must be handed to other code as an owned handle or descriptor. [`UdpSocket`: conversion into `OwnedSocket` and `OwnedFd`](conversions-to-owned-socket-and-fd.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

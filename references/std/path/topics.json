@@ -1,0 +1,17 @@
+{"schema_version": 1, "owner": "references/std/path", "topics": [
+  {"topic": "`std::path::Path` struct and its methods", "file": "path-struct/INDEX.md", "summary": "Open when a borrowed path is inspected, split, converted, extended or checked on disk.", "keywords": []},
+  {"topic": "`std::path::PathBuf` struct and its methods", "file": "path-buf-struct/INDEX.md", "summary": "Open when an owned path is built up, changed in place or converted.", "keywords": []},
+  {"topic": "`std::path::Prefix` enum and its methods", "file": "prefix-enum/INDEX.md", "summary": "Open when a Windows path may start with a drive, a network share or `\\\\?\\`.", "keywords": []},
+  {"topic": "`std::path` module: case sensitivity and normalization", "file": "path-module.md", "summary": "Open when two paths compare as equal or different unexpectedly, or the types `Path`, `PathBuf` and `Component` need an overview.", "keywords": []},
+  {"topic": "`std::path::Component` enum", "file": "component-enum.md", "summary": "Open when matching the parts of a path: `Prefix`, `RootDir`, `CurDir`, `ParentDir` and `Normal`.", "keywords": []},
+  {"topic": "`Component`: `as_os_str`", "file": "component-as-os-str.md", "summary": "Open when one part of a path must become a string slice again.", "keywords": []},
+  {"topic": "`std::path::Components`: the iterator and `as_path`", "file": "components-struct.md", "summary": "Open when stepping through a path's components from either end and turning the rest back into a `Path`.", "keywords": ["as_path"]},
+  {"topic": "`std::path::Iter`: the iterator and `as_path`", "file": "iter-struct.md", "summary": "Open when stepping through a path's parts as `OsStr` and turning the rest back into a `Path`.", "keywords": ["as_path"]},
+  {"topic": "`std::path::Ancestors` struct", "file": "ancestors-struct.md", "summary": "Open when naming or storing the iterator that `Path::ancestors` returns.", "keywords": []},
+  {"topic": "`std::path::absolute` function", "file": "absolute-function.md", "summary": "Open when a relative path must be made absolute although it may not exist, and symbolic links should stay unresolved.", "keywords": []},
+  {"topic": "`std::path`: `MAIN_SEPARATOR`, `SEPARATORS`, their `_STR` forms and `is_separator`", "file": "separators-and-is-separator.md", "summary": "Open when code needs the platform's `/` or `\\` as a `char` or `&str`, or must test whether a character splits path components.", "keywords": ["is_separator", "SEPARATORS", "SEPARATORS_STR", "MAIN_SEPARATOR", "MAIN_SEPARATOR_STR"]},
+  {"topic": "`std::path::Display` struct", "file": "display-struct.md", "summary": "Open when naming the value that `Path::display` returns, or asking how a path that is not valid Unicode is printed.", "keywords": []},
+  {"topic": "`std::path::PrefixComponent` struct", "file": "prefix-component-struct.md", "summary": "Open when a Windows path starts with a drive or server name and its parsed kind or original text is needed.", "keywords": ["kind", "as_os_str"]},
+  {"topic": "`std::path::StripPrefixError` struct", "file": "strip-prefix-error-struct.md", "summary": "Open when handling a path that is not below the base given to `strip_prefix`.", "keywords": []},
+  {"topic": "`std::path::NormalizeError` struct", "file": "normalize-error-struct.md", "summary": "Open when handling a path whose `..` parts would climb above its start.", "keywords": []}
+]}

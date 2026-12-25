@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/compiler/checking-conditional-configurations", "topics": [
+  {"topic": "Checking conditional configurations: specifying expected names and values with `--check-cfg`", "file": "specifying-expected-names-and-values.md", "summary": "Open when writing a `--check-cfg=cfg(...)` argument, including `values(none())`, `values(any())` and what the check covers.", "keywords": []},
+  {"topic": "Well known names and values that `--check-cfg` accepts without a declaration", "file": "well-known-names-and-values.md", "summary": "Open when checking whether a `cfg` name such as `unix`, `target_os` or `test` must be declared, or how to extend the built-in list.", "keywords": []},
+  {"topic": "Equivalence table with `--cfg`: the `--check-cfg` argument for each `--cfg` argument", "file": "equivalence-table-with-cfg.md", "summary": "Open when turning an existing `--cfg foo` or `--cfg foo=\"bar\"` flag into the matching declaration.", "keywords": []},
+  {"topic": "Checking conditional configurations: examples", "file": "examples.md", "summary": "Open when a worked `--check-cfg` command line is needed, for Cargo-like features, several names and values, or names without values.", "keywords": []},
+  {"topic": "Cargo Specifics - Checking Conditional Configurations", "file": "cargo-specifics.md", "summary": "Open when a Cargo package gets `unexpected_cfgs` warnings and the fix belongs in `[features]`, `[lints.rust]` or `cargo::rustc-check-cfg` from a build script.", "keywords": []}
+]}

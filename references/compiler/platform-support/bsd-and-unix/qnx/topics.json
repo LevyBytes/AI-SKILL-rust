@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/compiler/platform-support/bsd-and-unix/qnx", "topics": [
+  {"topic": "QNX: maintainers, supported versions and conditional compilation", "file": "maintainers-and-requirements.md", "summary": "Open when choosing the target tuple for an SDP version, or testing for it with `target_os = \"nto\"` or `\"qnx\"`.", "keywords": []},
+  {"topic": "QNX: building the target and Rust programs, and disabling RELRO", "file": "building.md", "summary": "Open when compiling the toolchain with `qnxsdp-env.sh`, or when a kernel refuses a binary with read-only relocations.", "keywords": []},
+  {"topic": "QNX: Running the Rust test suite", "file": "testing.md", "summary": "Open when testing the compiler and `std` in a QNX virtual machine through `remote-test-server`.", "keywords": []}
+]}

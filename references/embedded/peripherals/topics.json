@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/embedded/peripherals", "topics": [
+  {"topic": "Peripherals: What are they, and memory mapped addresses", "file": "peripherals.md", "summary": "Open when asking how a microcontroller places peripherals in the same address space as its memory.", "keywords": []},
+  {"topic": "A First Attempt: The Registers and The C Approach", "file": "registers-as-a-c-struct.md", "summary": "Open when a `#[repr(C)]` struct should overlay the SysTick block at `0xE000_E010`.", "keywords": []},
+  {"topic": "Volatile Accesses to registers", "file": "volatile-accesses.md", "summary": "Open when the compiler removes or merges reads and writes to hardware.", "keywords": []},
+  {"topic": "The Rusty Wrapper around a register block", "file": "the-rusty-wrapper.md", "summary": "Open when unsafe register access should be hidden behind methods with `&mut self`.", "keywords": []},
+  {"topic": "Mutable Global State: rules for sharing hardware", "file": "mutable-global-state.md", "summary": "Open when deciding who may read and who may write a peripheral.", "keywords": []},
+  {"topic": "Singletons: handing out each peripheral once with `take`", "file": "singletons.md", "summary": "Open when a `static mut` would let any code change hardware, and one owner is wanted instead.", "keywords": []},
+  {"topic": "Existing library support: `singleton!()` and `cortex-m-rtic`", "file": "existing-library-support.md", "summary": "Open when a crate should create the only instance for you.", "keywords": []},
+  {"topic": "But why? Treat your hardware like data", "file": "treat-your-hardware-like-data.md", "summary": "Open when a function signature should show whether it reads, changes or ignores the hardware.", "keywords": []}
+]}

@@ -1,0 +1,40 @@
+# Integer shifts
+
+- Open when a generic bound or a type error concerns `<<` or `>>` with an `i8`. [`i8`: impls of `Shl`, `Shr` and their assigning forms](i8/INDEX.md).
+- Open when a generic bound or a type error concerns `<<` or `>>` with an `i16`. [`i16`: impls of `Shl`, `Shr` and their assigning forms](i16/INDEX.md).
+- Open when a generic bound or a type error concerns `<<` or `>>` with an `i32`. [`i32`: impls of `Shl`, `Shr` and their assigning forms](i32/INDEX.md).
+- Open when a generic bound or a type error concerns `<<` or `>>` with an `i64`. [`i64`: impls of `Shl`, `Shr` and their assigning forms](i64/INDEX.md).
+- Open when a generic bound or a type error concerns `<<` or `>>` with an `i128`. [`i128`: impls of `Shl`, `Shr` and their assigning forms](i128/INDEX.md).
+- Open when a generic bound or a type error concerns `<<` or `>>` with an `isize`. [`isize`: impls of `Shl`, `Shr` and their assigning forms](isize/INDEX.md).
+- Open when a generic bound or a type error concerns `<<` or `>>` with an `u8`. [`u8`: impls of `Shl`, `Shr` and their assigning forms](u8/INDEX.md).
+- Open when a generic bound or a type error concerns `<<` or `>>` with an `u16`. [`u16`: impls of `Shl`, `Shr` and their assigning forms](u16/INDEX.md).
+- Open when a generic bound or a type error concerns `<<` or `>>` with an `u32`. [`u32`: impls of `Shl`, `Shr` and their assigning forms](u32/INDEX.md).
+- Open when a generic bound or a type error concerns `<<` or `>>` with an `u64`. [`u64`: impls of `Shl`, `Shr` and their assigning forms](u64/INDEX.md).
+- Open when a generic bound or a type error concerns `<<` or `>>` with an `u128`. [`u128`: impls of `Shl`, `Shr` and their assigning forms](u128/INDEX.md).
+- Open when a generic bound or a type error concerns `<<` or `>>` with an `usize`. [`usize`: impls of `Shl`, `Shr` and their assigning forms](usize/INDEX.md).
+- Open when a left shift amount may reach the bit width and the caller needs `None` or a flag. [Integer types: left shift that reports a too large amount with `checked_shl` and `overflowing_shl`](checked-shl-and-overflowing-shl.md).
+- Open when an example of `checked_shl` or `overflowing_shl` with values of `i8`, `i16`, `i32` or `i128` is needed. [Integer types: examples of `checked_shl` and `overflowing_shl` for `i8`, `i16`, `i32` and `i128`](checked-shl-and-overflowing-shl-examples-i8-to-i128.md).
+- Open when an example of `checked_shl` or `overflowing_shl` with values of `u8`, `u16`, `u32`, `u64`, `u128` or `usize` is needed. [Integer types: examples of `checked_shl` and `overflowing_shl` for `u8`, `u16`, `u32`, `u64`, `u128` and `usize`](checked-shl-and-overflowing-shl-examples-u8-to-usize.md).
+- Open when a right shift amount may reach the bit width and the caller needs `None` or a flag. [Integer types: right shift that reports a too large amount with `checked_shr` and `overflowing_shr`](checked-shr-and-overflowing-shr.md).
+- Open when a left shift must not lose significant bits, so a loss gives `None` or was ruled out in `unsafe` code. [Integer types: reversible left shift with `shl_exact` and `unchecked_shl_exact`](shl-exact-and-unchecked-shl-exact.md).
+- Open when a right shift must not lose significant bits, so a loss gives `None` or was ruled out in `unsafe` code. [Integer types: reversible right shift with `shr_exact` and `unchecked_shr_exact`](shr-exact-and-unchecked-shr-exact.md).
+- Open when a left shift by the bit width or more is a bug that should panic in every build, or was ruled out in `unsafe` code. [Integer types: left shift by an amount that must be in range with `strict_shl` and `unchecked_shl`](strict-shl-and-unchecked-shl.md).
+- Open when a right shift by the bit width or more is a bug that should panic in every build, or was ruled out in `unsafe` code. [Integer types: right shift by an amount that must be in range with `strict_shr` and `unchecked_shr`](strict-shr-and-unchecked-shr.md).
+- Open when a left shift by the bit width or more must not panic: mask the amount as many processors do, or shift every bit out. [Integer types: left shift by any amount with `wrapping_shl` and `unbounded_shl`](wrapping-shl-and-unbounded-shl.md).
+- Open when an example of `wrapping_shl` or `unbounded_shl` with values of `i8`, `i16`, `i32` or `i128` is needed. [Integer types: examples of `wrapping_shl` and `unbounded_shl` for `i8`, `i16`, `i32` and `i128`](wrapping-shl-and-unbounded-shl-examples-i8-to-i128.md).
+- Open when an example of `unbounded_shl` with values of `i128` is needed. [Integer types: examples of `unbounded_shl` for `i128`](wrapping-shl-and-unbounded-shl-examples-i128.md).
+- Open when an example of `wrapping_shl` or `unbounded_shl` with values of `u8` or `u16` is needed. [Integer types: examples of `wrapping_shl` and `unbounded_shl` for `u8` and `u16`](wrapping-shl-and-unbounded-shl-examples-u8-to-u16.md).
+- Open when an example of `wrapping_shl` or `unbounded_shl` with values of `u32`, `u64` or `usize` is needed. [Integer types: examples of `wrapping_shl` and `unbounded_shl` for `u32`, `u64` and `usize`](wrapping-shl-and-unbounded-shl-examples-u32-to-usize.md).
+- Open when an example of `wrapping_shl` or `unbounded_shl` with values of `u128` is needed. [Integer types: examples of `wrapping_shl` and `unbounded_shl` for `u128`](wrapping-shl-and-unbounded-shl-examples-u128.md).
+- Open when a right shift by the bit width or more must not panic: mask the amount as many processors do, or shift every bit out: `wrapping_shr`. [Integer types: `wrapping_shr`](wrapping-shr.md).
+- Open when an example of `wrapping_shr` with values of `i8`, `i16`, `i32` or `i128` is needed. [Integer types: examples of `wrapping_shr` for `i8`, `i16`, `i32` and `i128`](wrapping-shr-examples-i8-to-i128.md).
+- Open when an example of `wrapping_shr` with values of `u8`, `u16`, `u32`, `u64`, `u128` or `usize` is needed. [Integer types: examples of `wrapping_shr` for `u8`, `u16`, `u32`, `u64`, `u128` and `usize`](wrapping-shr-examples-u8-to-usize.md).
+- Open when a right shift by the bit width or more must not panic: mask the amount as many processors do, or shift every bit out: `unbounded_shr`. [Integer types: `unbounded_shr`](unbounded-shr.md).
+- Open when an example of `unbounded_shr` with values of `i8`, `i16`, `i32` or `i128` is needed. [Integer types: examples of `unbounded_shr` for `i8`, `i16`, `i32` and `i128`](unbounded-shr-examples-i8-to-i128.md).
+- Open when an example of `unbounded_shr` with values of `u8`, `u16` or `u32` is needed. [Integer types: examples of `unbounded_shr` for `u8`, `u16` and `u32`](unbounded-shr-examples-u8-to-u32.md).
+- Open when an example of `unbounded_shr` with values of `u64`, `u128` or `usize` is needed. [Integer types: examples of `unbounded_shr` for `u64`, `u128` and `usize`](unbounded-shr-examples-u64-to-usize.md).
+- Open when two unsigned integer values form one integer of twice the width that shifts left by some bits and is narrowed again. [Unsigned integer types: left shift across two joined values with `funnel_shl` and `unchecked_funnel_shl`](funnel-shl-and-unchecked-funnel-shl.md).
+- Open when an example of `funnel_shl` with values of `u8`, `u16`, `u32` or `u128` is needed. [Unsigned integer types: examples of `funnel_shl` for `u8`, `u16`, `u32` and `u128`](funnel-shl-and-unchecked-funnel-shl-examples.md).
+- Open when two unsigned integer values form one integer of twice the width that shifts right by some bits and is narrowed again. [Unsigned integer types: right shift across two joined values with `funnel_shr` and `unchecked_funnel_shr`](funnel-shr-and-unchecked-funnel-shr.md).
+- Open when an example of `funnel_shr` with values of `u8`, `u16`, `u32` or `u128` is needed. [Unsigned integer types: examples of `funnel_shr` for `u8`, `u16`, `u32` and `u128`](funnel-shr-and-unchecked-funnel-shr-examples.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

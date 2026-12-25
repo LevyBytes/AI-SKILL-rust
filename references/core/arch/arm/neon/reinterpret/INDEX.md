@@ -1,0 +1,30 @@
+# NEON: bit reinterpretation with `vreinterpret`
+
+- Open when the bits of a 64-bit vector of another lane type should be used as `f32` numbers. [NEON `vreinterpret_f32`: reading a D register as `f32` lanes](vreinterpret-to-f32.md).
+- Open when the bits of a 128-bit vector of another lane type should be used as `f32` numbers. [NEON `vreinterpretq_f32`: reading a Q register as `f32` lanes](vreinterpretq-to-f32.md).
+- Open when the bits of a 64-bit vector of another lane type should be used as signed bytes. [NEON `vreinterpret_s8`: reading a D register as `s8` lanes](vreinterpret-to-s8.md).
+- Open when the bits of a 128-bit vector of another lane type should be used as signed bytes. [NEON `vreinterpretq_s8`: reading a Q register as `s8` lanes](vreinterpretq-to-s8.md).
+- Open when the bits of a 64-bit vector of another lane type should be used as signed words. [NEON `vreinterpret_s32`: reading a D register as `s32` lanes](vreinterpret-to-s32.md).
+- Open when the bits of a 128-bit vector of another lane type should be used as signed words. [NEON `vreinterpretq_s32`: reading a Q register as `s32` lanes](vreinterpretq-to-s32.md).
+- Open when the bits of a 64-bit vector of another lane type should be used as `i64` integers. [NEON `vreinterpret_s64`: reading a D register as `s64` lanes](vreinterpret-to-s64.md).
+- Open when the bits of a 128-bit vector of another lane type should be used as `i64` integers. [NEON `vreinterpretq_s64`: reading a Q register as `s64` lanes](vreinterpretq-to-s64.md).
+- Open when the bits of a 64-bit vector of another lane type should be used as unsigned bytes. [NEON `vreinterpret_u8`: reading a D register as `u8` lanes](vreinterpret-to-u8.md).
+- Open when the bits of a 128-bit vector of another lane type should be used as unsigned bytes. [NEON `vreinterpretq_u8`: reading a Q register as `u8` lanes](vreinterpretq-to-u8.md).
+- Open when the bits of a 64-bit vector of another lane type should be used as unsigned words. [NEON `vreinterpret_u32`: reading a D register as `u32` lanes](vreinterpret-to-u32.md).
+- Open when the bits of a 128-bit vector of another lane type should be used as unsigned words. [NEON `vreinterpretq_u32`: reading a Q register as `u32` lanes](vreinterpretq-to-u32.md).
+- Open when the bits of a 64-bit vector of another lane type should be used as `u64` integers. [NEON `vreinterpret_u64`: reading a D register as `u64` lanes](vreinterpret-to-u64.md).
+- Open when the bits of a 128-bit vector of another lane type should be used as `u64` integers. [NEON `vreinterpretq_u64`: reading a Q register as `u64` lanes](vreinterpretq-to-u64.md).
+- Open when the bits of a 64-bit vector of another lane type should be used as 8-bit polynomials. [NEON `vreinterpret_p8`: reading a D register as `p8` lanes](vreinterpret-to-p8.md).
+- Open when the bits of a 128-bit vector of another lane type should be used as 8-bit polynomials. [NEON `vreinterpretq_p8`: reading a Q register as `p8` lanes](vreinterpretq-to-p8.md).
+- Open when the bits of a 64-bit vector of another lane type should be used as `f16` numbers. [NEON `vreinterpret_f16`: reading a D register as `f16` lanes](vreinterpret-to-f16.md).
+- Open when the bits of a 128-bit vector of another lane type should be used as `f16` numbers. [NEON `vreinterpretq_f16`: reading a Q register as `f16` lanes](vreinterpretq-to-f16.md).
+- Open when the bits of a 64-bit vector of another lane type should be used as signed halfwords. [NEON `vreinterpret_s16`: reading a D register as `s16` lanes](vreinterpret-to-s16.md).
+- Open when the bits of a 128-bit vector of another lane type should be used as signed halfwords. [NEON `vreinterpretq_s16`: reading a Q register as `s16` lanes](vreinterpretq-to-s16.md).
+- Open when the bits of a 64-bit vector of another lane type should be used as unsigned halfwords. [NEON `vreinterpret_u16`: reading a D register as `u16` lanes](vreinterpret-to-u16.md).
+- Open when the bits of a 128-bit vector of another lane type should be used as unsigned halfwords. [NEON `vreinterpretq_u16`: reading a Q register as `u16` lanes](vreinterpretq-to-u16.md).
+- Open when the bits of a 64-bit vector of another lane type should be used as 16-bit polynomials. [NEON `vreinterpret_p16`: reading a D register as `p16` lanes](vreinterpret-to-p16.md).
+- Open when the bits of a 128-bit vector of another lane type should be used as 16-bit polynomials. [NEON `vreinterpretq_p16`: reading a Q register as `p16` lanes](vreinterpretq-to-p16.md).
+- Open when the bits of a 64-bit vector of another lane type should be used as 64-bit polynomials. [NEON `vreinterpret_p64`: reading a D register as `p64` lanes](vreinterpret-to-p64.md).
+- Open when the bits of a 128-bit vector of another lane type should be used as 64-bit polynomials. [NEON `vreinterpretq_p64`: reading a Q register as `p64` lanes](vreinterpretq-to-p64.md).
+- Open when the bits of a 128-bit vector should be used as a single polynomial. [NEON `vreinterpretq_p128`: reading a Q register as one `p128`](vreinterpretq-to-p128.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

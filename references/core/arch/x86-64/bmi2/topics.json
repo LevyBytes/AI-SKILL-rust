@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/arch/x86-64/bmi2", "topics": [
+  {"topic": "BMI2: scattering and gathering bits with `_pdep_u64` and `_pext_u64`", "file": "pdep-and-pext-u64.md", "summary": "Open when bits move between the low end of a value and the positions of a mask.", "keywords": ["pdep_u64", "_pdep_u64", "pext_u64", "_pext_u64"]},
+  {"topic": "BMI2: zeroing high bits with `_bzhi_u64`", "file": "bzhi-u64.md", "summary": "Open when only the lowest `index` bits of a value are kept.", "keywords": []},
+  {"topic": "BMI2: full-width multiplication with `_mulx_u64`", "file": "mulx-u64.md", "summary": "Open when both halves of an unsigned product are needed and the flags must stay unchanged.", "keywords": []}
+]}

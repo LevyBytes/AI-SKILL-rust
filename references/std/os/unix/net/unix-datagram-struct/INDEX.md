@@ -1,0 +1,23 @@
+# `std::os::unix::net::UnixDatagram` struct and its methods
+
+- Open when a first example of sending and receiving a datagram by socket path is wanted. [`std::os::unix::net::UnixDatagram` struct](unix-datagram-struct.md).
+- Open when creating a datagram socket that others can send to at a path or a prepared `SocketAddr`. [`std::os::unix::net::UnixDatagram`: `bind` and `bind_addr`](bind-and-bind-addr.md).
+- Open when creating a datagram socket that needs no address of its own. [`std::os::unix::net::UnixDatagram`: `unbound`](unbound.md).
+- Open when two threads, or a parent and child process, need connected datagram sockets without a socket file. [`std::os::unix::net::UnixDatagram`: `pair`](pair.md).
+- Open when fixing the peer so that `send` and `recv` need no address. [`std::os::unix::net::UnixDatagram`: `connect` and `connect_addr`](connect-and-connect-addr.md).
+- Open when two threads share one datagram socket, for example one sending and one receiving. [`std::os::unix::net::UnixDatagram`: `try_clone`](try-clone.md).
+- Open when code must know the socket's own address or that of the peer it is connected to. [`std::os::unix::net::UnixDatagram`: `local_addr` and `peer_addr`](local-addr-and-peer-addr.md).
+- Open when waiting for one datagram, with or without the sender's address. [`std::os::unix::net::UnixDatagram`: `recv` and `recv_from`](recv-and-recv-from.md).
+- Open when receiving file descriptors or credentials together with the sender's address. [`std::os::unix::net::UnixDatagram`: `recv_vectored_with_ancillary_from`](recv-vectored-with-ancillary-from.md).
+- Open when receiving file descriptors or credentials on a connected datagram socket. [`std::os::unix::net::UnixDatagram`: `recv_vectored_with_ancillary`](recv-vectored-with-ancillary.md).
+- Open when sending one datagram to the connected peer, a path or a `SocketAddr`. [`std::os::unix::net::UnixDatagram`: `send`, `send_to` and `send_to_addr`](send-send-to-and-send-to-addr.md).
+- Open when passing open file descriptors or credentials to another process in a datagram. [`std::os::unix::net::UnixDatagram`: `send_vectored_with_ancillary` and `send_vectored_with_ancillary_to`](send-with-ancillary-data.md).
+- Open when a receive must not wait forever for a datagram. [`std::os::unix::net::UnixDatagram`: `read_timeout` and `set_read_timeout`](read-timeout-and-set-read-timeout.md).
+- Open when a send must not block forever. [`std::os::unix::net::UnixDatagram`: `write_timeout` and `set_write_timeout`](write-timeout-and-set-write-timeout.md).
+- Open when sends and receives must return at once instead of blocking. [`std::os::unix::net::UnixDatagram`: `set_nonblocking`](set-nonblocking.md).
+- Open when packets of a datagram socket need a mark for network filtering rules. [`std::os::unix::net::UnixDatagram`: `set_mark`](set-mark.md).
+- Open when checking the pending `SO_ERROR` of a datagram socket. [`std::os::unix::net::UnixDatagram`: `take_error`](take-error.md).
+- Open when blocked sends or receives on a datagram socket should end from another thread. [`std::os::unix::net::UnixDatagram`: `shutdown`](shutdown.md).
+- Open when looking at the next datagram without removing it from the queue. [`std::os::unix::net::UnixDatagram`: `peek` and `peek_from`](peek-and-peek-from.md).
+- Open when the datagram socket's descriptor must be handed to other code as an owned value. [`std::os::unix::net::UnixDatagram`: conversion into `OwnedFd`](into-owned-fd.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

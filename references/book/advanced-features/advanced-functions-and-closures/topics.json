@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/book/advanced-features/advanced-functions-and-closures", "topics": [
+  {"topic": "Advanced Functions and Closures: Function Pointers with the `fn` type", "file": "accepting-a-function-pointer-with-fn.md", "summary": "Open when a function should receive another named function as its argument.", "keywords": []},
+  {"topic": "Passing named functions and enum initializers to `map`", "file": "passing-functions-and-enum-initializers-to-map.md", "summary": "Open when giving `ToString::to_string` or `Status::Value` to an iterator in place of a closure.", "keywords": []},
+  {"topic": "Returning Closures: returning one closure with `impl Fn`", "file": "returning-one-closure-with-impl-fn.md", "summary": "Open when a function builds a closure and needs a return type, or two such closures in one vector give E0308.", "keywords": []},
+  {"topic": "Returning different closures with `Box<dyn Fn>`", "file": "returning-different-closures-with-box-dyn-fn.md", "summary": "Open when two functions return different closures that must have one type.", "keywords": []}
+]}

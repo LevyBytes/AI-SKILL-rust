@@ -1,0 +1,21 @@
+# AVX-512DQ: range selection and floating-point class tests
+
+- Open when packed `f64` elements need a minimum or maximum, by value or by magnitude, with a chosen sign, in 128-bit vectors, with or without a mask. [AVX-512DQ: `range_pd`, minimum or maximum with sign control, 128-bit vectors](range-pd-128-bit.md).
+- Open when packed `f64` elements need a minimum or maximum, by value or by magnitude, with a chosen sign, in 256-bit vectors, with or without a mask. [AVX-512DQ: `range_pd`, minimum or maximum with sign control, 256-bit vectors](range-pd-256-bit.md).
+- Open when packed `f64` elements need a minimum or maximum, by value or by magnitude, with a chosen sign, in 512-bit vectors, with or without a mask. [AVX-512DQ: `range_pd`, minimum or maximum with sign control, 512-bit vectors](range-pd-512-bit.md).
+- Open when packed `f32` elements need a minimum or maximum, by value or by magnitude, with a chosen sign, in 128-bit vectors, with or without a mask. [AVX-512DQ: `range_ps`, minimum or maximum with sign control, 128-bit vectors](range-ps-128-bit.md).
+- Open when packed `f32` elements need a minimum or maximum, by value or by magnitude, with a chosen sign, in 256-bit vectors, with or without a mask. [AVX-512DQ: `range_ps`, minimum or maximum with sign control, 256-bit vectors](range-ps-256-bit.md).
+- Open when packed `f32` elements need a minimum or maximum, by value or by magnitude, with a chosen sign, in 512-bit vectors, with or without a mask. [AVX-512DQ: `range_ps`, minimum or maximum with sign control, 512-bit vectors](range-ps-512-bit.md).
+- Open when only the lowest `f64` element needs a masked minimum or maximum with sign control. [AVX-512DQ: `mask_range_sd` and `maskz_range_sd`, scalar range selection](range-sd.md).
+- Open when only the lowest `f32` element needs a masked minimum or maximum with sign control. [AVX-512DQ: `mask_range_ss` and `maskz_range_ss`, scalar range selection](range-ss.md).
+- Open when a 512-bit minimum or maximum of `f64` elements must run with floating-point exceptions suppressed. [AVX-512DQ: `range_round_pd`, 512-bit range selection with exception control](range-round-pd.md).
+- Open when a 512-bit minimum or maximum of `f32` elements must run with floating-point exceptions suppressed. [AVX-512DQ: `range_round_ps`, 512-bit range selection with exception control](range-round-ps.md).
+- Open when the lowest `f64` element needs a minimum or maximum with floating-point exceptions suppressed. [AVX-512DQ: `range_round_sd`, scalar range selection with exception control](range-round-sd.md).
+- Open when the lowest `f32` element needs a minimum or maximum with floating-point exceptions suppressed. [AVX-512DQ: `range_round_ss`, scalar range selection with exception control](range-round-ss.md).
+- Open when a mask must mark the `f64` elements that are NaN, infinite, zero, denormal or negative in 128-bit or 256-bit vectors. [AVX-512DQ: `fpclass_pd_mask`, class test into a mask, 128-bit and 256-bit vectors](fpclass-pd-mask-128-bit-and-256-bit.md).
+- Open when a mask must mark the `f64` elements that are NaN, infinite, zero, denormal or negative in 512-bit vectors. [AVX-512DQ: `fpclass_pd_mask`, class test into a mask, 512-bit vectors](fpclass-pd-mask-512-bit.md).
+- Open when a mask must mark the `f32` elements that are NaN, infinite, zero, denormal or negative in 128-bit or 256-bit vectors. [AVX-512DQ: `fpclass_ps_mask`, class test into a mask, 128-bit and 256-bit vectors](fpclass-ps-mask-128-bit-and-256-bit.md).
+- Open when a mask must mark the `f32` elements that are NaN, infinite, zero, denormal or negative in 512-bit vectors. [AVX-512DQ: `fpclass_ps_mask`, class test into a mask, 512-bit vectors](fpclass-ps-mask-512-bit.md).
+- Open when only the lowest `f64` element is tested for NaN, infinity, zero, denormal or negative values. [AVX-512DQ: `fpclass_sd_mask`, scalar class test](fpclass-sd-mask.md).
+- Open when only the lowest `f32` element is tested for NaN, infinity, zero, denormal or negative values. [AVX-512DQ: `fpclass_ss_mask`, scalar class test](fpclass-ss-mask.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

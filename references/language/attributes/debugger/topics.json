@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/language/attributes/debugger", "topics": [
+  {"topic": "Debugger attributes: the `debugger_visualizer` attribute", "file": "the-debugger-visualizer-attribute.md", "summary": "Open when embedding a visualizer file in the debug information of a crate and its syntax is needed.", "keywords": []},
+  {"topic": "Using `debugger_visualizer` with Natvis", "file": "using-debugger-visualizer-with-natvis.md", "summary": "Open when a Rust type should display well in Visual Studio or WinDbg.", "keywords": []},
+  {"topic": "Using `debugger_visualizer` with GDB", "file": "using-debugger-visualizer-with-gdb.md", "summary": "Open when a Rust type should display well through a Python pretty printer, or when an embedded printer is not loaded.", "keywords": []},
+  {"topic": "The `collapse_debuginfo` attribute", "file": "the-collapse-debuginfo-attribute.md", "summary": "Open when a debugger should show the call site of a macro and not the lines of its definition, or the other way round.", "keywords": []}
+]}

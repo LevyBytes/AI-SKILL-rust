@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/compiler-development/mir-to-binaries/debug-info/debugger-visualizers/lldb-providers", "topics": [
+  {"topic": "LLDB Python providers: Python version, limits and formats", "file": "python-setup-and-formats.md", "summary": "Open when the `_lldb` import fails on Windows, or `u8` values print as characters.", "keywords": []},
+  {"topic": "LLDB synthetic providers and `__init__`", "file": "synthetic-providers.md", "summary": "Open when writing the class that wraps an `SBValue` and replaces its children.", "keywords": []},
+  {"topic": "LLDB synthetic providers: `update`", "file": "update-method.md", "summary": "Open when children go stale after a step, or the return value that keeps the child cache must be chosen.", "keywords": []},
+  {"topic": "LLDB synthetic providers: `has_children`, `num_children`, `get_child_index` and `get_child_at_index`", "file": "children-methods.md", "summary": "Open when a container must expose elements by position and by name.", "keywords": []},
+  {"topic": "LLDB synthetic providers: `get_type_name` and `get_value`", "file": "type-name-and-value.md", "summary": "Open when a long or MSVC-mangled type name should be shortened, or a wrapper should act as a primitive.", "keywords": []},
+  {"topic": "LLDB summary providers", "file": "summary-providers.md", "summary": "Open when the one-line text next to a variable is wrong, empty or lacks its elements.", "keywords": []},
+  {"topic": "LLDB visualizer scripts: registration, `__lldb_init_module` and resolution order", "file": "registering-and-resolution.md", "summary": "Open when `type synthetic add` patterns do not match, or the wrong formatter wins.", "keywords": []},
+  {"topic": "LLDB API gotchas: `SBValue` and `SBType`", "file": "sb-value-and-sb-type.md", "summary": "Open when a provider call returns invalid objects, or pointer, address and template argument helpers behave oddly.", "keywords": []}
+]}

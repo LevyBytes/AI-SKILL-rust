@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/cargo/cargo-reference/sem-ver-compatibility/functions", "topics": [
+  {"topic": "Major: adding/removing function parameters", "file": "adding-or-removing-parameters.md", "summary": "Open when the number of arguments of a public function changes.", "keywords": []},
+  {"topic": "Possibly-breaking: introducing a new function type parameter", "file": "new-type-parameter.md", "summary": "Open when callers may name types explicitly with turbofish syntax such as `foo::<u8>`.", "keywords": []},
+  {"topic": "Minor: generalizing a function to use generics (supporting original type)", "file": "generic-parameter-that-accepts-the-original-type.md", "summary": "Open when a concrete argument becomes `impl Trait` or `T` and existing calls should still compile, apart from inference failures.", "keywords": []},
+  {"topic": "Major: generalizing a function to use generics with type mismatch", "file": "generic-parameter-with-type-mismatch.md", "summary": "Open when the new generic signature no longer accepts or returns exactly what callers use today.", "keywords": []},
+  {"topic": "Minor: making an `unsafe` function safe", "file": "making-an-unsafe-function-safe.md", "summary": "Open when removing `unsafe` from a public function, or when callers then see the `unused_unsafe` lint.", "keywords": []}
+]}

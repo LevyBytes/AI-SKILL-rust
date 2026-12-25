@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/core/ops/early-return/control-flow-enum", "topics": [
+  {"topic": "`std::ops::ControlFlow` enum", "file": "control-flow-enum.md", "summary": "Open when working with `ControlFlow`: used to tell an operation whether it should exit early or go on as usual.", "keywords": []},
+  {"topic": "`ControlFlow`: `is_break` and `is_continue`", "file": "is-break-and-is-continue.md", "summary": "Open when only the variant matters and not the value inside.", "keywords": ["is_break", "is_continue"]},
+  {"topic": "`ControlFlow`: `break_value`, `continue_value`, `break_ok` and `continue_ok`", "file": "converting-to-option-and-result.md", "summary": "Open when the payload of one variant is wanted as an `Option` or a `Result`.", "keywords": ["break_value", "continue_value", "break_ok", "continue_ok"]},
+  {"topic": "`ControlFlow`: `map_break` and `map_continue`", "file": "map-break-and-map-continue.md", "summary": "Open when the value inside one variant must be converted while the other stays.", "keywords": ["map_break", "map_continue"]},
+  {"topic": "`ControlFlow`: `into_value`", "file": "into-value.md", "summary": "Open when both variants hold the same type and it does not matter which one it is.", "keywords": []}
+]}

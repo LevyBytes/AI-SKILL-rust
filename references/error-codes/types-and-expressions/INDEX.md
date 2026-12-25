@@ -1,0 +1,59 @@
+# Error codes: types, casts, calls and fields
+
+- Open when the compiler reports E0308: expected type did not match the received type. [E0308](e0308.md).
+- Open when the compiler reports E0317: an `if` expression is missing an `else` block. [E0317](e0317.md).
+- Open when the compiler reports E0069: the compiler found a function whose body contains a `return;` statement but whose return type is not `()`. [E0069](e0069.md).
+- Open when the compiler reports E0599: a method is used on a type which doesn't implement it. [E0599](e0599.md).
+- Open when the compiler reports E0609: attempted to access a nonexistent field in a struct. [E0609](e0609.md).
+- Open when the compiler reports E0610: attempted to access a field on a primitive type. [E0610](e0610.md).
+- Open when the compiler reports E0615: attempted to access a method like a field. [E0615](e0615.md).
+- Open when the compiler reports E0034: the compiler doesn't know what method to call because more than one method has the same prototype. [E0034](e0034.md).
+- Open when the compiler reports E0689: a method was called on an ambiguous numeric type. [E0689](e0689.md).
+- Open when the compiler reports E0040: it is not allowed to manually call destructors in Rust. [E0040](e0040.md).
+- Open when the compiler reports E0055 for a value behind more references than the `recursion_limit` allows. [E0055: A method call that needs too many automatic dereferences](e0055.md).
+- Open when the compiler reports E0307: the `self` parameter in a method has an invalid "receiver type". [E0307](e0307.md).
+- Open when the compiler reports E0801: the `self` parameter in a method has an invalid generic "receiver type". [E0801](e0801.md).
+- Open when the compiler reports E0061: an invalid number of arguments was passed when calling a function. [E0061](e0061.md).
+- Open when the compiler reports E0057: an invalid number of arguments was given when calling a closure. [E0057](e0057.md).
+- Open when the compiler reports E0060 for a call such as `printf()` that omits the declared fixed arguments. [E0060: Too few arguments to a variadic C function](e0060.md).
+- Open when the compiler reports E0618: attempted to call something which isn't a function nor a method. [E0618](e0618.md).
+- Open when the compiler reports E0593: you tried to supply an `Fn`-based type with an incorrect number of arguments than what was expected. [E0593](e0593.md).
+- Open when the compiler reports E0631: type mismatch in closure arguments. [E0631](e0631.md).
+- Open when the compiler reports E0059 for a bound such as `Fn<i32>` written with `unboxed_closures`. [E0059: An `Fn` trait in angle brackets without a tuple](e0059.md).
+- Open when the compiler reports E0561: a non-ident or non-wildcard pattern has been used as a parameter of a function pointer type. [E0561](e0561.md).
+- Open when the compiler reports E0063: a struct's or struct-like enum variant's field was not provided. [E0063](e0063.md).
+- Open when the compiler reports E0062: a struct's or struct-like enum variant's field was specified more than once. [E0062](e0062.md).
+- Open when the compiler reports E0560: an unknown field was specified into a structure. [E0560](e0560.md).
+- Open when the compiler reports E0559: an unknown field was specified into an enum's structure variant. [E0559](e0559.md).
+- Open when the compiler reports E0071: a structure-literal syntax was used to create an item that is not a structure or enum variant. [E0071](e0071.md).
+- Open when the compiler reports E0436: the functional record update syntax was used on something other than a struct. [E0436](e0436.md).
+- Open when the compiler reports E0797: struct update syntax was used without a base expression. [E0797](e0797.md).
+- Open when the compiler reports E0639: the struct, enum or enum variant cannot be instantiated from outside of the defining crate as it has been marked as `non_exhaustive` and. [E0639](e0639.md).
+- Open when the compiler reports E0784: a union expression does not have exactly one field. [E0784](e0784.md).
+- Open when the compiler reports E0369: a binary operation was attempted on a type which doesn't support it. [E0369](e0369.md).
+- Open when the compiler reports E0368: a binary assignment operator like `+=` or `^=` was applied to a type that doesn't support it. [E0368](e0368.md).
+- Open when the compiler reports E0600: an unary operator was used on a type which doesn't implement it. [E0600](e0600.md).
+- Open when the compiler reports E0614: attempted to dereference a variable which cannot be dereferenced. [E0614](e0614.md).
+- Open when the compiler reports E0608: attempted to index a value whose type doesn't implement the `std::ops::Index` trait. [E0608](e0608.md).
+- Open when the compiler reports E0067: an invalid left-hand side expression was used on an assignment operation. [E0067](e0067.md).
+- Open when the compiler reports E0070: an assignment operator was used on a non-place expression. [E0070](e0070.md).
+- Open when the compiler reports E0033: a trait type has been dereferenced. [E0033](e0033.md).
+- Open when the compiler reports E0605 for `as` with a target such as `Vec<u8>` or `&u8`. [E0605: A cast to a type that is not primitive](e0605.md).
+- Open when the compiler reports E0606 for `&u8` cast with `as u32`, which needs a dereference first. [E0606: A cast from a reference to a number](e0606.md).
+- Open when the compiler reports E0604: a cast to `char` was attempted on a type other than `u8`. [E0604](e0604.md).
+- Open when the compiler reports E0054: it is not allowed to cast to a bool. [E0054](e0054.md).
+- Open when the compiler reports E0607: a cast between a thin and a wide pointer was attempted. [E0607](e0607.md).
+- Open when the compiler reports E0620: a cast to an unsized type was attempted. [E0620](e0620.md).
+- Open when the compiler reports E0641: attempted to cast to/from a pointer with an unknown kind. [E0641](e0641.md).
+- Open when the compiler reports E0512: transmute with two differently sized types was attempted. [E0512](e0512.md).
+- Open when the compiler reports E0072: a recursive type has infinite size because it doesn't have an indirection. [E0072](e0072.md).
+- Open when the compiler reports E0391: a type dependency cycle has been encountered. [E0391](e0391.md).
+- Open when the compiler reports E0746: an unboxed trait object was used as a return value. [E0746](e0746.md).
+- Open when a function with E0746 returns a few known types that callers still need to tell apart, or when weighing `dyn` against static dispatch. [E0746: an `enum` over the returned types](e0746-enum-over-the-returned-types.md).
+- Open when the compiler reports E0178: the `+` type operator was used in an ambiguous context. [E0178](e0178.md).
+- Open when the compiler reports E0081: a discriminant value is present more than once. [E0081](e0081.md).
+- Open when the compiler reports E0370: the maximum value of an enum was reached, so it cannot be automatically set in the next enum value. [E0370](e0370.md).
+- Open when the compiler reports E0084: an unsupported representation was attempted on a zero-variant enum. [E0084](e0084.md).
+- Open when the compiler reports E0732: an `enum` with a discriminant must specify a `#[repr(inttype)]`. [E0732](e0732.md).
+- Open when the compiler reports E0740: a `union` was declared with fields with destructors. [E0740](e0740.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

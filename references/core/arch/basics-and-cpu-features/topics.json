@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/core/arch/basics-and-cpu-features", "topics": [
+  {"topic": "`core::arch`: what vendor intrinsics are, what they are for and what makes a call sound", "file": "arch-module.md", "summary": "Open when deciding whether code should call vendor intrinsics at all, and which architecture and CPU guarantees each call needs.", "keywords": ["arch"]},
+  {"topic": "`core::arch`: choosing CPU features at compile time", "file": "static-cpu-feature-detection.md", "summary": "Open when a build may assume a feature such as AVX2, through `#[cfg(target_feature)]`, `-C target-feature` or `-C target-cpu`.", "keywords": []},
+  {"topic": "`core::arch`: choosing CPU features at run time", "file": "dynamic-cpu-feature-detection.md", "summary": "Open when one portable binary should pick a faster function on CPUs that support it, with `is_x86_feature_detected!` and `#[target_feature]`.", "keywords": []},
+  {"topic": "`core::arch`: where intrinsics differ from their hardware instructions", "file": "differences-from-hardware-behavior.md", "summary": "Open when code relies on NaN bit patterns, the floating-point status register, rounding modes or streaming stores.", "keywords": []},
+  {"topic": "`core::arch`: SIMD examples with AVX2 and SSE4.1", "file": "simd-examples.md", "summary": "Open when starting a vectorized function, by letting the compiler vectorize a loop or by calling intrinsics for hex encoding.", "keywords": []},
+  {"topic": "`core::arch`: list of architecture modules", "file": "other-architectures.md", "summary": "Open when looking for the module page of a target such as `aarch64`, `wasm32` or `s390x`.", "keywords": []}
+]}

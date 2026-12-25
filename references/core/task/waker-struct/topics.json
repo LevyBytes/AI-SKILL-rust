@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/core/task/waker-struct", "topics": [
+  {"topic": "`std::task::Waker` struct", "file": "waker-struct.md", "summary": "Open when a future stores the handle that tells its executor to poll again.", "keywords": []},
+  {"topic": "`Waker`: `wake` and `wake_by_ref`", "file": "wake-and-wake-by-ref.md", "summary": "Open when an event has arrived and the waiting task should be polled again, with or without giving up the handle.", "keywords": ["wake", "wake_by_ref"]},
+  {"topic": "`Waker`: `will_wake`", "file": "will-wake.md", "summary": "Open when a stored handle should be replaced only if it belongs to another task.", "keywords": []},
+  {"topic": "`Waker`: creating with `new`, `from_raw` and `from_fn_ptr`", "file": "new-from-raw-and-from-fn-ptr.md", "summary": "Open when an executor builds its own handle from a data pointer and vtable, or from a plain function.", "keywords": ["new", "from_raw", "from_fn_ptr"]},
+  {"topic": "`Waker`: `noop`", "file": "noop.md", "summary": "Open when a test or busy loop polls a future and does not care about being woken.", "keywords": []},
+  {"topic": "`Waker`: `data` and `vtable`", "file": "data-and-vtable.md", "summary": "Open when code needs the data pointer or function table that a handle was built from.", "keywords": ["data", "vtable"]},
+  {"topic": "`Waker`: `Clone` and refreshing with `clone_from`", "file": "clone-from.md", "summary": "Open when a future updates its stored waker on every poll and should skip needless copies.", "keywords": []}
+]}

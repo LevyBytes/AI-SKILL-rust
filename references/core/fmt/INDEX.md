@@ -1,0 +1,29 @@
+# `std::fmt` module: formatting traits, `Formatter` and debug builders
+
+- Open when a type should print with `{}`, or when comparing user-facing output with `Debug`. [`std::fmt::Display` trait and the `std::fmt` module](display-trait.md).
+- Open when writing the one required method that prints a type for `{}`. [`Display`: `fmt`](display-fmt.md).
+- Open when a type should support `{:?}`, by the derive or by hand. [`std::fmt::Debug` trait, its derive macro and `fmt` method](debug-trait/INDEX.md).
+- Open when a `fmt` method writes text, pads it, reads format flags or starts a debug builder. [`std::fmt::Formatter` struct and its methods](formatter-struct/INDEX.md).
+- Open when format flags are set or read in code to create a `Formatter`. [`std::fmt::FormattingOptions` struct and its methods](formatting-options-struct/INDEX.md).
+- Open when the output of `format_args!` is passed on or inspected without allocating. [`std::fmt::Arguments` struct and its methods](arguments-struct/INDEX.md).
+- Open when a handwritten `Debug` impl prints fields with `DebugStruct`. [`std::fmt::DebugStruct` builder](debug-struct-struct/INDEX.md).
+- Open when a handwritten `Debug` impl prints fields with `DebugTuple`. [`std::fmt::DebugTuple` builder](debug-tuple-struct/INDEX.md).
+- Open when a handwritten `Debug` impl prints a group of items with `DebugList`. [`std::fmt::DebugList` builder](debug-list-struct/INDEX.md).
+- Open when a handwritten `Debug` impl prints a group of items with `DebugSet`. [`std::fmt::DebugSet` builder](debug-set-struct/INDEX.md).
+- Open when a handwritten `Debug` impl prints key and value pairs. [`std::fmt::DebugMap` builder](debug-map-struct/INDEX.md).
+- Open when formatted text goes to a `String` or a custom text sink. [`std::fmt::Write` trait and its methods](write-trait/INDEX.md).
+- Open when an integer should be written as decimal text into a buffer without going through the formatting machinery. [`std::fmt`: `NumBuffer` and `NumBufferTrait`](num-buffer.md).
+- Open when a type should print with `{:o}`, optionally with a `0o` prefix. [`std::fmt::Octal` trait](octal-trait.md).
+- Open when a type should print with `{:b}`, optionally with a `0b` prefix. [`std::fmt::Binary` trait](binary-trait.md).
+- Open when a type should print in small hexadecimal digits with `{:x}`. [`std::fmt::LowerHex` trait](lower-hex-trait.md).
+- Open when a type should print in capital hexadecimal digits with `{:X}`. [`std::fmt::UpperHex` trait](upper-hex-trait.md).
+- Open when an address should print with `{:p}`. [`std::fmt::Pointer` trait](pointer-trait.md).
+- Open when a number should print in scientific notation with a small `e` through `{:e}`. [`std::fmt::LowerExp` trait](lower-exp-trait.md).
+- Open when a number should print in scientific notation with a capital `E` through `{:E}`. [`std::fmt::UpperExp` trait](upper-exp-trait.md).
+- Open when code matches on left, right or center placement requested by `<`, `>` or `^` in a format string. [`std::fmt::Alignment` enum](alignment-enum.md).
+- Open when a one-off `Display` or `Debug` value should come from a closure instead of a new type. [`std::fmt`: `from_fn` and `FromFn`](from-fn.md).
+- Open when writing the return type of a `fmt` method. [`std::fmt::Result` type alias](result-alias.md).
+- Open when a `fmt` impl or custom text writer reports failure and it is unclear when it may create this error. [`std::fmt::Error` struct](error-struct.md).
+- Open when code matches on the `+` or `-` flag of a format string. [`std::fmt::Sign` enum](sign-enum.md).
+- Open when `format_args!` output should go to a writer through a function call instead of `write!`. [`std::fmt::write` function](write-function.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

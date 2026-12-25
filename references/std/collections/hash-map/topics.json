@@ -1,0 +1,19 @@
+{"schema_version": 1, "owner": "references/std/collections/hash-map", "topics": [
+  {"topic": "`std::collections::hash_map::HashMap` struct", "file": "hash-map-struct/INDEX.md", "summary": "Open when working with `HashMap`, a hash map implemented with quadratic probing and SIMD lookup.", "keywords": []},
+  {"topic": "`std::collections::hash_map::Entry` enum, with its methods", "file": "entry-enum/INDEX.md", "summary": "Open when working with `Entry`, a view into a single entry in a map, which may either be vacant or occupied.", "keywords": []},
+  {"topic": "`std::collections::hash_map::OccupiedEntry` struct, with its methods", "file": "occupied-entry-struct/INDEX.md", "summary": "Open when working with `OccupiedEntry`, a view into an occupied entry in a `HashMap`.", "keywords": []},
+  {"topic": "`std::collections::hash_map::VacantEntry` struct, with its methods", "file": "vacant-entry-struct/INDEX.md", "summary": "Open when working with `VacantEntry`, a view into a vacant entry in a `HashMap`.", "keywords": []},
+  {"topic": "`std::collections::hash_map::OccupiedError` struct", "file": "occupied-error-struct.md", "summary": "Open when `try_insert` found the key already present and the entry or the rejected value is needed.", "keywords": []},
+  {"topic": "`std::collections::hash_map::RandomState` struct", "file": "random-state-struct.md", "summary": "Open when a `HashMap` needs an explicit hash builder, or two maps hash the same key differently.", "keywords": ["new"]},
+  {"topic": "`std::collections::hash_map::DefaultHasher` struct", "file": "default-hasher-struct.md", "summary": "Open when hashing a value by hand, or asking whether its hashes stay the same between Rust releases.", "keywords": ["new"]},
+  {"topic": "`std::collections::hash_map::Iter` struct", "file": "iter-struct.md", "summary": "Open when working with `Iter`, an iterator over the entries of a `HashMap`.", "keywords": []},
+  {"topic": "`std::collections::hash_map::IterMut` struct", "file": "iter-mut-struct.md", "summary": "Open when working with `IterMut`, a mutable iterator over the entries of a `HashMap`.", "keywords": []},
+  {"topic": "`std::collections::hash_map::IntoIter` struct", "file": "into-iter-struct.md", "summary": "Open when working with `IntoIter`, an owning iterator over the entries of a `HashMap`.", "keywords": []},
+  {"topic": "`std::collections::hash_map::Keys` struct", "file": "keys-struct.md", "summary": "Open when working with `Keys`, an iterator over the keys of a `HashMap`.", "keywords": []},
+  {"topic": "`std::collections::hash_map::Values` struct", "file": "values-struct.md", "summary": "Open when working with `Values`, an iterator over the values of a `HashMap`.", "keywords": []},
+  {"topic": "`std::collections::hash_map::ValuesMut` struct", "file": "values-mut-struct.md", "summary": "Open when working with `ValuesMut`, a mutable iterator over the values of a `HashMap`.", "keywords": []},
+  {"topic": "`std::collections::hash_map::IntoKeys` struct", "file": "into-keys-struct.md", "summary": "Open when working with `IntoKeys`, an owning iterator over the keys of a `HashMap`.", "keywords": []},
+  {"topic": "`std::collections::hash_map::IntoValues` struct", "file": "into-values-struct.md", "summary": "Open when working with `IntoValues`, an owning iterator over the values of a `HashMap`.", "keywords": []},
+  {"topic": "`std::collections::hash_map::Drain` struct", "file": "drain-struct.md", "summary": "Open when working with `Drain`, a draining iterator over the entries of a `HashMap`.", "keywords": []},
+  {"topic": "`std::collections::hash_map::ExtractIf` struct", "file": "extract-if-struct.md", "summary": "Open when working with `ExtractIf`, a draining, filtering iterator over the entries of a `HashMap`.", "keywords": []}
+]}

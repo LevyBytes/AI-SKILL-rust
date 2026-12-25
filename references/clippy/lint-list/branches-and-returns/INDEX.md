@@ -1,0 +1,25 @@
+# `if`, `else`, blocks and `return`
+
+- Open when Clippy reports `clippy::collapsible_if`, which flags nested `if` statements that one `if` with `&&` could replace. [`clippy::collapsible_if` (style)](collapsible-if-lint.md).
+- Open when Clippy reports `clippy::collapsible_else_if`, which flags `else { if ... }`, where `else if ...` would do. [`clippy::collapsible_else_if` (pedantic)](collapsible-else-if-lint.md).
+- Open when Clippy reports `clippy::needless_ifs`, which flags an empty `if` block without an `else`. [`clippy::needless_ifs` (complexity)](needless-ifs-lint.md).
+- Open when Clippy reports `clippy::needless_else`, which flags empty `else` branches. [`clippy::needless_else` (style)](needless-else-lint.md).
+- Open when Clippy reports `clippy::redundant_else`, which flags `else` blocks that can be removed without changing semantics. [`clippy::redundant_else` (pedantic)](redundant-else-lint.md).
+- Open when Clippy reports `clippy::if_not_else`, which flags `!` or `!=` in the condition of an `if` that has an `else` branch. [`clippy::if_not_else` (pedantic)](if-not-else-lint.md).
+- Open when Clippy reports `clippy::else_if_without_else`, which flags an `if` with an `else if` branch but no final `else`. [`clippy::else_if_without_else` (restriction)](else-if-without-else-lint.md).
+- Open when Clippy reports `clippy::if_same_then_else`, which flags an `if` whose branches have the same body. [`clippy::if_same_then_else` (style)](if-same-then-else-lint.md).
+- Open when Clippy reports `clippy::ifs_same_cond`, which flags consecutive `if`s with the same condition. [`clippy::ifs_same_cond` (correctness)](ifs-same-cond-lint.md).
+- Open when Clippy reports `clippy::same_functions_in_if_condition`, which flags consecutive `if`s with the same function call. [`clippy::same_functions_in_if_condition` (pedantic)](same-functions-in-if-condition-lint.md).
+- Open when Clippy reports `clippy::branches_sharing_code`, which flags `if` and `else` blocks or `match` arms that repeat code which could move out of the branches. [`clippy::branches_sharing_code` (nursery)](branches-sharing-code-lint.md).
+- Open when Clippy reports `clippy::suspicious_else_formatting`, which flags an `else` with a line break right after it, or a place where an `else` seems to be missing. [`clippy::suspicious_else_formatting` (suspicious)](suspicious-else-formatting-lint.md).
+- Open when Clippy reports `clippy::possible_missing_else`, which flags an `if` followed by another `if` or a block, where an `else` between them seems to be missing. [`clippy::possible_missing_else` (suspicious)](possible-missing-else-lint.md).
+- Open when Clippy reports `clippy::blocks_in_conditions`, which flags `if` and `match` conditions that contain a block, or a closure with a block. [`clippy::blocks_in_conditions` (style)](blocks-in-conditions-lint.md).
+- Open when Clippy reports `clippy::if_then_some_else_none`, which flags an `if` that returns `Some` in one branch and `None` in the other, where `bool::then` would do. [`clippy::if_then_some_else_none` (restriction)](if-then-some-else-none-lint.md).
+- Open when Clippy reports `clippy::obfuscated_if_else`, which flags `.then(..).unwrap_or(..)` and similar chains, where `if` and `else` would do. [`clippy::obfuscated_if_else` (style)](obfuscated-if-else-lint.md).
+- Open when Clippy reports `clippy::needless_return`, which flags a `return` at the end of a function, where the value alone would do. [`clippy::needless_return` (style)](needless-return-lint.md).
+- Open when Clippy reports `clippy::needless_return_with_question_mark`, which flags return statements on `Err` paired with the `?` operator. [`clippy::needless_return_with_question_mark` (style)](needless-return-with-question-mark-lint.md).
+- Open when Clippy reports `clippy::let_and_return`, which flags a `let` binding that the next line returns. [`clippy::let_and_return` (style)](let-and-return-lint.md).
+- Open when Clippy reports `clippy::implicit_return`, which flags a block that returns its last expression without the word `return`. [`clippy::implicit_return` (restriction)](implicit-return-lint.md).
+- Open when Clippy reports `clippy::diverging_sub_expression`, which flags a call that never returns, such as `panic!()`, inside a larger expression. [`clippy::diverging_sub_expression` (complexity)](diverging-sub-expression-lint.md).
+- Open when Clippy reports `clippy::excessive_nesting`, which flags blocks nested deeper than the configured threshold. [`clippy::excessive_nesting` (complexity)](excessive-nesting-lint.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

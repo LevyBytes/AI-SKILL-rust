@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/alloc/rc", "topics": [
+  {"topic": "`std::rc::Rc` struct, with its methods and its trait implementations", "file": "rc-struct/INDEX.md", "summary": "Open when working with `Rc`, a single-threaded reference-counting pointer.", "keywords": []},
+  {"topic": "`std::rc::Weak` struct, with its methods and its trait implementations", "file": "weak-struct/INDEX.md", "summary": "Open when working with `Weak`, a version of `Rc` that holds a non-owning reference to the managed allocation.", "keywords": []},
+  {"topic": "`std::rc::UniqueRc` struct, with its methods and its trait implementations", "file": "unique-rc-struct/INDEX.md", "summary": "Open when working with `UniqueRc`, a uniquely owned `Rc`.", "keywords": []},
+  {"topic": "`std::rc` module", "file": "rc-module.md", "summary": "Open when one value needs several owners within a single thread, or must be changed although it is shared.", "keywords": []},
+  {"topic": "`std::rc`: cloning references with `Rc::clone`", "file": "cloning-references.md", "summary": "Open when choosing between `a.clone()` and `Rc::clone(&a)`, or checking that a clone copies only the pointer.", "keywords": []},
+  {"topic": "`std::rc`: sharing an owner with `Rc` and breaking a cycle with `Weak` and `RefCell`", "file": "sharing-and-cycle-examples.md", "summary": "Open when several values point to one parent, or parent and children should point to each other without a leak.", "keywords": []}
+]}

@@ -1,0 +1,15 @@
+{"schema_version": 1, "owner": "references/std/os/unix/fs", "topics": [
+  {"topic": "`std::os::unix::fs::FileExt` trait, with its methods", "file": "file-ext-trait/INDEX.md", "summary": "Open when code on Unix reads or writes a file at given offsets, for example from several threads that share one `File`.", "keywords": []},
+  {"topic": "`std::os::unix::fs::MetadataExt` trait, with its methods", "file": "metadata-ext-trait/INDEX.md", "summary": "Open when code on any Unix needs the `stat` fields of a file that `fs::Metadata` does not show: inode, owner, mode, links, blocks or raw timestamps.", "keywords": []},
+  {"topic": "`std::os::unix::fs::FileTypeExt` trait and its methods", "file": "file-type-ext-trait/INDEX.md", "summary": "Open when code on Unix must recognize devices, named pipes or sockets among files.", "keywords": []},
+  {"topic": "`std::os::unix::fs` module", "file": "fs-module.md", "summary": "Open when only the module's path and purpose are wanted, not one of its traits or functions.", "keywords": []},
+  {"topic": "`std::os::unix::fs::PermissionsExt`: `mode`, `set_mode` and `from_mode`", "file": "permissions-ext-trait.md", "summary": "Open when code must read or set Unix permission bits such as `0o755`, for example to make a file executable.", "keywords": ["mode", "set_mode", "from_mode"]},
+  {"topic": "`std::os::unix::fs::OpenOptionsExt`: `mode` and `custom_flags`", "file": "open-options-ext-trait.md", "summary": "Open when a file must be created with given permission bits on Unix, or opened with flags such as `O_NOFOLLOW`.", "keywords": ["mode", "custom_flags"]},
+  {"topic": "`std::os::unix::fs::DirEntryExt`: `ino`", "file": "dir-entry-ext-trait.md", "summary": "Open when a directory listing on Unix needs each entry's inode number from its `dirent` record.", "keywords": ["ino"]},
+  {"topic": "`std::os::unix::fs::DirEntryExt2`: `file_name_ref`", "file": "dir-entry-ext2-trait.md", "summary": "Open when sorting or comparing directory entries by name on Unix without allocating an `OsString` for each.", "keywords": ["file_name_ref"]},
+  {"topic": "`std::os::unix::fs::DirBuilderExt`: `mode`", "file": "dir-builder-ext-trait.md", "summary": "Open when new directories on Unix must be created with given permission bits.", "keywords": ["mode"]},
+  {"topic": "`std::os::unix::fs::symlink` function", "file": "symlink-function.md", "summary": "Open when code on Unix must create a symbolic link to a file or directory.", "keywords": []},
+  {"topic": "`std::os::unix::fs`: `chown`, `fchown` and `lchown`", "file": "chown-fchown-and-lchown.md", "summary": "Open when changing the user or group that owns a path, an open file or a symbolic link itself.", "keywords": ["chown", "fchown", "lchown"]},
+  {"topic": "`std::os::unix::fs::chroot` function", "file": "chroot-function.md", "summary": "Open when the current process should get another root directory, which typically requires privileges.", "keywords": []},
+  {"topic": "`std::os::unix::fs::mkfifo` function", "file": "mkfifo-function.md", "summary": "Open when two processes on Unix should communicate through a named pipe.", "keywords": []}
+]}

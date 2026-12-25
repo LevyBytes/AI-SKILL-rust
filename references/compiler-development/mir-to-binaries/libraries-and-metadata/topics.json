@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/compiler-development/mir-to-binaries/libraries-and-metadata", "topics": [
+  {"topic": "Crate libraries: `rlib`, `dylib` and `rmeta` files", "file": "rlib-dylib-and-rmeta.md", "summary": "Open when asking what a compiled dependency contains and which file format rustc reads.", "keywords": []},
+  {"topic": "Crate metadata: `CrateRoot`, SVH and `StableCrateId`", "file": "metadata.md", "summary": "Open when the compiler refuses a dependency from another version, or metadata contents must be encoded.", "keywords": []},
+  {"topic": "Crate loading: `CStore` and `CrateLocator`", "file": "crate-loading.md", "summary": "Open when a dependency must be found through `--extern`, `-L` directories or the sysroot.", "keywords": []},
+  {"topic": "Pipelining: building on `rmeta` before codegen finishes", "file": "pipelining.md", "summary": "Open when Cargo starts a dependent crate while its dependency still generates code, using JSON artifact messages.", "keywords": []}
+]}

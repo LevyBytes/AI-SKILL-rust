@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/compiler-development/analysis/trait-solving/chalk-based-trait-solving/goals-and-clauses", "topics": [
+  {"topic": "Goals and clauses: the meta structure", "file": "meta-structure.md", "summary": "Open when reading the grammar of `Goal`, `Clause`, `exists` and `forall`, or how such goals are proven.", "keywords": []},
+  {"topic": "Domain goals: the atoms of the trait logic", "file": "domain-goals.md", "summary": "Open when asking what `DomainGoal` and `WhereClause` cover before looking up one predicate.", "keywords": []},
+  {"topic": "Domain goals `Implemented`, `ProjectionEq`, `Normalize` and `Outlives`", "file": "implemented-projection-normalize-outlives.md", "summary": "Open when a predicate states that a trait holds, an associated type equals a type, or one region outlives another.", "keywords": []},
+  {"topic": "Domain goals `FromEnv` and `WellFormed`", "file": "from-env-and-well-formed.md", "summary": "Open when an in-scope where clause or input type is assumed, and its caller must verify it.", "keywords": []},
+  {"topic": "Coinductive goals", "file": "coinductive-goals.md", "summary": "Open when an auto trait such as `Send` on a recursive type is proven through a cycle.", "keywords": []}
+]}

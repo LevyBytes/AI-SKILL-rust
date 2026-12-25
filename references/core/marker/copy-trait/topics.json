@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/core/marker/copy-trait", "topics": [
+  {"topic": "`std::marker::Copy` trait", "file": "copy-trait.md", "summary": "Open when a value should stay usable after an assignment, where the default is a move.", "keywords": []},
+  {"topic": "`Copy`: by derive or by hand", "file": "implementing-copy.md", "summary": "Open when `#[derive(Copy, Clone)]` is added, or its `T: Copy` bound on generic types is unwanted.", "keywords": ["Copy"]},
+  {"topic": "`Copy`: difference from `Clone`", "file": "difference-from-clone.md", "summary": "Open when it is unclear why copies are implicit while `.clone()` is written out.", "keywords": []},
+  {"topic": "`Copy`: which types can, cannot and should implement it", "file": "types-that-can-cannot-and-should-be-copy.md", "summary": "Open when a field such as `Vec` prevents the derive, or a public type may or may not promise it.", "keywords": []}
+]}

@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/compiler/platform-support/windows-and-uefi/unknown-uefi", "topics": [
+  {"topic": "`*-unknown-uefi`: maintainers and requirements", "file": "maintainers-and-requirements.md", "summary": "Open when checking the calling convention, PE32+ format, stack and floating-point rules of UEFI code.", "keywords": []},
+  {"topic": "`*-unknown-uefi`: building and testing", "file": "building-and-testing.md", "summary": "Open when installing a UEFI target with `rustup`, or booting the result in QEMU with `uefi-run`.", "keywords": []},
+  {"topic": "`*-unknown-uefi`: cross-compilation toolchains and C code", "file": "c-code.md", "summary": "Open when mixing firmware code from EDK2, gnu-efi or Clang with Rust.", "keywords": []},
+  {"topic": "`*-unknown-uefi`: Ecosystem of crates", "file": "ecosystem-crates.md", "summary": "Open when choosing between the `efi`, `r-efi` and `uefi-rs` libraries.", "keywords": []},
+  {"topic": "`*-unknown-uefi`: Example: Freestanding, and Hello World with `r-efi`", "file": "examples-without-std.md", "summary": "Open when a minimal `no_std` UEFI program with an entry point and panic handler is needed.", "keywords": []},
+  {"topic": "`*-unknown-uefi`: Rust std for UEFI", "file": "std-support.md", "summary": "Open when building `std` for UEFI, or checking which of its modules work and how.", "keywords": []},
+  {"topic": "`*-unknown-uefi`: Example: Hello World With std", "file": "example-with-std.md", "summary": "Open when a UEFI program should use `println!`, `OsString` and `Vec`.", "keywords": []}
+]}

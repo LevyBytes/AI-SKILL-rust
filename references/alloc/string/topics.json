@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/alloc/string", "topics": [
+  {"topic": "`std::string::String` struct, with its methods and its trait implementations", "file": "string-struct/INDEX.md", "summary": "Open when calling a method of `String`: creating, decoding, appending, removing, replacing or converting text.", "keywords": []},
+  {"topic": "`std::string::FromUtf8Error` struct, with its methods", "file": "from-utf8-error-struct/INDEX.md", "summary": "Open when working with `FromUtf8Error`, a possible error value when converting a `String` from a UTF-8 byte vector.", "keywords": []},
+  {"topic": "`std::string` module and ways to create a `String`", "file": "string-module.md", "summary": "Open when a string is made from a literal, by concatenation or from a vector of bytes.", "keywords": []},
+  {"topic": "`std::string::ToString` trait", "file": "to-string-trait.md", "summary": "Open when any value that implements `Display` is converted with `to_string`, or a type should support that.", "keywords": ["to_string"]},
+  {"topic": "`std::string::FromUtf16Error` struct", "file": "from-utf16-error-struct.md", "summary": "Open when `String::from_utf16` failed and its error is handled or printed.", "keywords": []},
+  {"topic": "`std::string::ParseError` type alias", "file": "parse-error-alias.md", "summary": "Open when a signature names `string::ParseError` and it is unclear what it stands for.", "keywords": []},
+  {"topic": "`std::string::IntoChars` struct", "file": "into-chars-struct.md", "summary": "Open when the text left in the iterator that `String::into_chars` returned is needed as `&str` or `String`.", "keywords": ["as_str", "into_string"]},
+  {"topic": "`std::string::Drain` struct", "file": "drain-struct.md", "summary": "Open when working with `Drain`, a draining iterator for `String`.", "keywords": ["as_str"]}
+]}

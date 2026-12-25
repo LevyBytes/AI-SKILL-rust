@@ -1,0 +1,34 @@
+# `clippy::iter_on_single_items` (nursery)
+
+Group: `clippy::nursery`. Default level: allow. Added in: 1.65.0.
+
+Message: Iterator for array of length 1
+
+## What it does
+
+Checks for calls to `iter`, `iter_mut` or `into_iter` on collections containing a single item
+
+## Why is this bad?
+
+It is simpler to use the once function from the standard library:
+
+## Example
+
+```rust,no_run
+let a = [123].iter();
+let b = Some(123).into_iter();
+```
+
+Use instead:
+
+```rust,no_run
+use std::iter;
+let a = iter::once(&123);
+let b = iter::once(123);
+```
+
+## Known problems
+
+The type of the resulting iterator might become incompatible with its usage
+
+Source: [`methods/mod.rs`](https://github.com/rust-lang/rust/blob/1.100.1/src/tools/clippy/clippy_lints/src/methods/mod.rs#L1502).

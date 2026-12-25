@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/std/os/unix/fs/file-type-ext-trait", "topics": [
+  {"topic": "`std::os::unix::fs::FileTypeExt` trait", "file": "file-type-ext-trait.md", "summary": "Open when `is_fifo` or a sister method is not found on `FileType` because its trait is not in scope.", "keywords": []},
+  {"topic": "`std::os::unix::fs::FileTypeExt`: `is_block_device` and `is_char_device`", "file": "is-block-device-and-is-char-device.md", "summary": "Open when code on Unix must recognize block and character device files.", "keywords": ["is_block_device", "is_char_device"]},
+  {"topic": "`std::os::unix::fs::FileTypeExt`: `is_fifo`", "file": "is-fifo.md", "summary": "Open when code on Unix must recognize a named pipe.", "keywords": []},
+  {"topic": "`std::os::unix::fs::FileTypeExt`: `is_socket`", "file": "is-socket.md", "summary": "Open when code on Unix must recognize a socket file.", "keywords": []}
+]}

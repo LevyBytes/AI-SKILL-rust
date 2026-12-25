@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/fmt/arguments-struct", "topics": [
+  {"topic": "`std::fmt::Arguments` struct", "file": "arguments-struct.md", "summary": "Open when a function takes the output of `format_args!` to avoid building a `String`.", "keywords": []},
+  {"topic": "`Arguments`: `from_str`", "file": "from-str.md", "summary": "Open when a constant message should be passed where a prepared format string is expected.", "keywords": []},
+  {"topic": "`Arguments`: `as_str`", "file": "as-str.md", "summary": "Open when a logging or panic path wants to skip allocation when the message is a plain literal.", "keywords": []}
+]}

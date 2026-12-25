@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/alloc/vec", "topics": [
+  {"topic": "`std::vec::Drain` struct, with its methods", "file": "drain-struct/INDEX.md", "summary": "Open when working with `Drain`, a draining iterator for `Vec<T>`.", "keywords": []},
+  {"topic": "`std::vec::IntoIter` struct, with its methods and its trait implementations", "file": "into-iter-struct/INDEX.md", "summary": "Open when working with `IntoIter`, an iterator that moves out of a vector.", "keywords": []},
+  {"topic": "`std::vec::Vec` struct, with its methods and its trait implementations", "file": "vec-struct/INDEX.md", "summary": "Open when calling a method of `Vec`: creating, growing, shrinking, converting or taking a vector apart.", "keywords": []},
+  {"topic": "`std::vec` module: basic use and memory layout of `Vec`", "file": "vec-module.md", "summary": "Open when creating, pushing, popping and indexing a vector, or checking which invariants its pointer, length and capacity must meet.", "keywords": []},
+  {"topic": "`std::vec::ExtractIf` struct", "file": "extract-if-struct.md", "summary": "Open when working with `ExtractIf`, an iterator which uses a closure to determine if an element should be removed.", "keywords": ["allocator"]},
+  {"topic": "`std::vec::Splice` struct", "file": "splice-struct.md", "summary": "Open when working with `Splice`, a splicing iterator for `Vec`.", "keywords": []},
+  {"topic": "`std::vec::PeekMut` struct", "file": "peek-mut-struct.md", "summary": "Open when the last item was reached through `Vec::peek_mut` and may be popped.", "keywords": ["pop"]}
+]}

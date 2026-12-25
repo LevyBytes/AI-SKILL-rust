@@ -1,0 +1,15 @@
+{"schema_version": 1, "owner": "references/core/cell/ref-cell-struct", "topics": [
+  {"topic": "`std::cell::RefCell` struct", "file": "ref-cell-struct.md", "summary": "Open when a value behind `&` must be mutated and the borrow rules should be checked while the program runs.", "keywords": []},
+  {"topic": "`RefCell`: creating with `new`, `Default` and `From`", "file": "new-default-and-from.md", "summary": "Open when wrapping a value whose borrows should be checked at run time.", "keywords": ["new", "Default", "From<T>"]},
+  {"topic": "`RefCell`: `into_inner`", "file": "into-inner.md", "summary": "Open when the wrapper is no longer needed and its contents are wanted by ownership.", "keywords": []},
+  {"topic": "`RefCell`: `replace`, `replace_with` and `take`", "file": "replace-replace-with-and-take.md", "summary": "Open when the old contents must be moved out while a new, computed or default value goes in.", "keywords": ["replace", "replace_with", "take"]},
+  {"topic": "`RefCell`: `swap`", "file": "swap.md", "summary": "Open when the contents of two cells change places, and an active borrow or the same cell twice would panic.", "keywords": []},
+  {"topic": "`RefCell`: shared access with `borrow` and `try_borrow`, and `BorrowError`", "file": "borrow-and-try-borrow.md", "summary": "Open when code reads the contents and an active mutable borrow should panic or be reported as an error.", "keywords": ["borrow", "try_borrow", "BorrowError"]},
+  {"topic": "`RefCell`: exclusive access with `borrow_mut` and `try_borrow_mut`, and `BorrowMutError`", "file": "borrow-mut-and-try-borrow-mut.md", "summary": "Open when code changes the contents, or a second borrow panics.", "keywords": ["borrow_mut", "try_borrow_mut", "BorrowMutError"]},
+  {"topic": "`RefCell`: `as_ptr`", "file": "as-ptr.md", "summary": "Open when unsafe code needs a `*mut T` to the contents without touching the borrow counter.", "keywords": []},
+  {"topic": "`RefCell`: `get_mut`", "file": "get-mut.md", "summary": "Open when the cell itself is held by `&mut`, so no run-time borrow check is needed.", "keywords": []},
+  {"topic": "`RefCell`: `undo_leak`", "file": "undo-leak.md", "summary": "Open when a leaked `Ref` or `RefMut` guard left the cell permanently borrowed.", "keywords": []},
+  {"topic": "`RefCell`: `try_borrow_unguarded`", "file": "try-borrow-unguarded.md", "summary": "Open when unsafe code wants a plain `&T` without a guard that tracks the borrow.", "keywords": []},
+  {"topic": "`RefCell`: `Clone` implementation", "file": "clone.md", "summary": "Open when cloning a struct that holds the cell, which panics during an active mutable borrow.", "keywords": ["RefCell<T>"]},
+  {"topic": "`RefCell`: comparing with `PartialEq`, `PartialOrd` and `Ord`", "file": "comparison-traits.md", "summary": "Open when two cells are compared or sorted and an active mutable borrow would panic.", "keywords": ["PartialEq", "PartialOrd", "Ord"]}
+]}

@@ -1,0 +1,14 @@
+{"schema_version": 1, "owner": "references/alloc/slice", "topics": [
+  {"topic": "`alloc::slice` module", "file": "slice-module.md", "summary": "Open when choosing what to use from `std::slice`: utilities for the slice primitive type.", "keywords": []},
+  {"topic": "`std::slice::Concat` trait", "file": "concat-trait.md", "summary": "Open when implementing, calling or bounding on `Concat`: helper trait for `[T]::concat`.", "keywords": ["Output", "concat"]},
+  {"topic": "`std::slice::Join` trait", "file": "join-trait.md", "summary": "Open when implementing, calling or bounding on `Join`: helper trait for `[T]::join`.", "keywords": ["Output", "join"]},
+  {"topic": "`[T]`: `sort`", "file": "sort.md", "summary": "Open when a slice is sorted by its elements' own order and equal elements must keep their positions.", "keywords": []},
+  {"topic": "`[T]`: `sort_by`", "file": "sort-by.md", "summary": "Open when a slice is sorted by a closure that compares two elements.", "keywords": []},
+  {"topic": "`[T]`: `sort_by_key`", "file": "sort-by-key.md", "summary": "Open when a slice is sorted by a key that is cheap to compute from each element.", "keywords": []},
+  {"topic": "`[T]`: `sort_by_cached_key`", "file": "sort-by-cached-key.md", "summary": "Open when a slice is sorted by a key that is expensive to compute, so it should be computed once per element.", "keywords": []},
+  {"topic": "`[T]`: copying into a vector with `to_vec` and `to_vec_in`", "file": "to-vec-and-to-vec-in.md", "summary": "Open when a borrowed slice should become an owned `Vec`, in the global or a given allocator.", "keywords": ["to_vec", "to_vec_in"]},
+  {"topic": "`[T]`: `into_vec`", "file": "into-vec.md", "summary": "Open when a `Box<[T]>` becomes a `Vec<T>` without copying its elements.", "keywords": []},
+  {"topic": "`[T]`: `repeat`", "file": "repeat.md", "summary": "Open when the contents of a slice are repeated a number of times in a new vector.", "keywords": []},
+  {"topic": "`[T]`: flattening with `concat`, `join` and the deprecated `connect`", "file": "concat-join-and-connect.md", "summary": "Open when a list of strings or slices is put together into one, with or without a separator.", "keywords": ["concat", "join", "connect"]},
+  {"topic": "`[T]`: ASCII case copies with `to_ascii_uppercase` and `to_ascii_lowercase`", "file": "to-ascii-uppercase-and-to-ascii-lowercase.md", "summary": "Open when bytes need an upper-case or lower-case copy and only the letters A to Z matter.", "keywords": ["to_ascii_uppercase", "to_ascii_lowercase"]}
+]}

@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/compiler-development/getting-started", "topics": [
+  {"topic": "Getting started: contributing to the compiler", "file": "where-to-start.md", "summary": "Open when starting a first contribution and following the guide's pointers to building, issue triage and further resources.", "keywords": []},
+  {"topic": "Finding help and experts for a part of the compiler", "file": "finding-help.md", "summary": "Open when a question about compiler code needs a person who knows it, found through triagebot's assign groups or recent commits.", "keywords": []},
+  {"topic": "What should I work on?", "file": "what-should-i-work-on.md", "summary": "Open when choosing a first task: mentored issues, diagnostics, abandoned `S-inactive` pull requests or missing regression tests.", "keywords": []},
+  {"topic": "Pull requests: ordinary changes and the fork-and-pull model", "file": "pull-requests.md", "summary": "Open when opening a pull request for a bug fix or refactoring, or planning a large cross-cutting change that is hard to review.", "keywords": []}
+]}

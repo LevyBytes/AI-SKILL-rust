@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/language/items/constant-items", "topics": [
+  {"topic": "Constant items and their evaluation", "file": "constant-items.md", "summary": "Open when declaring a `const`, or when an unused constant still makes the build panic.", "keywords": []},
+  {"topic": "Constants with destructors", "file": "constants-with-destructors.md", "summary": "Open when a `const` holds a type that implements `Drop` and it matters when cleanup runs.", "keywords": []},
+  {"topic": "Unnamed constant: `const _`", "file": "unnamed-constant.md", "summary": "Open when a compile-time assertion or a macro needs a constant without a name.", "keywords": []}
+]}

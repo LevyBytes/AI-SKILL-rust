@@ -1,0 +1,16 @@
+{"schema_version": 1, "owner": "references/error-codes/retired/crates-and-abi", "topics": [
+  {"topic": "Retired error code E0136: more than one `main` function", "file": "e0136.md", "summary": "Open when older compiler output shows E0136 for a binary with two functions named `main`.", "keywords": []},
+  {"topic": "Retired error code E0137: more than one `#[main]` function", "file": "e0137.md", "summary": "Open when older compiler output shows E0137 for two functions marked `#[main]`.", "keywords": []},
+  {"topic": "Retired error code E0138: more than one `#[start]` function", "file": "e0138.md", "summary": "Open when older compiler output shows E0138 for two functions marked `#[start]`.", "keywords": []},
+  {"topic": "Retired error code E0132: a `#[start]` function with type parameters", "file": "e0132.md", "summary": "Open when older compiler output shows E0132 for type parameters on the function marked `#[start]`.", "keywords": []},
+  {"topic": "Retired error code E0647: a `#[start]` function with a `where` clause", "file": "e0647.md", "summary": "Open when older compiler output shows E0647 for a `where` clause on the function marked `#[start]`.", "keywords": []},
+  {"topic": "Retired error code E0523: several library files for one crate", "file": "e0523.md", "summary": "Open when older compiler output shows E0523 for two files that both match an `extern crate` or `--extern` name.", "keywords": []},
+  {"topic": "Retired error code E0457: a compiler plugin built only as rlib", "file": "e0457.md", "summary": "Open when older compiler output shows E0457 for a plugin crate that lacks `crate-type = [\"dylib\"]`.", "keywords": []},
+  {"topic": "Retired error code E0498: a malformed `#[plugin]` attribute", "file": "e0498.md", "summary": "Open when older compiler output shows E0498 for `#![plugin(...)]` that does not name one plugin.", "keywords": []},
+  {"topic": "Retired error code E0458: an unknown `kind` in `#[link]`", "file": "e0458.md", "summary": "Open when older compiler output shows E0458 for `#[link(kind = \"...\")]` with a word other than `static`, `dylib`, `framework` or `raw-dylib`.", "keywords": []},
+  {"topic": "Retired error code E0724: `#[ffi_returns_twice]` on an ordinary function", "file": "e0724.md", "summary": "Open when older compiler output shows E0724 for `#[ffi_returns_twice]` outside an `extern` block.", "keywords": []},
+  {"topic": "Retired error code E0755: `#[ffi_pure]` on an ordinary function", "file": "e0755.md", "summary": "Open when older compiler output shows E0755 for `#[ffi_pure]` outside an `extern` block.", "keywords": []},
+  {"topic": "Retired error code E0756: `#[ffi_const]` on an ordinary function", "file": "e0756.md", "summary": "Open when older compiler output shows E0756 for `#[ffi_const]` outside an `extern` block.", "keywords": []},
+  {"topic": "Retired error code E0775: `#[cmse_nonsecure_entry]` without TrustZone-M", "file": "e0775.md", "summary": "Open when older compiler output shows E0775 for `#[cmse_nonsecure_entry]` on a target other than `thumbv8m`.", "keywords": []},
+  {"topic": "Retired error code E0776: `#[cmse_nonsecure_entry]` without the C ABI", "file": "e0776.md", "summary": "Open when older compiler output shows E0776 for a `#[cmse_nonsecure_entry]` function that is not `extern \"C\"`.", "keywords": []}
+]}

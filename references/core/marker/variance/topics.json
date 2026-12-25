@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/core/marker/variance", "topics": [
+  {"topic": "`Variance` trait and the `variance` function", "file": "variance-trait-and-variance-function.md", "summary": "Open when generic code accepts any of the phantom variance markers or constructs one.", "keywords": ["Variance", "variance"]},
+  {"topic": "`std::marker::PhantomContravariant` struct", "file": "phantom-contravariant-struct.md", "summary": "Open when working with `PhantomContravariant`: zero-sized type used to mark a type parameter as contravariant.", "keywords": ["new"]},
+  {"topic": "`std::marker::PhantomContravariantLifetime` struct", "file": "phantom-contravariant-lifetime-struct.md", "summary": "Open when working with `PhantomContravariantLifetime`: zero-sized type used to mark a lifetime as contravariant.", "keywords": ["new"]},
+  {"topic": "`std::marker::PhantomCovariant` struct", "file": "phantom-covariant-struct.md", "summary": "Open when working with `PhantomCovariant`: zero-sized type used to mark a type parameter as covariant.", "keywords": ["new"]},
+  {"topic": "`std::marker::PhantomCovariantLifetime` struct", "file": "phantom-covariant-lifetime-struct.md", "summary": "Open when working with `PhantomCovariantLifetime`: zero-sized type used to mark a lifetime as covariant.", "keywords": ["new"]},
+  {"topic": "`std::marker::PhantomInvariant` struct", "file": "phantom-invariant-struct.md", "summary": "Open when working with `PhantomInvariant`: zero-sized type used to mark a type parameter as invariant.", "keywords": ["new"]},
+  {"topic": "`std::marker::PhantomInvariantLifetime` struct", "file": "phantom-invariant-lifetime-struct.md", "summary": "Open when working with `PhantomInvariantLifetime`: zero-sized type used to mark a lifetime as invariant.", "keywords": ["new"]}
+]}

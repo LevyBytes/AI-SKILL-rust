@@ -1,0 +1,21 @@
+# Comparisons and boolean expressions
+
+- Open when Clippy reports `clippy::needless_bool`, which flags `if c { true } else { false }`, where the condition alone would do. [`clippy::needless_bool` (complexity)](needless-bool-lint.md).
+- Open when Clippy reports `clippy::bool_comparison`, which flags `x == true`, `x != true`, `x < true` and similar comparisons where the variable alone would do. [`clippy::bool_comparison` (complexity)](bool-comparison-lint.md).
+- Open when Clippy reports `clippy::needless_bool_assign`, which flags `if c { x = true } else { x = false }`, where `x = c` would do. [`clippy::needless_bool_assign` (complexity)](needless-bool-assign-lint.md).
+- Open when Clippy reports `clippy::nonminimal_bool`, which flags boolean expressions that can be written more concisely. [`clippy::nonminimal_bool` (pedantic)](nonminimal-bool-lint.md).
+- Open when Clippy reports `clippy::overly_complex_bool_expr`, which flags boolean expressions with parts that never change the result. [`clippy::overly_complex_bool_expr` (pedantic)](overly-complex-bool-expr-lint.md).
+- Open when Clippy reports `clippy::needless_bitwise_bool`, which flags `&` and `|` between booleans, where `&&` and `||` could skip work. [`clippy::needless_bitwise_bool` (pedantic)](needless-bitwise-bool-lint.md).
+- Open when Clippy reports `clippy::eq_op`, which flags an operator with the same operand on both sides, such as `x == x` or `a && a`. [`clippy::eq_op` (correctness)](eq-op-lint.md).
+- Open when Clippy reports `clippy::op_ref`, which flags `&x == y` and similar comparisons that borrow an operand without need. [`clippy::op_ref` (style)](op-ref-lint.md).
+- Open when Clippy reports `clippy::cmp_owned`, which flags a value converted to an owned one only to compare it, such as `x.to_owned() == y`. [`clippy::cmp_owned` (perf)](cmp-owned-lint.md).
+- Open when Clippy reports `clippy::double_comparisons`, which flags two comparisons that one could replace, such as `x == y || x < y`. [`clippy::double_comparisons` (complexity)](double-comparisons-lint.md).
+- Open when Clippy reports `clippy::redundant_comparisons`, which flags two comparisons with constants of which one has no effect, such as `x <= 400 && x < 500`. [`clippy::redundant_comparisons` (correctness)](redundant-comparisons-lint.md).
+- Open when Clippy reports `clippy::impossible_comparisons`, which flags double comparisons that can never succeed. [`clippy::impossible_comparisons` (correctness)](impossible-comparisons-lint.md).
+- Open when Clippy reports `clippy::absurd_extreme_comparisons`, which flags comparisons with the minimum or maximum value of a type that are always true or always false. [`clippy::absurd_extreme_comparisons` (correctness)](absurd-extreme-comparisons-lint.md).
+- Open when Clippy reports `clippy::invalid_upcast_comparisons`, which flags comparisons of a widened integer with a value the original type can never reach. [`clippy::invalid_upcast_comparisons` (pedantic)](invalid-upcast-comparisons-lint.md).
+- Open when Clippy reports `clippy::int_plus_one`, which flags `x >= y + 1` and `x - 1 >= y`, where `x > y` would do. [`clippy::int_plus_one` (complexity)](int-plus-one-lint.md).
+- Open when Clippy reports `clippy::comparison_chain`, which flags a chain of `if` comparisons that `match` with `cmp` could replace. [`clippy::comparison_chain` (pedantic)](comparison-chain-lint.md).
+- Open when Clippy reports `clippy::suspicious_operation_groupings`, which flags an operator that does not fit the operators around it and looks like a copy and paste error. [`clippy::suspicious_operation_groupings` (nursery)](suspicious-operation-groupings-lint.md).
+- Open when Clippy reports `clippy::unit_cmp`, which flags comparisons and assertions between unit values. [`clippy::unit_cmp` (correctness)](unit-cmp-lint.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

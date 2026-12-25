@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/std/io/stdin-struct", "topics": [
+  {"topic": "`std::io::Stdin` struct", "file": "stdin-struct.md", "summary": "Open when several readers share standard input, or reads do nothing in a Windows process without a console.", "keywords": []},
+  {"topic": "`Stdin`: `lock`", "file": "lock.md", "summary": "Open when many reads from standard input should share one guard, for example inside a loop.", "keywords": []},
+  {"topic": "`Stdin`: `read_line`", "file": "read-line.md", "summary": "Open when one typed line should be read, with its newline still at the end.", "keywords": []},
+  {"topic": "`Stdin`: `lines`", "file": "lines.md", "summary": "Open when a filter should process standard input line by line until it ends.", "keywords": []}
+]}

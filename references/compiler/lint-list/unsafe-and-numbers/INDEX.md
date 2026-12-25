@@ -1,0 +1,36 @@
+# Unsafe, pointer, constant and arithmetic lints
+
+- Open when `unsafe_code` fires, which catches usage of `unsafe` code and other potentially unsound constructs like `no_mangle`, `export_name`, and `link_section`. [`unsafe_code` lint (allowed by default)](unsafe-code-lint.md).
+- Open when `unsafe_op_in_unsafe_fn` fires, which detects unsafe operations in unsafe functions without an explicit unsafe block. [`unsafe_op_in_unsafe_fn` lint (allowed by default)](unsafe-op-in-unsafe-fn-lint.md).
+- Open when `dangling_pointers_from_temporaries` fires, which detects getting a pointer to data of a temporary that will immediately get dropped. [`dangling_pointers_from_temporaries` lint (warn by default)](dangling-pointers-from-temporaries-lint.md).
+- Open when `dangling_pointers_from_locals` fires, which detects getting a pointer to data of a local that will be dropped at the end of the function. [`dangling_pointers_from_locals` lint (warn by default)](dangling-pointers-from-locals-lint.md).
+- Open when `deref_nullptr` fires, which detects when a null pointer is dereferenced, which causes undefined behavior. [`deref_nullptr` lint (deny by default)](deref-nullptr-lint.md).
+- Open when `invalid_null_arguments` fires, which checks for invalid usage of null pointers in arguments. [`invalid_null_arguments` lint (deny by default)](invalid-null-arguments-lint.md).
+- Open when `invalid_reference_casting` fires, which checks for casts of `&T` to `&mut T` without using interior mutability. [`invalid_reference_casting` lint (deny by default)](invalid-reference-casting-lint.md).
+- Open when `raw_borrows_via_references` fires, which checks for references that decay immediately into raw borrows. [`raw_borrows_via_references` lint (allowed by default)](raw-borrows-via-references-lint.md).
+- Open when `undropped_manually_drops` fires, because `drop` or `drop_in_place` was called on a `ManuallyDrop` value, which does not drop the inner value. [`undropped_manually_drops` lint (deny by default)](undropped-manually-drops-lint.md).
+- Open when `suspicious_double_ref_op` fires, which checks for `.clone()`, `.borrow()` or `.deref()` on a `&&T` where the call only removes one reference. [`suspicious_double_ref_op` lint (warn by default)](suspicious-double-ref-op-lint.md).
+- Open when `tyvar_behind_raw_pointer` fires, which detects raw pointer to an inference variable. [`tyvar_behind_raw_pointer` lint (warn by default)](tyvar-behind-raw-pointer-lint.md).
+- Open when `invalid_value` fires, which detects creating a value that is not valid, such as a null reference. [`invalid_value` lint (warn by default)](invalid-value-lint.md).
+- Open when `mutable_transmutes` fires, which catches transmuting from `&T` to `&mut T` because it is undefined behavior. [`mutable_transmutes` lint (deny by default)](mutable-transmutes-lint.md).
+- Open when `integer_to_ptr_transmutes` fires, which detects integer to pointer transmutes where the resulting pointers are undefined behavior to dereference. [`integer_to_ptr_transmutes` lint (warn by default)](integer-to-ptr-transmutes-lint.md).
+- Open when `ptr_to_integer_transmute_in_consts` fires, which detects pointer to integer transmute in const functions and associated constants. [`ptr_to_integer_transmute_in_consts` lint (warn by default)](ptr-to-integer-transmute-in-consts-lint.md).
+- Open when `implicit_provenance_casts` fires, which detects integer-to-pointer and pointer-to-integer casts. [`implicit_provenance_casts` lint (allowed by default)](implicit-provenance-casts-lint.md).
+- Open when `enum_intrinsics_non_enums` fires, because `core::mem::discriminant` or `core::mem::variant_count` was called with a type that is not an enum. [`enum_intrinsics_non_enums` lint (deny by default)](enum-intrinsics-non-enums-lint.md).
+- Open when `invalid_from_utf8_unchecked` fires, which checks for calls to `std::str::from_utf8_unchecked` and `std::str::from_utf8_unchecked_mut` with a known invalid UTF-8 value. [`invalid_from_utf8_unchecked` lint (deny by default)](invalid-from-utf8-unchecked-lint.md).
+- Open when `invalid_from_utf8` fires, which checks for calls to `std::str::from_utf8` and `std::str::from_utf8_mut` with a known invalid UTF-8 value. [`invalid_from_utf8` lint (warn by default)](invalid-from-utf8-lint.md).
+- Open when `invalid_atomic_ordering` fires, which detects passing an `Ordering` to an atomic operation that does not support that ordering. [`invalid_atomic_ordering` lint (deny by default)](invalid-atomic-ordering-lint.md).
+- Open when `ambiguous_wide_pointer_comparisons` fires, which checks comparison of `*const/*mut ?Sized` as the operands. [`ambiguous_wide_pointer_comparisons` lint (warn by default)](ambiguous-wide-pointer-comparisons-lint.md).
+- Open when `unpredictable_function_pointer_comparisons` fires, which checks comparison of function pointer as the operands. [`unpredictable_function_pointer_comparisons` lint (warn by default)](unpredictable-function-pointer-comparisons-lint.md).
+- Open when `function_casts_as_integer` fires, which detects cases where a function item is cast to an integer. [`function_casts_as_integer` lint (warn by default)](function-casts-as-integer-lint.md).
+- Open when `arithmetic_overflow` fires, which detects that an arithmetic operation will overflow. [`arithmetic_overflow` lint (deny by default)](arithmetic-overflow-lint.md).
+- Open when `overflowing_literals` fires, which detects literals out of range for their type. [`overflowing_literals` lint (deny by default)](overflowing-literals-lint.md).
+- Open when `invalid_nan_comparisons` fires, which checks comparison with `f32::NAN` or `f64::NAN` as one of the operand. [`invalid_nan_comparisons` lint (warn by default)](invalid-nan-comparisons-lint.md).
+- Open when `ambiguous_negative_literals` fires, which checks for cases that are confusing between a negative literal and a negation that's not part of the literal. [`ambiguous_negative_literals` lint (allowed by default)](ambiguous-negative-literals-lint.md).
+- Open when `float_literal_f32_fallback` fires, which detects situations where the type of an unsuffixed float literal falls back to `f32` instead of `f64` to avoid a compilation error. [`float_literal_f32_fallback` lint (warn by default)](float-literal-f32-fallback-lint.md).
+- Open when `const_item_mutation` fires, which detects attempts to mutate a `const` item. [`const_item_mutation` lint (warn by default)](const-item-mutation-lint.md).
+- Open when `const_item_interior_mutations` fires, which checks for calls which mutates an interior mutable const-item. [`const_item_interior_mutations` lint (warn by default)](const-item-interior-mutations-lint.md).
+- Open when `const_evaluatable_unchecked` fires, which detects a generic constant used in a type. [`const_evaluatable_unchecked` lint (warn by default)](const-evaluatable-unchecked-lint.md).
+- Open when `long_running_const_eval` fires, because a constant takes long to evaluate, which may be an infinite loop. [`long_running_const_eval` lint (deny by default)](long-running-const-eval-lint.md).
+- Open when `large_assignments` fires, which detects when objects of large types are being moved around. [`large_assignments` lint (warn by default)](large-assignments-lint.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

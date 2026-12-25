@@ -1,0 +1,33 @@
+# ABI, linking and target lints
+
+- Open when `improper_ctypes` fires, which detects incorrect use of types in foreign modules. [`improper_ctypes` lint (warn by default)](improper-ctypes-lint.md).
+- Open when `improper_ctypes_definitions` fires, which detects incorrect use of `extern` function definitions. [`improper_ctypes_definitions` lint (warn by default)](improper-ctypes-definitions-lint.md).
+- Open when `c_void_returns` fires, which detects the use of `core::ffi::c_void` as a return type. [`c_void_returns` lint (warn by default)](c-void-returns-lint.md).
+- Open when `clashing_extern_declarations` fires, which detects when an `extern fn` has been declared with the same name but different types. [`clashing_extern_declarations` lint (warn by default)](clashing-extern-declarations-lint.md).
+- Open when `repr_c_enums_larger_than_int` fires, which detects `repr(C)` enums with discriminant values that do not fit into a C `int` or `unsigned int`. [`repr_c_enums_larger_than_int` lint (warn by default)](repr-c-enums-larger-than-int-lint.md).
+- Open when `uses_power_alignment` fires, because a `repr(C)` struct on AIX holds an `f64` that C would align differently. [`uses_power_alignment` lint (warn by default)](uses-power-alignment-lint.md).
+- Open when `aligned_fields_in_packed` fires, which detects fields with `align` representation hints inside `repr(C)` types with `packed` representation hint. [`aligned_fields_in_packed` lint (deny by default)](aligned-fields-in-packed-lint.md).
+- Open when `varargs_without_pattern` fires, which detects when `...` is used as an argument to a non-foreign function without any pattern being specified. [`varargs_without_pattern` lint (deny by default)](varargs-without-pattern-lint.md).
+- Open when `uninhabited_static` fires, because a `static` has a type without values, such as an empty enum. [`uninhabited_static` lint (deny by default)](uninhabited-static-lint.md).
+- Open when `missing_abi` fires, which detects cases where the ABI is omitted from `extern` declarations. [`missing_abi` lint (warn by default)](missing-abi-lint.md).
+- Open when `unsupported_calling_conventions` fires, because `stdcall`, `fastcall` or `cdecl` is used on a target where it has no meaning. [`unsupported_calling_conventions` lint (warn by default)](unsupported-calling-conventions-lint.md).
+- Open when `unsupported_fn_ptr_calling_conventions` fires, because a function pointer type names a calling convention that the target does not support. [`unsupported_fn_ptr_calling_conventions` lint (warn by default)](unsupported-fn-ptr-calling-conventions-lint.md).
+- Open when `ffi_unwind_calls` fires, which detects calls to foreign functions or function pointers with `C-unwind` or other FFI-unwind ABIs. [`ffi_unwind_calls` lint (allowed by default)](ffi-unwind-calls-lint.md).
+- Open when `aarch64_softfloat_neon` fires, which detects usage of `#[target_feature(enable = "neon")]` on softfloat aarch64 targets. [`aarch64_softfloat_neon` lint (deny by default)](aarch64-softfloat-neon-lint.md).
+- Open when `x86_softfloat_sse` fires, which detects usage of `#[target_feature(enable = "sse")]` or target features that imply SSE on softfloat x86 and x86-64 targets. [`x86_softfloat_sse` lint (deny by default)](x86-softfloat-sse-lint.md).
+- Open when `no_mangle_const_items` fires, which detects any `const` items with the `no_mangle` attribute. [`no_mangle_const_items` lint (deny by default)](no-mangle-const-items-lint.md).
+- Open when `invalid_runtime_symbol_definitions` fires, which checks the signature of items whose symbol name is a runtime symbol expected by `core` or `std` differs significantly from the expected signature. [`invalid_runtime_symbol_definitions` lint (deny by default)](invalid-runtime-symbol-definitions-lint.md).
+- Open when `suspicious_runtime_symbol_definitions` fires, which checks the signature of items whose symbol name is a runtime symbol expected by `core` or `std`. [`suspicious_runtime_symbol_definitions` lint (warn by default)](suspicious-runtime-symbol-definitions-lint.md).
+- Open when `deprecated_llvm_intrinsic` fires, which detects usage of deprecated LLVM intrinsics. [`deprecated_llvm_intrinsic` lint (allowed by default)](deprecated-llvm-intrinsic-lint.md).
+- Open when `named_asm_labels` fires, which detects the use of named labels in the inline `asm!` macro. [`named_asm_labels` lint (deny by default)](named-asm-labels-lint.md).
+- Open when `binary_asm_labels` fires, which detects the use of numeric labels containing only binary digits in the inline `asm!` macro. [`binary_asm_labels` lint (deny by default)](binary-asm-labels-lint.md).
+- Open when `asm_sub_register` fires, which detects using only a subset of a register for inline asm inputs. [`asm_sub_register` lint (warn by default)](asm-sub-register-lint.md).
+- Open when `bad_asm_style` fires, which detects the use of the `.intel_syntax` and `.att_syntax` directives. [`bad_asm_style` lint (warn by default)](bad-asm-style-lint.md).
+- Open when `linker_messages` fires, which passes on warnings that the linker printed. [`linker_messages` lint (warn by default)](linker-messages-lint.md).
+- Open when `linker_info` fires, which passes on output of the linker that is only informational. [`linker_info` lint (allowed by default)](linker-info-lint.md).
+- Open when `unknown_crate_types` fires, which detects an unknown crate type found in a `crate_type` attribute. [`unknown_crate_types` lint (deny by default)](unknown-crate-types-lint.md).
+- Open when `inline_no_sanitize` fires, because `#[inline(always)]` and `#[sanitize(xyz = "off")]` stand on one function. [`inline_no_sanitize` lint (warn by default)](inline-no-sanitize-lint.md).
+- Open when `rtsan_nonblocking_async` fires, which detects incompatible use of `#[sanitize(realtime = "nonblocking")]` on async functions. [`rtsan_nonblocking_async` lint (warn by default)](rtsan-nonblocking-async-lint.md).
+- Open when `improper_gpu_kernel_arg` fires, which detects incorrect use of types in `gpu-kernel` arguments. [`improper_gpu_kernel_arg` lint (warn by default)](improper-gpu-kernel-arg-lint.md).
+- Open when `missing_gpu_kernel_export_name` fires, which detects `gpu-kernel` functions that have a mangled name. [`missing_gpu_kernel_export_name` lint (warn by default)](missing-gpu-kernel-export-name-lint.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

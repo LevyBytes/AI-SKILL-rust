@@ -1,0 +1,12 @@
+{"schema_version": 1, "owner": "references/editions/what-are-editions", "topics": [
+  {"topic": "What are Editions?", "file": "what-are-editions.md", "summary": "Open when asking why crates of different editions work together, and what an edition may change.", "keywords": []},
+  {"topic": "Creating a new project with a chosen edition", "file": "creating-a-new-project.md", "summary": "Open when running `cargo new --edition`, or changing the `edition` key by hand.", "keywords": []},
+  {"topic": "Transitioning an existing project to a new edition: updating dependencies and code", "file": "migrating-with-cargo-fix.md", "summary": "Open when upgrading a package with `cargo update` and `cargo fix --edition`, before changing `Cargo.toml`.", "keywords": []},
+  {"topic": "Enabling the new edition, testing your code and reformatting with rustfmt", "file": "enabling-testing-and-reformatting.md", "summary": "Open when the automatic fixes are done, and the `edition` key, `cargo test` and `cargo fmt` come next.", "keywords": []},
+  {"topic": "Migrating to an unstable edition", "file": "migrating-to-an-unstable-edition.md", "summary": "Open when trying an edition that exists only on nightly, with `cargo-features`.", "keywords": []},
+  {"topic": "How migrations work, and partial migration with broken code", "file": "how-migrations-work-and-broken-code.md", "summary": "Open when `cargo fix --edition` backs out its changes, or lints should be applied one at a time.", "keywords": []},
+  {"topic": "Migrating multiple configurations and a large project or workspace", "file": "migrating-configurations-and-workspaces.md", "summary": "Open when code depends on features or target platforms, or packages and targets are upgraded step by step.", "keywords": []},
+  {"topic": "Migrating macros, documentation tests and generated code", "file": "migrating-macros-doctests-and-generated-code.md", "summary": "Open when an upgrade leaves errors in places that `cargo fix` does not change.", "keywords": []},
+  {"topic": "Migrating non-Cargo projects", "file": "migrating-non-cargo-projects.md", "summary": "Open when upgrading code that is built by calling `rustc` directly or by another build system.", "keywords": []},
+  {"topic": "Writing idiomatic code in a new edition", "file": "writing-idiomatic-code-in-a-new-edition.md", "summary": "Open when old style should be modernized after an upgrade with `cargo fix --edition-idioms`, and its known problems matter.", "keywords": []}
+]}

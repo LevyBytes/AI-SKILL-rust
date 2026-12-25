@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/std/std-float-trait", "topics": [
+  {"topic": "`std::simd::StdFloat` trait", "file": "std-float-trait.md", "summary": "Open when asking why the float functions of SIMD vectors are in `std` and not in `core`.", "keywords": []},
+  {"topic": "`StdFloat`: `mul_add`, `sqrt`, `sin` and `cos`", "file": "mul-add-sqrt-sin-and-cos.md", "summary": "Open when computing a fused multiply-add, a square root or an angle function for every lane.", "keywords": ["mul_add", "sqrt", "sin", "cos"]},
+  {"topic": "`StdFloat`: `exp`, `exp2`, `ln`, `log`, `log2` and `log10`", "file": "exp-exp2-and-logarithms.md", "summary": "Open when computing powers of e or two, or logarithms, for every lane.", "keywords": ["exp", "exp2", "ln", "log", "log2", "log10"]},
+  {"topic": "`StdFloat`: `ceil`, `floor`, `round`, `round_ties_even`, `trunc` and `fract`", "file": "rounding-ceil-floor-round-trunc-and-fract.md", "summary": "Open when rounding every SIMD lane to a whole number or keeping only its fraction.", "keywords": ["ceil", "floor", "round", "trunc", "round_ties_even", "fract"]}
+]}

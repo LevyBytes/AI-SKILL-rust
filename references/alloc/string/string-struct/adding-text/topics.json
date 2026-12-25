@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/alloc/string/string-struct/adding-text", "topics": [
+  {"topic": "`String`: appending with `push` and `push_str`", "file": "push-and-push-str.md", "summary": "Open when a `char` or a string slice goes to the end of existing text.", "keywords": ["push_str", "push"]},
+  {"topic": "`String`: `extend_from_within`", "file": "extend-from-within.md", "summary": "Open when a part of a string is repeated at its end.", "keywords": []},
+  {"topic": "`String`: inserting with `insert` and `insert_str`", "file": "insert-and-insert-str.md", "summary": "Open when a `char` or a string slice goes into the middle of existing text at a byte position.", "keywords": ["insert", "insert_str"]},
+  {"topic": "`String`: concatenating with the `+` and `+=` operators", "file": "add-and-add-assign-operators.md", "summary": "Open when `a + &b` moves `a`, or the compiler rejects adding two strings.", "keywords": ["Add<&str>", "AddAssign<&str>"]}
+]}

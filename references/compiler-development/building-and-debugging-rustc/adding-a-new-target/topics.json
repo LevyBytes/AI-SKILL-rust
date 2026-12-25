@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/compiler-development/building-and-debugging-rustc/adding-a-new-target", "topics": [
+  {"topic": "Adding a new target: creating a target specification", "file": "creating-a-target-specification.md", "summary": "Open when writing the target JSON and registering it in `rustc_target` and bootstrap's `STAGE0_MISSING_TARGETS`.", "keywords": []},
+  {"topic": "Specifying a new LLVM: a fork or a pre-built copy", "file": "specifying-a-new-llvm.md", "summary": "Open when the platform needs a different LLVM than the one shipped, or bootstrap should use a local `llvm-config`.", "keywords": []},
+  {"topic": "Patching crates such as `libc` and `cc`", "file": "patching-crates.md", "summary": "Open when a dependency of the compiler does not support the platform yet and an unreleased version must be used through `[patch]`.", "keywords": []},
+  {"topic": "Cross-compiling `rustc` for a new target", "file": "cross-compiling-rustc-for-the-target.md", "summary": "Open when the target specification exists and a host compiler for that platform should be built with `./x install`.", "keywords": []},
+  {"topic": "Promoting a target from tier 2 (target) to tier 2 (host)", "file": "tier-two-target-to-tier-two-host.md", "summary": "Open when a cross-compiled platform should get its own native toolchain through rustup.", "keywords": []}
+]}

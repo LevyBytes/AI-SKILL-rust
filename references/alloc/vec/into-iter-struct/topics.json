@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/alloc/vec/into-iter-struct", "topics": [
+  {"topic": "`std::vec::IntoIter` struct", "file": "into-iter-struct.md", "summary": "Open when reading the declaration and main documentation of `IntoIter`, an iterator that moves out of a vector.", "keywords": []},
+  {"topic": "`std::vec::IntoIter`: the remaining items with `as_slice` and `as_mut_slice`", "file": "as-slice-and-as-mut-slice.md", "summary": "Open when items that a consuming vector iterator has not yielded yet are read or changed in place.", "keywords": ["as_slice", "as_mut_slice"]},
+  {"topic": "`IntoIter`: `allocator`", "file": "allocator.md", "summary": "Open when code needs the allocator behind a consuming vector iterator.", "keywords": []},
+  {"topic": "`IntoIter` implementations of `Default`", "file": "impl-default.md", "summary": "Open when a consuming vector iterator that yields nothing is needed.", "keywords": ["IntoIter<T, A>"]}
+]}

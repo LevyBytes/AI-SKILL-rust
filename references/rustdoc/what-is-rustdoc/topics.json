@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/rustdoc/what-is-rustdoc", "topics": [
+  {"topic": "What rustdoc is, and a first run on a crate", "file": "first-run-on-a-crate.md", "summary": "Open when the generated site is empty or named after the file, and `--crate-name` or a missing `pub` is the reason.", "keywords": []},
+  {"topic": "Using rustdoc with Cargo: `cargo doc`", "file": "using-rustdoc-with-cargo.md", "summary": "Open when building and opening a package's docs, or asking which arguments are passed on.", "keywords": []},
+  {"topic": "Outer `///` and inner `//!` documentation", "file": "outer-and-inner-documentation.md", "summary": "Open when deciding which comment form documents the next item and which the enclosing crate or module.", "keywords": []},
+  {"topic": "Rendering a standalone Markdown file with rustdoc", "file": "using-standalone-markdown-files.md", "summary": "Open when a `README.md` with Rust examples should become an HTML page.", "keywords": []}
+]}

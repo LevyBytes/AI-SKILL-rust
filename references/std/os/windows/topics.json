@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/std/os/windows", "topics": [
+  {"topic": "`std::os::windows::fs` module", "file": "fs/INDEX.md", "summary": "Open when files on Windows need attributes, sharing modes, symbolic links, junctions or reads at an offset.", "keywords": []},
+  {"topic": "`std::os::windows::process` module", "file": "process/INDEX.md", "summary": "Open when a process on Windows needs creation flags, a hidden window, startup attributes or raw exit codes.", "keywords": []},
+  {"topic": "`std::os::windows::ffi` module", "file": "ffi/INDEX.md", "summary": "Open when OS strings on Windows must be converted from or to UTF-16.", "keywords": []},
+  {"topic": "`std::os::windows::io` module", "file": "io/INDEX.md", "summary": "Open when Windows code passes handles or sockets around as owned, borrowed or raw values.", "keywords": []},
+  {"topic": "`std::os::windows::net` module", "file": "net/INDEX.md", "summary": "Open when a Windows program uses Unix domain sockets through `UnixListener`, `UnixStream` and their `SocketAddr`.", "keywords": []},
+  {"topic": "`std::os::windows` module, its `prelude` and `thread`", "file": "module-prelude-and-thread.md", "summary": "Open when deciding what to import for Windows-only extension methods such as `as_raw_handle`.", "keywords": ["windows", "prelude", "thread"]},
+  {"topic": "`std::os::windows::raw`: `HANDLE` and `SOCKET`", "file": "handle-and-socket-types.md", "summary": "Open when a Windows API declaration needs the pointer or integer type behind a handle or socket.", "keywords": []}
+]}

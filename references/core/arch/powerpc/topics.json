@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/core/arch/powerpc", "topics": [
+  {"topic": "AltiVec and VSX intrinsics", "file": "altivec/INDEX.md", "summary": "Open when PowerPC code works on 128-bit vectors through `vec_*` functions, from loads and arithmetic to permutes and comparisons.", "keywords": []},
+  {"topic": "`core::arch::powerpc` module", "file": "powerpc-module.md", "summary": "Open when 32-bit PowerPC code needs the import path, target `cfg` and nightly feature of its intrinsics.", "keywords": []},
+  {"topic": "PowerPC abort: `trap`", "file": "trap-instruction.md", "summary": "Open when code must stop through an instruction that never returns.", "keywords": []},
+  {"topic": "PowerPC vector types: `vector_signed_char` to `vector_double`", "file": "altivec-and-vsx-vector-types.md", "summary": "Open when an AltiVec or VSX signature uses a type such as `vector_bool_char` and its element type, element count or meaning as a mask matters.", "keywords": ["vector_signed_char", "vector_unsigned_char", "vector_bool_char", "vector_signed_short", "vector_unsigned_short", "vector_bool_short", "vector_signed_int", "vector_unsigned_int", "vector_bool_int", "vector_float", "vector_signed_long", "vector_unsigned_long", "vector_bool_long", "vector_double"]}
+]}

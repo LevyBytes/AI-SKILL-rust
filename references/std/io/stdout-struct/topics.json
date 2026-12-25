@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/std/io/stdout-struct", "topics": [
+  {"topic": "`std::io::Stdout` struct", "file": "stdout-struct.md", "summary": "Open when asking when standard output is flushed, or why writes do nothing in a Windows process without a console.", "keywords": []},
+  {"topic": "`Stdout`: `lock`", "file": "lock.md", "summary": "Open when several writes to standard output should share one lock.", "keywords": []},
+  {"topic": "`Stdout`: conversion into `Stdio`", "file": "into-stdio.md", "summary": "Open when a child's errors should go to the parent's output stream.", "keywords": ["Stdio"]}
+]}

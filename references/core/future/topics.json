@@ -1,0 +1,12 @@
+{"schema_version": 1, "owner": "references/core/future", "topics": [
+  {"topic": "`std::future::Future` trait, its `Output` type and the `std::future` module", "file": "future-trait.md", "summary": "Open when implementing a future by hand or bounding on what an async operation returns.", "keywords": ["Future", "Output", "poll", "future"]},
+  {"topic": "`Future`: `poll`", "file": "future-poll.md", "summary": "Open when writing or calling the method that drives a future, including waker registration and polling after completion.", "keywords": []},
+  {"topic": "`std::future::IntoFuture` trait with its `Output` and `IntoFuture` types", "file": "into-future-trait.md", "summary": "Open when a builder or other value should work with `.await` directly.", "keywords": ["IntoFuture", "Output", "into_future"]},
+  {"topic": "`IntoFuture`: `into_future`", "file": "into-future-method.md", "summary": "Open when turning a value into its future without awaiting it yet.", "keywords": []},
+  {"topic": "`std::future`: `ready` and `Ready`", "file": "ready.md", "summary": "Open when a value already at hand must be returned where a future is expected, or unwrapped again without polling.", "keywords": ["Ready", "into_inner", "ready"]},
+  {"topic": "`std::future`: `pending` and `Pending`", "file": "pending.md", "summary": "Open when code needs a placeholder that never completes when awaited.", "keywords": ["Pending", "pending"]},
+  {"topic": "`std::future`: `poll_fn` and `PollFn`", "file": "poll-fn.md", "summary": "Open when a closure that receives the task context should act as a future.", "keywords": ["PollFn", "poll_fn"]},
+  {"topic": "`std::future::poll_fn`: capturing pinned futures in the closure", "file": "poll-fn-capturing-a-pinned-state.md", "summary": "Open when a hand-written select or join polls inner futures inside the closure and they must stay pinned.", "keywords": []},
+  {"topic": "`std::future::join` macro", "file": "join-macro.md", "summary": "Open when two or more async operations should make progress concurrently and all their results are needed.", "keywords": []},
+  {"topic": "`std::future`: `AsyncDrop` and `async_drop_in_place`", "file": "async-drop.md", "summary": "Open when a destructor would have to await, using the unstable asynchronous drop support.", "keywords": ["AsyncDrop", "drop", "async_drop_in_place"]}
+]}

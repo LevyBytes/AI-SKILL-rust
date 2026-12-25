@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/compiler-development/mir-to-binaries/code-generation", "topics": [
+  {"topic": "Updating Rust's LLVM fork", "file": "updating-llvm/INDEX.md", "summary": "Open when an LLVM bugfix must be backported or rustc moved to a new LLVM release.", "keywords": []},
+  {"topic": "Debugging LLVM and codegen bugs", "file": "debugging-llvm/INDEX.md", "summary": "Open when LLVM crashes, miscompiles or optimizes badly and the cause must be isolated and reported.", "keywords": []},
+  {"topic": "Backend agnostic codegen", "file": "backend-agnostic-codegen/INDEX.md", "summary": "Open when codegen code is shared between LLVM, Cranelift and GCC through traits.", "keywords": []},
+  {"topic": "Implicit caller location: `#[track_caller]`", "file": "implicit-caller-location/INDEX.md", "summary": "Open when panic locations must point at the caller, in const evaluation or generated code.", "keywords": []},
+  {"topic": "Code generation: LLVM, linking and metadata", "file": "what-is-llvm-and-how-rustc-uses-it.md", "summary": "Open when asking what LLVM IR and modules are and how rustc hands work to its backend.", "keywords": []}
+]}

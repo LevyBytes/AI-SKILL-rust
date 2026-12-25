@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/style/statements", "topics": [
+  {"topic": "Statements: `let` statements on one line and where to break them", "file": "let-statements.md", "summary": "Open when spacing `let pattern: Type = expr;`, or finding the first place to break it.", "keywords": []},
+  {"topic": "Splitting a `let` expression across lines", "file": "splitting-a-let-expression-across-lines.md", "summary": "Open when the right side of a `let` is a multi-line struct, call or block.", "keywords": []},
+  {"topic": "`else` blocks (let-else statements)", "file": "let-else-statements.md", "summary": "Open when deciding whether `else { return }` stays on the line of the initializer.", "keywords": []},
+  {"topic": "Macros in statement position and expressions in statement position", "file": "macros-and-expressions-in-statement-position.md", "summary": "Open when choosing brackets for a macro call, or deciding whether a line ends in `;`.", "keywords": []}
+]}

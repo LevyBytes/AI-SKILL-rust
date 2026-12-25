@@ -1,0 +1,33 @@
+# `std::slice` module: iterator types, slices from pointers and index traits
+
+- Open when choosing what to use from `std::slice`: slice management and manipulation. [`core::slice` module](slice-module.md).
+- Open when passing a single value where a slice is expected, without copying it. [`std::slice::from_ref` and `from_mut` functions](from-ref-and-from-mut-functions.md).
+- Open when building a slice from a pointer and a length, checking the safety conditions, or choosing its lifetime. [`std::slice::from_raw_parts` and `from_raw_parts_mut` functions](from-raw-parts-and-from-raw-parts-mut-functions.md).
+- Open when checking a call for common mistakes such as joining two slices or accepting a null pointer from another language. [`std::slice::from_raw_parts`: examples of sound and unsound use](from-raw-parts-examples.md).
+- Open when a foreign interface describes elements by a start and an end pointer. [`std::slice::from_ptr_range` function](from-ptr-range-function.md).
+- Open when a foreign interface describes elements by a start and an end pointer and the code must change them. [`std::slice::from_mut_ptr_range` function](from-mut-ptr-range-function.md).
+- Open when a method takes any `RangeBounds<usize>` and must turn it into checked start and end indices, with a panic when out of bounds. [`std::slice::range` function](range-function.md).
+- Open when turning any `RangeBounds<usize>` into checked start and end indices, with `None` when out of bounds. [`std::slice::try_range` function](try-range-function.md).
+- Open when naming, storing or inspecting the iterator that `iter` returns for a slice. [`std::slice::Iter` struct](iter-struct/INDEX.md).
+- Open when naming, storing or inspecting the iterator that `iter_mut` returns for a slice. [`std::slice::IterMut` struct](iter-mut-struct/INDEX.md).
+- Open when implementing, calling or bounding on `SlicePattern`: patterns in slices - currently, only used by `strip_prefix` and `strip_suffix`. [`core::slice::SlicePattern` trait](slice-pattern-trait.md).
+- Open when implementing, calling or bounding on `GetDisjointMutIndex`, a helper trait for `<[T]>::get_disjoint_mut()`. [`core::slice::GetDisjointMutIndex` trait](get-disjoint-mut-index-trait.md).
+- Open when working with `EscapeAscii`, an iterator over the escaped version of a byte slice. [`std::slice::EscapeAscii` struct](escape-ascii-struct.md).
+- Open when working with `SplitAsciiWhitespace`, an iterator over the non-ASCII-whitespace subslices of a byte slice, separated by any amount of ASCII whitespace. [`core::slice::SplitAsciiWhitespace` struct](split-ascii-whitespace-struct.md).
+- Open when naming or storing the iterator that `windows` or `array_windows` returns. [`std::slice::Windows` and `ArrayWindows` structs](windows-and-array-windows-structs.md).
+- Open when naming or storing the iterator over runs that `chunk_by` or `chunk_by_mut` returns. [`std::slice::ChunkBy` and `ChunkByMut` structs](chunk-by-and-chunk-by-mut-structs.md).
+- Open when naming or storing the iterator over blocks that `chunks` or `chunks_mut` returns. [`std::slice::Chunks` and `ChunksMut` structs](chunks-and-chunks-mut-structs.md).
+- Open when working with `ChunksExact`, an iterator over a slice in (non-overlapping) chunks (`chunk_size` elements at a time), starting at the beginning of the slice. [`std::slice::ChunksExact` struct](chunks-exact-struct.md).
+- Open when working with `ChunksExactMut`, an iterator over a slice in (non-overlapping) mutable chunks (`chunk_size` elements at a time), starting at the beginning of the slice. [`std::slice::ChunksExactMut` struct](chunks-exact-mut-struct.md).
+- Open when naming or storing the iterator over blocks from the end that `rchunks` or `rchunks_mut` returns. [`std::slice::RChunks` and `RChunksMut` structs](rchunks-and-rchunks-mut-structs.md).
+- Open when working with `RChunksExact`, an iterator over a slice in (non-overlapping) chunks (`chunk_size` elements at a time), starting at the end of the slice. [`std::slice::RChunksExact` struct](rchunks-exact-struct.md).
+- Open when working with `RChunksExactMut`, an iterator over a slice in (non-overlapping) mutable chunks (`chunk_size` elements at a time), starting at the end of the slice. [`std::slice::RChunksExactMut` struct](rchunks-exact-mut-struct.md).
+- Open when naming or storing the iterator that splits from the end, as returned by `rsplit` or `rsplit_mut`. [`std::slice::RSplit` and `RSplitMut` structs](rsplit-and-rsplit-mut-structs.md).
+- Open when naming or storing the iterator with a limited number of parts from the end that `rsplitn` or `rsplitn_mut` returns. [`std::slice::RSplitN` and `RSplitNMut` structs](rsplitn-and-rsplitn-mut-structs.md).
+- Open when naming the iterator that `split` or `split_mut` returns, or reading what has not been split yet. [`std::slice::Split` and `SplitMut` structs](split-and-split-mut-structs.md).
+- Open when naming or storing the iterator with a limited number of parts that `splitn` or `splitn_mut` returns. [`std::slice::SplitN` and `SplitNMut` structs](splitn-and-splitn-mut-structs.md).
+- Open when naming or storing the iterator that keeps each terminator, as returned by `split_inclusive` or `split_inclusive_mut`. [`std::slice::SplitInclusive` and `SplitInclusiveMut` structs](split-inclusive-and-split-inclusive-mut-structs.md).
+- Open when working with `GetDisjointMutError`, the error type returned by `get_disjoint_mut`. [`std::slice::GetDisjointMutError` enum](get-disjoint-mut-error-enum.md).
+- Open when a generic function accepts any index or range for a slice or `str`, or when an error names this trait. [`std::slice::SliceIndex` trait and its `Output`](slice-index-trait-and-output.md).
+- Open when calling an index's own access methods on a raw or borrowed slice, with an `Option`, a panic or no check. [`SliceIndex`: access with `get`, `get_mut`, `get_unchecked`, `get_unchecked_mut`, `index` and `index_mut`](slice-index-get-get-unchecked-and-index.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

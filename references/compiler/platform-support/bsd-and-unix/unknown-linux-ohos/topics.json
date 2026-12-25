@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/compiler/platform-support/bsd-and-unix/unknown-linux-ohos", "topics": [
+  {"topic": "`*-unknown-linux-ohos`: maintainers and requirements", "file": "maintainers-and-requirements.md", "summary": "Open when checking which OpenHarmony architectures have host tools, and which OpenSSL build `cargo` needs.", "keywords": []},
+  {"topic": "`*-unknown-linux-ohos`: Setup of the OpenHarmony SDK", "file": "sdk-setup.md", "summary": "Open when writing the shell scripts that wrap Clang from the SDK for `aarch64`, `armv7` or `x86_64`.", "keywords": []},
+  {"topic": "`*-unknown-linux-ohos`: building Rust programs, building the target from source, testing and C code", "file": "building-and-testing.md", "summary": "Open when installing the target with `rustup`, setting the linker for Cargo, or compiling a toolchain for OpenHarmony.", "keywords": []}
+]}

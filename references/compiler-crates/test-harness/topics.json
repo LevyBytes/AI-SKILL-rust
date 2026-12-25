@@ -1,0 +1,23 @@
+{"schema_version": 1, "owner": "references/compiler-crates/test-harness", "topics": [
+  {"topic": "`test::bench` module", "file": "bench/INDEX.md", "summary": "Open when writing, running or reporting a nightly benchmark.", "keywords": []},
+  {"topic": "`test::test` module", "file": "test/INDEX.md", "summary": "Open when setting the options of a test run in code, or reading results, metrics and execution times.", "keywords": []},
+  {"topic": "`test::stats` module", "file": "stats/INDEX.md", "summary": "Open when computing the mean, spread or percentiles of measurements.", "keywords": []},
+  {"topic": "`test` crate", "file": "test-crate.md", "summary": "Open when using the unstable `test` crate for benchmarks or a custom test runner.", "keywords": []},
+  {"topic": "`test::ColorConfig` enum", "file": "color-config-enum.md", "summary": "Open when choosing whether test output is colored always, never or by detection.", "keywords": []},
+  {"topic": "`test::OutputFormat` enum", "file": "output-format-enum.md", "summary": "Open when working with `OutputFormat`: format of the test results output.", "keywords": []},
+  {"topic": "`test::TestType` enum", "file": "test-type-enum.md", "summary": "Open when telling unit tests, integration tests and documentation tests apart in a custom runner.", "keywords": []},
+  {"topic": "`test::NamePadding` enum", "file": "name-padding-enum.md", "summary": "Open when deciding whether a test name is padded on the right.", "keywords": []},
+  {"topic": "`test::TestName` enum", "file": "test-name-enum.md", "summary": "Open when giving a hand-built test a static, computed or aligned name, or reading that name as text.", "keywords": ["as_slice", "padding", "with_padding"]},
+  {"topic": "`test::TestFn` enum", "file": "test-fn-enum.md", "summary": "Open when wrapping a static function, a closure or a benchmark so that a custom runner can execute it.", "keywords": ["padding"]},
+  {"topic": "`test::TestId` struct", "file": "test-id-struct.md", "summary": "Open when a custom runner needs the number that identifies one test in a run.", "keywords": []},
+  {"topic": "`test::TestDesc` struct", "file": "test-desc-struct.md", "summary": "Open when describing a test by its name, source location, ignore reason, expected panic and type.", "keywords": ["padded_name", "test_mode"]},
+  {"topic": "`test::TestDescAndFn` struct", "file": "test-desc-and-fn-struct.md", "summary": "Open when pairing a test's description with the code it runs, or building an entry for a documentation test.", "keywords": ["new_doctest"]},
+  {"topic": "`test::TestListOrder` enum", "file": "test-list-order-enum.md", "summary": "Open when working with `TestListOrder`: whether a `TestList`'s tests are known to be sorted by name.", "keywords": []},
+  {"topic": "`test::TestList` struct", "file": "test-list-struct.md", "summary": "Open when working with `TestList`, a list of tests, tagged with whether they are sorted by name.", "keywords": ["new"]},
+  {"topic": "`test::run_tests_console`, `run_tests` and `run_test`", "file": "run-tests-console-run-tests-and-run-test.md", "summary": "Open when a custom harness executes a list of tests or a single one and reports the results.", "keywords": ["run_tests_console", "run_tests", "run_test"]},
+  {"topic": "`test::test_main`, `test_main_env_args` and `test_main_env_args_abort`", "file": "test-main-and-its-env-args-variants.md", "summary": "Open when choosing the entry point that `rustc --test` or a custom harness calls, under unwinding or aborting panics.", "keywords": ["test_main", "test_main_env_args", "test_main_env_args_abort"]},
+  {"topic": "`test::print_merged_doctests_times` function", "file": "print-merged-doctests-times-function.md", "summary": "Open when using `print_merged_doctests_times`: public API used by rustdoc to display the `total` and `compilation` times in the expected format.", "keywords": []},
+  {"topic": "`test::assert_test_result` function", "file": "assert-test-result-function.md", "summary": "Open when a test function returns a `Result` or exit code and the harness decides whether it failed.", "keywords": []},
+  {"topic": "`test::filter_tests` and `convert_benchmarks_to_tests`", "file": "filter-tests-and-convert-benchmarks-to-tests.md", "summary": "Open when a custom harness selects which tests to run or turns its benchmarks into tests.", "keywords": ["filter_tests", "convert_benchmarks_to_tests"]},
+  {"topic": "`test::ERROR_EXIT_CODE` constant", "file": "error-exit-code-constant.md", "summary": "Open when using `ERROR_EXIT_CODE`: process exit code to be used to indicate test failures.", "keywords": []}
+]}

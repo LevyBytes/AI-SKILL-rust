@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/core/io/error-kind-enum", "topics": [
+  {"topic": "`std::io::ErrorKind` enum and how to match on it", "file": "error-kind-enum.md", "summary": "Open when code or a test reacts to several failure categories and later versions may add variants.", "keywords": ["ErrorKind"]},
+  {"topic": "`ErrorKind` variants from `NotFound` to `WriteZero`: files, permissions, network, directories, invalid input and timeouts", "file": "not-found-network-and-filesystem-kinds.md", "summary": "Open when a `match` on a failed file or socket operation needs the meaning of a kind such as `ConnectionReset` or `AlreadyExists`.", "keywords": []},
+  {"topic": "`ErrorKind` variants from `StorageFull` to `Other`: storage, busy resources, interruption, memory and unsupported operations", "file": "storage-interruption-and-platform-kinds.md", "summary": "Open when a full disk, exceeded quota, interrupted system call, `UnexpectedEof` or uncategorized failure must be told apart.", "keywords": []},
+  {"topic": "`From<ErrorKind>` for `std::io::Error`, seen from `ErrorKind`", "file": "from-error-kind-for-error.md", "summary": "Open when a bare kind should become an I/O error without a heap allocation.", "keywords": ["Error"]},
+  {"topic": "`ErrorKind` implementations of `Display`", "file": "impl-display.md", "summary": "Open when a kind should be printed without building a full `std::io::Error` first.", "keywords": []},
+  {"topic": "Traits implemented by `ErrorKind`", "file": "implemented-traits.md", "summary": "Open when a bound or conversion depends on which traits `ErrorKind` implements.", "keywords": []}
+]}

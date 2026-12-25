@@ -1,0 +1,30 @@
+# `for`, `while` and `loop`
+
+- Open when Clippy reports `clippy::needless_range_loop`, which flags a loop over `0..len` that only uses the index to read a collection. [`clippy::needless_range_loop` (style)](needless-range-loop-lint.md).
+- Open when Clippy reports `clippy::explicit_counter_loop`, which flags a `for` loop that counts by hand, where `.enumerate()` would do. [`clippy::explicit_counter_loop` (complexity)](explicit-counter-loop-lint.md).
+- Open when Clippy reports `clippy::unused_enumerate_index`, which flags `enumerate()` where the index is never used. [`clippy::unused_enumerate_index` (style)](unused-enumerate-index-lint.md).
+- Open when Clippy reports `clippy::explicit_iter_loop`, which flags loops over `x.iter()`, where `&x` would do. [`clippy::explicit_iter_loop` (pedantic)](explicit-iter-loop-lint.md).
+- Open when Clippy reports `clippy::explicit_into_iter_loop`, which flags loops over `y.into_iter()`, where `y` alone would do. [`clippy::explicit_into_iter_loop` (pedantic)](explicit-into-iter-loop-lint.md).
+- Open when Clippy reports `clippy::for_kv_map`, which flags a loop over a map that ignores either the keys or the values. [`clippy::for_kv_map` (style)](for-kv-map-lint.md).
+- Open when Clippy reports `clippy::iter_next_loop`, which flags a `for` loop over `x.next()`. [`clippy::iter_next_loop` (correctness)](iter-next-loop-lint.md).
+- Open when Clippy reports `clippy::single_element_loop`, which flags a `for` loop over one element. [`clippy::single_element_loop` (complexity)](single-element-loop-lint.md).
+- Open when Clippy reports `clippy::iter_over_hash_type`, which flags `for` loops over a `HashSet` or `HashMap`, whose order changes. [`clippy::iter_over_hash_type` (restriction)](iter-over-hash-type-lint.md).
+- Open when Clippy reports `clippy::for_unbounded_range`, which flags `for` loops over an unbounded range of integers or characters, such as `0u8..`. [`clippy::for_unbounded_range` (suspicious)](for-unbounded-range-lint.md).
+- Open when Clippy reports `clippy::mut_range_bound`, which flags loops with a range bound that is a mutable variable. [`clippy::mut_range_bound` (suspicious)](mut-range-bound-lint.md).
+- Open when Clippy reports `clippy::manual_find`, which flags a loop that returns the first matching item, where `Iterator::find` would do. [`clippy::manual_find` (complexity)](manual-find-lint.md).
+- Open when Clippy reports `clippy::manual_flatten`, which flags a `for` loop that only uses the `Some` or `Ok` items through an `if let`, where `flatten` would do. [`clippy::manual_flatten` (complexity)](manual-flatten-lint.md).
+- Open when Clippy reports `clippy::manual_memcpy`, which flags `for` loops that copy items between slices one by one, where one call such as `clone_from_slice` would do. [`clippy::manual_memcpy` (perf)](manual-memcpy-lint.md).
+- Open when Clippy reports `clippy::manual_slice_fill`, which flags a loop that sets every element of a slice to one value, where `fill` would do. [`clippy::manual_slice_fill` (style)](manual-slice-fill-lint.md).
+- Open when Clippy reports `clippy::same_item_push`, which flags a `for` loop that pushes the same value into a `Vec` in every round. [`clippy::same_item_push` (style)](same-item-push-lint.md).
+- Open when Clippy reports `clippy::needless_for_each`, which flags `for_each` where a `for` loop would be simpler. [`clippy::needless_for_each` (pedantic)](needless-for-each-lint.md).
+- Open when Clippy reports `clippy::while_let_loop`, which flags a `loop` with a `match` that breaks, where `while let` would do. [`clippy::while_let_loop` (complexity)](while-let-loop-lint.md).
+- Open when Clippy reports `clippy::while_let_on_iterator`, which flags `while let Some(x) = iter.next()`, where a `for` loop would do. [`clippy::while_let_on_iterator` (style)](while-let-on-iterator-lint.md).
+- Open when Clippy reports `clippy::manual_while_let_some`, which flags a loop that tests whether a `Vec` is empty and pops an element in its body, where `while let Some(x) = vec.pop()` would do. [`clippy::manual_while_let_some` (style)](manual-while-let-some-lint.md).
+- Open when Clippy reports `clippy::while_immutable_condition`, which flags a `while` loop whose condition uses variables that the body never changes. [`clippy::while_immutable_condition` (correctness)](while-immutable-condition-lint.md).
+- Open when Clippy reports `clippy::never_loop`, which flags loops whose body always leaves in the first round. [`clippy::never_loop` (correctness)](never-loop-lint.md).
+- Open when Clippy reports `clippy::infinite_loop`, which flags a `loop` that never ends in a function whose return type is not `!`. [`clippy::infinite_loop` (restriction)](infinite-loop-lint.md).
+- Open when Clippy reports `clippy::empty_loop`, which flags `loop {}`, a busy loop that burns CPU cycles without doing anything. [`clippy::empty_loop` (suspicious)](empty-loop-lint.md).
+- Open when Clippy reports `clippy::missing_spin_loop`, which flags an empty loop that waits for an atomic without calling `std::hint::spin_loop()`. [`clippy::missing_spin_loop` (perf)](missing-spin-loop-lint.md).
+- Open when Clippy reports `clippy::needless_continue`, which flags a `continue` at the end of a loop body, or in an `if` block that rearranged code would not need. [`clippy::needless_continue` (pedantic)](needless-continue-lint.md).
+- Open when `clippy::needless_continue` points at a `continue` before an `else`, or at one that ends each arm of a `match`. [`clippy::needless_continue`: `continue` in the first branch or in every `match` arm](needless-continue-in-first-branches-and-match-arms.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

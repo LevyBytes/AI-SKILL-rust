@@ -1,0 +1,13 @@
+{"schema_version": 1, "owner": "references/cargo/faq", "topics": [
+  {"topic": "Is the plan to use GitHub as a package repository, and why build crates.io?", "file": "github-as-a-package-repository.md", "summary": "Open when comparing a central registry with fetching packages directly from Git hosting.", "keywords": []},
+  {"topic": "Will Cargo work with C code, and inside `make` or `ninja`?", "file": "c-code-make-and-ninja.md", "summary": "Open when a project mixes languages or another build tool should call Cargo.", "keywords": []},
+  {"topic": "Does Cargo handle multi-platform packages or cross-compilation, and does it work on Windows?", "file": "cross-compilation-and-windows.md", "summary": "Open when checking which operating systems and per-platform settings are supported.", "keywords": []},
+  {"topic": "Does Cargo support environments, like `production` or `test`?", "file": "production-and-test-environments.md", "summary": "Open when looking for an equivalent of environment-specific settings and dependencies from other package managers.", "keywords": []},
+  {"topic": "Why have `Cargo.lock` in version control?", "file": "cargo-lock-in-version-control.md", "summary": "Open when deciding whether a library or a binary should commit its lock file, and how that affects users and CI.", "keywords": []},
+  {"topic": "Can libraries use `*` as a version for their dependencies?", "file": "wildcard-dependency-versions.md", "summary": "Open when crates.io rejects a wildcard requirement.", "keywords": []},
+  {"topic": "Why `Cargo.toml` and not another file name?", "file": "why-the-file-is-named-cargo-toml.md", "summary": "Open when a lowercase `cargo.toml` is not recognized, or the capital letter needs an explanation.", "keywords": []},
+  {"topic": "How can Cargo work offline?", "file": "working-offline.md", "summary": "Open when builds must not touch the network, with `--offline`, `--frozen`, `cargo fetch` or vendoring.", "keywords": []},
+  {"topic": "Why is Cargo rebuilding my code?", "file": "why-is-cargo-rebuilding-my-code.md", "summary": "Open when nothing changed but crates compile again, and the fingerprint log should show the reason.", "keywords": []},
+  {"topic": "What does \"version conflict\" mean and how to resolve it?", "file": "version-conflicts.md", "summary": "Open when the error says that Cargo failed to select a version which could resolve the conflict.", "keywords": []},
+  {"topic": "Why does my build take up so much space?", "file": "why-the-target-directory-is-large.md", "summary": "Open when the `target` directory fills the disk and debug info, incremental data or old cache entries are suspects.", "keywords": []}
+]}

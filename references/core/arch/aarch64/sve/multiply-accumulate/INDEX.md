@@ -1,0 +1,51 @@
+# SVE: multiply-accumulate, dot products and matrix multiplication
+
+- Open when SVE code adds products onto a running value as `op1 + op2 * op3`, for `f32` elements, or takes a factor from an indexed lane with `svmla_lane_f32`. [SVE: multiply-add, addend first, with `svmla` on `f32`](svmla-f32.md).
+- Open when SVE code adds products onto a running value as `op1 + op2 * op3`, for `f64` elements, or takes a factor from an indexed lane with `svmla_lane_f64`. [SVE: multiply-add, addend first, with `svmla` on `f64`](svmla-f64.md).
+- Open when SVE code adds products onto a running value as `op1 + op2 * op3`, for `s8` and `s16` elements. [SVE: multiply-add, addend first, with `svmla` on `s8` and `s16`](svmla-s8-s16.md).
+- Open when SVE code adds products onto a running value as `op1 + op2 * op3`, for `s32` elements. [SVE: multiply-add, addend first, with `svmla` on `s32`](svmla-s32.md).
+- Open when SVE code adds products onto a running value as `op1 + op2 * op3`, for `s64` elements. [SVE: multiply-add, addend first, with `svmla` on `s64`](svmla-s64.md).
+- Open when SVE code adds products onto a running value as `op1 + op2 * op3`, for `u8` elements. [SVE: multiply-add, addend first, with `svmla` on `u8`](svmla-u8.md).
+- Open when SVE code adds products onto a running value as `op1 + op2 * op3`, for `u16` elements. [SVE: multiply-add, addend first, with `svmla` on `u16`](svmla-u16.md).
+- Open when SVE code adds products onto a running value as `op1 + op2 * op3`, for `u32` elements. [SVE: multiply-add, addend first, with `svmla` on `u32`](svmla-u32.md).
+- Open when SVE code adds products onto a running value as `op1 + op2 * op3`, for `u64` elements. [SVE: multiply-add, addend first, with `svmla` on `u64`](svmla-u64.md).
+- Open when SVE code computes `op1 * op2 + op3`, with a factor as the first operand, for `f32` elements. [SVE: multiply-add, multiplicand first, with `svmad` on `f32`](svmad-f32.md).
+- Open when SVE code computes `op1 * op2 + op3`, with a factor as the first operand, for `f64` elements. [SVE: multiply-add, multiplicand first, with `svmad` on `f64`](svmad-f64.md).
+- Open when SVE code computes `op1 * op2 + op3`, with a factor as the first operand, for `s8` and `s16` elements. [SVE: multiply-add, multiplicand first, with `svmad` on `s8` and `s16`](svmad-s8-s16.md).
+- Open when SVE code computes `op1 * op2 + op3`, with a factor as the first operand, for `s32` elements. [SVE: multiply-add, multiplicand first, with `svmad` on `s32`](svmad-s32.md).
+- Open when SVE code computes `op1 * op2 + op3`, with a factor as the first operand, for `s64` elements. [SVE: multiply-add, multiplicand first, with `svmad` on `s64`](svmad-s64.md).
+- Open when SVE code computes `op1 * op2 + op3`, with a factor as the first operand, for `u8` elements. [SVE: multiply-add, multiplicand first, with `svmad` on `u8`](svmad-u8.md).
+- Open when SVE code computes `op1 * op2 + op3`, with a factor as the first operand, for `u16` elements. [SVE: multiply-add, multiplicand first, with `svmad` on `u16`](svmad-u16.md).
+- Open when SVE code computes `op1 * op2 + op3`, with a factor as the first operand, for `u32` elements. [SVE: multiply-add, multiplicand first, with `svmad` on `u32`](svmad-u32.md).
+- Open when SVE code computes `op1 * op2 + op3`, with a factor as the first operand, for `u64` elements. [SVE: multiply-add, multiplicand first, with `svmad` on `u64`](svmad-u64.md).
+- Open when SVE code takes products away from a running value as `op1 - op2 * op3`, for `f32` elements, or takes a factor from an indexed lane with `svmls_lane_f32`. [SVE: multiply-subtract, minuend first, with `svmls` on `f32`](svmls-f32.md).
+- Open when SVE code takes products away from a running value as `op1 - op2 * op3`, for `f64` elements, or takes a factor from an indexed lane with `svmls_lane_f64`. [SVE: multiply-subtract, minuend first, with `svmls` on `f64`](svmls-f64.md).
+- Open when SVE code takes products away from a running value as `op1 - op2 * op3`, for `s8` and `s16` elements. [SVE: multiply-subtract, minuend first, with `svmls` on `s8` and `s16`](svmls-s8-s16.md).
+- Open when SVE code takes products away from a running value as `op1 - op2 * op3`, for `s32` elements. [SVE: multiply-subtract, minuend first, with `svmls` on `s32`](svmls-s32.md).
+- Open when SVE code takes products away from a running value as `op1 - op2 * op3`, for `s64` elements. [SVE: multiply-subtract, minuend first, with `svmls` on `s64`](svmls-s64.md).
+- Open when SVE code takes products away from a running value as `op1 - op2 * op3`, for `u8` elements. [SVE: multiply-subtract, minuend first, with `svmls` on `u8`](svmls-u8.md).
+- Open when SVE code takes products away from a running value as `op1 - op2 * op3`, for `u16` elements. [SVE: multiply-subtract, minuend first, with `svmls` on `u16`](svmls-u16.md).
+- Open when SVE code takes products away from a running value as `op1 - op2 * op3`, for `u32` elements. [SVE: multiply-subtract, minuend first, with `svmls` on `u32`](svmls-u32.md).
+- Open when SVE code takes products away from a running value as `op1 - op2 * op3`, for `u64` elements. [SVE: multiply-subtract, minuend first, with `svmls` on `u64`](svmls-u64.md).
+- Open when SVE code computes `op3 - op1 * op2`, with a factor as the first operand, for `f32` elements. [SVE: multiply-subtract, multiplicand first, with `svmsb` on `f32`](svmsb-f32.md).
+- Open when SVE code computes `op3 - op1 * op2`, with a factor as the first operand, for `f64` elements. [SVE: multiply-subtract, multiplicand first, with `svmsb` on `f64`](svmsb-f64.md).
+- Open when SVE code computes `op3 - op1 * op2`, with a factor as the first operand, for `s8` and `s16` elements. [SVE: multiply-subtract, multiplicand first, with `svmsb` on `s8` and `s16`](svmsb-s8-s16.md).
+- Open when SVE code computes `op3 - op1 * op2`, with a factor as the first operand, for `s32` elements. [SVE: multiply-subtract, multiplicand first, with `svmsb` on `s32`](svmsb-s32.md).
+- Open when SVE code computes `op3 - op1 * op2`, with a factor as the first operand, for `s64` elements. [SVE: multiply-subtract, multiplicand first, with `svmsb` on `s64`](svmsb-s64.md).
+- Open when SVE code computes `op3 - op1 * op2`, with a factor as the first operand, for `u8` elements. [SVE: multiply-subtract, multiplicand first, with `svmsb` on `u8`](svmsb-u8.md).
+- Open when SVE code computes `op3 - op1 * op2`, with a factor as the first operand, for `u16` elements. [SVE: multiply-subtract, multiplicand first, with `svmsb` on `u16`](svmsb-u16.md).
+- Open when SVE code computes `op3 - op1 * op2`, with a factor as the first operand, for `u32` elements. [SVE: multiply-subtract, multiplicand first, with `svmsb` on `u32`](svmsb-u32.md).
+- Open when SVE code computes `op3 - op1 * op2`, with a factor as the first operand, for `u64` elements. [SVE: multiply-subtract, multiplicand first, with `svmsb` on `u64`](svmsb-u64.md).
+- Open when SVE code negates a running value plus a product, as `-op1 - op2 * op3`, for `f32` elements. [SVE: negated multiply-add, addend first, with `svnmla` on `f32`](svnmla-f32.md).
+- Open when SVE code negates a running value plus a product, as `-op1 - op2 * op3`, for `f64` elements. [SVE: negated multiply-add, addend first, with `svnmla` on `f64`](svnmla-f64.md).
+- Open when SVE code negates the sum of a product and the last operand, as `-op3 - op1 * op2`, for `f32` elements. [SVE: negated multiply-add, multiplicand first, with `svnmad` on `f32`](svnmad-f32.md).
+- Open when SVE code negates the sum of a product and the last operand, as `-op3 - op1 * op2`, for `f64` elements. [SVE: negated multiply-add, multiplicand first, with `svnmad` on `f64`](svnmad-f64.md).
+- Open when SVE code takes a running value away from a product, as `op2 * op3 - op1`, for `f32` elements. [SVE: negated multiply-subtract, minuend first, with `svnmls` on `f32`](svnmls-f32.md).
+- Open when SVE code takes a running value away from a product, as `op2 * op3 - op1`, for `f64` elements. [SVE: negated multiply-subtract, minuend first, with `svnmls` on `f64`](svnmls-f64.md).
+- Open when SVE code takes the last operand away from a product, as `op1 * op2 - op3`, for `f32` elements. [SVE: negated multiply-subtract, multiplicand first, with `svnmsb` on `f32`](svnmsb-f32.md).
+- Open when SVE code takes the last operand away from a product, as `op1 * op2 - op3`, for `f64` elements. [SVE: negated multiply-subtract, multiplicand first, with `svnmsb` on `f64`](svnmsb-f64.md).
+- Open when SVE code sums groups of four 8-bit or 16-bit products into 32-bit or 64-bit lanes, by vector, scalar or indexed lane. [SVE: dot products of same-sign integers with `svdot`](svdot.md).
+- Open when SVE code sums products of `i8` and `u8` values into `i32` lanes with the `i8mm` feature. [SVE: dot products of mixed-sign bytes with `svsudot` and `svusdot`](svsudot-svusdot.md).
+- Open when SVE code multiplies small matrices held in vectors and adds the result, with the `f32mm`, `f64mm` or `i8mm` feature. [SVE: matrix multiply-accumulate with `svmmla` and `svusmmla`](svmmla-svusmmla.md).
+- Open when SVE code multiplies complex numbers stored as pairs, one rotation at a time, or by an indexed `f32` pair. [SVE: complex multiply-add with `svcmla` on `f32` and `f64`](svcmla.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

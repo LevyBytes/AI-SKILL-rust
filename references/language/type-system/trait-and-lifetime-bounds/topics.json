@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/language/type-system/trait-and-lifetime-bounds", "topics": [
+  {"topic": "Where trait and lifetime bounds are written, `?Sized` and use bounds", "file": "where-trait-and-lifetime-bounds-are-written.md", "summary": "Open when adding `T: Trait + 'a` in a parameter list, supertrait or where clause, and asking what it permits.", "keywords": []},
+  {"topic": "Bounds checked at the definition", "file": "bounds-checked-at-the-definition.md", "summary": "Open when a bound without type parameters, such as `i32: Trait`, is an error where it is written.", "keywords": []},
+  {"topic": "Lifetime bounds: `'a: 'b` and `T: 'a`", "file": "lifetime-bounds.md", "summary": "Open when one reference must outlive another, or a type must not contain short borrows.", "keywords": []},
+  {"topic": "Higher-ranked trait bounds: `for<'a>`", "file": "higher-ranked-trait-bounds.md", "summary": "Open when a closure or trait must work for every lifetime, not for one chosen by the caller.", "keywords": []},
+  {"topic": "Implied bounds", "file": "implied-bounds.md", "summary": "Open when `&'a T` makes `T: 'a` unnecessary, but a trait bound still has to be repeated.", "keywords": []}
+]}

@@ -1,0 +1,12 @@
+{"schema_version": 1, "owner": "references/std/sync/mpmc", "topics": [
+  {"topic": "`std::sync::mpmc::Sender` struct, with its methods", "file": "sender-struct/INDEX.md", "summary": "Open when working with `Sender`, the sending-half of Rust's synchronous `channel` type.", "keywords": []},
+  {"topic": "`std::sync::mpmc::Receiver` struct, with its methods", "file": "receiver-struct/INDEX.md", "summary": "Open when working with `Receiver`, the receiving half of Rust's `channel` (or `sync_channel`) type.", "keywords": []},
+  {"topic": "`std::sync::mpmc` module: channel kinds and disconnection", "file": "mpmc-module-and-disconnection.md", "summary": "Open when choosing between an unbounded and a bounded channel, or asking why a send or receive returns an error.", "keywords": ["mpmc"]},
+  {"topic": "`std::sync::mpmc`: usage examples", "file": "examples.md", "summary": "Open when several worker threads should take jobs from one queue, or a receive fails because the sender panicked.", "keywords": []},
+  {"topic": "`std::sync::mpmc::channel` function", "file": "channel-function.md", "summary": "Open when creating a channel with an unlimited buffer whose sender never waits.", "keywords": []},
+  {"topic": "`std::sync::mpmc::sync_channel` function", "file": "sync-channel-function.md", "summary": "Open when creating a channel with a fixed buffer, or a rendezvous with a bound of 0, so that a fast producer waits.", "keywords": []},
+  {"topic": "`std::sync::mpmc::SendTimeoutError` enum", "file": "send-timeout-error-enum.md", "summary": "Open when working with `SendTimeoutError`, an error returned from the `send_timeout` method.", "keywords": []},
+  {"topic": "`std::sync::mpmc::Iter` struct", "file": "iter-struct.md", "summary": "Open when working with `Iter`, an iterator over messages on a `Receiver`, created by `iter`.", "keywords": []},
+  {"topic": "`std::sync::mpmc::TryIter` struct", "file": "try-iter-struct.md", "summary": "Open when working with `TryIter`, an iterator that attempts to yield all pending values for a `Receiver`, created by `try_iter`.", "keywords": []},
+  {"topic": "`std::sync::mpmc::IntoIter` struct", "file": "into-iter-struct.md", "summary": "Open when working with `IntoIter`, an owning iterator over messages on a `Receiver`, created by `into_iter`.", "keywords": []}
+]}

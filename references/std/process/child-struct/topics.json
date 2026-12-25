@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/std/process/child-struct", "topics": [
+  {"topic": "`std::process::Child` struct and its `stdin`, `stdout` and `stderr` fields", "file": "child-struct.md", "summary": "Open when a spawned process keeps running after its handle is dropped, stays a zombie, or its pipes must be taken.", "keywords": []},
+  {"topic": "`Child`: `kill`", "file": "kill.md", "summary": "Open when a running child must be ended by force.", "keywords": []},
+  {"topic": "`Child`: `id`", "file": "id.md", "summary": "Open when the PID of a spawned process is needed.", "keywords": []},
+  {"topic": "`Child`: `wait` and `try_wait`", "file": "wait-and-try-wait.md", "summary": "Open when a child's exit status is wanted, either blocking until it ends or polling, for example with a timeout.", "keywords": ["wait", "try_wait"]},
+  {"topic": "`Child`: `wait_with_output`", "file": "wait-with-output.md", "summary": "Open when a spawned child's piped output should be collected until it exits, without a deadlock.", "keywords": []},
+  {"topic": "Traits implemented by `Child`, and its conversion into `OwnedHandle`", "file": "implemented-traits.md", "summary": "Open when the Windows process handle of a child is needed, or a bound depends on this type.", "keywords": ["From<Child>"]}
+]}

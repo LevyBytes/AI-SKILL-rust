@@ -1,0 +1,16 @@
+{"schema_version": 1, "owner": "references/core/convert", "topics": [
+  {"topic": "`std::convert::From` trait", "file": "from-trait/INDEX.md", "summary": "Open when a conversion that cannot fail is implemented or called, which also gives `into()` and `?` on errors.", "keywords": []},
+  {"topic": "`std::convert::AsRef` trait", "file": "as-ref-trait/INDEX.md", "summary": "Open when a function should accept anything that can lend a `&T`, such as `&str` and `String`.", "keywords": []},
+  {"topic": "`std::convert` module: which conversion trait to implement", "file": "convert-module.md", "summary": "Open when choosing between a cheap reference conversion, one that consumes the value and one that can fail.", "keywords": []},
+  {"topic": "`std::convert::Into` trait", "file": "into-trait.md", "summary": "Open when a function should accept anything convertible to its type, or a conversion cannot be written with `From`.", "keywords": ["into"]},
+  {"topic": "`std::convert::TryFrom` trait", "file": "try-from-trait.md", "summary": "Open when a conversion may fail, such as narrowing an integer or validating a value.", "keywords": ["Error", "try_from"]},
+  {"topic": "`std::convert::TryInto` trait", "file": "try-into-trait.md", "summary": "Open when `try_into()` is called or used as a bound, for example to turn a slice into an array.", "keywords": ["Error", "try_into"]},
+  {"topic": "`std::convert::AsMut` trait", "file": "as-mut-trait.md", "summary": "Open when a function should accept several types that can lend a `&mut T`, such as `Vec<T>` and `Box<[T]>`.", "keywords": []},
+  {"topic": "`AsMut`: the `as_mut` method", "file": "as-mut-method.md", "summary": "Open when the exact signature is needed for an implementation or call.", "keywords": []},
+  {"topic": "`std::convert::FloatToFloat` and `FloatToInt` traits", "file": "float-to-float-and-float-to-int-traits.md", "summary": "Open when generic code bounds the target type of a float `cast` or `to_int_unchecked`.", "keywords": ["FloatToFloat", "FloatToInt"]},
+  {"topic": "`std::convert::BoundedCastFromInt` trait", "file": "bounded-cast-from-int-trait.md", "summary": "Open when implementing, calling or bounding on `BoundedCastFromInt`: conversion between integers, wrapping around or saturating at the target type's boundaries.", "keywords": ["wrapping_cast_from", "saturating_cast_from"]},
+  {"topic": "`std::convert::CheckedCastFromInt` trait", "file": "checked-cast-from-int-trait.md", "summary": "Open when implementing, calling or bounding on `CheckedCastFromInt`: fallible conversion between integers.", "keywords": ["checked_cast_from", "unchecked_cast_from", "strict_cast_from"]},
+  {"topic": "`std::convert::Infallible` type alias", "file": "infallible-alias.md", "summary": "Open when working with `Infallible`, the error type for errors that can never happen.", "keywords": []},
+  {"topic": "`std::convert::identity` function", "file": "identity-function.md", "summary": "Open when a closure slot must do nothing, as in `filter_map(identity)`.", "keywords": []},
+  {"topic": "`Into` for every type that has `From`", "file": "blanket-into-from-from.md", "summary": "Open when it is unclear where an `into()` comes from, or which of the two traits to implement.", "keywords": []}
+]}

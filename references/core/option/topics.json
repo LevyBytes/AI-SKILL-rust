@@ -1,0 +1,15 @@
+{"schema_version": 1, "owner": "references/core/option", "topics": [
+  {"topic": "`std::option::Option` enum: every method and trait", "file": "option-enum/INDEX.md", "summary": "Open when a particular method or trait of `Option` is needed.", "keywords": []},
+  {"topic": "`std::option` module: what `Option` is used for", "file": "option-module.md", "summary": "Open when a value may be absent, as in a return value, struct field or argument, and pattern matching should handle both cases.", "keywords": []},
+  {"topic": "`Option` method overview: querying, references, extracting and transforming", "file": "method-overview.md", "summary": "Open when the right method for a task is not known and a grouped list of them helps.", "keywords": []},
+  {"topic": "`Option`: optional pointers instead of null", "file": "nullable-pointers.md", "summary": "Open when a pointer such as `Box<T>` may point to nothing.", "keywords": []},
+  {"topic": "`Option`: the `?` operator", "file": "question-mark-operator.md", "summary": "Open when a function should return `None` early without nested `match` blocks.", "keywords": []},
+  {"topic": "`Option`: size and ABI guarantees", "file": "representation.md", "summary": "Open when unsafe or FFI code relies on `Option<&T>`, `Option<Box<T>>` or another listed type having the size of its contents.", "keywords": []},
+  {"topic": "`Option`: truth tables of `and`, `or`, `xor`, `and_then` and `or_else`", "file": "boolean-operators.md", "summary": "Open when two optional values are combined and the result for each mix of `Some` and `None` must be known.", "keywords": []},
+  {"topic": "`Option`: comparison operators and `PartialOrd`", "file": "comparison-operators-and-partial-ord.md", "summary": "Open when optional values are compared or sorted and the place of `None` matters.", "keywords": ["PartialOrd"]},
+  {"topic": "`Option`: using it as an iterator", "file": "iterating-over-option.md", "summary": "Open when an optional item should be chained, extended or conditionally inserted in an iterator pipeline.", "keywords": []},
+  {"topic": "`Option`: collecting, summing and multiplying iterators of options", "file": "collecting-into-option.md", "summary": "Open when an iterator of optional values should become one optional collection or number.", "keywords": []},
+  {"topic": "`Option`: which method modifies an option in place", "file": "modifying-in-place.md", "summary": "Open when choosing among `insert`, `get_or_insert`, `take` and `replace` for a slot that is held by `&mut`.", "keywords": []},
+  {"topic": "`Option`: pattern matching examples", "file": "pattern-matching-examples.md", "summary": "Open when sample code is wanted for `if let`, `match` or starting a search loop with `None`.", "keywords": []},
+  {"topic": "`std::option`: iterator structs `Iter`, `IterMut` and `IntoIter`", "file": "iter-iter-mut-and-into-iter-structs.md", "summary": "Open when the type returned by iterating over an optional value must be named in a field or signature.", "keywords": ["Iter", "IterMut", "IntoIter"]}
+]}

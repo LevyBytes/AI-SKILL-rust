@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/compiler-crates/test-harness/stats", "topics": [
+  {"topic": "`test::stats::Stats` trait, with its methods", "file": "stats-trait/INDEX.md", "summary": "Open when implementing, calling or bounding on `Stats`: trait that provides simple descriptive statistics on a univariate set of numeric samples.", "keywords": []},
+  {"topic": "`test::stats::Summary` struct", "file": "summary-struct.md", "summary": "Open when working with `Summary`: extracted collection of all the summary statistics of a sample set.", "keywords": ["new"]},
+  {"topic": "`test::stats::winsorize` function", "file": "winsorize-function.md", "summary": "Open when using `winsorize`: winsorize a set of samples, replacing values above the `100-pct` percentile and below the `pct` percentile.", "keywords": []}
+]}

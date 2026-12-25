@@ -1,0 +1,17 @@
+{"schema_version": 1, "owner": "references/std/process/command-struct", "topics": [
+  {"topic": "`std::process::Command` struct", "file": "command-struct.md", "summary": "Open when a program should be run with chosen arguments, or one builder used to start it several times.", "keywords": []},
+  {"topic": "`Command`: `new`", "file": "new.md", "summary": "Open when asking how a program is found on `PATH`, what a relative program path means, or which defaults a new command has.", "keywords": []},
+  {"topic": "`Command`: `arg`", "file": "arg.md", "summary": "Open when passing one argument to a program, and quoting, spaces or shell syntax do not behave as expected.", "keywords": []},
+  {"topic": "`Command`: `args`", "file": "args.md", "summary": "Open when passing a list or iterator of arguments to a program.", "keywords": []},
+  {"topic": "`Command`: `env` and `envs`", "file": "env-and-envs.md", "summary": "Open when a child needs one or several environment variables set.", "keywords": ["env", "envs"]},
+  {"topic": "`Command`: `env_remove`", "file": "env-remove.md", "summary": "Open when a child must not inherit one environment variable.", "keywords": []},
+  {"topic": "`Command`: `env_clear` and `get_env_clear`", "file": "env-clear-and-get-env-clear.md", "summary": "Open when a child must start with an empty environment, or a prepared command must be checked for that.", "keywords": ["env_clear", "get_env_clear"]},
+  {"topic": "`Command`: `current_dir` and `get_current_dir`", "file": "current-dir-and-get-current-dir.md", "summary": "Open when a child must run in another directory, or a prepared command's directory must be read.", "keywords": ["current_dir", "get_current_dir"]},
+  {"topic": "`Command`: `stdin`, `stdout` and `stderr`", "file": "stdin-stdout-and-stderr.md", "summary": "Open when a child's standard streams should be piped, inherited, redirected to a file or discarded.", "keywords": ["stdin", "stdout", "stderr"]},
+  {"topic": "`Command`: `spawn`", "file": "spawn.md", "summary": "Open when a program should run while the parent goes on.", "keywords": []},
+  {"topic": "`Command`: `output`", "file": "output.md", "summary": "Open when a program should run to its end and its printed text be captured.", "keywords": []},
+  {"topic": "`Command`: `status`", "file": "status.md", "summary": "Open when a program should run to its end with its output going to the terminal, and only success matters.", "keywords": []},
+  {"topic": "`Command`: `get_program` and `get_args`", "file": "get-program-and-get-args.md", "summary": "Open when a prepared command must be logged or tested for its program and arguments.", "keywords": ["get_program", "get_args"]},
+  {"topic": "`Command`: `get_envs` and `get_resolved_envs`", "file": "get-envs-and-get-resolved-envs.md", "summary": "Open when a prepared command must be checked for the variables it sets, or for the full environment the child will see.", "keywords": ["get_envs", "get_resolved_envs"]},
+  {"topic": "`Command`: its `Debug` output", "file": "debug-formatting.md", "summary": "Open when a command is printed with `{:?}` for a log, and the text looks like a shell line but is not escaped for one.", "keywords": []}
+]}

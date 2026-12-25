@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/arch/aarch64/sve2/math-functions", "topics": [
+  {"topic": "SVE2: unsigned reciprocal estimate with `svrecpe`", "file": "svrecpe.md", "summary": "Open when SVE2 code estimates one divided by each `u32` lane.", "keywords": []},
+  {"topic": "SVE2: unsigned reciprocal square root estimate with `svrsqrte`", "file": "svrsqrte.md", "summary": "Open when SVE2 code approximates 1/sqrt(x) for `u32` lanes.", "keywords": []},
+  {"topic": "SVE2: base 2 logarithm as an integer with `svlogb`", "file": "svlogb.md", "summary": "Open when SVE2 code wants the power-of-two magnitude of `f32` or `f64` lanes in signed integer lanes.", "keywords": []}
+]}

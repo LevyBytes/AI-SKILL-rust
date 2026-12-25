@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/compiler-development/analysis/the-borrow-checker", "topics": [
+  {"topic": "Tracking moves and initialization", "file": "tracking-moves-and-initialization/INDEX.md", "summary": "Open when borrowck decides whether a variable or field is initialized, moved out of or partly moved.", "keywords": []},
+  {"topic": "Region inference (NLL)", "file": "region-inference/INDEX.md", "summary": "Open when changing or debugging how lifetimes get their values and how region errors are found.", "keywords": []},
+  {"topic": "Drop check", "file": "drop-check/INDEX.md", "summary": "Open when a value is dropped while its type holds references that are no longer live.", "keywords": []},
+  {"topic": "MIR borrow check: what it enforces and its major phases", "file": "mir-borrow-check.md", "summary": "Open when finding where `mir_borrowck` runs type check, region inference and the walk that reports errors.", "keywords": []},
+  {"topic": "The MIR type-check: region uniquification and user types", "file": "the-mir-type-check.md", "summary": "Open when lifetime constraints are collected from MIR, or MIR typeck fails after HIR typeck succeeded.", "keywords": []},
+  {"topic": "Two-phase borrows: reservation and activation", "file": "two-phase-borrows.md", "summary": "Open when `vec.push(vec.len())` style calls are accepted or rejected, or autoref borrows are checked.", "keywords": []},
+  {"topic": "Debugging the borrow checker: region constraint graphs and SCCs", "file": "region-graph-dumps.md", "summary": "Open when `-Z dump-mir-graphviz=yes` output or the `.regioncx.all.dot` files must be read.", "keywords": []}
+]}

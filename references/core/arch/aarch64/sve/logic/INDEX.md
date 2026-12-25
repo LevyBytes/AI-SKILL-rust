@@ -1,0 +1,26 @@
+# SVE: bitwise logic on vectors
+
+- Open when SVE code keeps the bits that two vectors, or a vector and a scalar mask, share, for `s8` and `s16` elements. [SVE: bitwise AND with `svand` on `s8` and `s16`](svand-s8-s16.md).
+- Open when SVE code keeps the bits that two vectors, or a vector and a scalar mask, share, for `s32` and `s64` elements. [SVE: bitwise AND with `svand` on `s32` and `s64`](svand-s32-s64.md).
+- Open when SVE code keeps the bits that two vectors, or a vector and a scalar mask, share, for `u8` and `u16` elements. [SVE: bitwise AND with `svand` on `u8` and `u16`](svand-u8-u16.md).
+- Open when SVE code keeps the bits that two vectors, or a vector and a scalar mask, share, for `u32` and `u64` elements. [SVE: bitwise AND with `svand` on `u32` and `u64`](svand-u32-u64.md).
+- Open when SVE code sets the bits found in either of two operands, for `s8` and `s16` elements. [SVE: bitwise inclusive OR with `svorr` on `s8` and `s16`](svorr-s8-s16.md).
+- Open when SVE code sets the bits found in either of two operands, for `s32` and `s64` elements. [SVE: bitwise inclusive OR with `svorr` on `s32` and `s64`](svorr-s32-s64.md).
+- Open when SVE code sets the bits found in either of two operands, for `u8` and `u16` elements. [SVE: bitwise inclusive OR with `svorr` on `u8` and `u16`](svorr-u8-u16.md).
+- Open when SVE code sets the bits found in either of two operands, for `u32` and `u64` elements. [SVE: bitwise inclusive OR with `svorr` on `u32` and `u64`](svorr-u32-u64.md).
+- Open when SVE code toggles the bits set in a second vector or scalar, for `s8` and `s16` elements. [SVE: bitwise exclusive OR with `sveor` on `s8` and `s16`](sveor-s8-s16.md).
+- Open when SVE code toggles the bits set in a second vector or scalar, for `s32` and `s64` elements. [SVE: bitwise exclusive OR with `sveor` on `s32` and `s64`](sveor-s32-s64.md).
+- Open when SVE code toggles the bits set in a second vector or scalar, for `u8` and `u16` elements. [SVE: bitwise exclusive OR with `sveor` on `u8` and `u16`](sveor-u8-u16.md).
+- Open when SVE code toggles the bits set in a second vector or scalar, for `u32` and `u64` elements. [SVE: bitwise exclusive OR with `sveor` on `u32` and `u64`](sveor-u32-u64.md).
+- Open when SVE code clears the bits of the first operand that are set in the second, for `s8` and `s16` elements. [SVE: bitwise clear with `svbic` on `s8` and `s16`](svbic-s8-s16.md).
+- Open when SVE code clears the bits of the first operand that are set in the second, for `s32` and `s64` elements. [SVE: bitwise clear with `svbic` on `s32` and `s64`](svbic-s32-s64.md).
+- Open when SVE code clears the bits of the first operand that are set in the second, for `u8` and `u16` elements. [SVE: bitwise clear with `svbic` on `u8` and `u16`](svbic-u8-u16.md).
+- Open when SVE code clears the bits of the first operand that are set in the second, for `u32` and `u64` elements. [SVE: bitwise clear with `svbic` on `u32` and `u64`](svbic-u32-u64.md).
+- Open when SVE code flips every bit of the active lanes, for `s8` to `s64` elements. [SVE: bitwise inversion with `svnot` on `s8` to `s64`](svnot-signed.md).
+- Open when SVE code flips every bit of the active lanes, for `u8` to `u64` elements. [SVE: bitwise inversion with `svnot` on `u8` to `u64`](svnot-unsigned.md).
+- Open when SVE code turns zero lanes into one and all other lanes into zero, for `s8` to `s64` elements. [SVE: logical inversion with `svcnot` on `s8` to `s64`](svcnot-signed.md).
+- Open when SVE code turns zero lanes into one and all other lanes into zero, for `u8` to `u64` elements. [SVE: logical inversion with `svcnot` on `u8` to `u64`](svcnot-unsigned.md).
+- Open when SVE code finds the bits that every active lane has set. [SVE: bitwise AND of a whole vector with `svandv`](svandv.md).
+- Open when SVE code finds the bits that at least one active lane has set. [SVE: bitwise inclusive OR of a whole vector with `svorv`](svorv.md).
+- Open when SVE code needs the bits that an odd number of active lanes have set. [SVE: bitwise exclusive OR of a whole vector with `sveorv`](sveorv.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

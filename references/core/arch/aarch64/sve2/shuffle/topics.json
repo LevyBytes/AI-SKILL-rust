@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/core/arch/aarch64/sve2/shuffle", "topics": [
+  {"topic": "SVE2: unpacking the low and high half with `svunpklo` and `svunpkhi`", "file": "svunpklo-svunpkhi.md", "summary": "Open when SVE2 code extends the first or second half of an integer vector to lanes twice as wide.", "keywords": ["svunpklo", "svunpklo_s16", "svunpklo_s32", "svunpklo_s64", "svunpklo_u16", "svunpklo_u32", "svunpklo_u64", "svunpkhi", "svunpkhi_s16", "svunpkhi_s32", "svunpkhi_s64", "svunpkhi_u16", "svunpkhi_u32", "svunpkhi_u64"]},
+  {"topic": "SVE2: unpacking half of a predicate with `svunpklo_b` and `svunpkhi_b`", "file": "svunpklo-b-svunpkhi-b.md", "summary": "Open when SVE2 code turns a predicate for narrow lanes into two predicates for lanes twice as wide.", "keywords": ["svunpklo_b", "svunpkhi_b"]},
+  {"topic": "SVE2: table lookup in two vectors with `svtbl2`", "file": "svtbl2.md", "summary": "Open when SVE2 code permutes lanes by indices that reach across a pair of vectors.", "keywords": []},
+  {"topic": "SVE2: merging table lookup with `svtbx`", "file": "svtbx.md", "summary": "Open when SVE2 code permutes lanes and passes a fallback vector for the lanes the lookup does not fill.", "keywords": []}
+]}

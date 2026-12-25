@@ -1,0 +1,14 @@
+{"schema_version": 1, "owner": "references/cargo/cargo-commands/build-commands", "topics": [
+  {"topic": "`cargo build` command", "file": "cargo-build/INDEX.md", "summary": "Open when compiling a package and its dependencies: choosing packages, targets, features and profiles, or where the artifacts go.", "keywords": []},
+  {"topic": "`cargo check` command", "file": "cargo-check/INDEX.md", "summary": "Open when looking for compile errors faster than with a full build, without producing a binary.", "keywords": []},
+  {"topic": "`cargo run` command", "file": "cargo-run/INDEX.md", "summary": "Open when starting a binary or example of a package and passing it arguments.", "keywords": []},
+  {"topic": "`cargo test` command", "file": "cargo-test/INDEX.md", "summary": "Open when running unit, integration or documentation tests: filtering by name, choosing targets, or showing hidden output.", "keywords": []},
+  {"topic": "`cargo bench` command", "file": "cargo-bench/INDEX.md", "summary": "Open when running benchmarks: filtering by name, choosing targets, or only compiling them.", "keywords": []},
+  {"topic": "`cargo doc` command", "file": "cargo-doc/INDEX.md", "summary": "Open when building HTML documentation for a package and its dependencies, or opening it in a browser.", "keywords": []},
+  {"topic": "`cargo fix` command", "file": "cargo-fix/INDEX.md", "summary": "Open when applying the compiler's suggestions to source code, or migrating a package to the next edition.", "keywords": []},
+  {"topic": "`cargo rustc` command", "file": "cargo-rustc/INDEX.md", "summary": "Open when passing extra compiler flags to one target of a package, or overriding its crate type.", "keywords": []},
+  {"topic": "`cargo rustdoc` command", "file": "cargo-rustdoc/INDEX.md", "summary": "Open when passing extra flags to the documentation tool for one target of a package.", "keywords": []},
+  {"topic": "`cargo clean` command with `--package`, `--workspace`, `--dry-run`, `--doc`, `--release`, `--profile` and `--target`", "file": "cargo-clean-command.md", "summary": "Open when deleting the `target` directory, or only its release output, to free space or force a rebuild.", "keywords": ["-p", "--package", "--workspace", "--dry-run", "--doc", "--release", "--profile", "--target"]},
+  {"topic": "`cargo fetch` command with `--target`", "file": "cargo-fetch-command.md", "summary": "Open when downloading every dependency ahead of time so that later Cargo commands work offline.", "keywords": ["--target"]},
+  {"topic": "`cargo clippy`, `cargo fmt` and `cargo miri` commands: optional components of the toolchain", "file": "cargo-clippy-fmt-and-miri-commands.md", "summary": "Open when linting, formatting or interpreting a crate and Cargo reports that there is no such command, because the component is not installed.", "keywords": []}
+]}

@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/alloc/allocation", "topics": [
+  {"topic": "`alloc::alloc` module and its `Global` allocator", "file": "global-allocator-wrapper.md", "summary": "Open when code passes `Global` as an `Allocator`, or mixes it with the free functions `alloc` and `dealloc`.", "keywords": ["alloc", "Global"]},
+  {"topic": "`std::alloc::alloc` function", "file": "alloc-function.md", "summary": "Open when code must allocate memory with the global allocator.", "keywords": []},
+  {"topic": "`std::alloc::dealloc` function", "file": "dealloc-function.md", "summary": "Open when code must deallocate memory with the global allocator.", "keywords": []},
+  {"topic": "`std::alloc::realloc` function", "file": "realloc-function.md", "summary": "Open when code must reallocate memory with the global allocator.", "keywords": []},
+  {"topic": "`std::alloc::alloc_zeroed` function", "file": "alloc-zeroed-function.md", "summary": "Open when code must allocate zero-initialized memory with the global allocator.", "keywords": []},
+  {"topic": "`std::alloc::handle_alloc_error` function", "file": "handle-alloc-error-function.md", "summary": "Open when code must signal a memory allocation error.", "keywords": []}
+]}

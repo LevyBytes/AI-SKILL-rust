@@ -1,0 +1,19 @@
+{"schema_version": 1, "owner": "references/language/statements-and-expressions/expressions/operator-expressions", "topics": [
+  {"topic": "Type casts with `as`", "file": "casts/INDEX.md", "summary": "Open when converting numbers, enums, characters or pointers with `as` and the exact result or its permission is in question.", "keywords": []},
+  {"topic": "Operator expressions: built-in operators and overloading", "file": "operator-expressions.md", "summary": "Open when asking which operators exist and how user types take part in them.", "keywords": []},
+  {"topic": "Overflow", "file": "overflow.md", "summary": "Open when integer arithmetic or a shift panics in debug builds, or when the compiler flags that control the check are needed.", "keywords": []},
+  {"topic": "Borrow operators `&` and `&mut`", "file": "borrow-operators.md", "summary": "Open when borrowing an expression, or when `&&` means two borrows.", "keywords": []},
+  {"topic": "Raw borrow operators `&raw const` and `&raw mut`", "file": "raw-borrow-operators.md", "summary": "Open when taking the address of a packed field or uninitialized place without making a reference.", "keywords": []},
+  {"topic": "The dereference operator `*`", "file": "the-dereference-operator.md", "summary": "Open when following a pointer, and asking whether `Deref`, `DerefMut` or `unsafe` is involved.", "keywords": []},
+  {"topic": "The try propagation expression: `?` on `Result`, `Option` and `ControlFlow`", "file": "try-operator-on-option-result-and-control-flow.md", "summary": "Open when `?` leaves a function early, and worked examples of what it produces or returns help.", "keywords": []},
+  {"topic": "The try propagation expression: desugaring of `?` and the types it accepts", "file": "try-operator-desugaring.md", "summary": "Open when the expansion with `branch` and `from_residual`, or the `From` conversion of an error, must be known.", "keywords": []},
+  {"topic": "Negation operators `-` and `!`", "file": "negation-operators.md", "summary": "Open when negating a number, or flipping bits or a boolean.", "keywords": []},
+  {"topic": "Arithmetic and logical binary operators", "file": "arithmetic-and-logical-binary-operators.md", "summary": "Open when checking division, remainder, shift or bitwise behavior and the trait behind each symbol.", "keywords": []},
+  {"topic": "Comparison operators", "file": "comparison-operators.md", "summary": "Open when `==` or `<` borrows its operands, or comparisons cannot be chained.", "keywords": []},
+  {"topic": "Lazy boolean operators", "file": "lazy-boolean-operators.md", "summary": "Open when the right side of `&&` or `||` must run only if needed.", "keywords": []},
+  {"topic": "Assignment expressions: basic assignments", "file": "basic-assignments.md", "summary": "Open when `a = b` drops the old value, and the order of these steps matters.", "keywords": []},
+  {"topic": "Destructuring assignments: syntax and desugaring", "file": "destructuring-assignment-syntax-and-desugaring.md", "summary": "Open when assigning to several existing variables at once, as in `(a, b) = (b, a)`.", "keywords": []},
+  {"topic": "Destructuring assignments: temporaries on the right side", "file": "temporaries-in-destructuring-assignment.md", "summary": "Open when a value borrowed as in `[x] = [&temp()]` is used later in the same statement, which fails with E0716.", "keywords": []},
+  {"topic": "Compound assignment expressions: syntax and operand types", "file": "compound-assignment-and-its-operand-types.md", "summary": "Open when `+=` or a similar operator evaluates its right side first for primitive types.", "keywords": []},
+  {"topic": "Compound assignment expressions: evaluation order", "file": "evaluation-order-of-compound-assignment.md", "summary": "Open when `x += x` compiles although the equal trait call does not, or overloaded operators run left to right.", "keywords": []}
+]}

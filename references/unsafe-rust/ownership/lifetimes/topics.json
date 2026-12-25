@@ -1,0 +1,11 @@
+{"schema_version": 1, "owner": "references/unsafe-rust/ownership/lifetimes", "topics": [
+  {"topic": "Lifetimes as named regions of code", "file": "lifetimes.md", "summary": "Open when reading desugared examples with explicit `'a` and `'b` scopes.", "keywords": []},
+  {"topic": "Example: references that outlive referents", "file": "example-references-that-outlive-referents.md", "summary": "Open when a function tries to return a reference to a local value.", "keywords": []},
+  {"topic": "Example: aliasing a mutable reference", "file": "example-aliasing-a-mutable-reference.md", "summary": "Open when pushing to a vector while an element is borrowed is refused, and asking how the compiler reaches that verdict.", "keywords": []},
+  {"topic": "The area covered by a lifetime", "file": "the-area-covered-by-a-lifetime.md", "summary": "Open when a borrow ends at its last use, has gaps, or lasts longer because of a destructor.", "keywords": []},
+  {"topic": "Limits of Lifetimes", "file": "limits-of-lifetimes.md", "summary": "Open when correct code does not compile because a mutable borrow lives too long, as in `mutate_and_share`.", "keywords": []},
+  {"topic": "Lifetime Elision", "file": "lifetime-elision.md", "summary": "Open when expanding an abbreviated signature by the rules, including `impl` headers.", "keywords": []},
+  {"topic": "Unbounded Lifetimes", "file": "unbounded-lifetimes.md", "summary": "Open when dereferencing a raw pointer yields a reference with any lifetime the caller wants.", "keywords": []},
+  {"topic": "Higher-Rank Trait Bounds (HRTBs): The lifetime problem in a closure bound", "file": "the-lifetime-problem-in-a-closure-bound.md", "summary": "Open when desugaring `F: Fn(&(u8, u16)) -> &u8` finds no lifetime that can be named.", "keywords": []},
+  {"topic": "Writing `for<'a>` in a trait bound", "file": "writing-for-a-in-a-trait-bound.md", "summary": "Open when a closure must work for every lifetime.", "keywords": []}
+]}

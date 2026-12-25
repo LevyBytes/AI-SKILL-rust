@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/rustdoc/advanced-features", "topics": [
+  {"topic": "`#[cfg(doc)]`: documenting items for other platforms or features", "file": "cfg-doc.md", "summary": "Open when items behind `cfg(windows)` or a feature are missing from docs built elsewhere.", "keywords": []},
+  {"topic": "Adding search aliases with `#[doc(alias)]`", "file": "search-aliases.md", "summary": "Open when listing several alternative names in one attribute, or asking which characters they may contain.", "keywords": []},
+  {"topic": "Searching rustdoc from the browser's address bar", "file": "custom-search-engines.md", "summary": "Open when building a search URL with `?search=%s` and `go_to_first=true`.", "keywords": []},
+  {"topic": "When `#[repr(...)]` is shown in the docs", "file": "documenting-repr.md", "summary": "Open when a type's layout attribute, such as `repr(transparent)`, is missing from its page or should stay private.", "keywords": []}
+]}

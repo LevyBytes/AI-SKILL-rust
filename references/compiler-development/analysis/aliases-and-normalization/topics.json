@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/compiler-development/analysis/aliases-and-normalization", "topics": [
+  {"topic": "Aliases: kinds, and rigid, ambiguous and unnormalized aliases", "file": "alias-kinds-and-rigid-aliases.md", "summary": "Open when deciding whether a `TyKind::Alias` can still be normalized or must be treated as its own type.", "keywords": []},
+  {"topic": "Diverging aliases", "file": "diverging-aliases.md", "summary": "Open when an alias is defined in terms of itself and never reaches an underlying type.", "keywords": []},
+  {"topic": "Const aliases", "file": "const-aliases.md", "summary": "Open when a const item used in the type system appears as `ConstKind::Unevaluated` instead of an alias.", "keywords": []},
+  {"topic": "What is normalization: structural vs deep, and the core logic", "file": "structural-and-deep-normalization.md", "summary": "Open when choosing between replacing only the outermost alias and replacing every alias in a type.", "keywords": []},
+  {"topic": "How to normalize: entry points inside and outside the trait solver", "file": "how-to-normalize.md", "summary": "Open when compiler code must call a normalization function and the right one for this stage or solver is unclear.", "keywords": []},
+  {"topic": "When and where to normalize: old vs new solver", "file": "when-to-normalize-old-vs-new-solver.md", "summary": "Open when an unnormalized alias causes a bug, or a parameter environment or higher ranked type cannot be normalized.", "keywords": []},
+  {"topic": "Handling uses of diverging aliases", "file": "handling-uses-of-diverging-aliases.md", "summary": "Open when working out whether the old or the new solver reports an error when a cyclic alias is normalized.", "keywords": []}
+]}

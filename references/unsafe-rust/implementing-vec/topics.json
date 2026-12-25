@@ -1,0 +1,18 @@
+{"schema_version": 1, "owner": "references/unsafe-rust/implementing-vec", "topics": [
+  {"topic": "Example: Implementing Vec: Layout", "file": "layout.md", "summary": "Open when choosing `NonNull<T>`, capacity and length as fields, and the variance they give.", "keywords": []},
+  {"topic": "Allocating Memory: creating an empty `Vec` without allocating, and aborting when memory runs out", "file": "empty-vec-and-out-of-memory.md", "summary": "Open when `new` should use `NonNull::dangling()`, or a failed allocation should call `handle_alloc_error`.", "keywords": []},
+  {"topic": "Why allocations are limited to `isize::MAX` bytes: `ptr::offset` and GEP inbounds", "file": "why-allocations-stay-within-isize-max.md", "summary": "Open when asking what LLVM assumes about pointer offsets within one allocation, or why empty allocations need care.", "keywords": []},
+  {"topic": "Growing the `Vec` allocation with `alloc` and `realloc`", "file": "growing-the-vec-allocation.md", "summary": "Open when writing `grow`, which doubles the capacity, or asking whether an offset by 0 is safe.", "keywords": []},
+  {"topic": "Push and Pop", "file": "push-and-pop.md", "summary": "Open when writing to and reading from the end with `ptr::write` and `ptr::read`.", "keywords": []},
+  {"topic": "Deallocating in `Drop`", "file": "deallocating.md", "summary": "Open when elements must be dropped before the buffer is freed.", "keywords": []},
+  {"topic": "Deref to a slice", "file": "deref.md", "summary": "Open when the type should gain `len`, `first`, `iter` and other slice methods.", "keywords": []},
+  {"topic": "Insert and Remove", "file": "insert-and-remove.md", "summary": "Open when elements must shift with `ptr::copy` to open or close a gap.", "keywords": []},
+  {"topic": "Designing `IntoIter` with start and end pointers", "file": "designing-into-iter-with-start-and-end-pointers.md", "summary": "Open when yielding elements by value from both ends.", "keywords": []},
+  {"topic": "Iterating both ways and dropping the rest", "file": "iterating-both-ways-and-dropping-the-rest.md", "summary": "Open when writing `next`, `next_back` and a destructor for unread elements.", "keywords": []},
+  {"topic": "`RawVec`: sharing allocation code", "file": "raw-vec.md", "summary": "Open when two types repeat the same pointer, capacity and free logic.", "keywords": []},
+  {"topic": "Drain: sharing iterator code in `RawValIter`", "file": "sharing-iterator-code-in-raw-val-iter.md", "summary": "Open when a borrowing iterator needs the pointer pair of the owning one.", "keywords": []},
+  {"topic": "`IntoIter` and `Drain` built on `RawValIter`", "file": "into-iter-and-drain-built-on-raw-val-iter.md", "summary": "Open when finishing both iterators, with the length set to 0 against leaks.", "keywords": []},
+  {"topic": "Handling Zero-Sized Types: Allocating Zero-Sized Types", "file": "allocating-zero-sized-types.md", "summary": "Open when the allocator must not be asked for zero bytes.", "keywords": []},
+  {"topic": "Iterating Zero-Sized Types", "file": "iterating-zero-sized-types.md", "summary": "Open when start and end pointers are equal although elements remain.", "keywords": []},
+  {"topic": "The Final Code of `Vec`", "file": "the-final-code.md", "summary": "Open when wanting the complete growable array in one file.", "keywords": []}
+]}

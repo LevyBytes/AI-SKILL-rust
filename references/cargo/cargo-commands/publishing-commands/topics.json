@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/cargo/cargo-commands/publishing-commands", "topics": [
+  {"topic": "`cargo package` command", "file": "cargo-package/INDEX.md", "summary": "Open when assembling a crate into a `.crate` file, or checking which files it will contain.", "keywords": []},
+  {"topic": "`cargo publish` command", "file": "cargo-publish/INDEX.md", "summary": "Open when uploading a crate to a registry, or rehearsing it without uploading.", "keywords": []},
+  {"topic": "`cargo yank` command", "file": "cargo-yank/INDEX.md", "summary": "Open when withdrawing a published version, or putting it back.", "keywords": []},
+  {"topic": "`cargo owner` command with `--add`, `--remove`, `--list` and `--token`", "file": "cargo-owner-command.md", "summary": "Open when giving another person or a team the right to publish and yank a crate, or taking that right away.", "keywords": ["-a", "--add", "-r", "--remove", "-l", "--list", "--token"]},
+  {"topic": "`cargo login` command: synopsis, description and examples", "file": "cargo-login-command.md", "summary": "Open when saving an API token through a credential provider before publishing, or asking where the token is stored.", "keywords": []},
+  {"topic": "`cargo logout` command: synopsis, description and examples", "file": "cargo-logout-command.md", "summary": "Open when deleting a saved token from this machine, or learning that the server still accepts it until it is revoked there.", "keywords": []}
+]}

@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/unstable-features", "topics": [
+  {"topic": "Unstable compiler flags", "file": "compiler-flags/INDEX.md", "summary": "Open when passing a `-Z` option to nightly `rustc`", "keywords": []},
+  {"topic": "Unstable language features", "file": "language-features/INDEX.md", "summary": "Open when `#![feature(...)]` enables syntax, types, attributes or target features the stable compiler rejects", "keywords": []},
+  {"topic": "Unstable library features", "file": "library-features/INDEX.md", "summary": "Open when `error[E0658]` names a library feature, or when a nightly library API needs its gate and tracking issue", "keywords": []},
+  {"topic": "Compiler environment variables", "file": "compiler-environment-variables/INDEX.md", "summary": "Open when an environment variable changes how nightly `rustc` behaves or what it logs", "keywords": []},
+  {"topic": "The Unstable Book", "file": "the-unstable-book.md", "summary": "Open when using a nightly feature for the first time: how `#![feature(...)]` turns it on, and why its documentation may be out of date.", "keywords": []}
+]}

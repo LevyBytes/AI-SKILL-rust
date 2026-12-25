@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/fmt/write-trait", "topics": [
+  {"topic": "`std::fmt::Write` trait", "file": "write-trait.md", "summary": "Open when choosing between this text-only trait and `std::io::Write` for an output target.", "keywords": []},
+  {"topic": "`Write`: `write_str` and `write_char`", "file": "write-str-and-write-char.md", "summary": "Open when a custom text sink is implemented, or a string slice or single `char` is sent to one.", "keywords": ["write_str", "write_char"]},
+  {"topic": "`Write`: `write_fmt`", "file": "write-fmt.md", "summary": "Open when `write!` is used with a text sink and the call it expands to matters.", "keywords": []}
+]}

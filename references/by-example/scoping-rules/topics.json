@@ -1,0 +1,21 @@
+{"schema_version": 1, "owner": "references/by-example/scoping-rules", "topics": [
+  {"topic": "RAII: resources freed at the end of a scope", "file": "raii.md", "summary": "Open when checking with Valgrind that a program does not leak, or meeting destructors.", "keywords": []},
+  {"topic": "Ownership and moves", "file": "ownership-and-moves.md", "summary": "Open when a `Box` passed to a function can no longer be used by the caller.", "keywords": []},
+  {"topic": "Mutability changed by a move", "file": "mutability.md", "summary": "Open when an immutable box should become mutable in its new owner.", "keywords": []},
+  {"topic": "Partial moves", "file": "partial-moves.md", "summary": "Open when one field of a struct is moved out and the other is only borrowed with `ref`.", "keywords": []},
+  {"topic": "Borrowing with `&T`", "file": "borrowing.md", "summary": "Open when a box should be lent to one function and then given away to another.", "keywords": []},
+  {"topic": "Mutability of references: `&mut T` and `&T`", "file": "mutable-references.md", "summary": "Open when a function should change a borrowed value, or an immutable value cannot be borrowed as mutable.", "keywords": []},
+  {"topic": "Aliasing of references", "file": "aliasing.md", "summary": "Open when several `&T` borrows and one `&mut T` meet, and asking when the original may be borrowed again.", "keywords": []},
+  {"topic": "The ref pattern", "file": "the-ref-pattern.md", "summary": "Open when `let Point { x: ref ref_to_x, .. }` takes a reference inside a pattern.", "keywords": []},
+  {"topic": "Lifetimes compared with scopes", "file": "lifetimes.md", "summary": "Open when seeing with drawn lines how long a value and its borrows live.", "keywords": []},
+  {"topic": "Explicit annotation of lifetimes", "file": "explicit-annotation.md", "summary": "Open when writing `fn print_refs<'a, 'b>` and asking why `'a` cannot be satisfied by a local value.", "keywords": []},
+  {"topic": "Lifetimes in Functions", "file": "lifetimes-in-functions.md", "summary": "Open when a signature returns one of its reference parameters, or a reference without any input.", "keywords": []},
+  {"topic": "Lifetimes in Methods", "file": "lifetimes-in-methods.md", "summary": "Open when annotating `&'a self` and `&'a mut self` in an `impl` block.", "keywords": []},
+  {"topic": "Lifetimes in Structs and enums", "file": "lifetimes-in-structs.md", "summary": "Open when a type stores a reference, such as `struct Borrowed<'a>(&'a i32)`.", "keywords": []},
+  {"topic": "Lifetimes in Traits", "file": "lifetimes-in-traits.md", "summary": "Open when an `impl<'a> Default for Borrowed<'a>` is needed.", "keywords": []},
+  {"topic": "Lifetime Bounds: `T: 'a`", "file": "lifetime-bounds.md", "summary": "Open when a generic type holds a reference and every reference inside it must live as long.", "keywords": []},
+  {"topic": "Coercion of lifetimes", "file": "lifetime-coercion.md", "summary": "Open when two references of different length are compared, or `'a: 'b` is declared.", "keywords": []},
+  {"topic": "Static: the `'static` Reference lifetime", "file": "static-reference-lifetime.md", "summary": "Open when making a reference that lasts for the whole program through a constant, a literal or `Box::leak`.", "keywords": []},
+  {"topic": "`'static` as a Trait bound", "file": "static-trait-bound.md", "summary": "Open when `T: 'static` refuses a borrowed value but accepts an owned one.", "keywords": []},
+  {"topic": "Elision of lifetimes", "file": "elision.md", "summary": "Open when comparing a signature with and without the annotations the compiler adds.", "keywords": []}
+]}

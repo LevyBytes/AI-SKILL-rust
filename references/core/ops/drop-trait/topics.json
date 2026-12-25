@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/core/ops/drop-trait", "topics": [
+  {"topic": "`std::ops::Drop` trait", "file": "drop-trait.md", "summary": "Open when a type must release a resource such as memory, a file or a socket when it goes out of scope.", "keywords": []},
+  {"topic": "`Drop`: the `drop` method, and why it cannot be called directly", "file": "drop-method-and-explicit-calls.md", "summary": "Open when the destructor body is written, a panic in it matters, or an explicit call gives error E0040.", "keywords": ["drop"]},
+  {"topic": "`Drop`: drop order of fields and variables", "file": "drop-order.md", "summary": "Open when it matters which field or local is released first.", "keywords": []},
+  {"topic": "`Drop`: exclusive with `Copy`", "file": "copy-and-drop-are-exclusive.md", "summary": "Open when the compiler rejects a type that has both traits.", "keywords": []},
+  {"topic": "`Drop`: how destructors interact with the borrow checker", "file": "drop-check.md", "summary": "Open when an error says a borrowed value does not live long enough while its container is dropped, or drop check rules matter for generic types.", "keywords": []},
+  {"topic": "`Drop`: `pin_drop`", "file": "pin-drop.md", "summary": "Open when a pinned type's destructor needs `self: Pin<&mut Self>`.", "keywords": []}
+]}

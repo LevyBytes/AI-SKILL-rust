@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/language/statements-and-expressions", "topics": [
+  {"topic": "Statements", "file": "statements/INDEX.md", "summary": "Open when a `let`, an item inside a function, or an expression with or without `;` behaves unexpectedly in a block.", "keywords": []},
+  {"topic": "Expressions", "file": "expressions/INDEX.md", "summary": "Open when the value, type, precedence or evaluation order of an expression is in question, or whether it is a place that can be borrowed or assigned.", "keywords": []},
+  {"topic": "Statements and expressions: Rust as an expression language", "file": "statements-and-expressions.md", "summary": "Open when asking for the basic difference between code that produces a value and code that only sequences it.", "keywords": []}
+]}

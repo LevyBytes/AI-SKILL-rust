@@ -1,0 +1,12 @@
+{"schema_version": 1, "owner": "references/core/arch/aarch64/sve/reinterpret", "topics": [
+  {"topic": "SVE: reinterpreting any vector as `f32` with `svreinterpret`", "file": "svreinterpret-to-f32.md", "summary": "Open when SVE code needs the bits of another vector as an `svfloat32_t`, without converting any value.", "keywords": []},
+  {"topic": "SVE: reinterpreting any vector as `f64` with `svreinterpret`", "file": "svreinterpret-to-f64.md", "summary": "Open when SVE code needs the bits of another vector as an `svfloat64_t`, without converting any value.", "keywords": []},
+  {"topic": "SVE: reinterpreting any vector as `s8` with `svreinterpret`", "file": "svreinterpret-to-s8.md", "summary": "Open when SVE code needs the bits of another vector as an `svint8_t`, without converting any value.", "keywords": []},
+  {"topic": "SVE: reinterpreting any vector as `s16` with `svreinterpret`", "file": "svreinterpret-to-s16.md", "summary": "Open when SVE code needs the bits of another vector as an `svint16_t`, without converting any value.", "keywords": []},
+  {"topic": "SVE: reinterpreting any vector as `s32` with `svreinterpret`", "file": "svreinterpret-to-s32.md", "summary": "Open when SVE code needs the bits of another vector as an `svint32_t`, without converting any value.", "keywords": []},
+  {"topic": "SVE: reinterpreting any vector as `s64` with `svreinterpret`", "file": "svreinterpret-to-s64.md", "summary": "Open when SVE code needs the bits of another vector as an `svint64_t`, without converting any value.", "keywords": []},
+  {"topic": "SVE: reinterpreting any vector as `u8` with `svreinterpret`", "file": "svreinterpret-to-u8.md", "summary": "Open when SVE code needs the bits of another vector as an `svuint8_t`, without converting any value.", "keywords": []},
+  {"topic": "SVE: reinterpreting any vector as `u16` with `svreinterpret`", "file": "svreinterpret-to-u16.md", "summary": "Open when SVE code needs the bits of another vector as an `svuint16_t`, without converting any value.", "keywords": []},
+  {"topic": "SVE: reinterpreting any vector as `u32` with `svreinterpret`", "file": "svreinterpret-to-u32.md", "summary": "Open when SVE code needs the bits of another vector as an `svuint32_t`, without converting any value.", "keywords": []},
+  {"topic": "SVE: reinterpreting any vector as `u64` with `svreinterpret`", "file": "svreinterpret-to-u64.md", "summary": "Open when SVE code needs the bits of another vector as an `svuint64_t`, without converting any value.", "keywords": []}
+]}

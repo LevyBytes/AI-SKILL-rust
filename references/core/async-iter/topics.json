@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/core/async-iter", "topics": [
+  {"topic": "`std::async_iter::AsyncIterator` trait and its methods", "file": "async-iterator-trait/INDEX.md", "summary": "Open when an async iterator is polled, bounded on or asked how many values remain.", "keywords": []},
+  {"topic": "`std::async_iter` module: overview and how `AsyncIterator` differs from `Iterator`", "file": "async-iter-module.md", "summary": "Open when values arrive over time and the difference between `next` and `poll_next` matters.", "keywords": ["async_iter"]},
+  {"topic": "`std::async_iter`: implementing an async iterator", "file": "implementing-an-async-iterator.md", "summary": "Open when writing a struct that holds its own state and yields values through `poll_next`.", "keywords": []},
+  {"topic": "`std::async_iter`: laziness", "file": "laziness.md", "summary": "Open when a created async iterator does nothing, or the compiler warns that it is unused.", "keywords": []},
+  {"topic": "`std::async_iter::IntoAsyncIterator` trait", "file": "into-async-iterator-trait.md", "summary": "Open when a type is not an async iterator itself but should turn into one.", "keywords": ["Item", "IntoAsyncIter", "into_async_iter"]},
+  {"topic": "`std::async_iter`: `from_iter` and `FromIter`", "file": "from-iter.md", "summary": "Open when an ordinary iterator must be passed to code that expects an async one.", "keywords": ["FromIter", "from_iter"]}
+]}

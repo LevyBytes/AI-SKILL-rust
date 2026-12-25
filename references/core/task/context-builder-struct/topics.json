@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/task/context-builder-struct", "topics": [
+  {"topic": "`std::task::ContextBuilder` struct", "file": "context-builder-struct.md", "summary": "Open when a poll needs a `Context` that carries both a waker and a local waker.", "keywords": []},
+  {"topic": "`ContextBuilder`: `from_waker` and `from`", "file": "from-waker-and-from.md", "summary": "Open when a task context is started from a waker, or copied from an existing one to change part of it.", "keywords": ["from_waker", "from"]},
+  {"topic": "`ContextBuilder`: `waker`, `local_waker`, `ext` and `build`", "file": "setters-and-build.md", "summary": "Open when a task context needs a local waker or extra data for the futures it polls.", "keywords": ["waker", "local_waker", "ext", "build"]}
+]}

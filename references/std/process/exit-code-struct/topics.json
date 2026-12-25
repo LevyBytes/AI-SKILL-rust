@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/std/process/exit-code-struct", "topics": [
+  {"topic": "`std::process::ExitCode` struct", "file": "exit-code-struct.md", "summary": "Open when a first example of returning an exit code from `main` is wanted, or how it differs from a child's `ExitStatus`.", "keywords": []},
+  {"topic": "`ExitCode`: `SUCCESS`, `FAILURE`, `from` a `u8` and the default", "file": "exit-code-values.md", "summary": "Open when `main` must return success, failure or a number of its own to the shell.", "keywords": ["SUCCESS", "FAILURE", "Default", "From<u8>"]},
+  {"topic": "`ExitCode`: `exit_process`", "file": "exit-process.md", "summary": "Open when the program must end at once from deep inside with an `ExitCode` in place of an `i32`.", "keywords": []}
+]}

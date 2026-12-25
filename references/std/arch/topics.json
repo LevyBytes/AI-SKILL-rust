@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/std/arch", "topics": [
+  {"topic": "`std::arch` module: overview, portability and ergonomics", "file": "module-overview-and-ergonomics.md", "summary": "Open when deciding whether to call vendor intrinsics directly, or asking why these calls are `unsafe` and not portable.", "keywords": ["arch"]},
+  {"topic": "`std::arch`: choosing CPU features at compile time", "file": "static-cpu-feature-detection.md", "summary": "Open when a SIMD function should be compiled only when `cfg(target_feature)` or `-C target-feature` enables it.", "keywords": []},
+  {"topic": "`std::arch`: choosing CPU features at run time", "file": "dynamic-cpu-feature-detection.md", "summary": "Open when one portable binary should call an AVX2 version only on processors that have it.", "keywords": []},
+  {"topic": "`std::arch`: differences from pure hardware behavior", "file": "differences-from-pure-hardware-behavior.md", "summary": "Open when an intrinsic treats NaN, the rounding mode or streaming stores unlike its instruction.", "keywords": []},
+  {"topic": "`std::arch`: modules of the supported architectures", "file": "other-architectures.md", "summary": "Open when finding the module that holds the intrinsics of x86, Arm, RISC-V, PowerPC or another target.", "keywords": []},
+  {"topic": "`std::arch`: auto-vectorization and SSE4.1 hexadecimal encoding examples", "file": "examples.md", "summary": "Open when compiling a plain loop so that LLVM vectorizes it for AVX2, or writing a function with manual intrinsics.", "keywords": []}
+]}

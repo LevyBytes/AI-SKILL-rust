@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/cargo/cargo-reference/sem-ver-compatibility/traits-and-implementations", "topics": [
+  {"topic": "Adding a trait item: major without a default, possibly-breaking with one", "file": "adding-trait-items.md", "summary": "Open when a public trait gets a new method, type or constant that implementors lack or that clashes with another trait's name.", "keywords": []},
+  {"topic": "Major: any change to trait item signatures", "file": "trait-item-signatures.md", "summary": "Open when altering the arguments, bounds or return type of a trait method, even in a way that looks more general.", "keywords": []},
+  {"topic": "Major: adding a trait item that makes the trait non-object safe", "file": "trait-item-that-breaks-object-safety.md", "summary": "Open when users hold the trait as `dyn Trait` and a new item would forbid that.", "keywords": []},
+  {"topic": "Trait type parameters: major without a default, minor with one", "file": "trait-type-parameters.md", "summary": "Open when making an existing trait generic without breaking the implementations and bounds that name it.", "keywords": []},
+  {"topic": "Possibly-breaking change: adding any inherent items", "file": "adding-inherent-items.md", "summary": "Open when a new method on a type could take priority over a trait method that users already call.", "keywords": []}
+]}

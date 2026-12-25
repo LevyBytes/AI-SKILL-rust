@@ -1,0 +1,63 @@
+# Unused, unreachable and redundant code lints
+
+- Open when `unused_variables` fires, which detects variables which are not used in any way. [`unused_variables` lint (warn by default)](unused-variables-lint.md).
+- Open when `unused_assignments` fires, which detects assignments that will never be read. [`unused_assignments` lint (warn by default)](unused-assignments-lint.md).
+- Open when `unused_mut` fires, which detects mut variables which don't need to be mutable. [`unused_mut` lint (warn by default)](unused-mut-lint.md).
+- Open when `dead_code` fires, which detects unused, unexported items. [`dead_code` lint (warn by default)](dead-code-lint.md).
+- Open when `dead_code_pub_in_binary` fires, which detects unused `pub` items in executable crates. [`dead_code_pub_in_binary` lint (allowed by default)](dead-code-pub-in-binary-lint.md).
+- Open when `unused_macros` fires, which detects macros that were not used. [`unused_macros` lint (warn by default)](unused-macros-lint.md).
+- Open when `unused_macro_rules` fires, which detects macro rules that were not used. [`unused_macro_rules` lint (allowed by default)](unused-macro-rules-lint.md).
+- Open when `unused_labels` fires, which detects labels that are never used. [`unused_labels` lint (warn by default)](unused-labels-lint.md).
+- Open when `unused_lifetimes` fires, which detects lifetime parameters that are never used. [`unused_lifetimes` lint (allowed by default)](unused-lifetimes-lint.md).
+- Open when `single_use_lifetimes` fires, which detects lifetimes that are only used once. [`single_use_lifetimes` lint (allowed by default)](single-use-lifetimes-lint.md).
+- Open when `unused_associated_type_bounds` fires, because a trait object names an associated type that is limited to `Self: Sized` and so can never be used. [`unused_associated_type_bounds` lint (warn by default)](unused-associated-type-bounds-lint.md).
+- Open when `unnameable_test_items` fires, which detects `#[test]` functions that are not able to be run by the test harness because they are in a position where they are not nameable. [`unnameable_test_items` lint (warn by default)](unnameable-test-items-lint.md).
+- Open when `unused_imports` fires, which detects imports that are never used. [`unused_imports` lint (warn by default)](unused-imports-lint.md).
+- Open when `redundant_imports` fires, which detects imports that are redundant due to being imported already; either through a previous import, or being present in the prelude. [`redundant_imports` lint (allowed by default)](redundant-imports-lint.md).
+- Open when `unused_extern_crates` fires, which guards against `extern crate` items that are never used. [`unused_extern_crates` lint (allowed by default)](unused-extern-crates-lint.md).
+- Open when `unused_crate_dependencies` fires, which detects crate dependencies that are never used. [`unused_crate_dependencies` lint (allowed by default)](unused-crate-dependencies-lint.md).
+- Open when `unused_qualifications` fires, which detects unnecessarily qualified names. [`unused_qualifications` lint (allowed by default)](unused-qualifications-lint.md).
+- Open when `unused_import_braces` fires, which catches unnecessary braces around an imported item. [`unused_import_braces` lint (allowed by default)](unused-import-braces-lint.md).
+- Open when `unused_must_use` fires, which detects unused result of a type flagged as `#[must_use]`. [`unused_must_use` lint (warn by default)](unused-must-use-lint.md).
+- Open when `unused_results` fires, which checks for the unused result of an expression in a statement. [`unused_results` lint (allowed by default)](unused-results-lint.md).
+- Open when `let_underscore_drop` fires, which checks for statements which don't bind an expression which has a non-trivial Drop implementation to anything, causing the expression. [`let_underscore_drop` lint (allowed by default)](let-underscore-drop-lint.md).
+- Open when `let_underscore_lock` fires, which checks for statements which don't bind a mutex to anything, causing the lock to be released immediately instead of at end of scope. [`let_underscore_lock` lint (deny by default)](let-underscore-lock-lint.md).
+- Open when `must_not_suspend` fires, which guards against values that shouldn't be held across suspend points (`.await`) This will produce. [`must_not_suspend` lint (allowed by default)](must-not-suspend-lint.md).
+- Open when `map_unit_fn` fires, which checks for `Iterator::map` receive a callable that returns `()`. [`map_unit_fn` lint (warn by default)](map-unit-fn-lint.md).
+- Open when `for_loops_over_fallibles` fires, which checks for `for` loops over `Option` or `Result` values. [`for_loops_over_fallibles` lint (warn by default)](for-loops-over-fallibles-lint.md).
+- Open when `dropping_references` fires, which checks for calls to `std::mem::drop` and `std::ptr::drop_in_place` where the dropped type is a reference instead of an owned value. [`dropping_references` lint (warn by default)](dropping-references-lint.md).
+- Open when `dropping_copy_types` fires, which checks for calls to `std::mem::drop` and `std::ptr::drop_in_place` where the dropped value implements the `Copy` trait. [`dropping_copy_types` lint (warn by default)](dropping-copy-types-lint.md).
+- Open when `forgetting_references` fires, which checks for calls to `std::mem::forget` with a reference instead of an owned value. [`forgetting_references` lint (warn by default)](forgetting-references-lint.md).
+- Open when `forgetting_copy_types` fires, which checks for calls to `std::mem::forget` with a value that derives the Copy trait. [`forgetting_copy_types` lint (warn by default)](forgetting-copy-types-lint.md).
+- Open when `noop_method_call` fires, which detects calls that do nothing, such as `<&T as Clone>::clone` where `T` does not implement `Clone`. [`noop_method_call` lint (warn by default)](noop-method-call-lint.md).
+- Open when `path_statements` fires, which detects path statements with no effect. [`path_statements` lint (warn by default)](path-statements-lint.md).
+- Open when `unused_allocation` fires, which detects unnecessary allocations that can be eliminated. [`unused_allocation` lint (warn by default)](unused-allocation-lint.md).
+- Open when `unit_bindings` fires, which detects cases where bindings are useless because they have the unit type `()` as their inferred type. [`unit_bindings` lint (allowed by default)](unit-bindings-lint.md).
+- Open when `useless_ptr_null_checks` fires, which checks for useless null checks against pointers obtained from non-null types. [`useless_ptr_null_checks` lint (warn by default)](useless-ptr-null-checks-lint.md).
+- Open when `unreachable_code` fires, which detects unreachable code paths. [`unreachable_code` lint (warn by default)](unreachable-code-lint.md).
+- Open when `unreachable_patterns` fires, because a `match` arm can never be reached after the arms before it. [`unreachable_patterns` lint (warn by default)](unreachable-patterns-lint.md).
+- Open when `irrefutable_let_patterns` fires, which detects irrefutable patterns in `if let`s, `while let`s, and `if let` guards. [`irrefutable_let_patterns` lint (warn by default)](irrefutable-let-patterns-lint.md).
+- Open when `overlapping_range_endpoints` fires, which detects `match` arms that have range patterns that overlap on their endpoints. [`overlapping_range_endpoints` lint (warn by default)](overlapping-range-endpoints-lint.md).
+- Open when `non_contiguous_range_endpoints` fires, which detects likely off-by-one errors when using exclusive range patterns. [`non_contiguous_range_endpoints` lint (warn by default)](non-contiguous-range-endpoints-lint.md).
+- Open when `unreachable_cfg_select_predicates` fires, which detects unreachable configuration predicates in the `cfg_select!` macro. [`unreachable_cfg_select_predicates` lint (warn by default)](unreachable-cfg-select-predicates-lint.md).
+- Open when `unconditional_recursion` fires, which detects functions that cannot return without calling themselves. [`unconditional_recursion` lint (warn by default)](unconditional-recursion-lint.md).
+- Open when `while_true` fires, which suggests `loop` in place of `while true`. [`while_true` lint (warn by default)](while-true-lint.md).
+- Open when `break_with_label_and_loop` fires, which detects labeled `break` expressions with an unlabeled loop as their value expression. [`break_with_label_and_loop` lint (warn by default)](break-with-label-and-loop-lint.md).
+- Open when `unused_comparisons` fires, which detects comparisons made useless by limits of the types involved. [`unused_comparisons` lint (warn by default)](unused-comparisons-lint.md).
+- Open when `unused_parens` fires, which detects `if`, `match`, `while` and `return` with parentheses; they do not need them. [`unused_parens` lint (warn by default)](unused-parens-lint.md).
+- Open when `unused_braces` fires, which detects unnecessary braces around an expression. [`unused_braces` lint (warn by default)](unused-braces-lint.md).
+- Open when `redundant_semicolons` fires, which detects unnecessary trailing semicolons. [`redundant_semicolons` lint (warn by default)](redundant-semicolons-lint.md).
+- Open when `double_negations` fires, which detects expressions of the form `--x`. [`double_negations` lint (warn by default)](double-negations-lint.md).
+- Open when `unused_unsafe` fires, which detects unnecessary use of an `unsafe` block. [`unused_unsafe` lint (warn by default)](unused-unsafe-lint.md).
+- Open when `unnecessary_transmutes` fires, which detects transmutations that have safer alternatives. [`unnecessary_transmutes` lint (warn by default)](unnecessary-transmutes-lint.md).
+- Open when `trivial_casts` fires, which detects trivial casts which could be replaced with coercion, which may require a temporary variable. [`trivial_casts` lint (allowed by default)](trivial-casts-lint.md).
+- Open when `trivial_numeric_casts` fires, which detects trivial numeric casts of types which could be removed. [`trivial_numeric_casts` lint (allowed by default)](trivial-numeric-casts-lint.md).
+- Open when `redundant_lifetimes` fires, which detects lifetime parameters that are redundant because they are equal to another named lifetime. [`redundant_lifetimes` lint (allowed by default)](redundant-lifetimes-lint.md).
+- Open when `impl_trait_redundant_captures` fires, because a precise capturing bound `use<...>` is not needed. [`impl_trait_redundant_captures` lint (allowed by default)](impl-trait-redundant-captures-lint.md).
+- Open when `unused_attributes` fires, which detects attributes that were not used by the compiler. [`unused_attributes` lint (warn by default)](unused-attributes-lint.md).
+- Open when `unused_features` fires, because a crate-level `#![feature(...)]` attribute names a feature that is unknown or not used. [`unused_features` lint (warn by default)](unused-features-lint.md).
+- Open when `unused_doc_comments` fires, which detects doc comments that aren't used by `rustdoc`. [`unused_doc_comments` lint (warn by default)](unused-doc-comments-lint.md).
+- Open when `unused_visibilities` fires, which detects visibility qualifiers (like `pub`) on a `const _` item. [`unused_visibilities` lint (warn by default)](unused-visibilities-lint.md).
+- Open when `unfulfilled_lint_expectations` fires, because an `#[expect(...)]` attribute names a lint that did not occur. [`unfulfilled_lint_expectations` lint (warn by default)](unfulfilled-lint-expectations-lint.md).
+- Open when `useless_deprecated` fires, which detects deprecation attributes with no effect. [`useless_deprecated` lint (deny by default)](useless-deprecated-lint.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

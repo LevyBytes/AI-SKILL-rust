@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/core/ops/deref-trait", "topics": [
+  {"topic": "`std::ops::Deref` trait with `Target`, `deref` and an example", "file": "deref-trait-and-example.md", "summary": "Open when `*v` should reach the value inside a wrapper struct.", "keywords": ["Deref", "Target", "deref"]},
+  {"topic": "`Deref`: deref coercion", "file": "deref-coercion.md", "summary": "Open when `&T` is accepted where a reference to its target is expected, or methods of the target are called on the pointer.", "keywords": []},
+  {"topic": "`Deref` and `DerefMut`: when to implement them, and why they must not fail", "file": "when-to-implement-and-fallibility.md", "summary": "Open when deciding whether a wrapper should dereference to its content, or a dereference could panic.", "keywords": []},
+  {"topic": "`std::ops::DerefMut` trait", "file": "deref-mut-trait.md", "summary": "Open when a smart pointer should allow `*v = x` and calls to `&mut self` methods of its target.", "keywords": []},
+  {"topic": "`DerefMut`: the `deref_mut` method", "file": "deref-mut-method.md", "summary": "Open when the signature that hands out `&mut Target` is needed for an implementation.", "keywords": []},
+  {"topic": "`std::ops::DerefPure` marker trait", "file": "deref-pure-trait.md", "summary": "Open when deref patterns match through a type whose dereference must have no side effects.", "keywords": []},
+  {"topic": "`std::ops::Receiver` trait", "file": "receiver-trait.md", "summary": "Open when a method should take `self: MyPointer<Self>`, including pointers that cannot implement `Deref`.", "keywords": ["Target"]}
+]}

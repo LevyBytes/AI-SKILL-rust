@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/iter/exact-size-iterator-trait", "topics": [
+  {"topic": "`std::iter::ExactSizeIterator` trait", "file": "exact-size-iterator-trait.md", "summary": "Open when an iterator always knows how many items remain, and a type should promise that.", "keywords": []},
+  {"topic": "`ExactSizeIterator`: `len`", "file": "len.md", "summary": "Open when the number of items left must be known without consuming the iterator.", "keywords": []},
+  {"topic": "`ExactSizeIterator`: `is_empty`", "file": "is-empty.md", "summary": "Open when whether an item is left must be known without calling `next`.", "keywords": []}
+]}

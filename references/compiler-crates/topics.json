@@ -1,0 +1,4 @@
+{"schema_version": 1, "owner": "references/compiler-crates", "topics": [
+  {"topic": "`proc_macro` crate", "file": "proc-macro/INDEX.md", "summary": "Open when a procedural macro reads or builds tokens: `TokenStream`, `Group`, `Ident`, `Punct`, `Literal` or `Span`", "keywords": []},
+  {"topic": "`test` crate", "file": "test-harness/INDEX.md", "summary": "Open when writing nightly benchmarks with `Bencher` or driving the built-in test harness from code", "keywords": []}
+]}

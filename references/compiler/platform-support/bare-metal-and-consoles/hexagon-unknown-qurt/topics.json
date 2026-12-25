@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/compiler/platform-support/bare-metal-and-consoles/hexagon-unknown-qurt", "topics": [
+  {"topic": "`hexagon-unknown-qurt`: maintainers, requirements and linking", "file": "maintainers-and-requirements.md", "summary": "Open when checking the Hexagon SDK version, the default CPU, or using another linker than `hexagon-clang`.", "keywords": []},
+  {"topic": "`hexagon-unknown-qurt`: building and testing", "file": "building-and-testing.md", "summary": "Open when enabling the QuRT target in `bootstrap.toml`, or running a build on hardware, `hexagon-sim` or QEMU.", "keywords": []},
+  {"topic": "`hexagon-unknown-qurt`: static images and user-loadable shared objects", "file": "static-images-and-shared-objects.md", "summary": "Open when choosing linker flags for an executable that boots with QuRT or a library that it loads at run time.", "keywords": []},
+  {"topic": "`hexagon-unknown-qurt`: C interoperability", "file": "c-code.md", "summary": "Open when compiling and linking C with the proprietary Hexagon SDK toolchain.", "keywords": []}
+]}

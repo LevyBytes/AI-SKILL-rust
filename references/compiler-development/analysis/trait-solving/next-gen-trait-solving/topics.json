@@ -1,0 +1,13 @@
+{"schema_version": 1, "owner": "references/compiler-development/analysis/trait-solving/next-gen-trait-solving", "topics": [
+  {"topic": "Coinduction", "file": "coinduction/INDEX.md", "summary": "Open when a goal depends on itself and the solver must decide whether the cycle holds.", "keywords": []},
+  {"topic": "Candidate preference", "file": "candidate-preference/INDEX.md", "summary": "Open when the new solver has several ways to prove or normalize a goal and picks one by source.", "keywords": []},
+  {"topic": "Opaque types in the new solver", "file": "opaque-types/INDEX.md", "summary": "Open when the next-generation solver relates, defines or normalizes `impl Trait` types.", "keywords": []},
+  {"topic": "Invariants of the type system", "file": "invariants-of-the-type-system/INDEX.md", "summary": "Open when a solver change must preserve properties that codegen, borrowck or soundness rely on.", "keywords": []},
+  {"topic": "Sharing the trait solver with rust-analyzer", "file": "rust-analyzer-sharing/INDEX.md", "summary": "Open when a change to the solver or `rustc_type_ir` must also work for the language server.", "keywords": []},
+  {"topic": "Trait solving (new): goals, param env and certainty", "file": "core-concepts.md", "summary": "Open when starting on `rustc_trait_selection/solve` and asking what the solver takes in and returns.", "keywords": []},
+  {"topic": "The new solver: evaluating goals with `EvalCtxt`", "file": "evaluating-goals.md", "summary": "Open when following `evaluate_root_goal` through candidates to a result, or meeting the solver's design patterns.", "keywords": []},
+  {"topic": "Canonicalization in the new solver: queries and `ExternalConstraints`", "file": "canonicalization.md", "summary": "Open when goals that differ only in inference variables should share one cached proof.", "keywords": []},
+  {"topic": "Caching in the new trait solver: the global cache and cycles", "file": "caching-and-cycles.md", "summary": "Open when a goal's result is stored in or read from `SearchGraph`, also when it was computed inside a cycle.", "keywords": []},
+  {"topic": "Proof trees and debugging the solver", "file": "proof-trees.md", "summary": "Open when code needs to know why a goal failed or was ambiguous through `ProofTreeVisitor`.", "keywords": []},
+  {"topic": "Significant changes and quirks of the new solver", "file": "differences-from-the-old-solver.md", "summary": "Open when code behaves differently under the old and new trait system implementations.", "keywords": []}
+]}

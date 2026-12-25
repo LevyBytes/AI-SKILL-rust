@@ -1,0 +1,25 @@
+# SSE4.1 intrinsics
+
+- Open when each integer lane is taken from one of two vectors, by a constant or by a mask vector. [SSE4.1: blending integers with `_mm_blend_epi16` and `_mm_blendv_epi8`](blend-epi16-and-blendv-epi8.md).
+- Open when each float lane is taken from one of two vectors, by a constant or by a comparison mask. [SSE4.1: blending floats with `_mm_blend_pd`, `_mm_blend_ps`, `_mm_blendv_pd` and `_mm_blendv_ps`](blend-and-blendv-pd-and-ps.md).
+- Open when a single 8-bit or 32-bit element is read from or replaced in a `__m128i`. [SSE4.1: one integer lane with `_mm_extract_epi8`, `_mm_extract_epi32`, `_mm_insert_epi8` and `_mm_insert_epi32`](extract-and-insert-epi8-and-epi32.md).
+- Open when reading an `f32` lane as its bit pattern, or copying a lane while zeroing others through the immediate. [SSE4.1: one float lane with `_mm_extract_ps` and `_mm_insert_ps`](extract-ps-and-insert-ps.md).
+- Open when finding a maximum or enforcing a lower bound on signed 8-bit, unsigned 16-bit or 32-bit lanes. [SSE4.1: larger of two integers with `_mm_max_epi8`, `_mm_max_epu16`, `_mm_max_epi32` and `_mm_max_epu32`](max-epi8-epu16-epi32-and-epu32.md).
+- Open when finding a minimum or enforcing an upper bound on signed 8-bit, unsigned 16-bit or 32-bit lanes. [SSE4.1: smaller of two integers with `_mm_min_epi8`, `_mm_min_epu16`, `_mm_min_epi32` and `_mm_min_epu32`](min-epi8-epu16-epi32-and-epu32.md).
+- Open when one instruction should reduce a vector to its minimum and position. [SSE4.1: smallest 16-bit element and its index with `_mm_minpos_epu16`](minpos-epu16.md).
+- Open when two vectors of 32-bit lanes are packed into 16 bits with unsigned saturation. [SSE4.1: narrowing `i32` to `u16` with `_mm_packus_epi32`](packus-epi32.md).
+- Open when marking matching `i64` lanes of two `__m128i` vectors. [SSE4.1: 64-bit integer equality with `_mm_cmpeq_epi64`](cmpeq-epi64.md).
+- Open when signed lanes are widened to 16, 32 or 64 bits. [SSE4.1: sign-extending integers with `_mm_cvtepi8_epi16`, `_mm_cvtepi8_epi32`, `_mm_cvtepi8_epi64`, `_mm_cvtepi16_epi32`, `_mm_cvtepi16_epi64` and `_mm_cvtepi32_epi64`](cvtepi8-to-cvtepi32-sign-extend.md).
+- Open when unsigned lanes are widened to 16, 32 or 64 bits. [SSE4.1: zero-extending integers with `_mm_cvtepu8_epi16`, `_mm_cvtepu8_epi32`, `_mm_cvtepu8_epi64`, `_mm_cvtepu16_epi32`, `_mm_cvtepu16_epi64` and `_mm_cvtepu32_epi64`](cvtepu8-to-cvtepu32-zero-extend.md).
+- Open when an immediate chooses which products are summed and which result lanes receive the sum. [SSE4.1: dot products with `_mm_dp_ps` and `_mm_dp_pd`](dp-ps-and-dp-pd.md).
+- Open when float lanes go to the next lower integer value and stay floats. [SSE4.1: rounding down with `_mm_floor_pd`, `_mm_floor_ps`, `_mm_floor_sd` and `_mm_floor_ss`](floor-pd-ps-sd-and-ss.md).
+- Open when float lanes go to the next higher integer value and stay floats. [SSE4.1: rounding up with `_mm_ceil_pd`, `_mm_ceil_ps`, `_mm_ceil_sd` and `_mm_ceil_ss`](ceil-pd-ps-sd-and-ss.md).
+- Open when a `ROUNDING` constant selects nearest, down, up or truncation for all float lanes. [SSE4.1: packed rounding with `_mm_round_pd` and `_mm_round_ps`](round-pd-and-round-ps.md).
+- Open when a `ROUNDING` constant applies to the lowest lane and the rest is copied from another vector. [SSE4.1: scalar rounding with `_mm_round_sd` and `_mm_round_ss`](round-sd-and-round-ss.md).
+- Open when signed 32-bit lanes must produce full 64-bit products. [SSE4.1: widening signed multiplication with `_mm_mul_epi32`](mul-epi32.md).
+- Open when multiplying 32-bit lanes and keeping 32-bit results, or when asking what happens on overflow. [SSE4.1: low half of 32-bit products with `_mm_mullo_epi32`](mullo-epi32.md).
+- Open when a four-byte block of one vector is compared with eight offsets in another. [SSE4.1: sliding sums of absolute differences with `_mm_mpsadbw_epu8`](mpsadbw-epu8.md).
+- Open when a branch depends on whether the bits under a mask are zeros, ones or mixed. [SSE4.1: testing bits of a vector with `_mm_testz_si128`, `_mm_testc_si128` and `_mm_testnzc_si128`](testz-testc-and-testnzc-si128.md).
+- Open when code calls one of the `test_all` or `test_mix` names, which ask what `testz`, `testc` and `testnzc` ask. [SSE4.1: `_mm_test_all_zeros`, `_mm_test_all_ones` and `_mm_test_mix_ones_zeros`](test-all-zeros-all-ones-and-mix-ones-zeros.md).
+- Open when aligned data is read that is unlikely to be used again soon. [SSE4.1: non-temporal load with `_mm_stream_load_si128`](stream-load-si128.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

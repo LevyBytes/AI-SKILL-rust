@@ -1,0 +1,8 @@
+# AVX-512F: casts between vector types without conversion
+
+- Open when a `__m512`, `__m512d` or `__m512i` keeps all its bits and only its element type changes. [AVX-512F: casting between 512-bit vector types with `castps_pd`, `castps_si512`, `castpd_ps`, `castpd_si512`, `castsi512_ps` and `castsi512_pd`](cast-between-m512-types.md).
+- Open when only the lower part of a 512-bit register is passed on as a narrower vector type. [AVX-512F: casting to the low 128 or 256 bits with `castps512_ps128`, `castps512_ps256`, `castpd512_pd128`, `castpd512_pd256`, `castsi512_si128` and `castsi512_si256`](cast-m512-to-m128-or-m256.md).
+- Open when a `__m128`, `__m128d` or `__m128i` becomes the low quarter of a wider register and the rest will be overwritten or ignored. [AVX-512F: casting a 128-bit vector to 512 bits with indeterminate upper bits, `castps128_ps512`, `castpd128_pd512` and `castsi128_si512`](cast-m128-to-m512.md).
+- Open when a `__m256`, `__m256d` or `__m256i` becomes the low half of a wider register and the rest will be overwritten or ignored. [AVX-512F: casting a 256-bit vector to 512 bits with indeterminate upper bits, `castps256_ps512`, `castpd256_pd512` and `castsi256_si512`](cast-m256-to-m512.md).
+- Open when a 128-bit or 256-bit vector goes into a wider register and the upper lanes must be known to be zero. [AVX-512F: extending to 512 bits with zeros by `zextps128_ps512`, `zextps256_ps512`, `zextpd128_pd512`, `zextpd256_pd512`, `zextsi128_si512` and `zextsi256_si512`](zext-m128-and-m256-to-m512.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

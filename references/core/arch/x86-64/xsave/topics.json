@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/arch/x86-64/xsave", "topics": [
+  {"topic": "XSAVE: saving and restoring state with `_xsave64` and `_xrstor64`", "file": "xsave64-and-xrstor64.md", "summary": "Open when a context switch writes processor state to a 64-byte aligned area and reads it back.", "keywords": ["xsave64", "_xsave64", "xrstor64", "_xrstor64"]},
+  {"topic": "XSAVE: optimized and compacted saves with `_xsaveopt64` and `_xsavec64`", "file": "xsaveopt64-and-xsavec64.md", "summary": "Open when the hardware may optimize how state is saved, or the saved area uses compaction.", "keywords": ["xsaveopt64", "_xsaveopt64", "xsavec64", "_xsavec64"]},
+  {"topic": "XSAVE: state components of the `IA32_XSS` MSR with `_xsaves64` and `_xrstors64`", "file": "xsaves64-and-xrstors64.md", "summary": "Open when a save or restore includes components that plain `xsave` and `xrstor` leave out.", "keywords": ["xsaves64", "_xsaves64", "xrstors64", "_xrstors64"]}
+]}

@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/core/primitive-types/slice-type/ascii-and-utf8", "topics": [
+  {"topic": "`[ascii::Char]`: `as_str` and `as_bytes`", "file": "as-str-and-as-bytes-on-ascii-chars.md", "summary": "Open when turning a slice of `ascii::Char` into a string slice or raw bytes without a check.", "keywords": ["as_str", "as_bytes"]},
+  {"topic": "`[u8]`: `is_ascii`, `as_ascii` and `as_ascii_unchecked`", "file": "is-ascii-as-ascii-and-as-ascii-unchecked.md", "summary": "Open when testing whether all bytes are below 128, or viewing them as a slice of `ascii::Char`.", "keywords": ["is_ascii", "as_ascii", "as_ascii_unchecked"]},
+  {"topic": "`[u8]`: `eq_ignore_ascii_case`", "file": "eq-ignore-ascii-case.md", "summary": "Open when comparing two byte strings without regard to the case of ASCII letters.", "keywords": []},
+  {"topic": "`[u8]`: `make_ascii_uppercase` and `make_ascii_lowercase`", "file": "make-ascii-uppercase-and-make-ascii-lowercase.md", "summary": "Open when changing the letter case of a byte buffer in place.", "keywords": ["make_ascii_uppercase", "make_ascii_lowercase"]},
+  {"topic": "`[u8]`: `escape_ascii`", "file": "escape-ascii.md", "summary": "Open when printing arbitrary bytes readably, with escapes such as `\\n` and `\\x9d` for what is not printable ASCII.", "keywords": []},
+  {"topic": "`[u8]`: `trim_ascii`, `trim_ascii_start` and `trim_ascii_end`", "file": "trim-ascii-trim-ascii-start-and-trim-ascii-end.md", "summary": "Open when removing whitespace bytes from one or both ends of a byte string.", "keywords": ["trim_ascii_start", "trim_ascii_end", "trim_ascii"]},
+  {"topic": "`[u8]`: `split_ascii_whitespace`", "file": "split-ascii-whitespace.md", "summary": "Open when breaking a byte string into words without converting it to `str` first.", "keywords": []},
+  {"topic": "`[u8]`: `utf8_chunks`", "file": "utf8-chunks.md", "summary": "Open when decoding bytes that are mostly UTF-8 and handling the invalid parts apart.", "keywords": []}
+]}

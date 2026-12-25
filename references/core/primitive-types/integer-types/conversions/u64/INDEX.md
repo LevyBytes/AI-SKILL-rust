@@ -1,0 +1,9 @@
+# `u64` conversion traits
+
+- Open when checking whether a conversion between `u64` and another type exists at all. [`u64`: list of `From`, `TryFrom`, `FromStr` and cast trait impls](conversion-impls.md).
+- Open when a value of `bool`, `u8`, `u16` or `u32` becomes `u64`, or a `u64` becomes `u128` with `from` or `into`, which cannot fail. [`u64`: lossless `From` conversions from `bool` and the unsigned types `u8` through `u32` and into `u128`](from-bool-u8-u16-u32-and-into-u128.md).
+- Open when a value of `char` becomes `u64`, or a `u64` becomes `i128`, `f128` or `AtomicU64` with `from` or `into`, which cannot fail. [`u64`: lossless `From` conversions from `char` and into `i128`, `f128` and `AtomicU64`](from-char-and-into-i128-f128-atomic-u64.md).
+- Open when a value of `i64`, `i128`, `usize` or `isize` becomes `u64`, or a `u64` becomes `usize`, `isize` or `NonZero<u64>` with `try_from` or `try_into` and may not fit. [`u64`: fallible `TryFrom` conversions from `i64`, `i128`, `usize` and `isize` and into `usize`, `isize` and `NonZero<u64>`](try-from-i64-i128-usize-isize-and-into-usize-isize-non-zero.md).
+- Open when a value of `i8`, `i16` or `i32` becomes `u64`, or a `u64` becomes `i16`, `i32` or `i64` with `try_from` or `try_into` and may not fit. [`u64`: fallible `TryFrom` conversions from the signed types `i8` through `i32` and into the signed types `i16` through `i64`](try-from-i8-i16-i32-and-into-i16-i32-i64.md).
+- Open when a value of `u128` becomes `u64`, or a `u64` becomes `bool`, `u8`, `u16`, `u32` or `i8` with `try_from` or `try_into` and may not fit. [`u64`: fallible `TryFrom` conversions from `u128` and into `bool`, the unsigned types `u8` through `u32` and `i8`](try-from-u128-and-into-bool-u8-u16-u32-i8.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

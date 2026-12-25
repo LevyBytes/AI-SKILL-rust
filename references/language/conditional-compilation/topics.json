@@ -1,0 +1,14 @@
+{"schema_version": 1, "owner": "references/language/conditional-compilation", "topics": [
+  {"topic": "Conditional compilation: configuration predicates with `all`, `any` and `not`", "file": "configuration-predicates.md", "summary": "Open when combining several `cfg` conditions, or when an empty `all()` or `any()` gives a surprising result.", "keywords": []},
+  {"topic": "Forms of conditional compilation: the `cfg` attribute", "file": "the-cfg-attribute.md", "summary": "Open when an item, field, statement or expression should exist only in some builds.", "keywords": []},
+  {"topic": "The `cfg_attr` attribute", "file": "the-cfg-attr-attribute.md", "summary": "Open when a `derive`, `path` or other attribute should be applied only in some builds.", "keywords": []},
+  {"topic": "The `cfg` macro", "file": "the-cfg-macro.md", "summary": "Open when a condition about the build should be a `true` or `false` value inside an expression.", "keywords": []},
+  {"topic": "The `cfg_select` macro", "file": "the-cfg-select-macro.md", "summary": "Open when choosing one of several code variants by platform or feature, with a fallback arm.", "keywords": []},
+  {"topic": "Set configuration options: compiler-set and `--cfg` options", "file": "set-configuration-options.md", "summary": "Open when defining a custom option or a Cargo `feature` flag, or when listing the values the compiler sets for a target.", "keywords": []},
+  {"topic": "`target_arch`, `target_endian` and `target_pointer_width`", "file": "target-arch-endian-and-pointer-width.md", "summary": "Open when code differs by CPU, by byte order, or between 32-bit and 64-bit platforms.", "keywords": []},
+  {"topic": "`target_feature` as a configuration option", "file": "target-feature.md", "summary": "Open when compiling code only if a CPU extension such as `avx2` or the `crt-static` setting is enabled for the build.", "keywords": []},
+  {"topic": "`target_os`, `target_family`, `unix` and `windows`", "file": "target-os-target-family-unix-and-windows.md", "summary": "Open when code differs between Linux, macOS, Windows, WebAssembly or other platforms.", "keywords": []},
+  {"topic": "`target_env`, `target_abi` and `target_vendor`", "file": "target-env-target-abi-and-target-vendor.md", "summary": "Open when the operating system alone does not decide, such as `gnu` against `musl` or `msvc`, or when a value such as `eabihf` must be tested.", "keywords": []},
+  {"topic": "`target_has_atomic` and `target_has_atomic_primitive_alignment`", "file": "target-has-atomic.md", "summary": "Open when portable code uses `AtomicU64` or another width that some platforms lack or align differently.", "keywords": []},
+  {"topic": "`test`, `debug_assertions`, `proc_macro` and `panic`", "file": "test-debug-assertions-proc-macro-and-panic.md", "summary": "Open when code differs by build mode, such as unit test builds, unoptimized builds or `panic = \"abort\"`.", "keywords": []}
+]}

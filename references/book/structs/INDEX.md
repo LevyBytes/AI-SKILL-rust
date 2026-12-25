@@ -1,0 +1,21 @@
+# Using Structs to Structure Related Data
+
+- Open when giving related values field names, then reading or changing one with dot notation. [Using Structs to Structure Related Data: defining a struct and creating instances](defining-a-struct-and-creating-instances.md).
+- Open when changing one field of an instance, or a function should build and return the struct. [Mutable instances and building a struct in a function](mutable-instances-and-building-a-struct.md).
+- Open when parameter names equal field names and `email: email` looks repetitive. [Using the Field Init Shorthand](using-the-field-init-shorthand.md).
+- Open when copying most fields from another instance with `..`, and asking what is moved out of it. [Creating Instances with Struct Update Syntax](creating-instances-with-struct-update-syntax.md).
+- Open when a tuple needs its own type name, such as `Color` and `Point`, but no field names. [Creating Different Types with Tuple Structs](creating-different-types-with-tuple-structs.md).
+- Open when a type implements a trait but stores nothing, or asking why the `User` struct holds `String` and not `&str`. [Defining Unit-Like Structs: Unit-like structs and ownership of struct data](unit-like-structs-and-ownership-of-struct-data.md).
+- Open when a field of type `&str` makes the compiler report E0106. [Missing lifetime specifiers for references in structs](missing-lifetime-specifiers-for-references.md).
+- Open when starting the `Rectangle` example, where width and height are still two parameters. [An Example Program Using Structs: area of a rectangle from separate variables](an-example-program-using-structs.md).
+- Open when replacing related parameters by one value whose parts have meaning. [Refactoring with Tuples and Refactoring with Structs](refactoring-to-tuples-and-structs.md).
+- Open when the compiler reports that a type doesn't implement `std::fmt::Display`. [Adding Functionality with Derived Traits: Why `println!` cannot print a struct by default](why-println-cannot-print-a-struct-by-default.md).
+- Open when an instance should be shown with `{:?}` or the multi-line `{:#?}`. [Deriving `Debug` to print a struct](deriving-debug-to-print-a-struct.md).
+- Open when an expression's value, file and line should go to standard error while debugging. [Inspecting values with the `dbg!` macro](inspecting-values-with-the-dbg-macro.md).
+- Open when a function belongs to a type and takes `&self`, `&mut self` or `self`. [Methods: defining methods in an `impl` block](defining-methods-in-an-impl-block.md).
+- Open when writing a getter, or asking why Rust has no `->` operator for calls through pointers. [Methods named after fields and automatic referencing](methods-named-after-fields-and-automatic.md).
+- Open when seeing the calls that a method with another instance as argument should support. [Methods with More Parameters: using a `can_hold` method before writing it](using-a-can-hold-method-before-writing-it.md).
+- Open when a method compares `self` with another borrowed instance. [Implementing `can_hold` with a second parameter](implementing-can-hold-with-a-second-parameter.md).
+- Open when a constructor such as `Rectangle::square` is called with `::` on the type. [Associated Functions without `self`](associated-functions.md).
+- Open when methods of one struct are spread over several blocks. [Multiple `impl` Blocks](multiple-impl-blocks.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

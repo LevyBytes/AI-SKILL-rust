@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/compiler-development/mir-to-binaries/debug-info/debug-info-tests", "topics": [
+  {"topic": "Debug info tests: what they check", "file": "what-the-tests-check.md", "summary": "Open when asking what the suite covers and how its rewrite is progressing.", "keywords": []},
+  {"topic": "Debug info tests: the `repr` directive and converting tests", "file": "repr-directive.md", "summary": "Open when replacing `lldb-command` and `lldb-check` pairs with a `$DEBUGGER-repr` line.", "keywords": []},
+  {"topic": "Debug info tests: serializing `TargetData`", "file": "target-data-serialization.md", "summary": "Open when the schema of the saved JSON data changes, or a field cannot be stored.", "keywords": []},
+  {"topic": "Debug info tests: `--bless` and the check logic", "file": "bless-and-check-logic.md", "summary": "Open when a variable's saved type or children differ from the debugger's and the mismatch report must be understood.", "keywords": []},
+  {"topic": "Debug info tests: Apple and LLVM LLDB versions", "file": "lldb-versioning.md", "summary": "Open when a version directive must hold for Xcode's fork as well as the upstream release.", "keywords": []}
+]}

@@ -1,0 +1,12 @@
+{"schema_version": 1, "owner": "references/cargo/cargo-reference/sem-ver-compatibility", "topics": [
+  {"topic": "SemVer: `repr` attributes and type layout", "file": "type-layout/INDEX.md", "summary": "Open when a release adds, removes or changes a `repr` attribute, or alters the size, alignment or field order of a public type.", "keywords": []},
+  {"topic": "SemVer: struct fields and enum variants", "file": "structs-and-enums/INDEX.md", "summary": "Open when a release adds or removes fields or variants, or marks a type `#[non_exhaustive]`.", "keywords": []},
+  {"topic": "SemVer: traits and implementations", "file": "traits-and-implementations/INDEX.md", "summary": "Open when a release adds or changes trait items, trait type parameters or inherent methods.", "keywords": []},
+  {"topic": "SemVer: generic types and bounds", "file": "generics/INDEX.md", "summary": "Open when a release changes bounds or type parameters of a type, or what a returned `impl Trait` captures.", "keywords": []},
+  {"topic": "SemVer: function signatures", "file": "functions/INDEX.md", "summary": "Open when a release changes the parameters, generics or safety of a public function.", "keywords": []},
+  {"topic": "SemVer: toolchain, Cargo features and dependencies", "file": "toolchain-features-and-dependencies/INDEX.md", "summary": "Open when a release raises the Rust version, drops a platform or `no_std`, triggers new lints, or changes Cargo features or dependencies.", "keywords": []},
+  {"topic": "SemVer compatibility: scope of the guidelines and how the API compatibility examples work", "file": "how-to-read-this-guide.md", "summary": "Open when asking how binding these rules are and what the before, after and usage parts of each example show.", "keywords": []},
+  {"topic": "Change categories: every listed change as major, minor or possibly-breaking", "file": "change-categories.md", "summary": "Open when scanning the complete list to classify one release, before reading the page on a single change.", "keywords": []},
+  {"topic": "Public items: renaming, moving or removing is major, adding new ones is minor", "file": "adding-removing-and-renaming-public-items.md", "summary": "Open when a function, type or module leaves or joins the public API, including the glob import conflict.", "keywords": []},
+  {"topic": "Application compatibility: versions of binaries", "file": "application-compatibility.md", "summary": "Open when the package is a program with a command line and it is unclear what counts as a breaking change.", "keywords": []}
+]}

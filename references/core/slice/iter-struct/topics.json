@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/slice/iter-struct", "topics": [
+  {"topic": "`std::slice::Iter` struct: declaration and traits", "file": "iter-struct.md", "summary": "Open when naming the type of a slice iterator, or checking whether it can run backward, be cloned or tell its length.", "keywords": []},
+  {"topic": "`Iter`: `as_slice`", "file": "as-slice.md", "summary": "Open when looking at the elements that a slice iterator has not yielded yet.", "keywords": []},
+  {"topic": "`Iter`: `Default` is an empty iterator", "file": "impl-default.md", "summary": "Open when a slice iterator is needed before there is a slice.", "keywords": ["Iter<'_, T>"]}
+]}

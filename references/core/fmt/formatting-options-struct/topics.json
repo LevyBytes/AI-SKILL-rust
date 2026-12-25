@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/core/fmt/formatting-options-struct", "topics": [
+  {"topic": "`std::fmt::FormattingOptions` struct", "file": "formatting-options-struct.md", "summary": "Open when format flags should exist as a value of their own before any output target is chosen.", "keywords": []},
+  {"topic": "`FormattingOptions`: `new` and `Default`", "file": "new-and-default.md", "summary": "Open when building formatting settings in code, starting from what a plain `{}` means.", "keywords": ["new", "Default"]},
+  {"topic": "`FormattingOptions`: `sign` and `get_sign`", "file": "sign-and-get-sign.md", "summary": "Open when the `+` or `-` flag is set, removed or read in code.", "keywords": ["sign", "get_sign"]},
+  {"topic": "`FormattingOptions`: `alternate`, `sign_aware_zero_pad` and their getters", "file": "alternate-and-sign-aware-zero-pad.md", "summary": "Open when the `#` or `0` flag is switched on, off or read in code.", "keywords": ["sign_aware_zero_pad", "alternate", "get_sign_aware_zero_pad", "get_alternate"]},
+  {"topic": "`FormattingOptions`: `fill`, `align` and their getters", "file": "fill-and-align.md", "summary": "Open when the padding character or the side text is placed on is chosen in code.", "keywords": ["fill", "align", "get_fill", "get_align"]},
+  {"topic": "`FormattingOptions`: `width`, `precision` and their getters", "file": "width-and-precision.md", "summary": "Open when a minimum field size or a number of decimals is chosen in code.", "keywords": ["width", "precision", "get_width", "get_precision"]},
+  {"topic": "`FormattingOptions`: `debug_as_hex`, `get_debug_as_hex` and the `DebugAsHex` enum", "file": "debug-as-hex-and-get-debug-as-hex.md", "summary": "Open when `{:x?}` or `{:X?}` output for numbers inside debug text is switched on or read in code.", "keywords": ["debug_as_hex", "get_debug_as_hex", "DebugAsHex"]},
+  {"topic": "`FormattingOptions`: `create_formatter`", "file": "create-formatter.md", "summary": "Open when a `Formatter` is needed outside a `fmt` method, writing to a chosen string or buffer.", "keywords": []}
+]}

@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/compiler-development/analysis/trait-solving/next-gen-trait-solving/rust-analyzer-sharing", "topics": [
+  {"topic": "rust-analyzer: shared crates, the `rustc_type_ir` layer and plans", "file": "shared-crates-and-type-ir.md", "summary": "Open when asking which compiler crates are published for the language server and what limits that puts on them.", "keywords": []},
+  {"topic": "rust-analyzer: `Interner`, `inherent`, `InferCtxtLike` and `SolverDelegate`", "file": "interner-and-delegate-traits.md", "summary": "Open when the solver needs a new operation on types that both implementations must provide.", "keywords": []},
+  {"topic": "rust-analyzer: `TypeVisitable_Generic` and `GenericTypeVisitable` derives", "file": "visitable-derives.md", "summary": "Open when a `rustc_type_ir` struct must be traversed, and two similarly named visiting systems exist.", "keywords": []},
+  {"topic": "rust-analyzer: `TypeFoldable_Generic` and `Lift_Generic` derives", "file": "foldable-and-lift-derives.md", "summary": "Open when a `rustc_type_ir` struct is folded or moved to another interner, or a field needs an exemption.", "keywords": []}
+]}

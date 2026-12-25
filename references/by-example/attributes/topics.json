@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/by-example/attributes", "topics": [
+  {"topic": "Attributes: syntax and what they apply to", "file": "attributes.md", "summary": "Open when telling `#![...]` from `#[...]` or writing an attribute with arguments.", "keywords": []},
+  {"topic": "`dead_code` lint", "file": "dead-code.md", "summary": "Open when an unused function causes a warning that should be silenced.", "keywords": []},
+  {"topic": "Crates: `crate_type` and `crate_name`", "file": "crate-type-and-name.md", "summary": "Open when a source file compiled with plain `rustc` should say whether it is a library and what it is called.", "keywords": []},
+  {"topic": "`cfg` and custom conditions", "file": "conditional-compilation-with-cfg.md", "summary": "Open when code should depend on `target_os` or on a condition passed with `--cfg`.", "keywords": []}
+]}

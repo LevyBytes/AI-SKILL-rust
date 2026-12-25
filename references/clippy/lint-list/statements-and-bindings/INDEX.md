@@ -1,0 +1,34 @@
+# Statements, assignments and `let` bindings
+
+- Open when Clippy reports `clippy::no_effect`, which flags statements such as `0;` that are executed but change nothing. [`clippy::no_effect` (complexity)](no-effect-lint.md).
+- Open when Clippy reports `clippy::unnecessary_operation`, which flags statements that compute a value and throw it away, where only the inner call matters. [`clippy::unnecessary_operation` (complexity)](unnecessary-operation-lint.md).
+- Open when Clippy reports `clippy::no_effect_underscore_binding`, which flags `let _x = ...` whose value has no side effects. [`clippy::no_effect_underscore_binding` (pedantic)](no-effect-underscore-binding-lint.md).
+- Open when Clippy reports `clippy::short_circuit_statement`, which flags `f() && g();` used as a statement, where `if` would do. [`clippy::short_circuit_statement` (complexity)](short-circuit-statement-lint.md).
+- Open when Clippy reports `clippy::let_unit_value`, which flags a `let` that binds the unit value `()`. [`clippy::let_unit_value` (style)](let-unit-value-lint.md).
+- Open when Clippy reports `clippy::unused_unit`, which flags unit (`()`) expressions that can be removed. [`clippy::unused_unit` (style)](unused-unit-lint.md).
+- Open when Clippy reports `clippy::unnecessary_semicolon`, which flags a semicolon after a `match` or `if` that evaluates to `()`. [`clippy::unnecessary_semicolon` (pedantic)](unnecessary-semicolon-lint.md).
+- Open when Clippy reports `clippy::semicolon_if_nothing_returned`, which flags a block whose last expression returns `()` and has no semicolon. [`clippy::semicolon_if_nothing_returned` (pedantic)](semicolon-if-nothing-returned-lint.md).
+- Open when Clippy reports `clippy::semicolon_inside_block`, which flags `{ .. };` where the semicolon could stand inside the block. [`clippy::semicolon_inside_block` (restriction)](semicolon-inside-block-lint.md).
+- Open when Clippy reports `clippy::semicolon_outside_block`, which flags `{ ..; }` where the semicolon could stand after the block. [`clippy::semicolon_outside_block` (restriction)](semicolon-outside-block-lint.md).
+- Open when Clippy reports `clippy::needless_late_init`, which flags a variable that is declared first and given its only value later. [`clippy::needless_late_init` (style)](needless-late-init-lint.md).
+- Open when Clippy reports `clippy::useless_let_if_seq`, which flags a variable that is declared and then set in the `if` that follows it. [`clippy::useless_let_if_seq` (nursery)](useless-let-if-seq-lint.md).
+- Open when Clippy reports `clippy::redundant_locals`, which flags a local variable bound again to itself, such as `let a = a;`. [`clippy::redundant_locals` (suspicious)](redundant-locals-lint.md).
+- Open when Clippy reports `clippy::redundant_type_annotations`, which flags type annotations that the assigned value already makes clear. [`clippy::redundant_type_annotations` (restriction)](redundant-type-annotations-lint.md).
+- Open when Clippy reports `clippy::let_with_type_underscore`, which flags variables declared with the type `_`, such as `let x: _ = 1`. [`clippy::let_with_type_underscore` (complexity)](let-with-type-underscore-lint.md).
+- Open when Clippy reports `clippy::let_underscore_must_use`, which flags `let _ = ...` on a `#[must_use]` value such as a `Result`, which is then ignored. [`clippy::let_underscore_must_use` (restriction)](let-underscore-must-use-lint.md).
+- Open when Clippy reports `clippy::let_underscore_untyped`, which flags `let _ = ...` without a type annotation. [`clippy::let_underscore_untyped` (restriction)](let-underscore-untyped-lint.md).
+- Open when Clippy reports `clippy::shadow_reuse`, which flags a binding that shadows another one and reuses its value. [`clippy::shadow_reuse` (restriction)](shadow-reuse-lint.md).
+- Open when Clippy reports `clippy::shadow_same`, which flags a binding that shadows another one and only changes its reference level or mutability. [`clippy::shadow_same` (restriction)](shadow-same-lint.md).
+- Open when Clippy reports `clippy::shadow_unrelated`, which flags a binding that shadows another one without using its value. [`clippy::shadow_unrelated` (restriction)](shadow-unrelated-lint.md).
+- Open when Clippy reports `clippy::self_assignment`, which flags a variable, field or element assigned to itself. [`clippy::self_assignment` (correctness)](self-assignment-lint.md).
+- Open when Clippy reports `clippy::almost_swapped`, which flags `foo = bar; bar = foo` sequences. [`clippy::almost_swapped` (correctness)](almost-swapped-lint.md).
+- Open when Clippy reports `clippy::manual_swap`, which flags two values swapped through a temporary variable, where `std::mem::swap` would do. [`clippy::manual_swap` (complexity)](manual-swap-lint.md).
+- Open when Clippy reports `clippy::swap_with_temporary`, which flags `std::mem::swap` with a temporary value, where an assignment would do. [`clippy::swap_with_temporary` (complexity)](swap-with-temporary-lint.md).
+- Open when Clippy reports `clippy::temporary_assignment`, which flags an assignment to a field of a struct or tuple that was only just created. [`clippy::temporary_assignment` (complexity)](temporary-assignment-lint.md).
+- Open when Clippy reports `clippy::multi_assignments`, which flags nested assignments such as `a = b = 42`, which give `a` the value `()`. [`clippy::multi_assignments` (suspicious)](multi-assignments-lint.md).
+- Open when Clippy reports `clippy::mixed_read_write_in_expression`, which flags an expression that reads and writes the same variable, so that its value depends on evaluation order. [`clippy::mixed_read_write_in_expression` (restriction)](mixed-read-write-in-expression-lint.md).
+- Open when Clippy reports `clippy::suspicious_assignment_formatting`, which flags `a =- b`, `a =* b` and `a =! b`, which read like operators that do not exist. [`clippy::suspicious_assignment_formatting` (suspicious)](suspicious-assignment-formatting-lint.md).
+- Open when Clippy reports `clippy::suspicious_unary_op_formatting`, which flags `a &&! b` and similar spacing, where a unary operator sticks to the operator before it. [`clippy::suspicious_unary_op_formatting` (suspicious)](suspicious-unary-op-formatting-lint.md).
+- Open when Clippy reports `clippy::possible_missing_comma`, which flags an array element that spans two lines around a binary operator, where a comma may be missing. [`clippy::possible_missing_comma` (correctness)](possible-missing-comma-lint.md).
+- Open when Clippy reports `clippy::double_parens`, which flags unnecessary double parentheses. [`clippy::double_parens` (complexity)](double-parens-lint.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

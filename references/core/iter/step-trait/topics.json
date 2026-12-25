@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/core/iter/step-trait", "topics": [
+  {"topic": "`std::iter::Step` trait", "file": "step-trait.md", "summary": "Open when a type has successors and predecessors and should say so.", "keywords": []},
+  {"topic": "`Step`: `steps_between`", "file": "steps-between.md", "summary": "Open when the length of a custom range is computed for `size_hint`.", "keywords": []},
+  {"topic": "`Step`: `forward` and `backward`", "file": "forward-and-backward.md", "summary": "Open when a range value moves by a count and overflow may panic, wrap or saturate.", "keywords": ["forward", "backward"]},
+  {"topic": "`Step`: `forward_checked` and `backward_checked`", "file": "forward-checked-and-backward-checked.md", "summary": "Open when a range type must be implemented, and moving past its limits returns `None`.", "keywords": ["forward_checked", "backward_checked"]},
+  {"topic": "`Step`: `forward_overflowing` and `backward_overflowing`", "file": "forward-overflowing-and-backward-overflowing.md", "summary": "Open when a move past the limits should give a wrapped value together with a flag.", "keywords": ["forward_overflowing", "backward_overflowing"]},
+  {"topic": "`Step`: `forward_unchecked` and `backward_unchecked`", "file": "forward-unchecked-and-backward-unchecked.md", "summary": "Open when the count is known to stay in range and a mistake is undefined behavior.", "keywords": ["forward_unchecked", "backward_unchecked"]}
+]}

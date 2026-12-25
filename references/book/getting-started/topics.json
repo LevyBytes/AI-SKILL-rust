@@ -1,0 +1,15 @@
+{"schema_version": 1, "owner": "references/book/getting-started", "topics": [
+  {"topic": "Installing Rust with `rustup` on Linux, macOS and Windows", "file": "installing-rust-with-rustup.md", "summary": "Open when a machine has no Rust toolchain yet, or a linker or the Visual Studio build tools are missing.", "keywords": []},
+  {"topic": "Troubleshooting a Rust installation", "file": "troubleshooting.md", "summary": "Open when `rustc --version` fails or the shell cannot find the compiler on the `PATH`.", "keywords": []},
+  {"topic": "Updating and Uninstalling Rust with `rustup`", "file": "updating-and-uninstalling.md", "summary": "Open when moving an installed toolchain to a newer release or removing it from the machine.", "keywords": []},
+  {"topic": "Using Text Editors and IDEs", "file": "using-text-editors-and-ides.md", "summary": "Open when choosing an editor with Rust support.", "keywords": []},
+  {"topic": "Reading the Local Documentation and Working Offline with This Book", "file": "working-offline.md", "summary": "Open when the machine has no network and needs `rustup doc` or crates downloaded in advance with `cargo add`.", "keywords": []},
+  {"topic": "Hello, World!: Project Directory Setup and Rust Program Basics", "file": "writing-hello-world.md", "summary": "Open when writing a one-file program and compiling it with `rustc` for the first time.", "keywords": []},
+  {"topic": "The Anatomy of a Rust Program", "file": "the-anatomy-of-a-rust-program.md", "summary": "Open when asking what `fn main`, the braces, the `!` of `println!` and the semicolon mean in a first program.", "keywords": []},
+  {"topic": "Compilation and Execution as separate steps", "file": "compilation-and-execution.md", "summary": "Open when asking which files `rustc` leaves behind and whether the executable runs on a machine without Rust.", "keywords": []},
+  {"topic": "Hello, Cargo!: what Cargo does and checking that it is installed", "file": "hello-cargo.md", "summary": "Open when asking why projects use a build system and package manager instead of calling the compiler directly.", "keywords": []},
+  {"topic": "Creating a Project with Cargo", "file": "creating-a-project-with-cargo.md", "summary": "Open when running `cargo new` and reading the `Cargo.toml` and `src` layout it generates.", "keywords": []},
+  {"topic": "Building and Running a Cargo Project with `cargo build`, `cargo run` and `cargo check`", "file": "building-and-running-a-cargo-project.md", "summary": "Open when choosing between compiling, compiling and running, or only checking a project.", "keywords": []},
+  {"topic": "Building for Release with `cargo build --release`", "file": "building-for-release.md", "summary": "Open when a finished or benchmarked program needs an optimized executable in `target/release`.", "keywords": []},
+  {"topic": "Leveraging Cargo’s Conventions in an existing project", "file": "leveraging-cargos-conventions.md", "summary": "Open when checking out someone else's Rust project with Git and building it.", "keywords": []}
+]}

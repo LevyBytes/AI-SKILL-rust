@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/compiler/platform-support/bare-metal-and-consoles/sparc-unknown-none-elf", "topics": [
+  {"topic": "`sparc-unknown-none-elf`: maintainers and requirements", "file": "maintainers-and-requirements.md", "summary": "Open when choosing `-Ctarget-cpu=v8` or `leon3`, or checking the ABI of generated SPARC code.", "keywords": []},
+  {"topic": "`sparc-unknown-none-elf`: building the target, building Rust programs and testing", "file": "building-and-testing.md", "summary": "Open when setting `sparc-elf-gcc` or another GCC as linker in Cargo's configuration.", "keywords": []},
+  {"topic": "`sparc-unknown-none-elf`: cross-compilation toolchains and C code, BCC2 toolchain configuration", "file": "bcc2-toolchain.md", "summary": "Open when setting Gaisler's BCC2 compiler as linker and the TSIM simulator as runner.", "keywords": []},
+  {"topic": "`sparc-unknown-none-elf`: A complete SPARC project with BCC2", "file": "bcc2-example-project.md", "summary": "Open when a full program with panic handler, and its output in the TSIM simulator, is needed for a LEON3.", "keywords": []}
+]}

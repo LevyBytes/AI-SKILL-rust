@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/clippy/development/proposals", "topics": [
+  {"topic": "Clippy roadmap 2021", "file": "roadmap-2021/INDEX.md", "summary": "Open when asking what the Clippy team planned for 2021 and in which order.", "keywords": []},
+  {"topic": "Proposal: syntax tree patterns", "file": "syntax-tree-patterns/INDEX.md", "summary": "Open when reading the 2019 proposal for a `pattern!` macro that describes lints like regular expressions.", "keywords": []},
+  {"topic": "What the proposals chapter collects", "file": "what-proposals-are-for.md", "summary": "Open when a larger project for users, contributors or maintainers needs a written plan first.", "keywords": []}
+]}

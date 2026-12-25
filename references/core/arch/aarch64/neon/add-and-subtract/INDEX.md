@@ -1,0 +1,27 @@
+# AArch64 NEON: addition, subtraction, reductions and absolute difference
+
+- Open when doubles or single 64-bit integers are summed. [AArch64 NEON `vadd_f64`, `vaddq_f64`, `vadd_s64`, `vadd_u64` and scalar `vaddd`: add](vadd-f64-s64-u64-and-vaddd-add.md).
+- Open when doubles, 64-bit integer scalars or `f16` scalars are subtracted. [AArch64 NEON `vsub_f64`, `vsubq_f64`, `vsubd` and `vsubh_f16`: subtract](vsub-vsubd-vsubh-f64-and-scalar.md).
+- Open when the loop remainder must add single integers and clamp like the vector code. [AArch64 NEON `vqaddb`, `vqaddh`, `vqadds` and `vqaddd`: saturating add of scalars](vqadd-scalar-saturating-add.md).
+- Open when the loop remainder must subtract single integers and clamp like the vector code. [AArch64 NEON `vqsubb`, `vqsubh`, `vqsubs` and `vqsubd`: saturating subtract of scalars](vqsub-scalar-saturating-subtract.md).
+- Open when signed corrections are added to unsigned lanes and the result clamps between zero and the maximum. [AArch64 NEON `vsqadd` and `vsqaddq`: saturating sum of an unsigned and a signed vector](vsqadd-unsigned-plus-signed-saturating.md).
+- Open when one signed correction is added to one unsigned integer with clamping. [AArch64 NEON `vsqaddb`, `vsqaddh`, `vsqadds` and `vsqaddd`: saturating sum of an unsigned and a signed scalar](vsqadd-scalar-unsigned-plus-signed.md).
+- Open when unsigned amounts are added to signed lanes and the result clamps at the signed maximum. [AArch64 NEON `vuqadd` and `vuqaddq`: saturating sum of a signed and an unsigned vector](vuqadd-signed-plus-unsigned-saturating.md).
+- Open when one unsigned amount is added to one signed integer with clamping. [AArch64 NEON `vuqaddb`, `vuqaddh`, `vuqadds` and `vuqaddd`: saturating sum of a signed and an unsigned scalar](vuqadd-scalar-signed-plus-unsigned.md).
+- Open when the upper lanes of two Q registers are subtracted into lanes of twice the width. [AArch64 NEON `vsubl_high`: widening subtract of the upper halves](vsubl-high-widening-subtract.md).
+- Open when a total in wide lanes loses the upper lanes of a Q register. [AArch64 NEON `vsubw_high`: wide vector minus the upper half of a narrow one](vsubw-high-wide-minus-narrow.md).
+- Open when a second difference of wide lanes completes a narrow Q register. [AArch64 NEON `vrsubhn_high`: rounding subtract that keeps high halves, into the upper half of a vector](vrsubhn-high-rounding-subtract-narrow.md).
+- Open when horizontal sums of several 128-bit vectors are built together. [AArch64 NEON `vpaddq`: adding neighbouring lanes of two Q registers](vpaddq-pairwise-add.md).
+- Open when a pair of `f32`, `f64` or 64-bit integer lanes becomes one scalar sum. [AArch64 NEON `vpaddd` and `vpadds_f32`: adding the two lanes of a vector](vpaddd-and-vpadds-pair-to-scalar.md).
+- Open when a vector of `f32`, `f64` or signed integers is reduced to one scalar total. [AArch64 NEON `vaddv` and `vaddvq` for floats and signed integers: sum of all lanes](vaddv-floats-signed.md).
+- Open when a vector of `u8`, `u16`, `u32` or `u64` is reduced to one scalar total. [AArch64 NEON `vaddv` and `vaddvq` for unsigned integers: sum of all lanes](vaddv-unsigned.md).
+- Open when the total of narrow integer lanes needs a scalar of twice the width. [AArch64 NEON `vaddlv` and `vaddlvq`: sum of all lanes in a wider type](vaddlv-widening-add-across-vector.md).
+- Open when the sign of doubles, `i64` values or an `f16` scalar must flip. [AArch64 NEON `vneg` and `vnegq` for `f64` and `s64`, `vnegd_s64` and `vnegh_f16`: negation](vneg-f64-s64-and-scalar-negate.md).
+- Open when one integer or `i64` lanes change their sign and must saturate instead of overflowing. [AArch64 NEON `vqneg_s64`, `vqnegq_s64` and scalar `vqnegb`, `vqnegh`, `vqnegs` and `vqnegd`: saturating negation](vqneg-s64-and-scalar-saturating.md).
+- Open when the sign of doubles or `i64` values must be dropped. [AArch64 NEON `vabs` and `vabsq` for `f64` and `s64`, and `vabsd_s64`: absolute value](vabs-f64-s64-and-vabsd-absolute-value.md).
+- Open when the magnitude of one integer or of `i64` lanes must saturate instead of overflowing. [AArch64 NEON `vqabs_s64`, `vqabsq_s64` and scalar `vqabsb`, `vqabsh`, `vqabss` and `vqabsd`: saturating absolute value](vqabs-s64-and-scalar-saturating.md).
+- Open when the distance between doubles or between two float scalars is needed. [AArch64 NEON `vabd_f64`, `vabdq_f64`, `vabdd_f64`, `vabds_f32` and `vabdh_f16`: absolute difference](vabd-f64-and-scalar-absolute-difference.md).
+- Open when distances between the upper lanes of two Q registers go into lanes of twice the width. [AArch64 NEON `vabdl_high`: absolute difference of the upper halves](vabdl-high-widening-absolute-difference.md).
+- Open when a wide running total also takes in the distances of the upper lanes of two Q registers. [AArch64 NEON `vabal_high`: accumulated absolute difference of the upper halves](vabal-high-widening-difference-accumulate.md).
+- Open when one operand of a complex addition is rotated by 90 or 270 degrees. [AArch64 NEON `vcadd_rot90` and `vcadd_rot270`: complex add with rotation](vcadd-rot90-and-rot270-complex-add.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

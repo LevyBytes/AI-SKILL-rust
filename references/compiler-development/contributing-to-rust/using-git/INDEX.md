@@ -1,0 +1,21 @@
+# Using Git
+
+- Open when setting up a clone of a fork so that later commands can name both repositories. [Using Git: prerequisites and the `origin` and `upstream` remotes](remotes-and-prerequisites.md).
+- Open when listing the usual sequence of commands for a small change based on `main`. [Standard process: from branch to pushed pull request](standard-process.md).
+- Open when `main` has moved on and `git pull --rebase` stops at a file changed on both sides. [Rebasing and conflicts: updating a feature branch](rebasing-and-conflicts.md).
+- Open when a branch contains the result of `git merge` or `git pull` and the pull request is refused. [No-merge policy, and undoing a merge commit made by accident](no-merge-policy-and-undoing-a-merge.md).
+- Open when a pull request has several fixup commits that should become one. [Squash your commits: `@bors squash` or an interactive rebase](squash-your-commits.md).
+- Open when checking what a rebase changed before force-pushing it. [`git range-diff`: comparing a branch before and after a rebase](git-range-diff.md).
+- Open when the `origin` remote points at a fork that no longer exists or has a new name. [I deleted my fork on GitHub!](deleted-or-renamed-fork.md).
+- Open when rustbot reports that `cargo` or another subproject was modified in a pull request. [I changed a submodule by accident](changed-a-submodule-by-accident.md).
+- Open when a rebase refuses to start until work is committed, stashed or `rebase.autostash` is set. ["error: cannot rebase": uncommitted or unstaged changes](error-cannot-rebase.md).
+- Open when `git status` lists a leftover directory from the move to `library/`. [Untracked files: `src/stdarch`](untracked-src-stdarch.md).
+- Open when a file shows leftovers of an unfinished rebase and should be resolved or reset. [`<<< HEAD` in a file: conflict markers](head-conflict-markers.md).
+- Open when a push is rejected as non-fast-forward and Git's hint to pull first would create a merge commit. ["failed to push some refs" after a rebase](failed-to-push-some-refs.md).
+- Open when the rebase list shows other people's work because the wrong base branch was named. [Git is trying to rebase commits I didn't write](rebasing-commits-i-did-not-write.md).
+- Open when `git status` shows `new commits` for `src/llvm-project` or `src/tools/cargo` after a pull. [Quick note about submodules listed as modified](submodules-listed-as-modified.md).
+- Open when reading someone's diff: hiding whitespace, fetching the branch, spotting moved code or skipping files. [Tips for reviewing PRs with Git and GitHub](tips-for-reviewing.md).
+- Open when learning how `llvm-project` or `cargo` is pinned to a commit inside the repository. [Git submodules: what they are and how `rust` uses them](what-git-submodules-are.md).
+- Open when `git submodule update` fails with fetch errors or a corrupt `.git/modules` directory. [Repairing submodules: hard reset, deinit and `fatal: not a git repository`](repairing-broken-submodules.md).
+- Open when large reformatting commits hide the author of a line, or one should be added to `.git-blame-ignore-revs`. [Ignoring commits during `git blame`](ignoring-commits-during-git-blame.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

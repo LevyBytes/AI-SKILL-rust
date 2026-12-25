@@ -1,0 +1,22 @@
+# WebAssembly SIMD arithmetic
+
+- Open when integer lanes are summed with wraparound, or float lanes are summed. [WebAssembly SIMD add: `i8x16_add` to `f64x2_add`](add-wrapping-and-float.md).
+- Open when 8-bit or 16-bit sums must clamp at the limits of the type. [WebAssembly SIMD saturating add: `i8x16_add_sat` to `u16x8_add_sat`](add-sat-saturating-add.md).
+- Open when integer differences may wrap around, or float lanes are subtracted. [WebAssembly SIMD subtract: `i8x16_sub` to `f64x2_sub`](sub-wrapping-and-float.md).
+- Open when 8-bit or 16-bit differences must clamp at the limits of the type. [WebAssembly SIMD saturating subtract: `i8x16_sub_sat` to `u16x8_sub_sat`](sub-sat-saturating-subtract.md).
+- Open when every integer or float lane must change its sign. [WebAssembly SIMD negate: `i8x16_neg` to `f64x2_neg`](neg-negate.md).
+- Open when integer or float lanes must lose their sign, and the most negative integer may wrap. [WebAssembly SIMD absolute value: `i8x16_abs` to `f64x2_abs`](abs-absolute-value.md).
+- Open when the smaller of two integer or float lanes is kept, for example as an upper bound. [WebAssembly SIMD minimum: `i8x16_min` to `f64x2_min`](min-lane-minimum.md).
+- Open when the larger of two integer or float lanes is kept, for example as a lower bound. [WebAssembly SIMD maximum: `i8x16_max` to `f64x2_max`](max-lane-maximum.md).
+- Open when float bounds must follow the plain comparison `b < a ? b : a` or its mirror image. [WebAssembly SIMD pseudo-minimum and pseudo-maximum: `f32x4_pmin`, `f32x4_pmax` and the `f64x2` forms](pmin-and-pmax.md).
+- Open when the midpoint of unsigned 8-bit or 16-bit lanes is needed. [WebAssembly SIMD rounding average: `u8x16_avgr` and `u16x8_avgr`](avgr-rounding-average.md).
+- Open when each product should stay as wide as its operands. [WebAssembly SIMD multiply: `i16x8_mul` to `f64x2_mul`](mul-same-width-product.md).
+- Open when the lower or upper eight bytes of two vectors are multiplied in full. [WebAssembly SIMD byte products as 16-bit lanes: `i16x8_extmul_low_i8x16`, `i16x8_extmul_high_i8x16` and the `u8x16` forms](extmul-i8x16-and-extmul-u8x16.md).
+- Open when the lower or upper four 16-bit integers of two vectors are multiplied in full. [WebAssembly SIMD halfword products as 32-bit lanes: `i32x4_extmul_low_i16x8`, `i32x4_extmul_high_i16x8` and the `u16x8` forms](extmul-i16x8-and-extmul-u16x8.md).
+- Open when the lower or upper two 32-bit integers of two vectors are multiplied in full. [WebAssembly SIMD word products as 64-bit lanes: `i64x2_extmul_low_i32x4`, `i64x2_extmul_high_i32x4` and the `u32x4` forms](extmul-i32x4-and-extmul-u32x4.md).
+- Open when signed 16-bit fixed-point lanes are scaled and must clamp. [WebAssembly SIMD Q15 multiply: `i16x8_q15mulr_sat`](q15mulr-sat-fixed-point-product.md).
+- Open when signed 16-bit lanes are multiplied and neighboring results summed to 32 bits. [WebAssembly SIMD dot product: `i32x4_dot_i16x8`](dot-i16x8-dot-product.md).
+- Open when neighboring lanes are summed into one of twice the size. [WebAssembly SIMD pairwise widening add: `i16x8_extadd_pairwise_i8x16`, `i32x4_extadd_pairwise_i16x8` and the unsigned forms](extadd-pairwise-widening-sums.md).
+- Open when quotients of float lanes are needed. [WebAssembly SIMD division: `f32x4_div` and `f64x2_div`](div-float-division.md).
+- Open when the root of each float lane is needed. [WebAssembly SIMD square root: `f32x4_sqrt` and `f64x2_sqrt`](sqrt-square-root.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

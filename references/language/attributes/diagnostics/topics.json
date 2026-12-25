@@ -1,0 +1,14 @@
+{"schema_version": 1, "owner": "references/language/attributes/diagnostics", "topics": [
+  {"topic": "Diagnostic attributes: lint levels set by `allow`, `expect`, `warn`, `deny` and `forbid`", "file": "lint-levels-allow-expect-warn-deny-forbid.md", "summary": "Open when silencing a lint or turning it into an error for one item or a whole crate.", "keywords": []},
+  {"topic": "Overriding lint levels and `forbid`", "file": "overriding-lint-levels-and-forbid.md", "summary": "Open when nested lint attributes disagree, or an inner `allow` is rejected with an error.", "keywords": []},
+  {"topic": "Lint reasons: the `reason` parameter", "file": "lint-reasons.md", "summary": "Open when documenting why a lint was silenced so that the text shows up in compiler output.", "keywords": []},
+  {"topic": "The `#[expect]` attribute", "file": "the-expect-attribute.md", "summary": "Open when a silenced lint should warn again once the code no longer triggers it.", "keywords": []},
+  {"topic": "Lint groups such as `unused` and `warnings`", "file": "lint-groups.md", "summary": "Open when changing the level of several related lints with one name, or when the crate-wide `warnings` group behaves unexpectedly.", "keywords": []},
+  {"topic": "Tool lint attributes such as `clippy::` lints", "file": "tool-lint-attributes.md", "summary": "Open when naming a lint of Clippy or rustdoc in an attribute, or when a scoped lint name is unknown to the compiler.", "keywords": []},
+  {"topic": "The `deprecated` attribute", "file": "the-deprecated-attribute.md", "summary": "Open when marking a public item as outdated with a `since` version and a `note` about its replacement.", "keywords": []},
+  {"topic": "The `must_use` attribute: syntax, messages and use on types", "file": "must-use-syntax-messages-and-types.md", "summary": "Open when ignoring a returned struct or enum should warn, or when a warning needs explanatory text.", "keywords": []},
+  {"topic": "`must_use` on functions and traits", "file": "must-use-on-functions-and-traits.md", "summary": "Open when an ignored function result or an ignored `impl Trait` or `dyn Trait` value should warn, including trait methods.", "keywords": []},
+  {"topic": "Suppressing the `unused_must_use` lint", "file": "suppressing-the-unused-must-use-lint.md", "summary": "Open when a result is dropped on purpose with `let _ =`, or when the lint fails to fire inside a larger expression.", "keywords": []},
+  {"topic": "The `diagnostic` tool attribute namespace and `diagnostic::on_unimplemented`", "file": "the-diagnostic-on-unimplemented-attribute.md", "summary": "Open when a library should show its own error text if a trait bound is not satisfied.", "keywords": []},
+  {"topic": "The `diagnostic::do_not_recommend` attribute", "file": "the-diagnostic-do-not-recommend-attribute.md", "summary": "Open when a compiler error points users at an internal blanket `impl` that they should not follow.", "keywords": []}
+]}

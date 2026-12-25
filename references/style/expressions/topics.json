@@ -1,0 +1,21 @@
+{"schema_version": 1, "owner": "references/style/expressions", "topics": [
+  {"topic": "Blocks: newlines and braces in block expressions", "file": "multi-line-blocks.md", "summary": "Open when placing braces, attributes and keywords such as `unsafe` around several statements.", "keywords": []},
+  {"topic": "Single-line and empty block expressions", "file": "single-line-and-empty-blocks.md", "summary": "Open when a block could be `{}` or fit on one line.", "keywords": []},
+  {"topic": "Closures", "file": "closures.md", "summary": "Open when deciding whether a closure body needs braces, and how to space its parameters.", "keywords": []},
+  {"topic": "Struct literals, tuple struct literals and enum literals", "file": "struct-and-enum-literals.md", "summary": "Open when building a value with fields on one line or several, or with `..base`.", "keywords": []},
+  {"topic": "Unit literals and tuple literals", "file": "tuple-and-unit-literals.md", "summary": "Open when choosing spaces, line breaks and the final comma of `(a, b, c)`, or writing an empty `()`.", "keywords": []},
+  {"topic": "Array literals", "file": "array-literals.md", "summary": "Open when breaking a long list of elements, or writing `[expr; n]`.", "keywords": []},
+  {"topic": "Array accesses, indexing, and slicing", "file": "array-accesses-indexing-and-slicing.md", "summary": "Open when an index expression in square brackets is long.", "keywords": []},
+  {"topic": "Unary operations and binary operations", "file": "unary-and-binary-operations.md", "summary": "Open when spacing operators, or breaking a long condition before `&&`.", "keywords": []},
+  {"topic": "Control flow without extra parentheses, and single line `if else`", "file": "if-and-while-conditions-and-single-line-if-else.md", "summary": "Open when writing a simple condition, or a short choice such as `let y = if x { 0 } else { 1 };`.", "keywords": []},
+  {"topic": "Function calls and method calls", "file": "function-and-method-calls.md", "summary": "Open when arguments fit on one line, or need a line each.", "keywords": []},
+  {"topic": "Macro uses and format strings", "file": "macro-uses.md", "summary": "Open when laying out `println!` or another macro call with many arguments.", "keywords": []},
+  {"topic": "Chains of fields and method calls", "file": "chains-of-fields-and-method-calls.md", "summary": "Open when a sequence of `.method()` calls and `?` is broken over lines.", "keywords": []},
+  {"topic": "Control flow expressions: breaking `if`, `while`, `for` and let-chains", "file": "control-flow-expressions.md", "summary": "Open when a long condition pushes the opening brace onto its own line.", "keywords": []},
+  {"topic": "Formatting match arms, and patterns", "file": "match-arms-and-patterns.md", "summary": "Open when deciding on trailing commas, leading vertical bars and blocks in a `match`.", "keywords": []},
+  {"topic": "Formatting match arm bodies", "file": "match-arm-bodies.md", "summary": "Open when the code after `=>` stays on the line or moves into a block.", "keywords": []},
+  {"topic": "Match arms: line-breaking of long patterns and guards", "file": "line-breaking-in-match-arms.md", "summary": "Open when the part before `=>` does not fit on one line.", "keywords": []},
+  {"topic": "Combinable expressions", "file": "combinable-expressions.md", "summary": "Open when the only or last argument of a call is a multi-line struct, call or closure.", "keywords": []},
+  {"topic": "Ranges", "file": "ranges.md", "summary": "Open when writing `a..b` with compound bounds.", "keywords": []},
+  {"topic": "Hexadecimal literals", "file": "hexadecimal-literals.md", "summary": "Open when choosing upper-case or lower-case digits.", "keywords": []}
+]}

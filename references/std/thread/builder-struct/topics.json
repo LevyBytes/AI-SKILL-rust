@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/std/thread/builder-struct", "topics": [
+  {"topic": "`std::thread::Builder` struct", "file": "builder-struct.md", "summary": "Open when reading the declaration and main documentation of `Builder`: thread factory, which can be used in order to configure the properties of a new thread.", "keywords": []},
+  {"topic": "`Builder`: configuring a thread with `new`, `name`, `stack_size` and `no_hooks`", "file": "new-name-stack-size-and-no-hooks.md", "summary": "Open when a new thread needs a name for panic messages, a larger stack, or must not inherit spawn hooks.", "keywords": ["new", "name", "stack_size", "no_hooks"]},
+  {"topic": "`Builder`: `spawn`", "file": "spawn.md", "summary": "Open when `Builder` code must spawn a new thread by taking ownership of the `Builder`, and return an `io::Result`.", "keywords": []},
+  {"topic": "`Builder`: `spawn_unchecked`", "file": "spawn-unchecked.md", "summary": "Open when `Builder` code must spawn a new thread without any lifetime restrictions by taking ownership of the `Builder`.", "keywords": []},
+  {"topic": "`Builder`: `spawn_scoped`", "file": "spawn-scoped.md", "summary": "Open when `Builder` code must spawn a new scoped thread using the settings set through this `Builder`.", "keywords": []}
+]}

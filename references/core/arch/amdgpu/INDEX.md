@@ -1,0 +1,30 @@
+# AMD GPU intrinsics
+
+- Open when AMD GPU code needs the import path, target `cfg` and nightly feature of its intrinsics. [`core::arch::amdgpu` module](amdgpu-module.md).
+- Open when a kernel must know its own position inside the workgroup. [AMD GPU work-item ids: `workitem_id_x`, `workitem_id_y` and `workitem_id_z`](workitem-id-x-y-and-z.md).
+- Open when a kernel must know which group it runs in, by coordinates in the dispatch, or which dispatch is executing. [AMD GPU workgroup and dispatch ids: `workgroup_id_x`, `workgroup_id_y`, `workgroup_id_z` and `dispatch_id`](workgroup-id-and-dispatch-id.md).
+- Open when a kernel must know which wavefront of its workgroup it is in, or how many threads one holds. [AMD GPU wavefront index and size: `wave_id`, `s_get_waveid_in_workgroup` and `wavefrontsize`](wave-id-and-wavefrontsize.md).
+- Open when a kernel must know how many bytes of workgroup memory the program allocated statically. [AMD GPU static shared memory size: `groupstaticsize`](groupstaticsize-shared-memory.md).
+- Open when every wavefront of a workgroup must arrive before any goes on, or the compiler must respect a barrier inside one wavefront. [AMD GPU barriers for a whole workgroup or one wavefront: `s_barrier` and `wave_barrier`](s-barrier-and-wave-barrier.md).
+- Open when code signals a barrier, waits for it or reads its state, and its `BARRIER_TYPE` argument matters. [AMD GPU barriers of a given type: `s_barrier_signal`, `s_barrier_signal_isfirst`, `s_barrier_wait` and `s_get_barrier_state`](s-barrier-signal-wait-and-state.md).
+- Open when the compiler's scheduler must not move certain instruction types, or must follow a custom pipeline of instruction groups. [AMD GPU instruction scheduling limits: `sched_barrier` and `sched_group_barrier`](sched-barrier-and-sched-group-barrier.md).
+- Open when execution should pause for a constant multiple of 64 cycles, or until it is woken up. [AMD GPU pause for a number of cycles: `s_sleep`](s-sleep-wait-cycles.md).
+- Open when kernel code measures elapsed time or compares timestamps between wavefronts. [AMD GPU real-time clock: `s_memrealtime`](s-memrealtime-clock.md).
+- Open when a kernel must read the address of the code it is executing. [AMD GPU program counter: `s_getpc`](s-getpc-program-counter.md).
+- Open when a wavefront should finish early after success, or a kernel should halt to signal an error. [AMD GPU ending execution: `endpgm` and `s_sethalt`](s-sethalt-and-endpgm.md).
+- Open when code counts the bits of a mask that belong to active threads below the current one. [AMD GPU masked bit count: `mbcnt_lo` and `mbcnt_hi`](mbcnt-lo-and-mbcnt-hi.md).
+- Open when a condition from every active lane must become one bit mask, or such a mask must turn back into a `bool` per lane. [AMD GPU lane masks: `ballot` and `inverse_ballot`](ballot-and-inverse-ballot.md).
+- Open when all lanes need the smallest signed or unsigned value that any of them holds. [AMD GPU wavefront minimum: `wave_reduce_min` and `wave_reduce_umin`](wave-reduce-min-and-umin.md).
+- Open when all lanes need the largest signed or unsigned value that any of them holds. [AMD GPU wavefront maximum: `wave_reduce_max` and `wave_reduce_umax`](wave-reduce-max-and-umax.md).
+- Open when the values of all lanes must be totaled into one result. [AMD GPU wavefront sum: `wave_reduce_add`](wave-reduce-add-sum.md).
+- Open when flags or bit masks from all lanes must be combined into one value. [AMD GPU wavefront bitwise reductions: `wave_reduce_and`, `wave_reduce_or` and `wave_reduce_xor`](wave-reduce-and-or-and-xor.md).
+- Open when every lane must receive the `u32` or `u64` that the first active lane or a chosen lane holds. [AMD GPU reading a value from one lane: `readfirstlane_*` and `readlane_*`](readfirstlane-and-readlane.md).
+- Open when a single chosen lane must get a new value while the others keep a default. [AMD GPU setting a value in one lane: `writelane_u32` and `writelane_u64`](writelane-into-one-lane.md).
+- Open when each lane sends its value to any other lane, or fetches one from it, by an index known at run time. [AMD GPU scatter and gather across a wavefront: `ds_permute` and `ds_bpermute`](ds-permute-and-ds-bpermute.md).
+- Open when lanes read from other lanes of the same row, with one shared selection pattern or an index of their own. [AMD GPU gather within 16 lanes: `permlane16_u32` and `permlane16_var`](permlane16-gather-within-a-row.md).
+- Open when lanes gather values across two rows of an operand, with one shared selection pattern or an index of their own. [AMD GPU gather across two rows of 16 lanes: `permlanex16_u32` and `permlanex16_var`](permlanex16-gather-across-two-rows.md).
+- Open when the two halves of a 64-thread wavefront must exchange values. [AMD GPU swap of the upper and lower 32 lanes: `permlane64_u32`](permlane64-swap-wavefront-halves.md).
+- Open when rows of 16 lanes, or pairs of rows, must be exchanged between two operands. [AMD GPU swap of rows between two registers: `permlane16_swap` and `permlane32_swap`](permlane16-swap-and-permlane32-swap.md).
+- Open when code needs the `update.dpp` operation with its control operand, row mask, bank mask and bound control. [AMD GPU data-parallel move: `update_dpp`](update-dpp-data-parallel-move.md).
+- Open when a selector decides how two `u32` values are combined into one. [AMD GPU permute of a 64-bit value: `perm`](perm-with-selector.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

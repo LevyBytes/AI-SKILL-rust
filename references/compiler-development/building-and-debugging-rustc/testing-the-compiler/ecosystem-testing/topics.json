@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/compiler-development/building-and-debugging-rustc/testing-the-compiler/ecosystem-testing", "topics": [
+  {"topic": "Ecosystem testing: Crater, `cargotest` and large OSS project builders", "file": "testing-methods.md", "summary": "Open when comparing the ways in which rust-lang/rust checks real-world code for regressions.", "keywords": []},
+  {"topic": "Crater: when to run it and how to request a run", "file": "crater.md", "summary": "Open when a potentially breaking compiler change needs its impact measured on every crate of crates.io.", "keywords": []},
+  {"topic": "Fuchsia integration tests: CI job, contacts and target support", "file": "fuchsia-ci-job.md", "summary": "Open when a pull request breaks the Fuchsia builder or should be checked with a bors try job first.", "keywords": []},
+  {"topic": "Building Fuchsia locally and modifying the checkout", "file": "building-fuchsia-locally.md", "summary": "Open when a regression in the Fuchsia build must be investigated with Docker and a kept source tree.", "keywords": []},
+  {"topic": "Customizing the Fuchsia build: GN targets, flags and ninja", "file": "customizing-the-fuchsia-build.md", "summary": "Open when naming a Fuchsia build target, adding `rustc` flags or repeating a single failing command.", "keywords": []},
+  {"topic": "Rust for Linux integration tests", "file": "rust-for-linux.md", "summary": "Open when a compiler change breaks the kernel build in CI and the job must be fixed, disabled or given a new commit hash.", "keywords": []}
+]}

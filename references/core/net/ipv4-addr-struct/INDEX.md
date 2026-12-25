@@ -1,0 +1,22 @@
+# `std::net::Ipv4Addr` struct and its methods
+
+- Open when parsing or printing dot-decimal text, or checking why octal or hexadecimal parts are rejected. [`std::net::Ipv4Addr` struct](ipv4-addr-struct.md).
+- Open when an address is written as four numbers in code. [`Ipv4Addr`: `new`](new.md).
+- Open when an address is masked, counted or stored as a `u32`. [`Ipv4Addr`: `BITS`, `to_bits` and `from_bits`](bits-to-bits-and-from-bits.md).
+- Open when code needs `127.0.0.1` as a value, or must recognize any address in `127.0.0.0/8`. [`Ipv4Addr`: `LOCALHOST` and `is_loopback`](localhost-and-is-loopback.md).
+- Open when code needs `0.0.0.0` as a value or must recognize it. [`Ipv4Addr`: `UNSPECIFIED` and `is_unspecified`](unspecified-and-is-unspecified.md).
+- Open when code needs `255.255.255.255` as a value or must recognize it. [`Ipv4Addr`: `BROADCAST` and `is_broadcast`](broadcast-and-is-broadcast.md).
+- Open when the four bytes of an address are read, borrowed or used to build one. [`Ipv4Addr`: `octets`, `from_octets` and `as_octets`](octets-from-octets-and-as-octets.md).
+- Open when a host in `10.0.0.0/8`, `172.16.0.0/12` or `192.168.0.0/16` should be recognized. [`Ipv4Addr`: `is_private`](is-private.md).
+- Open when an address in `169.254.0.0/16` should be recognized. [`Ipv4Addr`: `is_link_local`](is-link-local.md).
+- Open when code must tell public internet addresses from private, shared, test and reserved ranges. [`Ipv4Addr`: `is_global`](is-global.md).
+- Open when an address in the shared range `100.64.0.0/10` should be recognized. [`Ipv4Addr`: `is_shared`](is-shared.md).
+- Open when a network device test address in `198.18.0.0/15` should be recognized. [`Ipv4Addr`: `is_benchmarking`](is-benchmarking.md).
+- Open when an address in `240.0.0.0/4`, except the broadcast one, should be recognized. [`Ipv4Addr`: `is_reserved`](is-reserved.md).
+- Open when a group address in `224.0.0.0/4` should be recognized. [`Ipv4Addr`: `is_multicast`](is-multicast.md).
+- Open when an example address in `192.0.2.0/24`, `198.51.100.0/24` or `203.0.113.0/24` should be recognized. [`Ipv4Addr`: `is_documentation`](is-documentation.md).
+- Open when an address must be written as an IPv6 address and the prefix of the result matters. [`Ipv4Addr`: `to_ipv6_compatible` and `to_ipv6_mapped`](to-ipv6-compatible-and-to-ipv6-mapped.md).
+- Open when dotted decimal text is read from bytes without converting them to `str` first. [`Ipv4Addr`: `parse_ascii`](parse-ascii.md).
+- Open when an address is converted with `from` or `into`. [`Ipv4Addr`: `From` conversions with `u32`, `[u8; 4]` and `IpAddr`](from-u32-octets-and-into-ip-addr.md).
+- Open when a bound, parse, comparison or bitwise operator on addresses must be checked. [Traits implemented by `Ipv4Addr`](implemented-traits.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

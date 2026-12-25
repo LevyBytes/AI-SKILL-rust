@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/core/sync/sync-view-struct", "topics": [
+  {"topic": "`std::sync::SyncView`: why it is always `Sync`, with examples", "file": "sync-view-struct.md", "summary": "Open when a struct fails a `Sync` bound because of one field, or when checking why the wrapper is sound.", "keywords": []},
+  {"topic": "`SyncView`: wrapping and unwrapping a value with `new` and `into_inner`", "file": "new-and-into-inner.md", "summary": "Open when a value that is not `Sync` goes into the wrapper or comes back out by value.", "keywords": ["new", "into_inner"]},
+  {"topic": "`SyncView`: wrapping a mutable reference with `from_mut` and `from_pin_mut`", "file": "from-mut-and-from-pin-mut.md", "summary": "Open when only a `&mut T` or `Pin<&mut T>` is at hand and it should become a reference to the wrapper.", "keywords": ["from_mut", "from_pin_mut"]},
+  {"topic": "`SyncView`: reaching the value with `as_ref`, `as_mut`, `as_pin_ref` and `as_pin_mut`", "file": "as-ref-as-mut-as-pin-ref-and-as-pin-mut.md", "summary": "Open when code holds the wrapper and needs shared or exclusive access to what is inside, pinned or not.", "keywords": ["as_pin_mut", "as_pin_ref", "AsRef<T>", "AsMut<T>"]},
+  {"topic": "Traits implemented by `SyncView`", "file": "implemented-traits.md", "summary": "Open when a bound or conversion depends on which traits `SyncView` implements.", "keywords": []}
+]}

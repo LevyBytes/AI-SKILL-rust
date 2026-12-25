@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/core/arch/riscv32/riscv-shared-zk", "topics": [
+  {"topic": "RISC-V SHA-256 Sigma functions: `sha256sig0` and `sha256sig1`", "file": "sha256sig0-and-sha256sig1.md", "summary": "Open when a SHA-224 or SHA-256 implementation computes its Sigma0 or Sigma1 transformation.", "keywords": ["sha256sig0", "sha256sig1"]},
+  {"topic": "RISC-V SHA-256 Sum functions: `sha256sum0` and `sha256sum1`", "file": "sha256sum0-and-sha256sum1.md", "summary": "Open when a SHA-224 or SHA-256 implementation computes its Sum0 or Sum1 transformation.", "keywords": ["sha256sum0", "sha256sum1"]},
+  {"topic": "RISC-V SM3 hash permutations: `sm3p0` and `sm3p1`", "file": "sm3p0-and-sm3p1.md", "summary": "Open when the P0 or P1 transformation is needed in the compression function or message expansion.", "keywords": ["sm3p0", "sm3p1"]},
+  {"topic": "RISC-V SM4 block cipher round: `sm4ed`", "file": "sm4ed-encrypt-and-decrypt.md", "summary": "Open when data blocks are encrypted or decrypted and the round function must be built from four byte steps.", "keywords": []},
+  {"topic": "RISC-V SM4 key schedule: `sm4ks`", "file": "sm4ks-key-schedule.md", "summary": "Open when round keys are derived from the cipher key, four byte steps for each.", "keywords": []}
+]}

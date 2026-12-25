@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/compiler-development/analysis/pattern-and-exhaustiveness-checking", "topics": [
+  {"topic": "Pattern usefulness and the `rustc_pattern_analysis` crate", "file": "pattern-usefulness.md", "summary": "Open when asking how the compiler decides that a match arm is redundant or a match is not exhaustive.", "keywords": []},
+  {"topic": "Where exhaustiveness checking happens", "file": "where-exhaustiveness-is-checked.md", "summary": "Open when tracing the check for `if let`, `let else`, plain `let` or function arguments.", "keywords": []},
+  {"topic": "Constructors: fields, grouping and splitting", "file": "constructors-fields-and-splitting.md", "summary": "Open when integer ranges, wildcards or slice patterns are broken into constructor sets during the check.", "keywords": []},
+  {"topic": "Usefulness vs reachability in the presence of empty types", "file": "usefulness-vs-reachability-and-empty-types.md", "summary": "Open when a match on an empty enum, or on a place that may hold invalid data, keeps or loses an arm.", "keywords": []}
+]}

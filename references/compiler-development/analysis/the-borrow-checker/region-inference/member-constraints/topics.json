@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/compiler-development/analysis/the-borrow-checker/region-inference/member-constraints", "topics": [
+  {"topic": "Member constraints: what they express and their choice regions", "file": "what-member-constraints-express.md", "summary": "Open when `'m member of ['a, 'b]` shows up and its origin in `impl Trait` captures is unclear.", "keywords": []},
+  {"topic": "Member constraints: a detailed example with `make`", "file": "detailed-example.md", "summary": "Open when tracing how the hidden type of a function returning `impl Trait<'a, 'b>` produces its constraint.", "keywords": []},
+  {"topic": "Applying member constraints: lower bounds, upper bounds and minimal choice", "file": "applying-member-constraints.md", "summary": "Open when the solver must pick one choice region, or refuses because no minimal one exists.", "keywords": []}
+]}

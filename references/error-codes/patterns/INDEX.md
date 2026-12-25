@@ -1,0 +1,31 @@
+# Error codes: patterns and matching
+
+- Open when the compiler reports E0004: the compiler cannot guarantee a matching pattern for one or more possible inputs to a match expression. [E0004](e0004.md).
+- Open when the compiler reports E0005: patterns used to bind names must be irrefutable, that is, they must guarantee that a name will be extracted in all cases. [E0005](e0005.md).
+- Open when the compiler reports E0638: the struct, enum or enum variant must be matched non-exhaustively as it has been marked as `non_exhaustive`. [E0638](e0638.md).
+- Open when the compiler reports E0023: a pattern attempted to extract an incorrect number of fields from a variant. [E0023](e0023.md).
+- Open when the compiler reports E0026: a struct pattern attempted to extract a nonexistent field from a struct. [E0026](e0026.md).
+- Open when the compiler reports E0027: a pattern for a struct fails to specify a sub-pattern for every one of the struct's fields. [E0027](e0027.md).
+- Open when the compiler reports E0025: each field of a struct can only be bound once in a pattern. [E0025](e0025.md).
+- Open when the compiler reports E0769: a tuple struct or tuple variant was used in a pattern as if it were a struct or struct variant. [E0769](e0769.md).
+- Open when the compiler reports E0531: an unknown tuple struct/variant has been used. [E0531](e0531.md).
+- Open when the compiler reports E0532: pattern arm did not match expected kind. [E0532](e0532.md).
+- Open when the compiler reports E0533: an item which isn't a unit struct, a variant, nor a constant has been used as a match pattern. [E0533](e0533.md).
+- Open when the compiler reports E0164: something which is neither a tuple struct nor a tuple variant was used as a pattern. [E0164](e0164.md).
+- Open when the compiler reports E0170: a pattern binding is using the same name as one of the variants of a type. [E0170](e0170.md).
+- Open when the compiler reports E0530: a binding shadowed something it shouldn't. [E0530](e0530.md).
+- Open when the compiler reports E0158: a generic parameter or `static` has been referenced in a pattern. [E0158](e0158.md).
+- Open when the compiler reports E0408 for `Some(y) | None`, where only one alternative binds `y`. [E0408: A variable missing from one side of an `|` pattern](e0408.md).
+- Open when the compiler reports E0409 for `(0, ref y) | (y, 0)`, where the binding modes differ. [E0409: A variable bound by value and by reference in one `|` pattern](e0409.md).
+- Open when the compiler reports E0416: an identifier is bound more than once in a pattern. [E0416](e0416.md).
+- Open when the compiler reports E0529: an array or slice pattern was matched against some other type. [E0529](e0529.md).
+- Open when the compiler reports E0527: the number of elements in an array or slice pattern differed from the number of elements in the array being matched. [E0527](e0527.md).
+- Open when the compiler reports E0528: an array or slice pattern required more elements than were present in the matched array. [E0528](e0528.md).
+- Open when the compiler reports E0730: an array without a fixed length was pattern-matched. [E0730](e0730.md).
+- Open when the compiler reports E0029: something other than numbers and characters has been used for a range. [E0029](e0029.md).
+- Open when the compiler reports E0030 for a range pattern whose start is greater than its end, such as `1000 ..= 5`. [E0030: An empty range pattern](e0030.md).
+- Open when the compiler reports E0579: a lower range wasn't less than the upper range. [E0579](e0579.md).
+- Open when the compiler reports E0586: an inclusive range was used with no end. [E0586](e0586.md).
+- Open when the compiler reports E0783: the range pattern `...` is no longer allowed. [E0783](e0783.md).
+- Open when the compiler reports E0642: trait methods currently cannot take patterns as arguments. [E0642](e0642.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

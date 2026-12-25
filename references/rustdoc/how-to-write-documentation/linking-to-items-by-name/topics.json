@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/rustdoc/how-to-write-documentation/linking-to-items-by-name", "topics": [
+  {"topic": "Linking to items by name: the accepted link forms", "file": "link-forms.md", "summary": "Open when writing `[Bar]`, `[text](Bar)` or a reference link in a doc comment.", "keywords": []},
+  {"topic": "What an intra-doc link can point to", "file": "valid-links.md", "summary": "Open when linking to `Self`, an associated item, a generic type, a primitive or a section of another page.", "keywords": []},
+  {"topic": "Ambiguous links: `struct@Foo`, `fn@Foo`, `Foo()` and `foo!()`", "file": "namespaces-and-disambiguators.md", "summary": "Open when rustdoc warns that a path matches a type and a function or macro of the same name.", "keywords": []},
+  {"topic": "How links resolve across re-exports, crates and macros", "file": "re-exports-and-scoping.md", "summary": "Open when a link works in one crate and fails, or gives no warning, where the item is re-exported.", "keywords": []},
+  {"topic": "How an unresolved link is rendered", "file": "links-that-cannot-be-generated.md", "summary": "Open when a target is missing because of `cfg` and brackets appear in the page.", "keywords": []}
+]}

@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/std/collections/hash-map/occupied-entry-struct", "topics": [
+  {"topic": "`std::collections::hash_map::OccupiedEntry` struct", "file": "occupied-entry-struct.md", "summary": "Open when reading the declaration and main documentation of `OccupiedEntry`, a view into an occupied entry in a `HashMap`.", "keywords": []},
+  {"topic": "`std::collections::hash_map::OccupiedEntry`: `key`", "file": "key.md", "summary": "Open when `OccupiedEntry` code must get a reference to the key in the entry.", "keywords": []},
+  {"topic": "`hash_map::OccupiedEntry`: `remove` and `remove_entry`", "file": "remove-and-remove-entry.md", "summary": "Open when deleting a pair after inspecting it, without a second lookup.", "keywords": ["remove_entry", "remove"]},
+  {"topic": "`hash_map::OccupiedEntry`: `get`, `get_mut` and `into_mut`", "file": "get-get-mut-and-into-mut.md", "summary": "Open when reading or changing the value of a key that is present, or returning a reference that outlives the entry.", "keywords": ["get", "get_mut", "into_mut"]},
+  {"topic": "`std::collections::hash_map::OccupiedEntry`: `insert`", "file": "insert.md", "summary": "Open when `OccupiedEntry` code must set the value of the entry, and return the entry's old value.", "keywords": []}
+]}

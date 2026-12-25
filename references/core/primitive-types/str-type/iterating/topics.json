@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/core/primitive-types/str-type/iterating", "topics": [
+  {"topic": "`str`: `chars`", "file": "chars.md", "summary": "Open when looping over the characters of a string, or asking why one visible letter gives two of them.", "keywords": []},
+  {"topic": "`str`: `char_indices`", "file": "char-indices.md", "summary": "Open when a loop over characters also needs the byte position of each one for slicing.", "keywords": []},
+  {"topic": "`str`: `bytes`", "file": "bytes.md", "summary": "Open when looping over the UTF-8 bytes of a string by value.", "keywords": []},
+  {"topic": "`str`: `lines` and the deprecated `lines_any`", "file": "lines-and-lines-any.md", "summary": "Open when reading text line by line, or asking how `\\r\\n` and a final line ending are treated.", "keywords": ["lines", "lines_any"]}
+]}

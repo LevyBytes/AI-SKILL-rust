@@ -1,0 +1,53 @@
+# Float types: `trunc`
+
+Written out for `f16`; `f128` reads its own name there. A line that names types limits what follows to them.
+
+## `trunc`
+
+```rust
+#[must_use = "method returns a new number and does not mutate the original value"]
+pub const fn trunc(self) -> f16
+```
+
+`impl f16`. Nightly-only: `f16`; const is nightly-only: `f16`.
+
+Returns the integer part of `self`.
+This means that non-integer numbers are always truncated towards zero.
+
+This function always returns the precise result.
+
+### Examples
+
+For `f16`:
+
+```rust
+#![feature(f16)]
+# #[cfg(target_has_reliable_f16)] {
+
+let f = 3.7_f16;
+let g = 3.0_f16;
+let h = -3.7_f16;
+
+assert_eq!(f.trunc(), 3.0);
+assert_eq!(g.trunc(), 3.0);
+assert_eq!(h.trunc(), -3.0);
+# }
+```
+
+For `f128`:
+
+```rust
+#![feature(f128)]
+# #[cfg(any(miri, target_has_reliable_f128_math))] { // Miri uses softfloats, always works
+
+let f = 3.7_f128;
+let g = 3.0_f128;
+let h = -3.7_f128;
+
+assert_eq!(f.trunc(), 3.0);
+assert_eq!(g.trunc(), 3.0);
+assert_eq!(h.trunc(), -3.0);
+# }
+```
+
+Source: [`f16.rs`](https://github.com/rust-lang/rust/blob/1.100.1/library/core/src/num/f16.rs#L1908), [`f128.rs`](https://github.com/rust-lang/rust/blob/1.100.1/library/core/src/num/f128.rs#L1922).

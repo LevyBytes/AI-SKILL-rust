@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/book/smart-pointers/deref", "topics": [
+  {"topic": "Treating Smart Pointers Like Regular References: Following the Reference to the Value", "file": "following-the-reference-to-the-value.md", "summary": "Open when comparing a number with a reference gives E0277 until `*` is used.", "keywords": []},
+  {"topic": "Using `Box<T>` Like a Reference", "file": "using-box-t-like-a-reference.md", "summary": "Open when the `*` operator should read a boxed value.", "keywords": []},
+  {"topic": "Defining Our Own Smart Pointer `MyBox<T>`", "file": "defining-our-own-smart-pointer.md", "summary": "Open when the compiler reports E0614, type cannot be dereferenced.", "keywords": []},
+  {"topic": "Implementing the `Deref` Trait", "file": "implementing-the-deref-trait.md", "summary": "Open when writing `type Target` and `fn deref`, or asking what `*y` runs behind the scenes.", "keywords": []},
+  {"topic": "Using Deref Coercion in Functions and Methods: Calling a `&str` function with a `&MyBox<String>`", "file": "calling-a-and-str-function-with-a-and-my-box.md", "summary": "Open when passing a pointer to a string where a slice is expected compiles without a cast.", "keywords": []},
+  {"topic": "The code needed without deref coercion", "file": "the-code-needed-without-deref-coercion.md", "summary": "Open when asking which `deref` calls the compiler inserts for `hello(&m)`, and whether they cost anything at run time.", "keywords": []},
+  {"topic": "Handling Deref Coercion with Mutable References through `DerefMut`", "file": "handling-deref-coercion-with-mutable-references.md", "summary": "Open when asking whether `&mut T` turns into `&U` and why never the reverse.", "keywords": []}
+]}

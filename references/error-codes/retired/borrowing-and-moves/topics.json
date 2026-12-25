@@ -1,0 +1,11 @@
+{"schema_version": 1, "owner": "references/error-codes/retired/borrowing-and-moves", "topics": [
+  {"topic": "Retired error code E0504: a borrowed variable moved into a closure", "file": "e0504.md", "summary": "Open when older compiler output shows E0504 for a `move` closure that takes a variable while a reference to it lives.", "keywords": []},
+  {"topic": "Retired error code E0504: scoped borrows and `Arc`", "file": "e0504-scoped-borrows-and-arc.md", "summary": "Open when older compiler output shows E0504 and the value must be borrowed first and moved later, or shared with a thread.", "keywords": []},
+  {"topic": "Retired error code E0383: partial reinitialization of a moved struct", "file": "e0383.md", "summary": "Open when older compiler output shows E0383 for assigning one field of a struct after `drop`.", "keywords": []},
+  {"topic": "Retired error code E0386: mutation behind an immutable container", "file": "e0386.md", "summary": "Open when older compiler output shows E0386 for writing through a `&mut` kept in an immutable `Box`.", "keywords": []},
+  {"topic": "Retired error code E0387: mutation of data a closure captured immutably", "file": "e0387.md", "summary": "Open when older compiler output shows E0387 for a `Fn` closure that changes a captured variable.", "keywords": []},
+  {"topic": "Retired error code E0389: mutation through a shared reference", "file": "e0389.md", "summary": "Open when older compiler output shows E0389 for writing through `&(&mut T)`.", "keywords": []},
+  {"topic": "Retired error code E0595: a closure that mutates an immutable variable", "file": "e0595.md", "summary": "Open when older compiler output shows E0595 for a closure that changes a variable declared without `mut`.", "keywords": []},
+  {"topic": "Retired error code E0729: code the old borrow checker wrongly accepted", "file": "e0729.md", "summary": "Open when older compiler output shows E0729 for the warning that non-lexical lifetimes will reject the code.", "keywords": []},
+  {"topic": "Retired error code E0796: a reference to a mutable static", "file": "e0796.md", "summary": "Open when older compiler output shows E0796 for `&mut X` where `X` is a `static mut`.", "keywords": []}
+]}

@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/core/iter/iterator-trait/searching", "topics": [
+  {"topic": "`Iterator`: `all`", "file": "all.md", "summary": "Open when every item must satisfy a condition, and an empty iterator counts as true.", "keywords": []},
+  {"topic": "`Iterator`: `any`", "file": "any.md", "summary": "Open when one item that satisfies a condition is enough, and an empty iterator counts as false.", "keywords": []},
+  {"topic": "`Iterator`: `find` and `find_map`", "file": "find-and-find-map.md", "summary": "Open when the first item that passes a test, or the first successful conversion, is wanted.", "keywords": ["find", "find_map"]},
+  {"topic": "`Iterator`: `try_find`", "file": "try-find.md", "summary": "Open when the test for a match can itself return an error.", "keywords": []},
+  {"topic": "`Iterator`: `position`", "file": "position.md", "summary": "Open when the index of the first match is wanted.", "keywords": []},
+  {"topic": "`Iterator`: `rposition`", "file": "rposition.md", "summary": "Open when the index of the last match is wanted, searching from the right.", "keywords": []}
+]}

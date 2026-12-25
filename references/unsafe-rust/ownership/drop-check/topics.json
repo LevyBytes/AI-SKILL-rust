@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/unsafe-rust/ownership/drop-check", "topics": [
+  {"topic": "Drop Check: drop order and the outlives relationship", "file": "drop-order-and-the-outlives-relationship.md", "summary": "Open when asking in which order variables, tuple parts and fields are dropped, or using `ManuallyDrop` to control it.", "keywords": []},
+  {"topic": "Why a destructor makes the borrow fail", "file": "why-a-destructor-makes-the-borrow-fail.md", "summary": "Open when code compiles until `impl Drop` is added to a type with a reference.", "keywords": []},
+  {"topic": "Destructors that are safe to accept", "file": "destructors-that-are-safe-to-accept.md", "summary": "Open when a destructor never touches borrowed data and the compiler still refuses it.", "keywords": []},
+  {"topic": "An Escape Hatch: opting out with `may_dangle`", "file": "opting-out-with-may-dangle.md", "summary": "Open when an unsafe `Drop` impl should promise not to access expired data.", "keywords": []},
+  {"topic": "Indirect access through generic parameters", "file": "indirect-access-through-generic-parameters.md", "summary": "Open when a callback or a trait method could reach borrowed data from a destructor, or asking what is left to know about drop checking.", "keywords": []}
+]}

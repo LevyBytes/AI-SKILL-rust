@@ -1,0 +1,24 @@
+# Unstable command-line flags
+
+- Open when a flag is refused, or has to be passed through Cargo with `RUSTDOCFLAGS` or `cargo rustdoc`. [Enabling unstable flags with `-Z unstable-options`](enabling-unstable-flags.md).
+- Open when a build system documents many crates in parallel and merges their search index and other shared data at the end. [`--write-doc-meta-dir` and `--read-doc-meta-dir`](write-and-read-doc-meta-dir.md).
+- Open when items marked `#[doc(hidden)]` should be rendered for internal readers. [`--document-hidden-items`](document-hidden-items.md).
+- Open when a banner or footer for every page is written in Markdown and not in HTML. [`--markdown-before-content` and `--markdown-after-content`](markdown-before-and-after-content.md).
+- Open when examples in a crate's docs should get `Run` buttons for a chosen server. [`--playground-url`](playground-url.md).
+- Open when items on a module page should keep the order of the source file, not the alphabet. [`--sort-modules-by-appearance`](sort-modules-by-appearance.md).
+- Open when each type's page should state how many bytes a value takes in memory. [`--show-type-layout`](show-type-layout.md).
+- Open when many crates' docs are hosted together and should load cached static files from one place. [`--resource-suffix` and `--static-root-path`: shared CSS and JavaScript files](resource-suffix-and-static-root-path.md).
+- Open when links to types of a dependency should lead to a certain site or version. [`--extern-html-root-url`](extern-html-root-url.md).
+- Open when building the standard library or compiler crates and unmarked dependencies should count as unstable. [`-Z force-unstable-if-unmarked`](force-unstable-if-unmarked.md).
+- Open when a folder with several documented crates needs a landing page or a generated list. [`--index-page` and `--enable-index-page`](index-page.md).
+- Open when a failing example's printed output or its compiled executable is needed. [`--no-capture` and `--persist-doctests`: debugging doctests](no-capture-and-persist-doctests.md).
+- Open when CI should only report documentation errors quickly. [`--check`: linting documentation without generating it](check.md).
+- Open when reporting per file the share of items with docs and examples, as a table or JSON. [`--show-coverage`: how much is documented](show-coverage.md).
+- Open when a tool should read a crate's API as data, or needs the JSON of `std` from rustup. [`--output-format json` and `html`](output-format-json-and-html.md).
+- Open when an external runner has to extract the examples with their attributes and wrapped code. [`--output-format doctest`: listing doctests as JSON](output-format-doctest.md).
+- Open when calling rustdoc directly to collect uses of items from other crates or tests. [`--with-examples` and the `--scrape-examples` flags](with-examples.md).
+- Open when a reader of the source view should be able to jump to a type or unfold a macro call, or the first flag causes new type errors. [`--generate-link-to-definition` and `--generate-macro-expansion`: source code pages](source-page-links-and-macro-toggles.md).
+- Open when examples should be built by another `rustc`, or through one or more wrapper programs. [`--test-builder` and `--test-builder-wrapper`: which program compiles doctests](test-builder-and-wrapper.md).
+- Open when examples need a compiler option, such as `--cap-lints=warn`, that the crate itself does not. [`--doctest-build-arg`: passing rustc options to doctests](doctest-build-arg.md).
+- Open when only some outputs, such as rendered pages, should have rewritten source paths. [`--remap-path-scope` and its `documentation` scope](remap-path-scope.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

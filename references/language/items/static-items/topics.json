@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/language/items/static-items", "topics": [
+  {"topic": "Static items, and using statics or consts", "file": "static-items.md", "summary": "Open when declaring a global value, or when deciding whether a `const` would do.", "keywords": []},
+  {"topic": "Statics & generics", "file": "statics-and-generics.md", "summary": "Open when a `static` sits inside a generic function or default method and all instances share it.", "keywords": []},
+  {"topic": "Mutable statics: `static mut`", "file": "mutable-statics.md", "summary": "Open when a global variable is changed by the program or shared with a C library, and every access needs an `unsafe` block.", "keywords": []}
+]}

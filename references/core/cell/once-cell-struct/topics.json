@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/core/cell/once-cell-struct", "topics": [
+  {"topic": "`std::cell::OnceCell` struct", "file": "once-cell-struct.md", "summary": "Open when a value is set once and then read by reference without run-time borrow checks.", "keywords": []},
+  {"topic": "`OnceCell`: creating with `new`, `new_init` and `From`", "file": "new-and-from.md", "summary": "Open when declaring an empty write-once cell or one that already holds its value.", "keywords": ["new", "new_init", "From<T>"]},
+  {"topic": "`OnceCell`: `get` and `get_mut`", "file": "get-and-get-mut.md", "summary": "Open when reading the value if it has been set, with `None` for an empty cell.", "keywords": ["get", "get_mut"]},
+  {"topic": "`OnceCell`: storing once with `set` and `try_insert`", "file": "set-and-try-insert.md", "summary": "Open when a value is written a single time and a second write must be detected.", "keywords": ["set", "try_insert"]},
+  {"topic": "`OnceCell`: `get_or_init` and `get_mut_or_init`", "file": "get-or-init-and-get-mut-or-init.md", "summary": "Open when a cached value should be computed by a closure on first access, including what reentrant initialization does.", "keywords": ["get_or_init", "get_mut_or_init"]},
+  {"topic": "`OnceCell`: `get_or_try_init` and `get_mut_or_try_init`", "file": "get-or-try-init-and-get-mut-or-try-init.md", "summary": "Open when the initializing closure can fail and the error should reach the caller while the cell stays empty.", "keywords": ["get_or_try_init", "get_mut_or_try_init"]},
+  {"topic": "`OnceCell`: moving the value out with `take` and `into_inner`", "file": "take-and-into-inner.md", "summary": "Open when the stored value is needed by ownership, or the cell should be reset so that it can be set again.", "keywords": ["into_inner", "take"]}
+]}

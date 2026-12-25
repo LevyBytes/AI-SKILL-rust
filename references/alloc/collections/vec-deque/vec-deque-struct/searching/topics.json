@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/alloc/collections/vec-deque/vec-deque-struct/searching", "topics": [
+  {"topic": "`VecDeque`: `contains`", "file": "contains.md", "summary": "Open when code asks whether an unsorted deque holds an element equal to a value.", "keywords": []},
+  {"topic": "`VecDeque`: `binary_search`", "file": "binary-search.md", "summary": "Open when a sorted deque is searched for a value, or for the place to insert it.", "keywords": []},
+  {"topic": "`VecDeque`: `binary_search_by` and `binary_search_by_key`", "file": "binary-search-by-and-binary-search-by-key.md", "summary": "Open when a deque sorted by a field or a custom order is searched with a closure.", "keywords": ["binary_search_by", "binary_search_by_key"]},
+  {"topic": "`VecDeque`: `partition_point`", "file": "partition-point.md", "summary": "Open when the first index at which a condition stops holding is needed in a sorted deque.", "keywords": []}
+]}

@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/language/items/implementations", "topics": [
+  {"topic": "Implementations: syntax, the two kinds and their attributes", "file": "implementations.md", "summary": "Open when starting an `impl` block and choosing between methods on a type and an implemented trait.", "keywords": []},
+  {"topic": "Inherent implementations", "file": "inherent-implementations.md", "summary": "Open when adding functions or constants directly to a type, or when the compiler refuses an `impl` for a type of another crate.", "keywords": []},
+  {"topic": "Trait implementations: coherence and the orphan rules", "file": "trait-implementations-and-the-orphan-rule.md", "summary": "Open when `impl Trait for Type` conflicts with another one or concerns only foreign types.", "keywords": []},
+  {"topic": "Generic implementations: which parameters constrain an `impl`", "file": "generic-implementations.md", "summary": "Open when the compiler reports an unconstrained type parameter on an `impl` block.", "keywords": []}
+]}

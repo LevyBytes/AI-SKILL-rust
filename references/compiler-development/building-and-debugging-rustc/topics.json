@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/compiler-development/building-and-debugging-rustc", "topics": [
+  {"topic": "How to build and run the compiler", "file": "how-to-build-and-run-the-compiler/INDEX.md", "summary": "Open when cloning `rust-lang/rust`, configuring `bootstrap.toml` and building or installing `rustc`, `std` and their documentation with `./x`.", "keywords": []},
+  {"topic": "Suggested workflows", "file": "suggested-workflows/INDEX.md", "summary": "Open when working on the compiler every day: editor and rust-analyzer setup, faster rebuilds, several configurations or branches, and Nix.", "keywords": []},
+  {"topic": "Testing the compiler", "file": "testing-the-compiler/INDEX.md", "summary": "Open when adding, running or debugging tests of the compiler, the standard library and the bundled tools.", "keywords": []},
+  {"topic": "Debugging the compiler", "file": "debugging-the-compiler/INDEX.md", "summary": "Open when `rustc` crashes or misbehaves: backtraces, `RUSTC_LOG` output, dump attributes, bisecting and debuggers.", "keywords": []},
+  {"topic": "Profiling the compiler", "file": "profiling-the-compiler/INDEX.md", "summary": "Open when measuring where `rustc` spends time or memory with perf, WPA, rustc-perf or `cargo-llvm-lines`.", "keywords": []},
+  {"topic": "Adding a new target", "file": "adding-a-new-target/INDEX.md", "summary": "Open when adding compiler support for a platform: its LLVM, target specification, patched crates, cross-compiled `rustc` and tier.", "keywords": []},
+  {"topic": "Rustdoc development", "file": "rustdoc-development/INDEX.md", "summary": "Open when changing `rustdoc` itself: its code layout, build and test commands, limits and the places its output is used.", "keywords": []},
+  {"topic": "crates.io dependencies of the compiler", "file": "crates-io-dependencies.md", "summary": "Open when adding an external crate to `rustc` and checking the vetting policy and tidy's list of permitted crates.", "keywords": []}
+]}

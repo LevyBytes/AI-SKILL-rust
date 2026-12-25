@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/core/primitive-types/slice-type/element-access", "topics": [
+  {"topic": "`slice`: `first`, `first_mut`, `last` and `last_mut`", "file": "first-first-mut-last-and-last-mut.md", "summary": "Open when reading or changing the element at either end of a slice that may be empty.", "keywords": ["first", "first_mut", "last", "last_mut"]},
+  {"topic": "`slice`: `first_chunk` and `first_chunk_mut`", "file": "first-chunk-and-first-chunk-mut.md", "summary": "Open when borrowing the leading `N` elements of a slice as an array reference.", "keywords": ["first_chunk", "first_chunk_mut"]},
+  {"topic": "`slice`: `last_chunk` and `last_chunk_mut`", "file": "last-chunk-and-last-chunk-mut.md", "summary": "Open when borrowing the trailing `N` elements of a slice as an array reference.", "keywords": ["last_chunk", "last_chunk_mut"]},
+  {"topic": "`slice`: `get` and `get_mut`", "file": "get-and-get-mut.md", "summary": "Open when an index or range may be out of bounds and the code wants `None` instead of a panic.", "keywords": ["get", "get_mut"]},
+  {"topic": "`slice`: `get_unchecked` and `get_unchecked_mut`", "file": "get-unchecked-and-get-unchecked-mut.md", "summary": "Open when unsafe code indexes a slice without the bounds check, or when reviewing why such an access is sound.", "keywords": ["get_unchecked", "get_unchecked_mut"]},
+  {"topic": "`slice`: `get_disjoint_unchecked_mut`", "file": "get-disjoint-unchecked-mut.md", "summary": "Open when unsafe code borrows several elements mutably and has already proved that the indices are in bounds and do not overlap.", "keywords": []},
+  {"topic": "`slice`: `get_disjoint_mut`", "file": "get-disjoint-mut.md", "summary": "Open when borrowing several elements or ranges mutably at the same time, with overlap and bounds checked.", "keywords": []}
+]}

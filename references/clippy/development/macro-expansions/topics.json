@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/clippy/development/macro-expansions", "topics": [
+  {"topic": "Why lints skip code from macros", "file": "why-lints-skip-macro-code.md", "summary": "Open when users report false positives in code they did not write, or line and column checks seem tempting.", "keywords": []},
+  {"topic": "`Span::from_expansion` and `Span::ctxt`", "file": "span-from-expansion-and-ctxt.md", "summary": "Open when checking whether an expression came from a macro, or whether two expressions came from the same one.", "keywords": []},
+  {"topic": "`in_external_macro`: skipping macros from other crates", "file": "in-external-macro.md", "summary": "Open when a lint should cover the user's own macros but not those of a dependency.", "keywords": []},
+  {"topic": "`is_from_proc_macro`: detecting procedural macros that reuse input spans", "file": "is-from-proc-macro.md", "summary": "Open when `from_expansion` returns false for generated code, as with `quote_spanned!`.", "keywords": []},
+  {"topic": "Testing a lint against macro code with `proc_macros`", "file": "testing-with-macro-expansions.md", "summary": "Open when adding cases with `external!` and `with_span!` from the auxiliary crate.", "keywords": []}
+]}

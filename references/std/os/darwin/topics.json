@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/std/os/darwin", "topics": [
+  {"topic": "`std::os::darwin::fs::MetadataExt` trait, with its methods", "file": "metadata-ext-trait/INDEX.md", "summary": "Open when code on macOS or iOS needs the `stat` fields of a file that `fs::Metadata` does not show: inode, owner, mode, links, blocks or raw timestamps.", "keywords": []},
+  {"topic": "`std::os::darwin` module", "file": "darwin-module.md", "summary": "Open when asking which Apple systems the module covers and why it is called Darwin.", "keywords": []},
+  {"topic": "`std::os::darwin::fs::FileTimesExt`: setting a creation time with `set_created`", "file": "file-times-ext-trait.md", "summary": "Open when code on macOS or iOS must change when a file was created through `File::set_times`.", "keywords": []},
+  {"topic": "`std::os::darwin::objc` module", "file": "objc-module.md", "summary": "Open when looking for the Objective-C class and selector types that `std` re-exports from `core`.", "keywords": []}
+]}

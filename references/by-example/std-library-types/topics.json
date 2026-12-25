@@ -1,0 +1,17 @@
+{"schema_version": 1, "owner": "references/by-example/std-library-types", "topics": [
+  {"topic": "Std library types: overview", "file": "std-library-types.md", "summary": "Open when listing the growable and heap types that `std` adds to the primitives.", "keywords": []},
+  {"topic": "Box, stack and heap", "file": "box-stack-and-heap.md", "summary": "Open when comparing the stack size of a `Point` with that of a boxed one.", "keywords": []},
+  {"topic": "Vectors", "file": "vectors.md", "summary": "Open when trying `push`, `pop`, `len`, indexing and iteration on a `Vec<i32>`.", "keywords": []},
+  {"topic": "Strings: `String` and `&str`", "file": "strings.md", "summary": "Open when reversing words, trimming characters or replacing part of a text.", "keywords": []},
+  {"topic": "Literals and escapes: raw strings and escapes in string literals", "file": "raw-strings-and-escapes-in-string-literals.md", "summary": "Open when writing `\\x3F`, `\\u{211D}` or `r#\"...\"#`.", "keywords": []},
+  {"topic": "Byte strings and other encodings", "file": "byte-strings-and-other-encodings.md", "summary": "Open when text is not UTF-8, or a `b\"...\"` literal is needed.", "keywords": []},
+  {"topic": "`Option`", "file": "option.md", "summary": "Open when an integer division by zero should return `None`.", "keywords": []},
+  {"topic": "`Result` with a math error enum", "file": "result.md", "summary": "Open when division, square root and logarithm should say why they failed.", "keywords": []},
+  {"topic": "`?` on `Result`", "file": "the-question-mark-operator.md", "summary": "Open when a chain of fallible math calls should replace nested `match` expressions.", "keywords": []},
+  {"topic": "`panic!` and unwinding", "file": "panic.md", "summary": "Open when dividing by zero should stop the thread after its resources are freed.", "keywords": []},
+  {"topic": "`HashMap`: a phone book", "file": "hash-map.md", "summary": "Open when inserting, looking up, removing and listing entries by name.", "keywords": []},
+  {"topic": "Alternate/custom key types for `HashMap`", "file": "custom-hash-map-keys.md", "summary": "Open when a struct such as a login account should be a key through `Eq` and `Hash`.", "keywords": []},
+  {"topic": "`HashSet`: unique values and set operations", "file": "hash-set.md", "summary": "Open when duplicates should be refused, or a union, difference or intersection is wanted.", "keywords": []},
+  {"topic": "`Rc`: counting owners", "file": "rc.md", "summary": "Open when printing the count as clones are made and dropped.", "keywords": []},
+  {"topic": "Arc: sharing a value between threads", "file": "arc.md", "summary": "Open when ten threads should read the same string.", "keywords": []}
+]}

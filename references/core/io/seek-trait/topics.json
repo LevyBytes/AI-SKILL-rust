@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/core/io/seek-trait", "topics": [
+  {"topic": "`std::io::Seek` trait", "file": "seek-trait.md", "summary": "Open when a type should let callers move to any offset, or a function needs a source it can jump around in.", "keywords": []},
+  {"topic": "`Seek`: moving with `seek`, `seek_relative` and `rewind`", "file": "seek-seek-relative-and-rewind.md", "summary": "Open when a file or in-memory stream must jump to an offset, skip ahead or go back to the start.", "keywords": ["seek", "rewind", "seek_relative"]},
+  {"topic": "`Seek`: `stream_len`", "file": "stream-len.md", "summary": "Open when the size of an open file or stream is wanted without losing the present offset.", "keywords": []},
+  {"topic": "`Seek`: `stream_position`", "file": "stream-position.md", "summary": "Open when code records the present offset, for example to measure how much was read.", "keywords": []}
+]}

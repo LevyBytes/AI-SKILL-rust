@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/alloc/boxed/box-struct/construction", "topics": [
+  {"topic": "`Box`: allocating a value with `new` and `try_new`", "file": "new-and-try-new.md", "summary": "Open when a value moves to the heap, and a failed allocation should abort or come back as an error.", "keywords": ["new", "try_new"]},
+  {"topic": "`Box`: pinned boxes with `pin`, `pin_in` and `into_pin`", "file": "pin-pin-in-and-into-pin.md", "summary": "Open when a boxed value must not move in memory, so it needs a `Pin<Box<T>>`.", "keywords": ["pin", "pin_in", "into_pin"]},
+  {"topic": "`Box`: using a custom allocator with `new_in`, `try_new_in` and `allocator`", "file": "new-in-try-new-in-and-allocator.md", "summary": "Open when a boxed value should live in an allocator other than the global one, or code needs the allocator a box holds.", "keywords": ["new_in", "try_new_in", "allocator"]},
+  {"topic": "`Box`: cloning a borrowed value with `clone_from_ref`, `try_clone_from_ref`, `clone_from_ref_in` and `try_clone_from_ref_in`", "file": "clone-from-ref-and-variants.md", "summary": "Open when a reference, possibly to a slice or another unsized type, should become an owned box.", "keywords": ["clone_from_ref", "try_clone_from_ref", "clone_from_ref_in", "try_clone_from_ref_in"]},
+  {"topic": "`Box`: default values with `Default`", "file": "impl-default.md", "summary": "Open when a box should hold the default value of its type, or an empty slice.", "keywords": ["Box<T>", "Box<[T]>"]},
+  {"topic": "`Box`: copying with `Clone` and `clone_from`", "file": "impl-clone.md", "summary": "Open when a boxed value or boxed slice is duplicated, or overwritten without a new allocation.", "keywords": ["Box<T, A>", "Box<[T], A>"]}
+]}

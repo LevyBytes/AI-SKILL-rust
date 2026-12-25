@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/core/primitive-types/slice-type/rearranging", "topics": [
+  {"topic": "`slice`: `swap` and `swap_unchecked`", "file": "swap-and-swap-unchecked.md", "summary": "Open when exchanging two elements by index, with a panic or undefined behavior for a bad one.", "keywords": ["swap", "swap_unchecked"]},
+  {"topic": "`slice`: `reverse`", "file": "reverse.md", "summary": "Open when turning the order of all elements around in place.", "keywords": []},
+  {"topic": "`slice`: `partition_dedup`", "file": "partition-dedup.md", "summary": "Open when separating consecutive duplicates in place by `PartialEq` and getting both the unique part and the duplicates.", "keywords": []},
+  {"topic": "`slice`: `partition_dedup_by` and `partition_dedup_by_key`", "file": "partition-dedup-by-and-partition-dedup-by-key.md", "summary": "Open when separating consecutive duplicates in place where a closure or a computed key decides what counts as equal.", "keywords": ["partition_dedup_by", "partition_dedup_by_key"]},
+  {"topic": "`slice`: `rotate_left` and `rotate_right`", "file": "rotate-left-and-rotate-right.md", "summary": "Open when moving elements from one end to the other in place, on a whole slice or a part of it.", "keywords": ["rotate_left", "rotate_right"]},
+  {"topic": "`slice`: `shift_left`", "file": "shift-left.md", "summary": "Open when moving all elements `N` places to the front, with `N` new ones at the end and the old ones returned.", "keywords": []},
+  {"topic": "`slice`: `shift_right`", "file": "shift-right.md", "summary": "Open when moving all elements `N` places to the back, with `N` new ones at the front and the old ones returned.", "keywords": []}
+]}

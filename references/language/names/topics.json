@@ -1,0 +1,14 @@
+{"schema_version": 1, "owner": "references/language/names", "topics": [
+  {"topic": "Scopes of names", "file": "scopes/INDEX.md", "summary": "Open when a variable, item, generic parameter, lifetime, loop label or `Self` is not visible at some place, or is shadowed there.", "keywords": []},
+  {"topic": "Preludes", "file": "preludes/INDEX.md", "summary": "Open when asking why a name is available without `use`, or how `no_std` and `no_implicit_prelude` change that.", "keywords": []},
+  {"topic": "Paths", "file": "paths/INDEX.md", "summary": "Open when writing a path such as `crate::a`, `super::b`, `Self::C`, `<T as Trait>::name` or `Vec::<u8>::new`, and its form or meaning is in question.", "keywords": []},
+  {"topic": "Name resolution", "file": "name-resolution/INDEX.md", "summary": "Open when E0659 reports an ambiguous name, or when the order in which imports, globs, macros and built-in attributes are looked up matters.", "keywords": []},
+  {"topic": "Names and explicitly declared entities", "file": "names-and-explicitly-declared-entities.md", "summary": "Open when asking what counts as a named entity and which syntax introduces one.", "keywords": []},
+  {"topic": "Implicitly declared entities", "file": "implicitly-declared-entities.md", "summary": "Open when a name such as `u8`, a built-in attribute or the lifetime `'static` exists without a declaration in the source.", "keywords": []},
+  {"topic": "Namespaces: types, values, macros, lifetimes and labels", "file": "namespaces.md", "summary": "Open when two items with the same name do or do not collide.", "keywords": []},
+  {"topic": "Named entities without a namespace: fields and use declarations", "file": "named-entities-without-a-namespace.md", "summary": "Open when a field has the same name as a method or variable, and lookup rules differ.", "keywords": []},
+  {"topic": "Sub-namespaces of the macro namespace", "file": "sub-namespaces.md", "summary": "Open when a bang macro and an attribute share a name such as `cfg`.", "keywords": []},
+  {"topic": "Visibility and privacy", "file": "visibility-and-privacy.md", "summary": "Open when an item is reported as private and the rules for access from parent and child modules are needed.", "keywords": []},
+  {"topic": "`pub(in path)`, `pub(crate)`, `pub(super)`, and `pub(self)`", "file": "pub-in-path-pub-crate-and-pub-super.md", "summary": "Open when an item should be visible in part of a crate only.", "keywords": []},
+  {"topic": "Re-exporting and visibility", "file": "re-exporting-and-visibility.md", "summary": "Open when a public path should lead to an item in a private module.", "keywords": []}
+]}

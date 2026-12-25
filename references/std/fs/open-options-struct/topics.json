@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/std/fs/open-options-struct", "topics": [
+  {"topic": "`std::fs::OpenOptions` struct", "file": "open-options-struct.md", "summary": "Open when a first example of the builder is wanted, such as opening a file for reading and writing and creating it when it is missing.", "keywords": []},
+  {"topic": "`OpenOptions`: `new`", "file": "new.md", "summary": "Open when asking what the options are before any of them is set.", "keywords": []},
+  {"topic": "`OpenOptions`: `read` and `write`", "file": "read-and-write.md", "summary": "Open when a file must be opened for reading, writing or both without being truncated.", "keywords": ["read", "write"]},
+  {"topic": "`OpenOptions`: `append`", "file": "append.md", "summary": "Open when new data must always go to the end of a file, for example a log shared by processes.", "keywords": []},
+  {"topic": "`OpenOptions`: `truncate`", "file": "truncate.md", "summary": "Open when an existing file must be emptied when it is opened for writing.", "keywords": []},
+  {"topic": "`OpenOptions`: `create` and `create_new`", "file": "create-and-create-new.md", "summary": "Open when opening should make a missing file, or fail when one already exists.", "keywords": ["create", "create_new"]},
+  {"topic": "`OpenOptions`: `open`", "file": "open.md", "summary": "Open when opening with chosen options fails and the error kinds, such as `AlreadyExists` or `InvalidInput`, must be understood.", "keywords": []}
+]}

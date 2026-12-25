@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/arch/aarch64/sve2/bit-permutation", "topics": [
+  {"topic": "SVE2: depositing bits under a mask with `svbdep`", "file": "svbdep.md", "summary": "Open when SVE2 code spreads the low bits of each lane out to the positions a mask selects.", "keywords": []},
+  {"topic": "SVE2: extracting masked bits with `svbext`", "file": "svbext.md", "summary": "Open when SVE2 code collects the bits a mask selects and packs them at the low end of each lane.", "keywords": []},
+  {"topic": "SVE2: grouping bits by a mask with `svbgrp`", "file": "svbgrp.md", "summary": "Open when SVE2 code sorts the bits of each lane into selected ones on the right and the others on the left.", "keywords": []}
+]}

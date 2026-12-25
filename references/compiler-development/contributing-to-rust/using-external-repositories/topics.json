@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/compiler-development/contributing-to-rust/using-external-repositories", "topics": [
+  {"topic": "Using external repositories: crates.io, subtree or submodule", "file": "crate-subtree-or-submodule.md", "summary": "Open when deciding how the repository should depend on another project.", "keywords": []},
+  {"topic": "External dependencies (subtrees): where to send changes", "file": "external-dependencies-subtrees.md", "summary": "Open when a rustc change breaks `clippy`, `miri` or `rustfmt`, or a fix belongs in the tool's own repository.", "keywords": []},
+  {"topic": "Josh subtrees: synchronizing with `rustc-josh-sync`", "file": "josh-subtrees.md", "summary": "Open when pulling or pushing changes between `rust-lang/rust` and `miri` or another project managed by josh.", "keywords": []},
+  {"topic": "Git subtrees: synchronizing one and creating a new dependency", "file": "git-subtrees.md", "summary": "Open when running `git subtree push`, `pull` or `add` for a tool such as Clippy.", "keywords": []},
+  {"topic": "External dependencies (submodules)", "file": "external-dependencies-submodules.md", "summary": "Open when a project listed in `.gitmodules` is broken or needs its pinned commit updated.", "keywords": []}
+]}

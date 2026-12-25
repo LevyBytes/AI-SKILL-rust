@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/std/autodiff", "topics": [
+  {"topic": "`std::autodiff` module: general usage and current limitations", "file": "autodiff-module-usage-and-limitations.md", "summary": "Open when applying `autodiff_forward` or `autodiff_reverse` to a function, or when a `dyn Trait`, a debug build or a build without fat LTO fails.", "keywords": ["autodiff"]},
+  {"topic": "`std::autodiff`: derivatives in traits and `impl` blocks", "file": "traits-and-impls.md", "summary": "Open when a trait method needs a generated or custom derivative.", "keywords": []},
+  {"topic": "`std::autodiff`: higher-order derivatives", "file": "higher-order-derivatives.md", "summary": "Open when computing a Hessian by applying forward mode over reverse mode.", "keywords": []}
+]}

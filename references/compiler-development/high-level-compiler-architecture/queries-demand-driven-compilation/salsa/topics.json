@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/compiler-development/high-level-compiler-architecture/queries-demand-driven-compilation/salsa", "topics": [
+  {"topic": "How Salsa works: inputs, derived values and revisions", "file": "what-salsa-is-and-how-it-works.md", "summary": "Open when asking how the library decides what to recompute after an input changes.", "keywords": []},
+  {"topic": "Key Salsa concepts: query, database and query groups", "file": "queries-database-and-query-groups.md", "summary": "Open when writing a trait with `#[salsa::query_group]`, its input and derived queries and the functions behind them.", "keywords": []},
+  {"topic": "Creating a Salsa database from query groups", "file": "creating-a-database.md", "summary": "Open when defining the struct with `#[salsa::database]` and its runtime field, then setting inputs and reading results.", "keywords": []}
+]}

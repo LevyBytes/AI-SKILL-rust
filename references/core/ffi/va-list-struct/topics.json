@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/ffi/va-list-struct", "topics": [
+  {"topic": "`std::ffi::VaList` struct", "file": "va-list-struct.md", "summary": "Open when a C-variadic function is written in Rust, or a `va_list` is passed between Rust and C.", "keywords": []},
+  {"topic": "`VaList`: `next_arg`", "file": "next-arg.md", "summary": "Open when a variadic function fetches its arguments and the requested type must match what the caller passed.", "keywords": []},
+  {"topic": "`VaList`: `Clone` and `Drop` implementations", "file": "clone-and-drop.md", "summary": "Open when variable arguments must be read twice, or when checking how `va_copy` and `va_end` map to Rust.", "keywords": ["Clone", "Drop"]}
+]}

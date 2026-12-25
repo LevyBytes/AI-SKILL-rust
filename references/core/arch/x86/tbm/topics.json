@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/core/arch/x86/tbm", "topics": [
+  {"topic": "TBM: extracting a bit field with `_bextri_u32`", "file": "bextri-u32.md", "summary": "Open when a range of bits is read with a compile-time start and length.", "keywords": []},
+  {"topic": "TBM: the lowest zero bit with `_blcfill_u32`, `_blci_u32`, `_blcic_u32`, `_blcmsk_u32` and `_blcs_u32`", "file": "blc-lowest-zero-bit-u32.md", "summary": "Open when the first clear bit of a value is set, isolated or masked, or the bits below it are cleared.", "keywords": ["blcfill_u32", "_blcfill_u32", "blci_u32", "_blci_u32", "blcic_u32", "_blcic_u32", "blcmsk_u32", "_blcmsk_u32", "blcs_u32", "_blcs_u32"]},
+  {"topic": "TBM: the lowest set bit with `_blsfill_u32` and `_blsic_u32`", "file": "blsfill-and-blsic-u32.md", "summary": "Open when all bits below the least significant one are filled, or it is isolated as a complement.", "keywords": ["blsfill_u32", "_blsfill_u32", "blsic_u32", "_blsic_u32"]},
+  {"topic": "TBM: masks from trailing ones and zeros with `_t1mskc_u32` and `_tzmsk_u32`", "file": "t1mskc-and-tzmsk-u32.md", "summary": "Open when the run of equal bits at the low end of a value becomes a mask.", "keywords": ["t1mskc_u32", "_t1mskc_u32", "tzmsk_u32", "_tzmsk_u32"]}
+]}

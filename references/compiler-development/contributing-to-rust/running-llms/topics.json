@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/compiler-development/contributing-to-rust/running-llms", "topics": [
+  {"topic": "Working with LLMs: where the policy is and which risks matter", "file": "policy-and-main-risks.md", "summary": "Open when asking whether generated code is accepted at all and which document decides.", "keywords": []},
+  {"topic": "Rules for writing LLM-created code", "file": "rules-for-writing-code.md", "summary": "Open when checking what an author must do: find a reviewer first, write comments personally and disclose the use.", "keywords": []},
+  {"topic": "Guidelines before and while you write code with an LLM", "file": "guidelines-while-writing-code.md", "summary": "Open when scoping a generated change, testing it, keeping it maintainable and structuring its commits.", "keywords": []},
+  {"topic": "Before opening a PR: review and understand your own change", "file": "before-opening-a-pr.md", "summary": "Open when a generated diff is finished and its author must be able to explain the bug, the fix and its edge cases.", "keywords": []},
+  {"topic": "Disclosure guidelines with good and bad examples", "file": "disclosure-guidelines.md", "summary": "Open when wording the statement in a pull request about how far a model was used.", "keywords": []},
+  {"topic": "Using an LLM to review code", "file": "using-an-llm-to-review-code.md", "summary": "Open when configuring an automated reviewer with few false positives, or preferring a linter that it generates.", "keywords": []},
+  {"topic": "Reviewing LLM-created code: rules and guidelines", "file": "reviewing-llm-created-code.md", "summary": "Open when an `llm-assisted` pull request touches a banned area or lacks disclosure, tests or a solicited reviewer.", "keywords": []}
+]}

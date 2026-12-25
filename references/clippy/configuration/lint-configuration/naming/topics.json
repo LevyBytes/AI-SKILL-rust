@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/clippy/configuration/lint-configuration/naming", "topics": [
+  {"topic": "Options for names that repeat their surroundings: `allow-exact-repetitions`, `allowed-prefixes`, `allow-private-module-inception`, `enum-variant-name-threshold` and `struct-field-name-threshold`", "file": "repeated-prefixes-in-names.md", "summary": "Open when a type may carry its module's name, or the number of variants or fields that must share a prefix before Clippy speaks up should change.", "keywords": []},
+  {"topic": "`allow-renamed-params-for` and `upper-case-acronyms-aggressive`", "file": "parameter-renames-and-acronym-case.md", "summary": "Open when a trait method may call its parameters something else than the trait does, or fully capitalized names such as `HTTPResponse` should be reported.", "keywords": []},
+  {"topic": "Options for single names: the short identifier options, `disallowed-names` and `allowed-scripts`", "file": "short-forbidden-and-non-latin-names.md", "summary": "Open when one-letter variables need exceptions, a placeholder such as `foo` should be forbidden, or identifiers use another alphabet.", "keywords": []}
+]}

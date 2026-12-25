@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/core/cmp/partial-eq-trait", "topics": [
+  {"topic": "`std::cmp::PartialEq` trait", "file": "partial-eq-trait.md", "summary": "Open when `==` should work on a type, and symmetry and transitivity must hold.", "keywords": []},
+  {"topic": "`PartialEq`: implementations that involve another crate's type", "file": "implementing-for-foreign-types.md", "summary": "Open when a local type is compared with one from the standard library, and it matters which side has the impl.", "keywords": []},
+  {"topic": "`PartialEq`: what `#[derive]` compares", "file": "deriving-partial-eq.md", "summary": "Open when two structs or enum values should be equal exactly when all their fields are.", "keywords": ["PartialEq"]},
+  {"topic": "`PartialEq`: implementing it by hand", "file": "implementing-partial-eq.md", "summary": "Open when two values count as equal when only some of their fields match.", "keywords": []},
+  {"topic": "`PartialEq`: comparing two different types", "file": "comparing-two-different-types.md", "summary": "Open when `==` should accept another type on the right, and symmetry must be kept.", "keywords": []},
+  {"topic": "`PartialEq`: `eq` and `ne`", "file": "eq-and-ne.md", "summary": "Open when the methods behind `==` and `!=` are called directly or overridden.", "keywords": ["eq", "ne"]}
+]}

@@ -1,0 +1,21 @@
+{"schema_version": 1, "owner": "references/alloc/sync/arc-struct", "topics": [
+  {"topic": "`Arc`: construction", "file": "construction/INDEX.md", "summary": "Open when a new shared pointer is created: from a value, pinned, self-referencing, collected, or in a custom allocator.", "keywords": []},
+  {"topic": "`Arc`: changing or taking the inner value", "file": "inner-value/INDEX.md", "summary": "Open when code needs mutable access to a shared value, or wants to move or map it out.", "keywords": []},
+  {"topic": "`Arc`: conversions", "file": "conversions/INDEX.md", "summary": "Open when a shared pointer is made from strings, boxes, vectors or arrays, or changes its type.", "keywords": []},
+  {"topic": "`Arc`: raw pointers", "file": "raw-pointers/INDEX.md", "summary": "Open when a shared pointer becomes a raw pointer or comes back from one, or its count is changed by hand.", "keywords": []},
+  {"topic": "`Arc`: uninitialized and zeroed memory", "file": "uninitialized-memory/INDEX.md", "summary": "Open when shared memory is allocated first and filled later, for one value or a slice.", "keywords": []},
+  {"topic": "`std::sync::Arc` struct: overview and examples with threads", "file": "arc-struct.md", "summary": "Open when immutable data or an atomic counter should be shared between threads.", "keywords": ["Arc"]},
+  {"topic": "`Arc`: thread safety and the choice between `Arc` and `Rc`", "file": "thread-safety.md", "summary": "Open when an `Arc<T>` is not `Send` because of its `T`, or the cost of atomic counting matters.", "keywords": []},
+  {"topic": "`Arc`: cloning references and `Deref` behavior", "file": "cloning-references-and-deref.md", "summary": "Open when choosing between `a.clone()` and `Arc::clone(&a)`, or calling `Arc::downgrade(&a)` as a function because methods reach the inner value.", "keywords": []},
+  {"topic": "`std::sync::Arc` struct: Breaking cycles with `Weak`", "file": "breaking-cycles-with-weak.md", "summary": "Open when values that point to each other, such as a tree with parent pointers, are never freed.", "keywords": []},
+  {"topic": "`Arc`: `downgrade`", "file": "downgrade.md", "summary": "Open when a reference to a shared value should not keep that value alive.", "keywords": []},
+  {"topic": "`Arc`: counting pointers with `strong_count` and `weak_count`", "file": "strong-count-and-weak-count.md", "summary": "Open when code asks how many owners and weak references an allocation has.", "keywords": ["weak_count", "strong_count"]},
+  {"topic": "`Arc`: `ptr_eq`", "file": "ptr-eq.md", "summary": "Open when two pointers should be compared by identity, not by the values they hold.", "keywords": []},
+  {"topic": "`Arc`: `is_unique`", "file": "is-unique.md", "summary": "Open when code must know that no other `Arc` or `Weak` exists without invalidating pointers into the value.", "keywords": []},
+  {"topic": "`Arc`: another owner with `Clone`", "file": "impl-clone.md", "summary": "Open when a second pointer to the same allocation is needed, without copying the value.", "keywords": ["Arc<T, A>"]},
+  {"topic": "`Arc`: what `Drop` does", "file": "impl-drop.md", "summary": "Open when it matters when the inner value is dropped as owners go out of scope.", "keywords": ["Arc<T, A>"]},
+  {"topic": "`Arc`: equality with `PartialEq`", "file": "impl-partial-eq.md", "summary": "Open when two shared pointers are compared with `==`, which looks at the inner values.", "keywords": ["Arc<T, A>"]},
+  {"topic": "`Arc`: `partial_cmp`, `<`, `<=`, `>` and `>=` with `PartialOrd`", "file": "impl-partial-ord.md", "summary": "Open when two shared pointers are compared by the order of their inner values.", "keywords": ["Arc<T, A>"]},
+  {"topic": "`Arc`: total ordering with `Ord`", "file": "impl-ord.md", "summary": "Open when shared pointers are sorted or used as ordered keys, by their inner values.", "keywords": ["Arc<T, A>"]},
+  {"topic": "Traits implemented by `Arc`", "file": "implemented-traits.md", "summary": "Open when a bound or conversion depends on whether `Arc` implements a trait such as `Send`, `CoerceUnsized`, `Borrow`, `Hash` or `Unpin`.", "keywords": ["Unsize", "Deref", "DerefPure", "Drop", "From", "TryFrom", "Borrow", "AsRef", "Send", "Sync", "Clone", "UseCloned", "Share", "PartialEq", "PartialOrd", "Ord", "Eq", "Default", "Hash", "Unpin", "Display", "Debug", "Pointer", "Error"]}
+]}

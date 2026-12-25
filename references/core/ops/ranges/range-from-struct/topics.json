@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/core/ops/ranges/range-from-struct", "topics": [
+  {"topic": "`std::ops::RangeFrom` struct", "file": "range-from-struct.md", "summary": "Open when working with `RangeFrom`, a range only bounded inclusively below (`start..`).", "keywords": []},
+  {"topic": "`RangeFrom`: `contains`", "file": "contains.md", "summary": "Open when code tests membership in `start..`, with integers, floats and `NaN` as examples.", "keywords": []},
+  {"topic": "Traits implemented by `RangeFrom`, with `RangeBounds` for unsized types", "file": "implemented-traits.md", "summary": "Open when a bound or conversion on `start..` fails to compile, or its limits are references to an unsized type.", "keywords": ["RangeBounds<T>"]},
+  {"topic": "`RangeFrom`: indexing slices and `str` with `[start..]`", "file": "slice-index-for-slices-and-str.md", "summary": "Open when slicing panics because the start is out of bounds, or a string is cut inside a character.", "keywords": ["RangeFrom<usize>"]}
+]}

@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/core/ops/early-return/try-trait", "topics": [
+  {"topic": "`std::ops::Try` trait", "file": "try-trait.md", "summary": "Open when implementing, calling or bounding on `Try`, the `?` operator and `try {}` blocks.", "keywords": []},
+  {"topic": "`Try`: writing generic code such as `try_fold`", "file": "using-try-in-generic-code.md", "summary": "Open when a helper must accept closures that return `Option`, `Result` or `ControlFlow`.", "keywords": []},
+  {"topic": "`Try`: rebuilding the output type from a residual", "file": "rebuilding-the-output-type-from-a-residual.md", "summary": "Open when a generic function returns a different success type than its closure and must convert the failure part.", "keywords": []},
+  {"topic": "`Try`: `Output` and `from_output`", "file": "output-and-from-output.md", "summary": "Open when a success value has to be wrapped back into the fallible type, as at the end of a `try` block.", "keywords": ["Output", "from_output"]},
+  {"topic": "`Try`: `branch` and `Residual`", "file": "branch-and-residual.md", "summary": "Open when an implementation must decide when `?` goes on and what it carries out of the function.", "keywords": ["branch", "Residual"]}
+]}

@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/language/type-system/types/impl-trait-type", "topics": [
+  {"topic": "Impl trait: syntax and limitations", "file": "syntax-and-limitations.md", "summary": "Open when writing `impl Trait`, and asking in which positions it is accepted.", "keywords": []},
+  {"topic": "Anonymous type parameters: `impl Trait` in argument position", "file": "anonymous-type-parameters.md", "summary": "Open when a function takes `impl Trait`, and callers cannot name the type as in `foo::<usize>(1)`.", "keywords": []},
+  {"topic": "Abstract return types, and return-position `impl Trait` in traits and trait implementations", "file": "abstract-return-types.md", "summary": "Open when returning a closure or iterator without naming its type or boxing it.", "keywords": []},
+  {"topic": "Capturing generic parameters: automatic capturing and precise capturing with `use<..>`", "file": "capturing-generic-parameters.md", "summary": "Open when a returned `impl Trait` keeps a borrow alive, and the captured lifetimes must be limited.", "keywords": []},
+  {"topic": "Differences between generics and `impl Trait` in return position", "file": "differences-between-generics-and-impl-trait.md", "summary": "Open when deciding whether the caller or the function chooses the return type.", "keywords": []}
+]}

@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/core/clone", "topics": [
+  {"topic": "`std::clone::Clone` trait", "file": "clone-trait/INDEX.md", "summary": "Open when a type should get `.clone()`, by derive or by hand, or its behavior must be understood.", "keywords": []},
+  {"topic": "`std::clone` module: explicit copies in short", "file": "clone-module.md", "summary": "Open when learning why some types are copied implicitly while others need `.clone()`.", "keywords": []},
+  {"topic": "`std::clone::Share` trait", "file": "share-trait.md", "summary": "Open when implementing, calling or bounding on `Share`, a trait for types whose `Clone` operation creates another alias to the same logical resource or shared state.", "keywords": []},
+  {"topic": "`Share`: the `share` method", "file": "share-method.md", "summary": "Open when a new handle to the same resource is made, as with `Rc` or `Arc`.", "keywords": []},
+  {"topic": "`std::clone::CloneToUninit` trait", "file": "clone-touninit-trait.md", "summary": "Open when implementing, calling or bounding on `CloneToUninit`, a generalization of `Clone` to dynamically-sized types stored in arbitrary containers.", "keywords": []},
+  {"topic": "`CloneToUninit`: the `clone_to_uninit` method", "file": "clone-to-uninit-method.md", "summary": "Open when an unsized value is copied into uninitialized memory and safety or a panic midway matters.", "keywords": []},
+  {"topic": "`std::clone::TrivialClone` trait", "file": "trivial-clone-trait.md", "summary": "Open when implementing, calling or bounding on `TrivialClone`, which indicates that the `Clone` implementation is identical to copying the value.", "keywords": []},
+  {"topic": "`std::clone::UseCloned` trait", "file": "use-cloned-trait.md", "summary": "Open when implementing, calling or bounding on `UseCloned`: trait for objects whose `Clone` impl is lightweight (e.g. reference-counted).", "keywords": []}
+]}

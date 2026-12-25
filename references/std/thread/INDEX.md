@@ -1,0 +1,28 @@
+# `std::thread` module
+
+- Open when asking what happens to other threads when one panics or when the main thread ends. [`std::thread` module: the threading model](the-threading-model.md).
+- Open when starting a first thread and waiting for its result with `join`. [`std::thread` module: spawning and joining a thread](spawning-a-thread.md).
+- Open when starting a thread that may outlive its creator, or when the closure does not meet the `'static` bound. [`std::thread::spawn` function](spawn-function.md).
+- Open when moving data into a new thread, sending results back over a channel, or returning a value through `join`. [`std::thread::spawn`: examples and notes](spawn-notes-and-examples.md).
+- Open when threads should borrow local variables without `Arc` or a `'static` bound. [`std::thread::scope` function](scope-function.md).
+- Open when working with `Scope`, a scope to spawn scoped threads in. [`std::thread::Scope` struct](scope-struct.md).
+- Open when a thread needs a name in panic messages, or a larger stack through `Builder` or `RUST_MIN_STACK`. [`std::thread` module: configuring threads, names and stack size](configuring-threads-names-and-stack-size.md).
+- Open when sizing a thread pool to the processors a program may use, also inside a container. [`std::thread::available_parallelism` function](available-parallelism-function.md).
+- Open when storing or matching the outcome of `join`, or reading the value a thread panicked with. [`std::thread::Result` type alias](result-alias.md).
+- Open when code must know which thread it is running on. [`std::thread::current` and `current_id`](current-and-current-id.md).
+- Open when working with `ThreadId`, a unique identifier for a running thread. [`std::thread::ThreadId` struct](thread-id-struct.md).
+- Open when pausing a thread for a duration, or replacing the deprecated millisecond version. [`std::thread::sleep` and `sleep_ms`](sleep-and-sleep-ms.md).
+- Open when pausing a thread until a given `Instant`, or asking what the operating system does for it. [`std::thread::sleep_until`: declaration and underlying system calls](sleep-until-function.md).
+- Open when writing a loop with a steady rate, such as 60 frames per second, or retrying a slow API at fixed times. [`std::thread::sleep_until`: fixed frame rate and retry examples](sleep-until-examples.md).
+- Open when a thread waits without a time limit until another thread calls `unpark` on it, or wakes up spuriously. [`std::thread::park` function](park-function.md).
+- Open when a thread waits to be unparked but must give up after a limit. [`std::thread::park_timeout` and `park_timeout_ms`](park-timeout-and-park-timeout-ms.md).
+- Open when using `yield_now`: cooperatively gives up a timeslice to the OS scheduler. [`std::thread::yield_now` function](yield-now-function.md).
+- Open when working with `Builder`: thread factory, which can be used in order to configure the properties of a new thread. [`std::thread::Builder` struct, with its methods](builder-struct/INDEX.md).
+- Open when working with `JoinHandle`, an owned permission to join on a thread (block on its termination). [`std::thread::JoinHandle` struct, with its methods](join-handle-struct/INDEX.md).
+- Open when working with `LocalKey`, a thread local storage (TLS) key which owns its contents. [`std::thread::LocalKey` struct](local-key-struct/INDEX.md).
+- Open when working with `ScopedJoinHandle`, an owned permission to join on a scoped thread (block on its termination). [`std::thread::ScopedJoinHandle` struct, with its methods](scoped-join-handle-struct/INDEX.md).
+- Open when working with `Thread`, a handle to a thread. [`std::thread::Thread` struct](thread-struct/INDEX.md).
+- Open when working with `AccessError`, an error returned by `LocalKey::try_with`. [`std::thread::AccessError` struct](access-error-struct.md).
+- Open when a `Drop` implementation must act differently while its thread unwinds from a panic. [`std::thread::panicking` function](panicking-function.md).
+- Open when every thread that is started later should first run a function, for example to copy thread-local values. [`std::thread::add_spawn_hook` function](add-spawn-hook-function.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

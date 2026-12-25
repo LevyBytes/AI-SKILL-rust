@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/cargo/cargo-commands/publishing-commands/cargo-yank", "topics": [
+  {"topic": "`cargo yank` command: synopsis and description", "file": "cargo-yank-description.md", "summary": "Open when deciding whether to withdraw a broken version, what that does to dependent crates, and what to do about leaked secrets instead.", "keywords": []},
+  {"topic": "`cargo yank`: options `--version`, `--undo` and `--token`", "file": "cargo-yank-options.md", "summary": "Open when putting a withdrawn release back or authenticating with an environment variable.", "keywords": ["--vers", "--version", "--undo", "--token"]},
+  {"topic": "`cargo yank`: examples and exit status", "file": "cargo-yank-examples.md", "summary": "Open when copying the command line that withdraws a published version.", "keywords": []}
+]}

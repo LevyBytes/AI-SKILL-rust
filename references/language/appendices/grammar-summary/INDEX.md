@@ -1,0 +1,26 @@
+# Grammar summary
+
+- Open when writing a lexer and the rules `CHAR`, `SHEBANG`, `STRICT_KEYWORDS`, `RESERVED_KEYWORDS` or `WEAK_KEYWORDS` are needed. [Lexer summary: grammar of characters, shebang and keywords](characters-shebang-and-keywords.md).
+- Open when a parser needs the rules `IDENTIFIER`, `RAW_IDENTIFIER`, `LINE_COMMENT`, `BLOCK_COMMENT`, doc comments or `WHITESPACE`. [Lexer summary: grammar of identifiers, comments and whitespace](identifiers-comments-and-whitespace.md).
+- Open when a parser needs the rules `Token`, `SUFFIX`, `STRING_LITERAL`, `RAW_STRING_LITERAL` or `BYTE_STRING_LITERAL`. [Lexer summary: grammar of tokens, suffixes and character, string and byte literals](character-string-and-byte-literals.md).
+- Open when a parser needs the rules `C_STRING_LITERAL`, `INTEGER_LITERAL`, `FLOAT_LITERAL`, `TUPLE_INDEX` or `LIFETIME_TOKEN`. [Lexer summary: grammar of C string literals, numbers and lifetimes](c-strings-numbers-and-lifetimes.md).
+- Open when a parser needs the full list of operator tokens, or the rules `RESERVED_TOKEN` and `RESERVED_POUNDS`. [Lexer summary: grammar of punctuation and reserved tokens](punctuation-and-reserved-tokens.md).
+- Open when checking the rules `MacroInvocation`, `TokenTree`, `MacroMatch`, `MacroFragSpec` or `MacroTranscriber`. [Macros summary: grammar of macro invocations and `macro_rules` definitions](macros.md).
+- Open when checking the rules `InnerAttribute`, `OuterAttribute`, `MetaItem`, `MetaNameValueStr` or `MetaListIdents`. [Attributes summary: grammar of attributes and meta items](attributes.md).
+- Open when checking the rules `Crate`, `Item`, `UseTree`, `Function`, `FunctionQualifiers`, `SelfParam` or `TypeAlias`. [Items summary: grammar of modules, uses, functions and type aliases](modules-uses-functions-and-type-aliases.md).
+- Open when checking the rules `Struct`, `Enumeration`, `Union`, `ConstantItem`, `StaticItem`, `Trait`, `TraitImpl` or `ExternBlock`. [Items summary: grammar of structs, enums, unions, constants, statics, traits, implementations and extern blocks](structs-enums-constants-traits-and-impls.md).
+- Open when checking the rules `GenericParams`, `ConstParam`, `WhereClause`, `AssociatedItem` or `Visibility`. [Items summary: grammar of generic parameters, where clauses, associated items and visibility](generics-where-clauses-and-visibility.md).
+- Open when checking the rules `ConfigurationPredicate`, `CfgAttrAttribute` or `CfgSelectArms`. [Configuration summary: grammar of `cfg` predicates, `cfg_attr` and `cfg_select`](conditional-compilation.md).
+- Open when checking the rules `Statement`, `LetStatement` or `ExpressionStatement`, such as where `else` is allowed. [Statements summary: grammar of `let` and expression statements](statements.md).
+- Open when checking the rules `Expression`, `ExpressionWithBlock`, `LiteralExpression`, `BlockExpression` or `AsyncBlockExpression`. [Expressions summary: grammar of expressions, literals and blocks](expression-kinds-literals-and-blocks.md).
+- Open when checking the rules `BorrowExpression`, `ComparisonExpression`, `TypeCastExpression`, `AssignmentExpression` or `GroupedExpression`. [Expressions summary: grammar of operator and grouped expressions](operator-expressions.md).
+- Open when checking the rules `ArrayExpression`, `StructExpression`, `MethodCallExpression`, `ClosureExpression`, `LoopLabel` or `BreakExpression`. [Expressions summary: grammar of array, tuple and struct expressions, calls, closures and loops](arrays-structs-calls-closures-and-loops.md).
+- Open when checking the rules `RangeExpr`, `IfExpression`, `LetChain`, `MatchArms`, `MatchArmGuard` or `Scrutinee`. [Expressions summary: grammar of labeled blocks, `continue`, ranges, `if` and `match`](ranges-if-and-match.md).
+- Open when checking the rules `ReturnExpression`, `AwaitExpression` or `UnderscoreExpression`. [Expressions summary: grammar of `return`, `await` and `_` expressions](return-await-and-underscore.md).
+- Open when checking the rules `Pattern`, `IdentifierPattern`, `RangePatternBound`, `RestPattern` or `ReferencePattern`. [Patterns summary: grammar of literal, identifier, range, wildcard, rest and reference patterns](literal-identifier-range-and-reference-patterns.md).
+- Open when checking the rules `StructPattern`, `TupleStructPattern`, `TuplePattern`, `SlicePattern` or `PathPattern`. [Patterns summary: grammar of struct, tuple struct, tuple, grouped, slice and path patterns](struct-tuple-slice-and-path-patterns.md).
+- Open when checking the rules `Type`, `TypeNoBounds`, `ReferenceType`, `BareFunctionType`, `TraitObjectType` or `ImplTraitType`. [Types summary: grammar of type expressions](types.md).
+- Open when checking the rules `Bounds`, `TraitBound`, `LifetimeBounds`, `UseBound` or `ForLifetimes`. [Grammar summary: miscellaneous rules for bounds and lifetimes](bounds-and-lifetimes.md).
+- Open when checking the rules `SimplePath`, `PathInExpression`, `GenericArgs`, `QualifiedPathInType` or `TypePath`. [Paths summary: grammar of simple, qualified and type paths with generic arguments](paths.md).
+- Open when checking the rules `AsmArgs`, `RegOperand`, `ClobberAbi`, `AsmOptions` or `DirSpec`. [Assembly summary: grammar of `asm!` arguments, operands and options](inline-assembly.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

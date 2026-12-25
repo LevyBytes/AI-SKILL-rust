@@ -1,0 +1,60 @@
+# `clippy::suspicious_operation_groupings` (nursery)
+
+Group: `clippy::nursery`. Default level: allow. Added in: 1.50.0.
+
+Message: groupings of binary operations that look suspiciously like typos
+
+## What it does
+
+Checks for unlikely usages of binary operators that are almost
+certainly typos and/or copy/paste errors, given the other usages
+of binary operators nearby.
+
+## Why is this bad?
+
+They are probably bugs and if they aren't then they look like bugs
+and you should add a comment explaining why you are doing such an
+odd set of operations.
+
+## Known problems
+
+There may be some false positives if you are trying to do something
+unusual that happens to look like a typo.
+
+## Example
+
+```rust,no_run
+struct Vec3 {
+    x: f64,
+    y: f64,
+    z: f64,
+}
+
+impl Eq for Vec3 {}
+
+impl PartialEq for Vec3 {
+    fn eq(&self, other: &Self) -> bool {
+        // This should trigger the lint because `self.x` is compared to `other.y`
+        self.x == other.y && self.y == other.y && self.z == other.z
+    }
+}
+```
+
+Use instead:
+
+```rust,no_run
+# struct Vec3 {
+#     x: f64,
+#     y: f64,
+#     z: f64,
+# }
+// same as above except:
+impl PartialEq for Vec3 {
+    fn eq(&self, other: &Self) -> bool {
+        // Note we now compare other.x to self.x
+        self.x == other.x && self.y == other.y && self.z == other.z
+    }
+}
+```
+
+Source: [`suspicious_operation_groupings.rs`](https://github.com/rust-lang/rust/blob/1.100.1/src/tools/clippy/clippy_lints/src/suspicious_operation_groupings.rs#L12).

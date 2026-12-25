@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/cargo/cargo-commands/report-commands", "topics": [
+  {"topic": "`cargo report` command: synopsis, description and examples", "file": "cargo-report-description.md", "summary": "Open when asking which kinds of reports Cargo can show; only `future-incompat` is supported.", "keywords": []},
+  {"topic": "`cargo report future-incompatibilities` command: synopsis, description and examples", "file": "cargo-report-future-incompatibilities-description.md", "summary": "Open when a build warns that a dependency contains code a later Rust version will reject, and the stored details are needed.", "keywords": []},
+  {"topic": "`cargo report future-incompatibilities`: choosing the report with `--id` and `--package`", "file": "cargo-report-future-incompatibilities-selection.md", "summary": "Open when an older saved result or the result of one dependency should be shown, not the most recent one.", "keywords": ["--id", "-p", "--package"]}
+]}

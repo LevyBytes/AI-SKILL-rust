@@ -1,0 +1,11 @@
+{"schema_version": 1, "owner": "references/language/items/use-declarations", "topics": [
+  {"topic": "Use declarations: syntax and kinds of imports", "file": "use-declarations.md", "summary": "Open when writing a `use` line and asking which forms exist and where it may stand.", "keywords": []},
+  {"topic": "`use` Visibility: re-exporting with `pub use`", "file": "use-visibility.md", "summary": "Open when an imported name should be reachable from outside the module, or two imports of a name conflict in visibility.", "keywords": []},
+  {"topic": "`use` Paths: what can be imported", "file": "use-paths.md", "summary": "Open when an import is rejected because it names an associated item, or behaves differently in the 2015 edition.", "keywords": []},
+  {"topic": "`as` renames and underscore imports", "file": "as-renames-and-underscore-imports.md", "summary": "Open when two imports share a name, or when a trait is needed only for its methods.", "keywords": []},
+  {"topic": "Brace syntax for importing several names", "file": "brace-syntax.md", "summary": "Open when grouping imports as `use a::{b, c::d}`, including nested groups.", "keywords": []},
+  {"topic": "`self` imports", "file": "self-imports.md", "summary": "Open when importing a module together with its members, or when `{self}` imports only one of two items with the same name.", "keywords": []},
+  {"topic": "Glob imports", "file": "glob-imports.md", "summary": "Open when `use path::*` brings in too much, is shadowed by another name, or is rejected.", "keywords": []},
+  {"topic": "Restrictions on `crate` and `self` imports", "file": "restrictions-on-crate-and-self-imports.md", "summary": "Open when `use crate` or `use self` is an error without a new name.", "keywords": []},
+  {"topic": "Restrictions on `super`, enum variants and names", "file": "restrictions-on-super-enum-variants-and-names.md", "summary": "Open when importing a parent module, importing variants through a type alias, or defining the same name twice fails.", "keywords": []}
+]}

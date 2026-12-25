@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/language/application-binary-interface", "topics": [
+  {"topic": "Application binary interface (ABI) and the `used` attribute", "file": "the-used-attribute.md", "summary": "Open when a static that no other item refers to must stay in the object file.", "keywords": []},
+  {"topic": "The `no_mangle` attribute: exporting a symbol under its source name", "file": "the-no-mangle-attribute.md", "summary": "Open when a function or static must keep its plain identifier for the linker, or when the attribute without `unsafe(...)` is reported as an error.", "keywords": []},
+  {"topic": "The `link_section` attribute: placing a function or static in a section", "file": "the-link-section-attribute.md", "summary": "Open when an item must stand in a named part of the object file, and it matters why that is unsafe.", "keywords": []},
+  {"topic": "The `export_name` attribute: choosing the symbol name", "file": "the-export-name-attribute.md", "summary": "Open when a function or static must be exported under a name that differs from its Rust identifier.", "keywords": []}
+]}

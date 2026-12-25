@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/style/introduction", "topics": [
+  {"topic": "Rust Style Guide: motivation, the default Rust style and bugs", "file": "about-the-style-guide.md", "summary": "Open when asking why the default formatting should be used, or what counts if the guide and `rustfmt` disagree.", "keywords": []},
+  {"topic": "Formatting conventions: indentation and line width", "file": "indentation-and-line-width.md", "summary": "Open when choosing spaces, the 100-column limit, or block indent over visual indent.", "keywords": []},
+  {"topic": "Trailing commas", "file": "trailing-commas.md", "summary": "Open when a list spans several lines and its last element ends the line.", "keywords": []},
+  {"topic": "Blank lines and trailing whitespace", "file": "blank-lines-and-trailing-whitespace.md", "summary": "Open when separating statements and items, or cleaning line ends.", "keywords": []},
+  {"topic": "Sorting: version sorting", "file": "sorting.md", "summary": "Open when names with numbers, underscores or capital letters must be put in order.", "keywords": []},
+  {"topic": "Comments and doc comments", "file": "comments.md", "summary": "Open when formatting `//` and `///` lines: spaces, width, sentences and their place before attributes.", "keywords": []},
+  {"topic": "Rust Style Guide: attributes", "file": "attributes.md", "summary": "Open when placing `#[derive(...)]` and other attributes on lines, or breaking a long one.", "keywords": []},
+  {"topic": "*small* items", "file": "small-items.md", "summary": "Open when a rule says that a construct may stay on one line if it is small.", "keywords": []}
+]}

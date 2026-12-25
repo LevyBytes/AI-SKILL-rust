@@ -1,0 +1,11 @@
+{"schema_version": 1, "owner": "references/alloc/str", "topics": [
+  {"topic": "`alloc::str` module", "file": "str-module.md", "summary": "Open when bytes in a `Box<[u8]>` are known to be valid UTF-8 and should become a `Box<str>` without a check.", "keywords": []},
+  {"topic": "`str`: converting a `Box<str>` with `into_string` and `into_boxed_bytes`", "file": "into-string-and-into-boxed-bytes.md", "summary": "Open when a boxed string slice should become a `String` or its raw bytes without a copy.", "keywords": ["into_boxed_bytes", "into_string"]},
+  {"topic": "`str`: replacing text with `replace` and `replacen`", "file": "replace-and-replacen.md", "summary": "Open when a new string should have all, or only the first few, matches of a pattern exchanged.", "keywords": ["replace", "replacen"]},
+  {"topic": "`str`: `to_lowercase`", "file": "to-lowercase.md", "summary": "Open when text in any script needs a lower-case copy.", "keywords": []},
+  {"topic": "`str`: `word_to_titlecase`", "file": "word-to-titlecase.md", "summary": "Open when a single word should start with a title-case letter followed by lower case.", "keywords": []},
+  {"topic": "`str`: `to_uppercase`", "file": "to-uppercase.md", "summary": "Open when text in any script needs an upper-case copy.", "keywords": []},
+  {"topic": "`str`: `to_casefold_unnormalized`", "file": "to-casefold-unnormalized.md", "summary": "Open when strings are compared without regard to case.", "keywords": []},
+  {"topic": "`str`: `repeat`", "file": "repeat.md", "summary": "Open when a string is repeated a number of times in a new `String`.", "keywords": []},
+  {"topic": "`str`: ASCII case copies with `to_ascii_uppercase` and `to_ascii_lowercase`", "file": "to-ascii-uppercase-and-to-ascii-lowercase.md", "summary": "Open when text needs an upper-case or lower-case copy and non-ASCII letters should stay unchanged.", "keywords": ["to_ascii_uppercase", "to_ascii_lowercase"]}
+]}

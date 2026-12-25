@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/book/writing-automated-tests", "topics": [
+  {"topic": "Writing test functions", "file": "writing-test-functions/INDEX.md", "summary": "Open when adding assertions, failure messages, expected panics or `Result` returns to a test.", "keywords": []},
+  {"topic": "Running tests", "file": "running-tests/INDEX.md", "summary": "Open when controlling threads, captured output and which tests `cargo test` runs.", "keywords": []},
+  {"topic": "Test organization", "file": "test-organization/INDEX.md", "summary": "Open when deciding between unit and integration tests and where their files and helpers go.", "keywords": []},
+  {"topic": "Writing Automated Tests: How to Write Tests", "file": "how-to-write-tests.md", "summary": "Open when asking what a test does in three steps and what tests can and cannot prove.", "keywords": []}
+]}

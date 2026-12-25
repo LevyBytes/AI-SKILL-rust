@@ -1,0 +1,44 @@
+# Error codes: attributes, representation and unstable features
+
+- Open when the compiler reports E0658: an unstable feature was used. [E0658](e0658.md).
+- Open when the compiler reports E0554: feature attributes are only allowed on the nightly release channel. [E0554](e0554.md).
+- Open when the compiler reports E0635: the `#![feature]` attribute specified an unknown feature. [E0635](e0635.md).
+- Open when the compiler reports E0557: a feature attribute named a feature that has been removed. [E0557](e0557.md).
+- Open when the compiler reports E0725: a feature attribute named a feature that was disallowed in the compiler command line flags. [E0725](e0725.md).
+- Open when the compiler reports E0774: `derive` was applied on something which is not a struct, a union or an enum. [E0774](e0774.md).
+- Open when the compiler reports E0777: a literal value was used inside `#[derive]`. [E0777](e0777.md).
+- Open when the compiler reports E0665: the `Default` trait was derived on an enum without specifying the default variant. [E0665](e0665.md).
+- Open when the compiler reports E0539: an invalid meta-item was used inside an attribute. [E0539](e0539.md).
+- Open when the compiler reports E0565: a literal was used in a built-in attribute that doesn't support literals. [E0565](e0565.md).
+- Open when the compiler reports E0538: attribute contains same meta item more than once. [E0538](e0538.md).
+- Open when the compiler reports E0805: an attribute was given an invalid number of arguments. [E0805](e0805.md).
+- Open when the compiler reports E0585: a documentation comment that doesn't document anything was found. [E0585](e0585.md).
+- Open when the compiler reports E0584: a doc comment that is not attached to anything has been encountered. [E0584](e0584.md).
+- Open when the compiler reports E0753: an inner doc comment was used in an invalid context. [E0753](e0753.md).
+- Open when the compiler reports E0780: cannot use `doc(inline)` with anonymous imports. [E0780](e0780.md).
+- Open when the compiler reports E0452: an invalid lint attribute has been given. [E0452](e0452.md).
+- Open when the compiler reports E0453: a lint check attribute was overruled by a `forbid` directive set as an attribute on an enclosing scope, or on the command line with the `-F` option. [E0453](e0453.md).
+- Open when the compiler reports E0602: an unknown or invalid lint was used on the command line. [E0602](e0602.md).
+- Open when the compiler reports E0710: an unknown tool name was found in a scoped lint. [E0710](e0710.md).
+- Open when the compiler reports E0566: conflicting representation hints have been used on a same item. [E0566](e0566.md).
+- Open when the compiler reports E0587: a type has both `packed` and `align` representation hints. [E0587](e0587.md).
+- Open when the compiler reports E0634: a type has conflicting `packed` representation hints. [E0634](e0634.md).
+- Open when the compiler reports E0589: the value of `N` that was specified for `repr(align(N))` was not a power of two, or was greater than 2^29. [E0589](e0589.md).
+- Open when the compiler reports E0690: a struct with the representation hint `repr(transparent)` had two or more fields that were not guaranteed to be zero-sized. [E0690](e0690.md).
+- Open when the compiler reports E0692: a `repr(transparent)` type was also annotated with other, incompatible representation hints. [E0692](e0692.md).
+- Open when the compiler reports E0731: an enum with the representation hint `repr(transparent)` had zero or more than one variants. [E0731](e0731.md).
+- Open when the compiler reports E0075: a `#[simd]` attribute was applied to an empty or multi-field struct. [E0075](e0075.md).
+- Open when the compiler reports E0076: the type of the field in a tuple struct isn't an array when using the `#[simd]` attribute. [E0076](e0076.md).
+- Open when the compiler reports E0077: a tuple struct's element isn't a machine type when using the `#[simd]` attribute. [E0077](e0077.md).
+- Open when the compiler reports E0795: invalid argument for the `offset_of!` macro. [E0795](e0795.md).
+- Open when the compiler reports E0542: the `since` value is missing in a stability attribute. [E0542](e0542.md).
+- Open when the compiler reports E0543: the `note` value is missing in a stability attribute. [E0543](e0543.md).
+- Open when the compiler reports E0544: multiple stability attributes were declared on the same item. [E0544](e0544.md).
+- Open when the compiler reports E0545: the `issue` value is incorrect in a stability attribute. [E0545](e0545.md).
+- Open when the compiler reports E0546: the `feature` value is missing in a stability attribute. [E0546](e0546.md).
+- Open when the compiler reports E0547: the `issue` value is missing in a stability attribute. [E0547](e0547.md).
+- Open when the compiler reports E0549: a `deprecated` attribute wasn't paired with a `stable`/`unstable` attribute with `#![feature(staged_api)]` enabled. [E0549](e0549.md).
+- Open when the compiler reports E0711: feature declared with conflicting stability requirements. [E0711](e0711.md).
+- Open when the compiler reports E0789: the internal `rustc_allowed_through_unstable_modules` attribute must be used on an item with a `stable` attribute. [E0789](e0789.md).
+- Open when the compiler reports E0717 for a program and it must be clear that ordinary Rust code does not cause it. [E0717: An internal compiler code](e0717.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

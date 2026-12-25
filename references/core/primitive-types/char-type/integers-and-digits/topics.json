@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/core/primitive-types/char-type/integers-and-digits", "topics": [
+  {"topic": "`char`: `from_u32` and `from_u32_unchecked`", "file": "from-u32-and-from-u32-unchecked.md", "summary": "Open when building a character from a code point that may be a surrogate or too large.", "keywords": ["from_u32", "from_u32_unchecked"]},
+  {"topic": "`char`: `from_digit`", "file": "from-digit.md", "summary": "Open when printing a number from 0 to 35 as one character in a base such as 10 or 16.", "keywords": []},
+  {"topic": "`char`: `is_digit`", "file": "is-digit.md", "summary": "Open when checking input characters against a chosen base, where only ASCII digits and letters count.", "keywords": []},
+  {"topic": "`char`: `to_digit`", "file": "to-digit.md", "summary": "Open when a parser needs the numeric value of a character in a chosen base.", "keywords": []},
+  {"topic": "`char`: `to_u32`", "file": "to-u32.md", "summary": "Open when getting the code point of a character as a number.", "keywords": []},
+  {"topic": "`char`: `From<char>` for `u32`, `u64` and `u128`", "file": "from-char-for-u32-u64-and-u128.md", "summary": "Open when converting a character to its code point in an integer that always holds it.", "keywords": ["u32", "u64", "u128"]},
+  {"topic": "`char`: `From<u8>`", "file": "from-u8-for-char.md", "summary": "Open when turning a byte into a character, or asking which encoding such as ISO-8859-1 or Windows-1252 this decodes.", "keywords": []},
+  {"topic": "`char`: `TryFrom<char>` for `u8`, `u16` and `usize`", "file": "try-from-char-for-u8-u16-and-usize.md", "summary": "Open when converting a character to an integer that may be too small for its code point.", "keywords": ["u8", "u16", "usize"]}
+]}

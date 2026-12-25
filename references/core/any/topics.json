@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/core/any", "topics": [
+  {"topic": "`std::any::Any` trait, with the methods of `dyn Any`", "file": "any-trait/INDEX.md", "summary": "Open when a type-erased value is tested for its type or cast back to it.", "keywords": []},
+  {"topic": "`std::any::TypeId` struct, with its methods", "file": "type-id-struct/INDEX.md", "summary": "Open when types are compared by identifier, or inspected by reflection at compile time.", "keywords": []},
+  {"topic": "`std::any` module: `dyn Any`, `TypeId` and smart pointers", "file": "any-module.md", "summary": "Open when learning what dynamic typing can do, or `type_id()` on a `Box<dyn Any>` gives the type of the box.", "keywords": []},
+  {"topic": "`std::any::type_name` and `type_name_of_val`", "file": "type-name-and-type-name-of-val.md", "summary": "Open when a diagnostic should print the type of a generic parameter or of a value.", "keywords": ["type_name", "type_name_of_val"]},
+  {"topic": "`std::any::TryAsDynCompatible` trait", "file": "try-asdyn-compatible-trait.md", "summary": "Open when a bound is missing for a non-static conversion to `dyn Trait` with `try_as_dyn`.", "keywords": []},
+  {"topic": "`std::any::try_as_dyn` and `try_as_dyn_mut`", "file": "try-as-dyn-and-try-as-dyn-mut.md", "summary": "Open when generic code should use a trait if `T` happens to implement it, and the call may fail to compile.", "keywords": ["try_as_dyn", "try_as_dyn_mut"]},
+  {"topic": "`try_as_dyn`: why it returns `None` for a type that implements the trait", "file": "try-as-dyn-examples-of-false-negatives.md", "summary": "Open when a lifetime-dependent or builtin impl is not found by the call.", "keywords": []},
+  {"topic": "`try_as_dyn`: examples", "file": "try-as-dyn-examples.md", "summary": "Open when a generic function should print through `Debug` where it exists, or compare bytewise for certain types.", "keywords": []}
+]}

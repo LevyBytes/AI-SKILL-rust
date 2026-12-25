@@ -1,0 +1,43 @@
+# Troubleshooting a Rust installation
+
+To check whether you have Rust installed correctly, open a shell and enter this
+line:
+
+```console
+$ rustc --version
+```
+
+You should see the version number, commit hash, and commit date for the latest
+stable version that has been released, in the following format:
+
+```text
+rustc x.y.z (abcabcabc yyyy-mm-dd)
+```
+
+If you see this information, you have installed Rust successfully! If you don’t
+see this information, check that Rust is in your `%PATH%` system variable as
+follows.
+
+In Windows CMD, use:
+
+```console
+> echo %PATH%
+```
+
+In PowerShell, use:
+
+```powershell
+> echo $env:Path
+```
+
+In Linux and macOS, use:
+
+```console
+$ echo $PATH
+```
+
+If that’s all correct and Rust still isn’t working, there are a number of
+places you can get help. Find out how to get in touch with other Rustaceans (a
+silly nickname we call ourselves) on [the community page](https://www.rust-lang.org/community).
+
+Source: [`ch01-01`](https://doc.rust-lang.org/1.100.1/book/ch01-01-installation.html#troubleshooting).

@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/alloc/collections/btree-set", "topics": [
+  {"topic": "`std::collections::BTreeSet` struct, with its methods and its trait implementations", "file": "btree-set-struct/INDEX.md", "summary": "Open when calling a method of `BTreeSet`: creating, inserting, testing, combining sets, removing or iterating.", "keywords": []},
+  {"topic": "`std::collections::btree_set::Entry` enum, with its methods", "file": "entry-enum/INDEX.md", "summary": "Open when working with `Entry`, a view into a single entry in a set, which may either be vacant or occupied.", "keywords": []},
+  {"topic": "`std::collections::btree_set::OccupiedEntry` struct, with its methods", "file": "occupied-entry-struct/INDEX.md", "summary": "Open when working with `OccupiedEntry`, a view into an occupied entry in a `BTreeSet`.", "keywords": []},
+  {"topic": "`std::collections::btree_set::VacantEntry` struct, with its methods", "file": "vacant-entry-struct/INDEX.md", "summary": "Open when working with `VacantEntry`, a view into a vacant entry in a `BTreeSet`.", "keywords": []},
+  {"topic": "`std::collections::btree_set::CursorMut` struct, with its methods", "file": "cursor-mut-struct/INDEX.md", "summary": "Open when working with `CursorMut`, a cursor over a `BTreeSet` with editing operations.", "keywords": []},
+  {"topic": "`std::collections::btree_set::CursorMutKey` struct, with its methods", "file": "cursor-mut-key-struct/INDEX.md", "summary": "Open when working with `CursorMutKey`, a cursor over a `BTreeSet` with editing operations, and which allows mutating elements.", "keywords": []},
+  {"topic": "`btree_set`: iterator types", "file": "iterators/INDEX.md", "summary": "Open when naming or storing an iterator that a `BTreeSet` method returns: over elements, a range or a set operation.", "keywords": []},
+  {"topic": "`std::collections::btree_set::Cursor` struct", "file": "cursor-struct.md", "summary": "Open when working with `Cursor`, a cursor over a `BTreeSet`.", "keywords": ["next", "prev", "peek_next", "peek_prev"]}
+]}

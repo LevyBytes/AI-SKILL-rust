@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/std/ffi", "topics": [
+  {"topic": "`std::ffi::os_str` module", "file": "os-str/INDEX.md", "summary": "Open when a file name, argument or environment value is held as `OsStr` or `OsString`.", "keywords": []},
+  {"topic": "`std::ffi` module: choosing between `CString`, `CStr`, `OsString` and `OsStr`", "file": "choosing-a-string-type.md", "summary": "Open when text goes to or comes from a C function or the operating system and its type must be picked.", "keywords": []},
+  {"topic": "`std::ffi` module: how C strings differ from Rust strings", "file": "c-strings-compared-with-rust-strings.md", "summary": "Open when encodings, character sizes, nul terminators or inner nul bytes matter when text crosses into C.", "keywords": ["ffi"]},
+  {"topic": "`std::ffi` module: converting OS strings on Unix, Windows and other platforms", "file": "converting-os-strings-by-platform.md", "summary": "Open when an `OsStr` or `OsString` must become bytes or UTF-16 and the right extension trait is wanted.", "keywords": []},
+  {"topic": "`std::ffi::c_str` module", "file": "c-str-module.md", "summary": "Open when looking for the path under which `std` re-exports the types related to `CStr` and `CString`.", "keywords": []}
+]}

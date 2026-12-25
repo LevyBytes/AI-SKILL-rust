@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/core/fmt/debug-map-struct", "topics": [
+  {"topic": "`std::fmt::DebugMap` struct", "file": "debug-map-struct.md", "summary": "Open when a complete example of printing a map from a handwritten `Debug` impl is wanted.", "keywords": []},
+  {"topic": "`DebugMap`: `entry` and `entries`", "file": "entry-and-entries.md", "summary": "Open when a manual debug impl prints key and value pairs one by one or from an iterator.", "keywords": ["entry", "entries"]},
+  {"topic": "`DebugMap`: `key` and `value`", "file": "key-and-value.md", "summary": "Open when the two halves of a pair are not available at the same time.", "keywords": ["key", "value"]},
+  {"topic": "`DebugMap`: `key_with` and `value_with`", "file": "key-with-and-value-with.md", "summary": "Open when one half of a pair is written by a formatting closure.", "keywords": ["key_with", "value_with"]},
+  {"topic": "`DebugMap`: `finish` and `finish_non_exhaustive`", "file": "finish-and-finish-non-exhaustive.md", "summary": "Open when closing the map output, with `..` where some pairs are left out.", "keywords": ["finish_non_exhaustive", "finish"]}
+]}

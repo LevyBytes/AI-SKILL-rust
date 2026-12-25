@@ -1,0 +1,29 @@
+# Inline assembly
+
+- Open when starting with `asm!` and checking that the target platform is stable. [Inline assembly: supported architectures and an example](supported-architectures-and-example.md).
+- Open when an assembly macro call does not parse and the order of templates, operands and options must be checked. [Inline assembly: syntax of the macro calls](syntax.md).
+- Open when choosing between assembly inside a function, a complete naked function and code outside any function. [Inline assembly: scope of `asm!`, `naked_asm!` and `global_asm!`](scope-of-asm-naked-asm-and-global-asm.md).
+- Open when writing several assembly lines, escaping braces or naming placeholders in the template. [Template string arguments: several strings and placeholders](template-strings-and-placeholders.md).
+- Open when the compiler complains about argument order or an unused operand, or when the assembler dialect is in question. [Positional, named and explicit register arguments](positional-named-and-explicit-register-arguments.md).
+- Open when a single instruction or operand should be included only on some platforms with `#[cfg]`. [Inline assembly: attributes on template strings and operands](cfg-attributes-on-templates-and-operands.md).
+- Open when passing a value into a register or reading one back after the assembly code. [Operand type: `in`, `out` and `lateout`](the-in-out-and-lateout-operands.md).
+- Open when one register serves as input and output, or when a function symbol or a constant goes into the template. [Operand type: `inout`, `inlateout`, `sym` and `const`](the-inout-inlateout-sym-and-const-operands.md).
+- Open when assembly code jumps to a Rust block, or when the order of operand side effects and allowed operands per macro matter. [Operand type: `label`, and the evaluation order of operands](the-label-operand-and-operand-evaluation-order.md).
+- Open when choosing between `in("eax")` and `in(reg)`, or when a register conflict is reported. [Register operands: explicit registers and register classes](explicit-registers-and-register-classes.md).
+- Open when looking up the class name for a register, such as `reg_abcd`, `xmm_reg`, `vreg` or `freg`. [Supported register classes by architecture](supported-register-classes-by-architecture.md).
+- Open when an operand is refused because its type does not fit the class, or needs a target feature. [Value types allowed in each register class](value-types-allowed-in-each-register-class.md).
+- Open when an `inout` operand uses two different types, or a value is narrower than its register. [Matching input and output types, and upper bits](matching-input-and-output-types-and-upper-bits.md).
+- Open when a register has a second name, such as `rax` for `ax` or `fp` for `x29`, and two operands may collide. [Register names: aliases by architecture](register-aliases-by-architecture.md).
+- Open when the compiler refuses `sp`, `bp`, `bx` or another reserved register. [Registers that cannot be operands](registers-that-cannot-be-operands.md).
+- Open when a placeholder must print `al`, `eax`, `w0` or another width of the same register. [Template modifiers for register names](template-modifiers.md).
+- Open when assembly code calls a function and every register that call may change must be declared. [ABI clobbers with `clobber_abi`](abi-clobbers.md).
+- Open when the compiler may remove or merge an assembly block, or keep memory values cached across it. [The `pure` and `nomem` options](the-pure-and-nomem-options.md).
+- Open when assembly code only reads memory, leaves the condition flags alone, or never returns. [The `readonly`, `preserves_flags` and `noreturn` options](readonly-preserves-flags-and-noreturn-options.md).
+- Open when assembly code does not push to the stack, uses AT&T operand order, or contains literal braces. [The `nostack`, `att_syntax` and `raw` options](the-nostack-att-syntax-and-raw-options.md).
+- Open when reviewing an assembly block for undefined behavior in saved registers, memory access or stack alignment. [Rules for inline assembly: registers, memory and the stack](register-memory-and-stack-rules-for-asm.md).
+- Open when assembly code changes status registers, the x87 stack or the x86 direction flag and must restore them. [Rules for inline assembly: flags, floating point state and the direction flag](flags-floating-point-state-and-direction-rules.md).
+- Open when reviewing a `naked_asm!` body for the calling convention, callee-saved registers and unwinding metadata. [Rules for naked inline assembly](rules-for-naked-functions.md).
+- Open when asking what the compiler does not check after operands are substituted, and who is responsible for it. [Correctness and validity of the final assembly](correctness-and-validity-of-the-final-assembly.md).
+- Open when a template uses assembler commands such as `.pushsection`, `.align` or `.asciz`. [Directives support: directives available on every target](directives-support.md).
+- Open when a template needs `.cfi_*` or `.seh_*` unwind information, `.code16` or `.thumb_func`. [Target specific directive support: DWARF, SEH, x86 and ARM](target-specific-directives.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

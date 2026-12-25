@@ -1,0 +1,25 @@
+# `std::process` module
+
+- Open when a first example is needed of running a program, and of what differs between `output` and `spawn`. [`std::process` module: spawning a process](spawning-a-process.md).
+- Open when one command's output should feed another, or writing to a child while it prints causes a deadlock. [`std::process` module: handling a child's input and output](handling-child-io.md).
+- Open when a program is to be run and its arguments, environment, directory or standard streams must be set. [`std::process::Command` struct and its methods](command-struct/INDEX.md).
+- Open when a spawned process must be waited for, polled, killed or read from. [`std::process::Child` struct and its methods](child-struct/INDEX.md).
+- Open when choosing where a child's input comes from and where its output goes. [`std::process::Stdio` struct and its methods](stdio-struct/INDEX.md).
+- Open when a finished command's `status`, `stdout` and `stderr` must be read, or a failed one turned into an error. [`std::process::Output` struct and `exit_ok`](output-struct.md).
+- Open when a finished child's result must be checked for success or its exit code read. [`std::process::ExitStatus` struct and its methods](exit-status-struct/INDEX.md).
+- Open when a failed command should be returned as an error value. [`std::process::ExitStatusError` struct and its methods](exit-status-error-struct/INDEX.md).
+- Open when writing to a child's piped input, or a child stays blocked on input until this handle is dropped. [`std::process::ChildStdin` struct](child-stdin-struct.md).
+- Open when one child's input pipe should become another child's output, or its descriptor or handle is needed. [`ChildStdin`: conversions with `Stdio`, `OwnedFd` and `OwnedHandle`](child-stdin-conversions.md).
+- Open when reading a child's piped output while it runs. [`std::process::ChildStdout` struct](child-stdout-struct.md).
+- Open when one child's output should become another child's input, or its descriptor or handle is needed. [`ChildStdout`: conversions with `Stdio`, `OwnedFd` and `OwnedHandle`](child-stdout-conversions.md).
+- Open when reading a child's piped error stream while it runs. [`std::process::ChildStderr` struct](child-stderr-struct.md).
+- Open when a child's error stream should feed another child, or its descriptor or handle is needed. [`ChildStderr`: conversions with `Stdio`, `OwnedFd` and `OwnedHandle`](child-stderr-conversions.md).
+- Open when arguments reach a Windows program, `cmd.exe` or `.bat` file differently than intended, or come from untrusted input. [`std::process` module: how Windows splits arguments and runs batch files](windows-argument-splitting.md).
+- Open when naming or storing the iterator that `Command::get_args` returns. [`std::process::CommandArgs` struct](command-args-struct.md).
+- Open when naming or storing the iterators that `Command::get_envs` and `get_resolved_envs` return. [`std::process`: `CommandEnvs` and `CommandResolvedEnvs` structs](command-envs-and-command-resolved-envs.md).
+- Open when the program itself should return a status to whoever started it. [`std::process::ExitCode` struct and its methods](exit-code-struct/INDEX.md).
+- Open when `main` should return a type of its own, or it is unclear how a return value becomes an exit status. [`std::process::Termination` trait](termination-trait.md).
+- Open when the program must end at once with an exit code, and skipped destructors or platform limits on the code matter. [`std::process::exit` function](exit-function.md).
+- Open when the process must crash without unwinding, or `abort`, `panic!` and `exit` must be told apart. [`std::process::abort` function](abort-function.md).
+- Open when the program needs its own PID, for example for a log line or lock file. [`std::process::id` function](id-function.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

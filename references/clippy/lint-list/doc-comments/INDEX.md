@@ -1,0 +1,27 @@
+# Doc comments and doctests
+
+- Open when Clippy reports `clippy::missing_safety_doc`, which flags public unsafe functions without a `# Safety` section in their documentation. [`clippy::missing_safety_doc` (style)](missing-safety-doc-lint.md).
+- Open when Clippy reports `clippy::unnecessary_safety_doc`, which flags public safe functions and traits with a `# Safety` section in their documentation. [`clippy::unnecessary_safety_doc` (restriction)](unnecessary-safety-doc-lint.md).
+- Open when Clippy reports `clippy::missing_errors_doc`, which flags public functions that return a `Result` and have no `# Errors` section in their documentation. [`clippy::missing_errors_doc` (pedantic)](missing-errors-doc-lint.md).
+- Open when Clippy reports `clippy::missing_panics_doc`, which flags public functions that may panic and have no `# Panics` section in their documentation. [`clippy::missing_panics_doc` (pedantic)](missing-panics-doc-lint.md).
+- Open when Clippy reports `clippy::missing_docs_in_private_items`, which flags private items without documentation. [`clippy::missing_docs_in_private_items` (restriction)](missing-docs-in-private-items-lint.md).
+- Open when Clippy reports `clippy::empty_docs`, which flags a bare `///` with no text after it. [`clippy::empty_docs` (suspicious)](empty-docs-lint.md).
+- Open when Clippy reports `clippy::empty_line_after_doc_comments`, which flags an empty line between a doc comment and its item. [`clippy::empty_line_after_doc_comments` (suspicious)](empty-line-after-doc-comments-lint.md).
+- Open when Clippy reports `clippy::suspicious_doc_comments`, which flags `///!`, where `//!` was probably meant. [`clippy::suspicious_doc_comments` (suspicious)](suspicious-doc-comments-lint.md).
+- Open when Clippy reports `clippy::four_forward_slashes`, which flags outer doc comments written with 4 forward slashes (`////`). [`clippy::four_forward_slashes` (suspicious)](four-forward-slashes-lint.md).
+- Open when Clippy reports `clippy::doc_include_without_cfg`, which flags files included in doc comments that are not limited to `cfg(doc)`. [`clippy::doc_include_without_cfg` (restriction)](doc-include-without-cfg-lint.md).
+- Open when Clippy reports `clippy::doc_markdown`, which flags words with `_`, `::` or camel case in documentation that are not in backticks. [`clippy::doc_markdown` (pedantic)](doc-markdown-lint.md).
+- Open when Clippy reports `clippy::doc_lazy_continuation`, which flags doc comments where a list item or quote continues on a line that is not indented or marked. [`clippy::doc_lazy_continuation` (style)](doc-lazy-continuation-lint.md).
+- Open when Clippy reports `clippy::doc_overindented_list_items`, which flags list items in doc comments whose continuation lines are indented too far. [`clippy::doc_overindented_list_items` (style)](doc-overindented-list-items-lint.md).
+- Open when Clippy reports `clippy::doc_comment_double_space_linebreaks`, which flags doc comments that end a line with two spaces to break it, where a backslash would do. [`clippy::doc_comment_double_space_linebreaks` (pedantic)](doc-comment-double-space-linebreaks-lint.md).
+- Open when Clippy reports `clippy::tabs_in_doc_comments`, which flags tab characters in doc comments. [`clippy::tabs_in_doc_comments` (style)](tabs-in-doc-comments-lint.md).
+- Open when Clippy reports `clippy::too_long_first_doc_paragraph`, which flags documentation whose first paragraph, shown in the item list, is too long. [`clippy::too_long_first_doc_paragraph` (nursery)](too-long-first-doc-paragraph-lint.md).
+- Open when Clippy reports `clippy::doc_paragraphs_missing_punctuation`, which flags doc comments whose paragraphs do not end with a period or another punctuation mark. [`clippy::doc_paragraphs_missing_punctuation` (restriction)](doc-paragraphs-missing-punctuation-lint.md).
+- Open when Clippy reports `clippy::doc_link_with_quotes`, which flags `['foo']` in doc comments, where backticks were probably meant instead of quotes. [`clippy::doc_link_with_quotes` (pedantic)](doc-link-with-quotes-lint.md).
+- Open when Clippy reports `clippy::doc_link_code`, which flags doc links that touch code text, such as `` [`MyItem`]`<`[`u32`]`>` ``. [`clippy::doc_link_code` (nursery)](doc-link-code-lint.md).
+- Open when Clippy reports `clippy::doc_broken_link`, which flags a link in a doc comment that is badly formed, for example broken across lines. [`clippy::doc_broken_link` (pedantic)](doc-broken-link-lint.md).
+- Open when Clippy reports `clippy::doc_nested_refdefs`, which flags a link reference definition at the start of a list item or quote in a doc comment. [`clippy::doc_nested_refdefs` (suspicious)](doc-nested-refdefs-lint.md).
+- Open when Clippy reports `clippy::doc_suspicious_footnotes`, which flags text in doc comments that looks like a footnote reference without a footnote. [`clippy::doc_suspicious_footnotes` (suspicious)](doc-suspicious-footnotes-lint.md).
+- Open when Clippy reports `clippy::needless_doctest_main`, which flags `fn main() { .. }` in a doc example, which runs without it. [`clippy::needless_doctest_main` (style)](needless-doctest-main-lint.md).
+- Open when Clippy reports `clippy::test_attr_in_doctest`, which flags `#[test]` in doctests, where the test function never runs. [`clippy::test_attr_in_doctest` (suspicious)](test-attr-in-doctest-lint.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

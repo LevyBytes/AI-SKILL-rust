@@ -1,0 +1,27 @@
+# Threads, locks, futures and `async`
+
+- Open when Clippy reports `clippy::mut_mutex_lock`, which flags `lock()` on a `&mut Mutex`, where `get_mut()` needs no locking. [`clippy::mut_mutex_lock` (style)](mut-mutex-lock-lint.md).
+- Open when Clippy reports `clippy::readonly_write_lock`, which flags `RwLock::write` where the lock is only used for reading. [`clippy::readonly_write_lock` (perf)](readonly-write-lock-lint.md).
+- Open when Clippy reports `clippy::if_let_mutex`, which flags a `Mutex` locked in the condition of an `if let` and locked again in its `else` block, which deadlocks. [`clippy::if_let_mutex` (correctness)](if-let-mutex-lint.md).
+- Open when Clippy reports `clippy::let_underscore_lock`, which flags `let _ = ...` on a lock from `parking_lot`, which releases the lock at once. [`clippy::let_underscore_lock` (correctness)](let-underscore-lock-lint.md).
+- Open when Clippy reports `clippy::significant_drop_in_scrutinee`, which flags a lock guard or similar temporary in the scrutinee of a `match` that lives until the `match` ends. [`clippy::significant_drop_in_scrutinee` (nursery)](significant-drop-in-scrutinee-lint.md).
+- Open when Clippy reports `clippy::significant_drop_tightening`, which flags a lock guard or similar value that could be dropped before the end of its scope. [`clippy::significant_drop_tightening` (nursery)](significant-drop-tightening-lint.md).
+- Open when Clippy reports `clippy::mutex_atomic`, which flags a `Mutex` around a value that an atomic type could hold. [`clippy::mutex_atomic` (restriction)](mutex-atomic-lint.md).
+- Open when Clippy reports `clippy::mutex_integer`, which flags a `Mutex` around an integer, where `AtomicUsize` or another atomic is faster. [`clippy::mutex_integer` (restriction)](mutex-integer-lint.md).
+- Open when Clippy reports `clippy::rc_mutex`, which flags `Rc<Mutex<T>>`, where `Rc<RefCell<T>>` or `Arc<Mutex<T>>` was probably meant. [`clippy::rc_mutex` (restriction)](rc-mutex-lint.md).
+- Open when Clippy reports `clippy::arc_with_non_send_sync`, which flags an `Arc` around a type that does not implement `Send` and `Sync`. [`clippy::arc_with_non_send_sync` (suspicious)](arc-with-non-send-sync-lint.md).
+- Open when Clippy reports `clippy::non_send_fields_in_send_ty`, which flags an `unsafe impl Send` for a type with fields that are not safe to send to another thread. [`clippy::non_send_fields_in_send_ty` (nursery)](non-send-fields-in-send-ty-lint.md).
+- Open when Clippy reports `clippy::future_not_send`, which flags functions whose returned future does not implement `Send`. [`clippy::future_not_send` (nursery)](future-not-send-lint.md).
+- Open when Clippy reports `clippy::await_holding_lock`, which flags an `.await` while a `MutexGuard` that is not made for async code is held. [`clippy::await_holding_lock` (suspicious)](await-holding-lock-lint.md).
+- Open when Clippy reports `clippy::await_holding_refcell_ref`, which flags an `.await` while a `Ref` or `RefMut` of a `RefCell` is held. [`clippy::await_holding_refcell_ref` (suspicious)](await-holding-refcell-ref-lint.md).
+- Open when Clippy reports `clippy::await_holding_invalid_type`, which flags a value held across `.await` whose type the `await-holding-invalid-types` option bans. [`clippy::await_holding_invalid_type` (suspicious)](await-holding-invalid-type-lint.md).
+- Open when Clippy reports `clippy::unused_async`, which flags functions that are declared `async` but have no `.await`s inside of them. [`clippy::unused_async` (pedantic)](unused-async-lint.md).
+- Open when Clippy reports `clippy::unused_async_trait_impl`, which flags trait method implementations that are declared `async` but have no `.await`s inside of them. [`clippy::unused_async_trait_impl` (pedantic)](unused-async-trait-impl-lint.md).
+- Open when Clippy reports `clippy::manual_async_fn`, which flags functions that return `impl Future` from an `async` block, where `async fn` would do. [`clippy::manual_async_fn` (style)](manual-async-fn-lint.md).
+- Open when Clippy reports `clippy::redundant_async_block`, which flags an `async` block that only awaits one future. [`clippy::redundant_async_block` (complexity)](redundant-async-block-lint.md).
+- Open when Clippy reports `clippy::async_yields_async`, which flags async blocks that yield values of types that can themselves be awaited. [`clippy::async_yields_async` (correctness)](async-yields-async-lint.md).
+- Open when Clippy reports `clippy::let_underscore_future`, which flags a future that `let _ = ...` drops without running it. [`clippy::let_underscore_future` (suspicious)](let-underscore-future-lint.md).
+- Open when Clippy reports `clippy::large_futures`, which flags futures from `async fn` or `async {}` that take up a lot of memory. [`clippy::large_futures` (pedantic)](large-futures-lint.md).
+- Open when Clippy reports `clippy::waker_clone_wake`, which flags `waker.clone().wake()`, where `waker.wake_by_ref()` would do. [`clippy::waker_clone_wake` (perf)](waker-clone-wake-lint.md).
+- Open when Clippy reports `clippy::manual_noop_waker`, which flags an implementation of `std::task::Wake` that does nothing, where `Waker::noop` would do. [`clippy::manual_noop_waker` (complexity)](manual-noop-waker-lint.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

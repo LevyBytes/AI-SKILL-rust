@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/compiler-development/analysis/const-traits-and-const-condition-checking", "topics": [
+  {"topic": "The `HostEffect` predicate and how it is proven", "file": "host-effect-predicate.md", "summary": "Open when a `const Tr` or `[const] Tr` bound becomes a predicate that either solver must prove.", "keywords": []},
+  {"topic": "The `const_conditions` query and its enforcement", "file": "const-conditions-and-their-enforcement.md", "summary": "Open when a call from a const context must check `[const]` bounds, or such a check is missing somewhere.", "keywords": []},
+  {"topic": "`explicit_implied_const_bounds` on associated types and traits", "file": "explicit-implied-const-bounds.md", "summary": "Open when a `[const]` supertrait or associated type bound may be assumed by users of the trait.", "keywords": []},
+  {"topic": "Const traits: the `#[rustc_non_const_trait_method]` attribute", "file": "rustc-non-const-trait-method-attribute.md", "summary": "Open when the standard library constifies a large trait without making every default method const.", "keywords": []}
+]}

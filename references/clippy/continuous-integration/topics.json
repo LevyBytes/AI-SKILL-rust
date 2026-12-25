@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/clippy/continuous-integration", "topics": [
+  {"topic": "Clippy in CI: `-Dwarnings` and matching toolchains", "file": "denying-warnings-in-ci.md", "summary": "Open when a pipeline should fail on lints, or a choice is needed between stable and nightly for the check.", "keywords": []},
+  {"topic": "Clippy on GitHub Actions", "file": "github-actions.md", "summary": "Open when writing a `.github/workflows` file that runs `cargo clippy` for all targets and features.", "keywords": []},
+  {"topic": "Clippy on GitLab CI", "file": "gitlab-ci.md", "summary": "Open when writing a `.gitlab-ci.yml` job from the `rust:latest` docker image.", "keywords": []},
+  {"topic": "Clippy on Travis CI", "file": "travis-ci.md", "summary": "Open when writing a `.travis.yml` that adds the component and lints before testing.", "keywords": []}
+]}

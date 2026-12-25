@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/core/slice/iter-mut-struct", "topics": [
+  {"topic": "`std::slice::IterMut` struct: declaration and traits", "file": "iter-mut-struct.md", "summary": "Open when naming the type of a mutable slice iterator, or checking whether it can run backward or tell its length.", "keywords": []},
+  {"topic": "`IterMut`: `into_slice`", "file": "into-slice.md", "summary": "Open when ending a mutable slice iteration early and taking the remaining elements with their original lifetime.", "keywords": []},
+  {"topic": "`IterMut`: `as_slice` and `as_mut_slice`", "file": "as-slice-and-as-mut-slice.md", "summary": "Open when looking at the elements that a mutable slice iterator has not yielded yet, while keeping the iterator.", "keywords": ["as_slice", "as_mut_slice"]},
+  {"topic": "`IterMut`: `Default` is an empty iterator", "file": "impl-default.md", "summary": "Open when a mutable slice iterator is needed before there is a slice.", "keywords": ["IterMut<'_, T>"]}
+]}

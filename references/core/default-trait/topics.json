@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/default-trait", "topics": [
+  {"topic": "`std::default::Default` trait", "file": "default-trait.md", "summary": "Open when a struct is created with `..Default::default()`, or fields need fallback values.", "keywords": []},
+  {"topic": "`Default`: the derive, also for enums", "file": "deriving-default.md", "summary": "Open when `#[derive(Default)]` is applied to a struct, or one enum variant is marked `#[default]`.", "keywords": []},
+  {"topic": "`Default`: implementing it by hand with the `default` method", "file": "implementing-default.md", "summary": "Open when the starting value of a type differs from what the derive would give.", "keywords": ["default"]}
+]}

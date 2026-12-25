@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/editions", "topics": [
+  {"topic": "What are editions, and moving a project to a new one", "file": "what-are-editions/INDEX.md", "summary": "Open when choosing the `edition` of a package, or upgrading it with `cargo fix --edition`, also in workspaces, macros and builds without Cargo.", "keywords": []},
+  {"topic": "Rust 2018", "file": "rust-2018/INDEX.md", "summary": "Open when moving code from 2015 to the 2018 edition, or when an old `extern crate`, `mod.rs`, `::` path, or a name such as `async` or `dyn` causes an error.", "keywords": []},
+  {"topic": "Rust 2021", "file": "rust-2021/INDEX.md", "summary": "Open when moving code to the 2021 edition: `TryFrom` in the prelude, `resolver = \"2\"`, `array.into_iter()`, disjoint closure captures, `panic!` formats or reserved prefixes.", "keywords": []},
+  {"topic": "Rust 2024", "file": "rust-2024/INDEX.md", "summary": "Open when moving code to the 2024 edition: `impl Trait` captures, temporaries in `if let`, `unsafe extern`, `static mut` references, the `gen` keyword, doctests or formatting.", "keywords": []},
+  {"topic": "Introduction to the Edition Guide", "file": "about-the-edition-guide.md", "summary": "Open when asking what the guide to Rust editions covers.", "keywords": []},
+  {"topic": "Rust 2015: the default edition", "file": "rust-2015-default-edition.md", "summary": "Open when a crate has no `edition` key, or was written against the first stable language version.", "keywords": []}
+]}

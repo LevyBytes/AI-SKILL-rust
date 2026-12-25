@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/alloc/vec/drain-struct", "topics": [
+  {"topic": "`std::vec::Drain` struct", "file": "drain-struct.md", "summary": "Open when reading the declaration and main documentation of `Drain`, a draining iterator for `Vec<T>`.", "keywords": []},
+  {"topic": "`Drain`: `as_slice`", "file": "as-slice.md", "summary": "Open when the elements that a draining iterator has not yielded yet are read.", "keywords": []},
+  {"topic": "`Drain`: `allocator`", "file": "allocator.md", "summary": "Open when code needs the allocator behind a draining iterator.", "keywords": []},
+  {"topic": "`Drain`: `keep_rest`", "file": "keep-rest.md", "summary": "Open when draining stops early and the elements not yet yielded should stay in the vector.", "keywords": []}
+]}

@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/core/iter/iterator-trait", "topics": [
+  {"topic": "`Iterator`: advancing by hand", "file": "advancing/INDEX.md", "summary": "Open when items are pulled out one at a time or in bulk, skipped over, or the remaining count is estimated.", "keywords": []},
+  {"topic": "`Iterator`: adapters that build a new iterator", "file": "adapting/INDEX.md", "summary": "Open when a lazy step in a chain should transform, filter, limit, join or regroup items.", "keywords": []},
+  {"topic": "`Iterator`: searching and testing", "file": "searching/INDEX.md", "summary": "Open when the first match, its index or a yes or no answer about the items is wanted.", "keywords": []},
+  {"topic": "`Iterator`: folding to one value", "file": "folding/INDEX.md", "summary": "Open when an iterator is consumed to compute a total, count, extreme or accumulated value, or to run a side effect.", "keywords": []},
+  {"topic": "`Iterator`: collecting and partitioning", "file": "collecting/INDEX.md", "summary": "Open when all items should end up in one or two collections.", "keywords": []},
+  {"topic": "`Iterator`: comparing and checking order", "file": "comparing/INDEX.md", "summary": "Open when two sequences are compared with each other or one is checked for being sorted.", "keywords": []},
+  {"topic": "`std::iter::Iterator` trait and its `Item` type", "file": "iterator-trait-and-item.md", "summary": "Open when a type should become an iterator, or a bound such as `Iterator<Item = u8>` must be written.", "keywords": ["Iterator", "Item", "next", "next_chunk", "size_hint", "count", "last", "advance_by", "nth", "step_by", "chain", "zip", "intersperse", "intersperse_with", "map", "for_each", "filter", "filter_map", "enumerate", "peekable", "skip_while", "take_while", "map_while", "skip"]}
+]}

@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/compiler-development/mir-to-binaries/background-topics", "topics": [
+  {"topic": "What is a control-flow graph?", "file": "control-flow-graph.md", "summary": "Open when basic blocks, edges, statements and terminators are new, or MIR block structure must be read.", "keywords": []},
+  {"topic": "What is a dataflow analysis?", "file": "dataflow-analysis.md", "summary": "Open when the general technique is new and a small example that tracks initialization over a CFG would help.", "keywords": []},
+  {"topic": "Universal and existential quantification", "file": "universal-and-existential-quantification.md", "summary": "Open when asking who chooses a type or lifetime, the caller or the solver, for `forall` and `exists`.", "keywords": []},
+  {"topic": "Background terms: free and bound variables, de Bruijn indices and variance", "file": "free-variables-de-bruijn-and-variance.md", "summary": "Open when a chapter mentions a \"free region\", a binder depth or contravariance without explaining it.", "keywords": []}
+]}

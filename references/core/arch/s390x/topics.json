@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/arch/s390x", "topics": [
+  {"topic": "s390x vector facility intrinsics", "file": "vector/INDEX.md", "summary": "Open when IBM Z code works on 128-bit vectors through `vec_*` functions, from loads and arithmetic to string searches.", "keywords": []},
+  {"topic": "`core::arch::s390x` module", "file": "s390x-module.md", "summary": "Open when IBM Z code needs the import path, target `cfg` and nightly feature of its intrinsics.", "keywords": []},
+  {"topic": "s390x vector types: `vector_signed_char` to `vector_double`", "file": "vector-facility-types.md", "summary": "Open when a vector facility signature uses a type such as `vector_bool_char` and its element type, element count or meaning as a mask matters.", "keywords": ["vector_signed_char", "vector_unsigned_char", "vector_bool_char", "vector_signed_short", "vector_unsigned_short", "vector_bool_short", "vector_signed_int", "vector_unsigned_int", "vector_bool_int", "vector_signed_long_long", "vector_unsigned_long_long", "vector_bool_long_long", "vector_float", "vector_double"]}
+]}

@@ -1,0 +1,63 @@
+# Multiple `impl` Blocks
+
+Each struct is allowed to have multiple `impl` blocks. For example, Listing
+5-15 is equivalent to the code shown in Listing 5-16, which has each method in
+its own `impl` block.
+
+```rust
+# #[derive(Debug)]
+# struct Rectangle {
+#     width: u32,
+#     height: u32,
+# }
+#
+impl Rectangle {
+    fn area(&self) -> u32 {
+        self.width * self.height
+    }
+}
+
+impl Rectangle {
+    fn can_hold(&self, other: &Rectangle) -> bool {
+        self.width > other.width && self.height > other.height
+    }
+}
+#
+# fn main() {
+#     let rect1 = Rectangle {
+#         width: 30,
+#         height: 50,
+#     };
+#     let rect2 = Rectangle {
+#         width: 10,
+#         height: 40,
+#     };
+#     let rect3 = Rectangle {
+#         width: 60,
+#         height: 45,
+#     };
+#
+#     println!("Can rect1 hold rect2? {}", rect1.can_hold(&rect2));
+#     println!("Can rect1 hold rect3? {}", rect1.can_hold(&rect3));
+# }
+```
+
+Listing 5-16: Rewriting Listing 5-15 using multiple `impl` blocks
+
+There’s no reason to separate these methods into multiple `impl` blocks here,
+but this is valid syntax. We’ll see a case in which multiple `impl` blocks are
+useful in Chapter 10, where we discuss generic types and traits.
+
+## Summary
+
+Structs let you create custom types that are meaningful for your domain. By
+using structs, you can keep associated pieces of data connected to each other
+and name each piece to make your code clear. In `impl` blocks, you can define
+functions that are associated with your type, and methods are a kind of
+associated function that let you specify the behavior that instances of your
+structs have.
+
+But structs aren’t the only way you can create custom types: Let’s turn to
+Rust’s enum feature to add another tool to your toolbox.
+
+Source: [`ch05-03`](https://doc.rust-lang.org/1.100.1/book/ch05-03-method-syntax.html#multiple-impl-blocks).

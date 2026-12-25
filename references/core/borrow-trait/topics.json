@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/borrow-trait", "topics": [
+  {"topic": "`std::borrow::Borrow` trait and its `borrow` method", "file": "borrow-trait-and-method.md", "summary": "Open when a lookup should accept a borrowed form of its key with the same `Eq`, `Ord` and `Hash`, or `AsRef` is the alternative.", "keywords": ["Borrow", "borrow"]},
+  {"topic": "`Borrow`: how `HashMap` uses it in `insert` and `get`", "file": "hash-map-lookup-signatures.md", "summary": "Open when it is unclear why `map.get(\"key\")` works with `String` keys.", "keywords": []},
+  {"topic": "`Borrow`: why the key and its borrowed form must hash alike", "file": "matching-hash-and-eq-for-borrowed-keys.md", "summary": "Open when a wrapper such as a case-insensitive string may or may not implement the trait for `str`.", "keywords": []}
+]}

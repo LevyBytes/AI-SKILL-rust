@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/std/os/unix/process/exit-status-ext-trait", "topics": [
+  {"topic": "`std::os::unix::process::ExitStatusExt` trait: wait status and exit status", "file": "exit-status-ext-trait.md", "summary": "Open when asking why an `ExitStatus` on Unix is more than the number a program exits with.", "keywords": []},
+  {"topic": "`std::os::unix::process::ExitStatusExt`: `from_raw` and `into_raw`", "file": "from-raw-and-into-raw.md", "summary": "Open when converting between an `ExitStatus` and the integer from `wait`, for example to build a status in a test.", "keywords": ["from_raw", "into_raw"]},
+  {"topic": "`std::os::unix::process::ExitStatusExt`: `signal` and `core_dumped`", "file": "signal-and-core-dumped.md", "summary": "Open when `code` returned `None` because the child was killed, and the reason must be reported.", "keywords": ["signal", "core_dumped"]},
+  {"topic": "`std::os::unix::process::ExitStatusExt`: `stopped_signal` and `continued`", "file": "stopped-signal-and-continued.md", "summary": "Open when a status from `wait` with `WUNTRACED` or `WCONTINUED` says that a process was paused or resumed.", "keywords": ["stopped_signal", "continued"]}
+]}

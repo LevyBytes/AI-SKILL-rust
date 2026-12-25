@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/compiler/platform-support/linux/mipsisa-r6-unknown-linux-gnu", "topics": [
+  {"topic": "`mipsisa*r6*-unknown-linux-gnu*`: maintainers and requirements", "file": "maintainers-and-requirements.md", "summary": "Open when reading a MIPS R6 target name, or collecting the C toolchain and libraries it needs.", "keywords": []},
+  {"topic": "`mipsisa*r6*-unknown-linux-gnu*`: Building the target", "file": "building-the-target.md", "summary": "Open when `rustc` crashes or `rustix` and OpenSSL fail while a MIPS R6 toolchain is being built.", "keywords": []},
+  {"topic": "`mipsisa*r6*-unknown-linux-gnu*`: building and testing Rust programs", "file": "building-and-testing-rust-programs.md", "summary": "Open when compiling a crate for MIPS R6 and running it with QEMU user emulation.", "keywords": []}
+]}

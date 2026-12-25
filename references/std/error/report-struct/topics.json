@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/std/error/report-struct", "topics": [
+  {"topic": "`std::error::Report`: declaration, example and `new`", "file": "report-struct-example-and-new.md", "summary": "Open when printing an error together with the chain of its sources.", "keywords": ["Report", "new"]},
+  {"topic": "`std::error::Report`: same output for `Display` and `Debug`", "file": "output-consistency.md", "summary": "Open when `unwrap` or `expect` should print a readable error chain instead of the derived debug form.", "keywords": []},
+  {"topic": "`std::error::Report`: returning it from `main`", "file": "return-from-main.md", "summary": "Open when a program that ends with `Err` should show its sources on one line through `?`.", "keywords": []},
+  {"topic": "`std::error::Report`: multi-line output with a backtrace from `main`", "file": "pretty-reports-with-backtraces-from-main.md", "summary": "Open when a `Report` made by `?` prints on a single line and should use several lines and include a stack trace.", "keywords": []},
+  {"topic": "`Report`: `pretty`", "file": "pretty.md", "summary": "Open when using `pretty` on `Report`: enable pretty-printing the report across multiple lines.", "keywords": []},
+  {"topic": "`Report`: `show_backtrace`", "file": "show-backtrace.md", "summary": "Open when using `show_backtrace` on `Report`: display backtrace if available when using pretty output format.", "keywords": []},
+  {"topic": "Traits implemented by `Report`", "file": "implemented-traits.md", "summary": "Open when a bound or conversion depends on which traits `Report` implements.", "keywords": []}
+]}

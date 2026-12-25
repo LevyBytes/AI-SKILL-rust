@@ -1,0 +1,21 @@
+# `std::vec::Vec` struct, with its methods and its trait implementations
+
+- Open when working with `Vec`, a contiguous growable array type, written as `Vec<T>`, short for 'vector'. [`std::vec::Vec` struct](vec-struct.md).
+- Open when an element is read by position, or an index may be out of bounds and `get` is the alternative. [`Vec`: indexing with `v[i]` and when it panics](indexing.md).
+- Open when a function should take read-only elements as `&[T]` rather than a vector. [`Vec`: slices of a vector with `&v`](slicing.md).
+- Open when a new vector is created: empty, preallocated, from a closure, an iterator or a clone, in any allocator. [`Vec`: construction](construction/INDEX.md).
+- Open when a vector grows: pushing, inserting, appending, extending, resizing or replacing a range. [`Vec`: adding elements](adding-elements/INDEX.md).
+- Open when a vector gives up elements: by position, by range, by a test, as duplicates or all at once. [`Vec`: removing elements](removing-elements/INDEX.md).
+- Open when `Vec` code manages allocation: reserving, reading, shrinking or reusing capacity. [`Vec`: capacity](capacity/INDEX.md).
+- Open when a vector is made from, or turned into, arrays, boxes, strings, other collections or shared pointers. [`Vec`: conversions](conversions/INDEX.md).
+- Open when unsafe code works with a vector's pointer, length, capacity or uninitialized slots. [`Vec`: raw parts and pointers](raw-parts/INDEX.md).
+- Open when unsafe code depends on what `Vec` promises about its pointer, length and capacity and on when it allocates. [`Vec`: guarantees about layout, allocation and capacity](guarantees.md).
+- Open when code needs every element of a vector as one `&[T]` or `&mut [T]`. [`Vec`: the whole vector as a slice with `as_slice` and `as_mut_slice`](as-slice-and-as-mut-slice.md).
+- Open when the last item of a vector is changed in place, or popped, through a `PeekMut` guard. [`Vec`: `peek_mut`](peek-mut.md).
+- Open when code asks how many elements a vector holds, or whether it holds any. [`Vec`: counting elements with `len` and `is_empty`](len-and-is-empty.md).
+- Open when bytes written through `io::Write` are collected in memory, growing as needed. [`Vec<u8>`: writing bytes through `Write`](write-for-byte-vectors.md).
+- Open when a vector and a slice with the same elements must hash alike. [`Vec`: hashing with `Hash`](impl-hash.md).
+- Open when a `for` loop or `into_iter` should move every element out and use up the vector. [`Vec`: iterating by value with `IntoIterator`](impl-into-iterator.md).
+- Open when two vectors are compared with `<` or sorted, element by element. [`Vec`: comparing vectors with `PartialOrd` and `Ord`](lexicographic-ordering.md).
+- Open when a bound, operator or comparison needs `Vec` to implement a trait such as `Deref`, `Index`, `PartialEq<[U; N]>` or `Extend`. [Traits implemented by `Vec`](implemented-traits.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

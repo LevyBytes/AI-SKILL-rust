@@ -1,0 +1,13 @@
+{"schema_version": 1, "owner": "references/by-example/unsafe-operations", "topics": [
+  {"topic": "Unsafe Operations: Raw Pointers and calling unsafe functions", "file": "unsafe-operations.md", "summary": "Open when dereferencing `*const u32` or calling `slice::from_raw_parts`.", "keywords": []},
+  {"topic": "Inline assembly: Basic usage of `asm!`", "file": "inline-assembly-basic-usage.md", "summary": "Open when a single `nop` should be inserted, or asking which architectures are supported.", "keywords": []},
+  {"topic": "Inputs and outputs", "file": "inputs-and-outputs.md", "summary": "Open when moving a value into and out of a register with `in`, `out`, `inout` and `{}` placeholders.", "keywords": []},
+  {"topic": "Late output operands: `lateout` and `inlateout`", "file": "late-output-operands.md", "summary": "Open when the register allocator should reuse an input register for the result.", "keywords": []},
+  {"topic": "Explicit register operands such as `\"eax\"`", "file": "explicit-register-operands.md", "summary": "Open when an instruction like `out` or `mul` demands fixed registers.", "keywords": []},
+  {"topic": "Clobbered registers with `out(...) _`", "file": "clobbered-registers.md", "summary": "Open when `cpuid` or a helper register overwrites values the compiler relies on.", "keywords": []},
+  {"topic": "Symbol operands and ABI clobbers: `sym` and `clobber_abi`", "file": "symbol-operands-and-abi-clobbers.md", "summary": "Open when assembly calls an `extern \"C\"` function.", "keywords": []},
+  {"topic": "Register template modifiers such as `{0:h}`", "file": "register-template-modifiers.md", "summary": "Open when an instruction needs the high byte or another part of a register.", "keywords": []},
+  {"topic": "Memory address operands", "file": "memory-address-operands.md", "summary": "Open when an instruction such as `fldcw` takes its operand from memory.", "keywords": []},
+  {"topic": "Labels in inline assembly", "file": "labels.md", "summary": "Open when a loop inside `asm!` needs local numeric labels such as `2:` and `2b`.", "keywords": []},
+  {"topic": "Inline assembly: Options such as `pure`, `nomem` and `nostack`", "file": "inline-assembly-options.md", "summary": "Open when telling the compiler that a block has no side effects, so that it optimizes better.", "keywords": []}
+]}

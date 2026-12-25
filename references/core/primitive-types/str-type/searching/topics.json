@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/core/primitive-types/str-type/searching", "topics": [
+  {"topic": "`str`: `contains`, `starts_with` and `ends_with`", "file": "contains-starts-with-and-ends-with.md", "summary": "Open when testing whether a pattern occurs anywhere, at the front or at the back of a string.", "keywords": ["contains", "starts_with", "ends_with"]},
+  {"topic": "`str`: `find` and `rfind`", "file": "find-and-rfind.md", "summary": "Open when getting the byte index of the first or last match of a pattern.", "keywords": ["find", "rfind"]},
+  {"topic": "`str`: `matches` and `rmatches`", "file": "matches-and-rmatches.md", "summary": "Open when collecting or counting every part of a string that a pattern matches.", "keywords": ["matches", "rmatches"]},
+  {"topic": "`str`: `match_indices` and `rmatch_indices`", "file": "match-indices-and-rmatch-indices.md", "summary": "Open when every match of a pattern is needed together with its byte position.", "keywords": ["match_indices", "rmatch_indices"]},
+  {"topic": "`str`: `Pattern` for `&str`", "file": "impl-pattern.md", "summary": "Open when asking how a string works as a search pattern, or what matches the empty string.", "keywords": ["&'b str"]}
+]}

@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/language/type-system/lifetime-elision", "topics": [
+  {"topic": "Lifetime elision in functions", "file": "lifetime-elision-in-functions.md", "summary": "Open when a signature with references omits its lifetimes, or the compiler asks for a missing specifier.", "keywords": []},
+  {"topic": "Default trait object lifetimes", "file": "default-trait-object-lifetimes.md", "summary": "Open when `Box<dyn Trait>` means `'static` and `&'a dyn Trait` does not.", "keywords": []},
+  {"topic": "`const` and `static` elision", "file": "const-and-static-elision.md", "summary": "Open when a constant holds references or function pointers without written lifetimes.", "keywords": []}
+]}

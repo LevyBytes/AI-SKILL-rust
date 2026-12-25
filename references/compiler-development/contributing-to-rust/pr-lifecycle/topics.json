@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/compiler-development/contributing-to-rust/pr-lifecycle", "topics": [
+  {"topic": "Before review: opening a PR, its description and CI", "file": "before-review.md", "summary": "Open when running tidy, wording the description with `closes #123` and reading the first check results.", "keywords": []},
+  {"topic": "PR review: choosing a reviewer with `r?` and waiting for reviews", "file": "requesting-and-waiting-for-reviews.md", "summary": "Open when a pull request gets no answer, or its status should change with `@rustbot ready` or `@rustbot author`.", "keywords": []},
+  {"topic": "Rebasing and keeping your branch up-to-date", "file": "rebasing-and-updating-the-branch.md", "summary": "Open when a pull request has merge conflicts, a `has-merge-commits` label or an outdated base.", "keywords": []},
+  {"topic": "r+: approval, rollups and the merge queue", "file": "approval-with-r-plus.md", "summary": "Open when a reviewer wrote `@bors r+` and the author asks what is tested next and how long it takes.", "keywords": []},
+  {"topic": "After merge: backports and reverting a PR", "file": "after-merge.md", "summary": "Open when a merged change must reach beta or stable, or caused a regression and has to be undone or disabled.", "keywords": []}
+]}

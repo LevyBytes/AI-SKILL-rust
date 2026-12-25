@@ -1,0 +1,26 @@
+# Imports, module layout and `pub`
+
+- Open when Clippy reports `clippy::wildcard_imports`, which flags `use _::*`, which can pollute the namespace or offer a name that is also imported explicitly. [`clippy::wildcard_imports` (pedantic)](wildcard-imports-lint.md).
+- Open when Clippy reports `clippy::enum_glob_use`, which flags `use Enum::*`, which imports every variant without its prefix. [`clippy::enum_glob_use` (pedantic)](enum-glob-use-lint.md).
+- Open when Clippy reports `clippy::single_component_path_imports`, which flags imports such as `use regex;` that name only a crate. [`clippy::single_component_path_imports` (style)](single-component-path-imports-lint.md).
+- Open when Clippy reports `clippy::unnecessary_self_imports`, which flags imports such as `use std::io::{self};`, where the braces can be left out. [`clippy::unnecessary_self_imports` (restriction)](unnecessary-self-imports-lint.md).
+- Open when Clippy reports `clippy::macro_use_imports`, which flags `#[macro_use]` on an import, where importing the macro by name would do. [`clippy::macro_use_imports` (pedantic)](macro-use-imports-lint.md).
+- Open when Clippy reports `clippy::unused_trait_names`, which flags a trait imported by name although only its methods are used, where `use Trait as _` would do. [`clippy::unused_trait_names` (restriction)](unused-trait-names-lint.md).
+- Open when Clippy reports `clippy::missing_enforced_import_renames`, which flags imports without the new name that the `enforced-import-renames` option asks for. [`clippy::missing_enforced_import_renames` (style)](missing-enforced-import-renames-lint.md).
+- Open when Clippy reports `clippy::unsafe_removed_from_name`, which flags imports that remove "unsafe" from an item's name. [`clippy::unsafe_removed_from_name` (style)](unsafe-removed-from-name-lint.md).
+- Open when Clippy reports `clippy::absolute_paths`, which flags items named by a full path in the code, such as `std::f64::consts::PI`, instead of through a `use`. [`clippy::absolute_paths` (restriction)](absolute-paths-lint.md).
+- Open when Clippy reports `clippy::module_inception`, which flags modules that have the same name as their parent module. [`clippy::module_inception` (style)](module-inception-lint.md).
+- Open when Clippy reports `clippy::mod_module_files`, which flags modules laid out as `mod.rs` files. [`clippy::mod_module_files` (restriction)](mod-module-files-lint.md).
+- Open when Clippy reports `clippy::self_named_module_files`, which flags modules laid out as `name.rs` instead of `name/mod.rs`. [`clippy::self_named_module_files` (restriction)](self-named-module-files-lint.md).
+- Open when Clippy reports `clippy::inline_modules`, which flags modules written inline as `mod name { .. }` instead of in their own file. [`clippy::inline_modules` (restriction)](inline-modules-lint.md).
+- Open when Clippy reports `clippy::definition_in_module_root`, which flags structs, functions, traits and other items defined in a `mod.rs` file. [`clippy::definition_in_module_root` (restriction)](definition-in-module-root-lint.md).
+- Open when Clippy reports `clippy::duplicate_mod`, which flags a file that is included as a module more than once. [`clippy::duplicate_mod` (suspicious)](duplicate-mod-lint.md).
+- Open when Clippy reports `clippy::redundant_pub_crate`, which flags `pub(crate)` on items inside a private module, where `pub` has the same effect. [`clippy::redundant_pub_crate` (nursery)](redundant-pub-crate-lint.md).
+- Open when Clippy reports `clippy::needless_pub_self`, which flags `pub(self)` and `pub(in self)`, where leaving out `pub` gives the same result. [`clippy::needless_pub_self` (style)](needless-pub-self-lint.md).
+- Open when Clippy reports `clippy::pub_with_shorthand`, which flags `pub(in super)` and similar forms, where `pub(super)` would do. [`clippy::pub_with_shorthand` (restriction)](pub-with-shorthand-lint.md).
+- Open when Clippy reports `clippy::pub_without_shorthand`, which flags `pub(super)` and similar forms that leave out the `in`. [`clippy::pub_without_shorthand` (restriction)](pub-without-shorthand-lint.md).
+- Open when Clippy reports `clippy::pub_use`, which flags `pub use`, for projects that want to prevent unintentional exports. [`clippy::pub_use` (restriction)](pub-use-lint.md).
+- Open when Clippy reports `clippy::items_after_statements`, which flags items declared after a statement in the same block. [`clippy::items_after_statements` (pedantic)](items-after-statements-lint.md).
+- Open when Clippy reports `clippy::arbitrary_source_item_ordering`, which flags modules, traits, enums, structs or impls whose items are not in the configured order. [`clippy::arbitrary_source_item_ordering` (restriction)](arbitrary-source-item-ordering-lint.md).
+- Open when `clippy::arbitrary_source_item_ordering` must be switched off for one module or type, slows down matching on an enum, or needs an option in `clippy.toml`. [`clippy::arbitrary_source_item_ordering`: known problems, an ordered trait and its options](arbitrary-source-item-ordering-known-problems-and-options.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

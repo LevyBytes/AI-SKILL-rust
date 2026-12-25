@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/compiler-development/mir-to-binaries/debug-info/debugging-support-lecture", "topics": [
+  {"topic": "Debugging support lecture: debuggers, DWARF and CodeView", "file": "debuggers-dwarf-and-codeview.md", "summary": "Open when the basic terms are new, before reading how rustc supports each tool.", "keywords": []},
+  {"topic": "Supported debuggers: GDB's Rust expression parser and extensions", "file": "gdb-expression-parser-and-extensions.md", "summary": "Open when asking how GDB prints Rust types, reads enum tags from DWARF or dissects a trait object.", "keywords": []},
+  {"topic": "Supported debuggers: LLDB's Rust expression parser", "file": "lldb-expression-parser.md", "summary": "Open when comparing the amount of Rust that LLDB and GDB can parse, or asking about LLDB's plugin limits.", "keywords": []},
+  {"topic": "Supported debuggers: WinDbg/CDB and Natvis", "file": "windbg-cdb-and-natvis.md", "summary": "Open when custom visualizations embedded in a PDB must show up, be turned off with `strip` or be added by a crate.", "keywords": []},
+  {"topic": "Debugging support lecture: DWARF and `rustc`", "file": "dwarf-and-rustc.md", "summary": "Open when Rust types are mapped to existing or extended DWARF concepts.", "keywords": []},
+  {"topic": "Debugging support lecture: missing pieces and future work", "file": "missing-and-planned-support.md", "summary": "Open when macOS code signing, trait debug info, name demangling or compiler-backed expressions come up.", "keywords": []},
+  {"topic": "Debugging support lecture: process for a debug info change", "file": "changing-debug-info-through-llvm.md", "summary": "Open when new information needs changes in LLVM's DI builder, rustc and the debuggers in turn.", "keywords": []},
+  {"topic": "Source file checksums in debug info", "file": "source-file-checksums.md", "summary": "Open when a debugger must verify that a source file matches the executable, by an MD5, SHA1 or SHA256 hash.", "keywords": []}
+]}

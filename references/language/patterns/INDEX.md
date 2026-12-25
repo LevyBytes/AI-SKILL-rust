@@ -1,0 +1,23 @@
+# Patterns
+
+- Open when asking which pattern forms exist, and in which statements and expressions they are accepted. [Patterns: overview of kinds and places where they are used](patterns.md).
+- Open when taking a value apart into variables, with `_` and `..` for the parts that do not matter. [Destructuring structs, enums and tuples](destructuring.md).
+- Open when `let` rejects a pattern because it might not match. [Refutability](refutability.md).
+- Open when matching on numbers, strings or `true`, including negative numbers. [Literal patterns](literal-patterns.md).
+- Open when binding a value to a name while also testing it, as in `n @ 1..=5`. [Identifier patterns: bindings and subpatterns with `@`](identifier-pattern-bindings-and-subpatterns.md).
+- Open when matching moves a field out by accident, or when a constant and a new variable are confused. [Identifier patterns: copying, moving and `ref`](ref-and-moves-in-identifier-patterns.md).
+- Open when a pattern without `&` matches a reference, and bindings become references by default. [Binding modes and match ergonomics](binding-modes.md).
+- Open when a value should be ignored, and it matters that it is not moved or bound. [Wildcard pattern `_`](wildcard-pattern.md).
+- Open when a tuple or slice pattern should skip any number of elements, or bind them with `@`. [Rest pattern `..`](rest-pattern.md).
+- Open when matching `a..=b`, `a..`, `..b` or `..=b`, or when an empty range is an error. [Kinds of range patterns and their bounds](range-pattern-forms-and-bounds.md).
+- Open when a range uses a path, a float or a `char` as its bound, or covers every value of its type. [Range patterns: constants as bounds, types and full ranges](range-pattern-types-paths-and-irrefutability.md).
+- Open when writing `&x` or `&mut x` in a pattern to look through a reference. [Patterns: reference patterns](reference-patterns.md).
+- Open when matching named fields, tuple indexes or `..` in braces. [Struct patterns: fields and `..`](struct-pattern-fields-and-shorthand.md).
+- Open when a pattern must name every field, or exactly one field of a `union`, or uses `ref` and `mut` shorthand. [Struct patterns: patterns without `..`, and for unions](struct-patterns-without-rest-and-for-unions.md).
+- Open when matching `Some(x)` or another constructor with parentheses. [Tuple struct patterns](tuple-struct-patterns.md).
+- Open when matching several values at once as `(a, b)`. [Tuple patterns](tuple-patterns.md).
+- Open when parentheses are needed, as in `&(1..=5)`, to control precedence. [Grouped patterns](grouped-patterns.md).
+- Open when matching arrays or slices as `[first, .., last]`. [Slice patterns](slice-patterns.md).
+- Open when a plain name in a pattern refers to an existing item, and the type of a constant must support structural equality. [Path patterns: constants, unit structs and unit variants](path-patterns.md).
+- Open when alternatives are joined with a vertical bar and every one of them must bind the same names. [Or-patterns](or-patterns.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

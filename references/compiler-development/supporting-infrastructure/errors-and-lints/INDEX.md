@@ -1,0 +1,22 @@
+# Errors and lints
+
+- Open when defining a compiler message as a type with `#[derive(Diagnostic)]` or `#[derive(Subdiagnostic)]`. [Diagnostic and subdiagnostic structs](diagnostic-structs/INDEX.md).
+- Open when declaring, naming, registering, gating, grouping or retiring a compiler lint, or asking when it runs. [Lints in the compiler](lints/INDEX.md).
+- Open when a lint must recognize a certain type, trait or function of the standard library. [Diagnostic items](diagnostic-items/INDEX.md).
+- Open when asking whether compiler messages must be translatable and how Fluent takes part. [Translation of diagnostics](translation/INDEX.md).
+- Open when naming the parts of a compiler message: level, code, primary and secondary labels, notes and help. [Errors and lints: diagnostic structure](diagnostic-structure.md).
+- Open when deciding how severe a new compiler message should be. [Diagnostic levels: error, warning, note and help](diagnostic-levels.md).
+- Open when deciding whether users should be able to change the level of a message. [Lints versus fixed diagnostics](lints-versus-fixed-diagnostics.md).
+- Open when emitting an error from compiler code with `span_err` or `struct_span_err` at a source location. [`Span` and error messages: `DiagCtxt` and `Diag`](span-and-error-messages.md).
+- Open when wording an error message: capitals, punctuation, length, spans and words to avoid. [Diagnostic output style guide](diagnostic-output-style-guide.md).
+- Open when a diagnostic should offer replacement code that `rustfix` or an editor can apply. [Suggestions: `span_suggestion` and `Applicability`](suggestions.md).
+- Open when wording the text of a proposed fix without questions or phrases like "the following". [Suggestion style guide](suggestion-style-guide.md).
+- Open when deciding whether a new error deserves an `--explain` text. [Error codes and explanations: when an error needs one](error-codes-and-explanations.md).
+- Open when adding an `E0123` style code to `rustc_error_codes` with its Markdown file and tests. [Error codes: explanations, allocating a fresh code and doctests](allocating-error-codes.md).
+- Open when asking which compiler code emits a message, with grep, `-Z treat-err-as-bug` or `-Z track-diagnostics`. [Helpful tips and options: finding the source of errors](finding-the-source-of-errors.md).
+- Open when a tool such as `cargo fix` must read compiler messages and suggestions as data. [JSON diagnostic output: `--error-format json`](json-diagnostic-output.md).
+- Open when a library trait should explain in `message`, `label` and `note` why a type does not satisfy it. [`#[rustc_on_unimplemented]`: custom messages for missing trait implementations](rustc-on-unimplemented.md).
+- Open when a missing-implementation message should appear only for certain types, desugarings or local crates. [`#[rustc_on_unimplemented]`: filtering with `on(...)`](rustc-on-unimplemented-filtering.md).
+- Open when inserting `{Self}`, `{This}` or `{ItemContext}` into the message text. [`#[rustc_on_unimplemented]`: formatting parameters](rustc-on-unimplemented-formatting.md).
+- Open when compiler code continues after an error and must show that compilation will fail. [`ErrorGuaranteed`: proof that an error was emitted](error-guaranteed.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

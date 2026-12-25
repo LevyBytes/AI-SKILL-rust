@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/compiler-development/analysis/well-formedness", "topics": [
+  {"topic": "What well-formedness (WF) is and is not in rustc", "file": "what-well-formedness-covers.md", "summary": "Open when telling term checks from item-wfck, or a parameter count, lifetime or syntax error belongs to another phase.", "keywords": []},
+  {"topic": "Well-formedness of type-level terms: obligations", "file": "type-level-terms.md", "summary": "Open when listing what must hold for a type such as `Vec<str>` or a const argument such as `6`.", "keywords": []},
+  {"topic": "Well-formedness of items: item-wfck", "file": "items.md", "summary": "Open when a signature, impl or trait definition is checked where it is declared, separately from its body.", "keywords": []},
+  {"topic": "Skipped well-formedness checks: early normalization and trait objects", "file": "skipped-checks-in-trait-objects.md", "summary": "Open when `dyn Trait` with an unsatisfiable where clause compiles, or a term escapes checking by being normalized first.", "keywords": []},
+  {"topic": "Skipped well-formedness checks: binders and free type aliases", "file": "skipped-checks-in-binders-and-aliases.md", "summary": "Open when `for<'a> fn(Vec<[&'a ()]>)` or `type X = Vec<str>` is accepted although it is ill-formed.", "keywords": []}
+]}

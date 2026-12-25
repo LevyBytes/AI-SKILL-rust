@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/compiler/platform-support/linux/aarch64-unknown-linux-pauthtest", "topics": [
+  {"topic": "`aarch64-unknown-linux-pauthtest`: maintainers, requirements and standard library support", "file": "maintainers-and-requirements.md", "summary": "Open when asking what the target signs, which hardware it needs and whether `std` works.", "keywords": []},
+  {"topic": "`aarch64-unknown-linux-pauthtest`: Building the toolchain", "file": "building-the-toolchain.md", "summary": "Open when preparing the musl sysroot and Clang wrapper that support pointer authentication.", "keywords": []},
+  {"topic": "`aarch64-unknown-linux-pauthtest`: Building the target", "file": "building-the-target.md", "summary": "Open when patching `cc-rs`, `libc` and `backtrace` and naming the Clang wrapper as compiler and linker of a `rustc` build.", "keywords": []},
+  {"topic": "`aarch64-unknown-linux-pauthtest`: Building Rust programs, and the Rust side of the pointer authentication example", "file": "building-rust-programs-that-call-c.md", "summary": "Open when compiling a small project whose Rust code calls C through signed function pointers.", "keywords": []},
+  {"topic": "`aarch64-unknown-linux-pauthtest`: C side of the example, running it, and cross-compilation toolchains", "file": "c-code.md", "summary": "Open when compiling the C half of a mixed program so that both languages agree on signed pointers.", "keywords": []},
+  {"topic": "`aarch64-unknown-linux-pauthtest`: Controlling pointer authentication features", "file": "pointer-authentication-option.md", "summary": "Open when turning one PAC feature on or off with `-Zpointer-authentication`.", "keywords": []},
+  {"topic": "`aarch64-unknown-linux-pauthtest`: Testing", "file": "testing.md", "summary": "Open when running the assembly, codegen and run-make tests for pointer authentication with `x.py`.", "keywords": []},
+  {"topic": "`aarch64-unknown-linux-pauthtest`: Limitations", "file": "limitations.md", "summary": "Open when direct calls carry signing data they do not need, or when checking the known gaps of the implementation.", "keywords": []}
+]}

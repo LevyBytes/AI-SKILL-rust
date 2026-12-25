@@ -1,0 +1,24 @@
+# `std::sync::atomic` module: atomic types, memory orderings and fences
+
+- Open when starting with atomics: `Sync`, sharing through an `Arc`, or a value in a `static`. [`std::sync::atomic` module: what atomic types are and how to share them](atomic-module.md).
+- Open when writing a first program with atomics: release and acquire around a lock, or a relaxed count of live threads. [`std::sync::atomic`: a simple spinlock and a global thread counter](spinlock-and-global-counter-examples.md).
+- Open when choosing which other memory accesses an atomic operation puts in order between threads. [`std::sync::atomic::Ordering`: `Relaxed`, `Release`, `Acquire`, `AcqRel` and `SeqCst`](ordering-enum.md).
+- Open when calling a method of an atomic type, such as `load`, `compare_exchange` or `fetch_add`. [`Atomic<T>`: methods of `AtomicPtr`, `AtomicBool` and the atomic integers](atomic-struct/INDEX.md).
+- Open when checking the layout of a shared flag and which targets have it. [`AtomicBool`: the atomic flag](atomic-bool-alias.md).
+- Open when checking the size of a shared `*mut T` and which targets have it. [`AtomicPtr<T>`: the atomic raw pointer](atomic-ptr-alias.md).
+- Open when choosing a shared 8-bit counter or flag word, or when checking its layout and which targets have it. [`AtomicI8` and `AtomicU8`: the 8-bit atomic integers](atomic-i8-and-atomic-u8.md).
+- Open when choosing a shared 16-bit counter or flag word, or when checking its layout and which targets have it. [`AtomicI16` and `AtomicU16`: the 16-bit atomic integers](atomic-i16-and-atomic-u16.md).
+- Open when choosing a shared 32-bit counter or flag word, or when checking its layout and which targets have it. [`AtomicI32` and `AtomicU32`: the 32-bit atomic integers](atomic-i32-and-atomic-u32.md).
+- Open when choosing a shared 64-bit counter or flag word, or when checking its layout and which targets have it. [`AtomicI64` and `AtomicU64`: the 64-bit atomic integers](atomic-i64-and-atomic-u64.md).
+- Open when choosing a shared 128-bit counter or flag word, or when checking its layout and which targets have it. [`AtomicI128` and `AtomicU128`: the 128-bit atomic integers](atomic-i128-and-atomic-u128.md).
+- Open when choosing a shared counter or index of pointer size, or when checking its layout and which targets have it. [`AtomicIsize` and `AtomicUsize`: the pointer-sized atomic integers](atomic-isize-and-atomic-usize.md).
+- Open when deciding whether mixed atomic and plain accesses are a data race, or whether accesses of different sizes may overlap. [`std::sync::atomic`: Memory model for atomic accesses](memory-model-for-atomic-accesses.md).
+- Open when calling `fence` and choosing `Acquire`, `Release`, `AcqRel` or `SeqCst`, or for a spinlock that uses one. [`std::sync::atomic::fence`: what a fence does, its orderings, panics and an example](fence-function.md).
+- Open when checking step by step which release on one thread pairs with which acquire on another, and that the shared access itself must be atomic. [`std::sync::atomic::fence`: atomic to fence, fence to atomic and fence to fence synchronization](fence-pairs-that-synchronize.md).
+- Open when using `compiler_fence`: an atomic fence for synchronization within a single thread. [`std::sync::atomic::compiler_fence` function](compiler-fence-function.md).
+- Open when a target may lack an atomic width or compare and swap, or when using `cfg(target_has_atomic)`. [`std::sync::atomic`: Portability](portability.md).
+- Open when a `load` or a failing `compare_exchange` may touch a page mapped without write access. [`std::sync::atomic`: Atomic accesses to read-only memory](atomic-accesses-to-read-only-memory.md).
+- Open when implementing, calling or bounding on `AtomicPrimitive`, a marker trait for primitive types which can be modified atomically. [`std::sync::atomic::AtomicPrimitive` trait](atomic-primitive-trait.md).
+- Open when old busy-wait code calls it and needs the replacement. [`std::sync::atomic::spin_loop_hint`: deprecated in favor of `hint::spin_loop`](spin-loop-hint-function.md).
+- Open when old code fills an atomic `static` from one of these constants and should call `new` instead. [`ATOMIC_BOOL_INIT`, `ATOMIC_ISIZE_INIT` and `ATOMIC_USIZE_INIT`: deprecated initial values](deprecated-init-constants.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

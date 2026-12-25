@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/by-example/primitives", "topics": [
+  {"topic": "Primitives: scalar and compound types", "file": "primitives.md", "summary": "Open when listing the built-in types with their annotations and defaults.", "keywords": []},
+  {"topic": "Literals and operators", "file": "literals-and-operators.md", "summary": "Open when writing `1u32`, `0xff`, `1_000` or `1e4`, or using boolean and bitwise operators.", "keywords": []},
+  {"topic": "Tuples", "file": "tuples.md", "summary": "Open when reversing a pair, printing a tuple or writing one with a single element.", "keywords": []},
+  {"topic": "Arrays and Slices", "file": "arrays-and-slices.md", "summary": "Open when borrowing part of an array as `&[T]` or reading an element safely with `get`.", "keywords": []}
+]}

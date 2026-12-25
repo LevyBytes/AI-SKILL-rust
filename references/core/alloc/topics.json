@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/core/alloc", "topics": [
+  {"topic": "`std::alloc::GlobalAlloc` trait and its methods", "file": "global-alloc-trait/INDEX.md", "summary": "Open when the default allocator of a whole program is implemented or replaced.", "keywords": []},
+  {"topic": "`std::alloc::Layout` struct and its methods", "file": "layout-struct/INDEX.md", "summary": "Open when the size and alignment of a memory block must be computed, checked or read.", "keywords": []},
+  {"topic": "`std::alloc::Allocator` trait and its methods", "file": "allocator-trait/INDEX.md", "summary": "Open when a collection should take its memory from a custom allocator, or such an allocator is written.", "keywords": []},
+  {"topic": "`std::alloc::GlobalAllocator` trait", "file": "global-allocator-trait.md", "summary": "Open when a type that implements `Allocator` should be registered with the `#[global_allocator]` attribute.", "keywords": []},
+  {"topic": "`std::alloc::AllocatorClone` trait", "file": "allocator-clone-trait.md", "summary": "Open when a clone of an allocator must be able to free memory the original handed out.", "keywords": []},
+  {"topic": "`std::alloc::StaticAllocator` trait", "file": "static-allocator-trait.md", "summary": "Open when a pinned pointer or other long-lived block relies on an allocator that never reuses memory on its own.", "keywords": []},
+  {"topic": "`LayoutError` and its deprecated alias `LayoutErr`", "file": "layout-error.md", "summary": "Open when building a memory layout fails because the size or alignment breaks the constructor's rules.", "keywords": ["LayoutErr", "LayoutError"]},
+  {"topic": "`std::alloc::AllocError` struct", "file": "alloc-error-struct.md", "summary": "Open when an allocator method reports exhausted memory or a request its arguments make impossible.", "keywords": []}
+]}

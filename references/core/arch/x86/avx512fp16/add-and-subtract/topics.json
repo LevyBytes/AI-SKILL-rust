@@ -1,0 +1,12 @@
+{"schema_version": 1, "owner": "references/core/arch/x86/avx512fp16/add-and-subtract", "topics": [
+  {"topic": "AVX-512 FP16: `add_ph`, addition of packed half-precision elements", "file": "add-ph.md", "summary": "Open when packed `f16` values are added in 128-, 256- or 512-bit vectors, with or without a mask.", "keywords": []},
+  {"topic": "AVX-512 FP16: `add_sh`, scalar addition", "file": "add-sh.md", "summary": "Open when only the lowest `f16` values of two vectors are added and the upper seven are copied from an operand.", "keywords": []},
+  {"topic": "AVX-512 FP16: `add_round_ph`, 512-bit addition with explicit rounding", "file": "add-round-ph.md", "summary": "Open when packed `f16` values are added in a 512-bit vector with an explicit rounding mode, with or without a mask.", "keywords": []},
+  {"topic": "AVX-512 FP16: `add_round_sh`, scalar addition with explicit rounding", "file": "add-round-sh.md", "summary": "Open when only the lowest `f16` values of two vectors are added with an explicit rounding mode.", "keywords": []},
+  {"topic": "AVX-512 FP16: `sub_ph`, subtraction of packed half-precision elements", "file": "sub-ph.md", "summary": "Open when packed `f16` values are subtracted in 128-, 256- or 512-bit vectors, with or without a mask.", "keywords": []},
+  {"topic": "AVX-512 FP16: `sub_sh`, scalar subtraction", "file": "sub-sh.md", "summary": "Open when only the lowest `f16` values of two vectors are subtracted and the upper seven are copied from an operand.", "keywords": []},
+  {"topic": "AVX-512 FP16: `sub_round_ph`, 512-bit subtraction with explicit rounding", "file": "sub-round-ph.md", "summary": "Open when packed `f16` values are subtracted in a 512-bit vector with an explicit rounding mode, with or without a mask.", "keywords": []},
+  {"topic": "AVX-512 FP16: `sub_round_sh`, scalar subtraction with explicit rounding", "file": "sub-round-sh.md", "summary": "Open when only the lowest `f16` values of two vectors are subtracted with an explicit rounding mode.", "keywords": []},
+  {"topic": "AVX-512 FP16: `abs_ph`, absolute value of packed half-precision elements", "file": "abs-ph.md", "summary": "Open when the sign of every `f16` element is removed in 128-, 256- or 512-bit vectors.", "keywords": []},
+  {"topic": "AVX-512 FP16: `reduce_add_ph`, sum of all half-precision elements", "file": "reduce-add-ph.md", "summary": "Open when every `f16` element of one vector is added into a single value.", "keywords": []}
+]}

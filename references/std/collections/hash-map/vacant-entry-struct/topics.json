@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/std/collections/hash-map/vacant-entry-struct", "topics": [
+  {"topic": "`std::collections::hash_map::VacantEntry` struct", "file": "vacant-entry-struct.md", "summary": "Open when reading the declaration and main documentation of `VacantEntry`, a view into a vacant entry in a `HashMap`.", "keywords": []},
+  {"topic": "`hash_map::VacantEntry`: `key` and `into_key`", "file": "key-and-into-key.md", "summary": "Open when looking at the key of a missing entry or taking it back without inserting.", "keywords": ["key", "into_key"]},
+  {"topic": "`hash_map::VacantEntry`: `insert` and `insert_entry`", "file": "insert-and-insert-entry.md", "summary": "Open when filling a missing key and continuing with a reference to the value or with the entry.", "keywords": ["insert", "insert_entry"]}
+]}

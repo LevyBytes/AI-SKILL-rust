@@ -1,0 +1,11 @@
+{"schema_version": 1, "owner": "references/std/os/windows/net/unix-stream-struct", "topics": [
+  {"topic": "`std::os::windows::net::UnixStream` struct", "file": "unix-stream-struct.md", "summary": "Open when a first example of a Unix domain socket client on Windows is wanted, or asking from which Windows version it works.", "keywords": []},
+  {"topic": "`std::os::windows::net::UnixStream`: `connect` and `connect_addr`", "file": "connect-and-connect-addr.md", "summary": "Open when a client on Windows opens a connection to a Unix domain socket by path or by `SocketAddr`.", "keywords": ["connect", "connect_addr"]},
+  {"topic": "`std::os::windows::net::UnixStream`: `local_addr` and `peer_addr`", "file": "local-addr-and-peer-addr.md", "summary": "Open when code on Windows must know the address of either end of a connection.", "keywords": ["local_addr", "peer_addr"]},
+  {"topic": "`std::os::windows::net::UnixStream`: `read_timeout` and `set_read_timeout`", "file": "read-timeout-and-set-read-timeout.md", "summary": "Open when a read from a connection on Windows must not wait forever for data.", "keywords": ["set_read_timeout", "read_timeout"]},
+  {"topic": "`std::os::windows::net::UnixStream`: `set_nonblocking`", "file": "set-nonblocking.md", "summary": "Open when reads and writes on a connection on Windows must return at once instead of blocking.", "keywords": []},
+  {"topic": "`std::os::windows::net::UnixStream`: `write_timeout` and `set_write_timeout`", "file": "write-timeout-and-set-write-timeout.md", "summary": "Open when a write to a connection on Windows must not block forever.", "keywords": ["set_write_timeout", "write_timeout"]},
+  {"topic": "`std::os::windows::net::UnixStream`: `shutdown`", "file": "shutdown.md", "summary": "Open when one end on Windows should signal that it has finished sending or reading while the socket stays open.", "keywords": []},
+  {"topic": "`std::os::windows::net::UnixStream`: `take_error`", "file": "take-error.md", "summary": "Open when checking the pending `SO_ERROR` of a connection on Windows.", "keywords": []},
+  {"topic": "`std::os::windows::net::UnixStream`: `try_clone`", "file": "try-clone.md", "summary": "Open when one thread on Windows reads from a connection while another writes to it.", "keywords": []}
+]}

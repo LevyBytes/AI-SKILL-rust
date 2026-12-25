@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/book/web-server-project/graceful-shutdown", "topics": [
+  {"topic": "Graceful Shutdown and Cleanup: what must happen when the server stops", "file": "goals-of-the-shutdown.md", "summary": "Open when asking why ctrl-C is not enough and which steps the last part of the project takes.", "keywords": []},
+  {"topic": "Implementing the `Drop` Trait on `ThreadPool`", "file": "implementing-the-drop-trait-on-thread-pool.md", "summary": "Open when joining each thread fails with E0507 until the vector is drained.", "keywords": []},
+  {"topic": "Signaling to the Threads to Stop Listening for Jobs: Dropping the sender so workers can stop", "file": "dropping-the-sender-so-workers-can-stop.md", "summary": "Open when `join` hangs because workers still wait for messages.", "keywords": []},
+  {"topic": "Serving two requests and shutting down", "file": "serving-two-requests-and-shutting-down.md", "summary": "Open when testing the shutdown with `take(2)`, or wanting the full code of the finished server.", "keywords": []}
+]}

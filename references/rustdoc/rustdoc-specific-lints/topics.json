@@ -1,0 +1,16 @@
+{"schema_version": 1, "owner": "references/rustdoc/rustdoc-specific-lints", "topics": [
+  {"topic": "Setting the level of `rustdoc::` lints", "file": "setting-rustdoc-lint-levels.md", "summary": "Open when allowing, warning on or denying one or all of them, or asking why a lint has no effect in `rustc`.", "keywords": []},
+  {"topic": "`broken_intra_doc_links`", "file": "broken-intra-doc-links.md", "summary": "Open when a link such as `[Nonexistent]` cannot be resolved or is ambiguous.", "keywords": []},
+  {"topic": "`private_intra_doc_links`", "file": "private-intra-doc-links.md", "summary": "Open when public documentation points to an item that readers cannot see.", "keywords": []},
+  {"topic": "`missing_docs`", "file": "missing-docs.md", "summary": "Open when public items without a comment should be reported during compilation.", "keywords": []},
+  {"topic": "`missing_crate_level_docs`", "file": "missing-crate-level-docs.md", "summary": "Open when a library has no introduction at its root.", "keywords": []},
+  {"topic": "`missing_doc_code_examples`", "file": "missing-doc-code-examples.md", "summary": "Open when every documented item should show sample code, on a nightly toolchain.", "keywords": []},
+  {"topic": "`private_doc_tests`", "file": "private-doc-tests.md", "summary": "Open when an example sits on an item that is not public and may never be shown.", "keywords": []},
+  {"topic": "`invalid_codeblock_attributes`", "file": "invalid-codeblock-attributes.md", "summary": "Open when a doctest marker is mistyped, such as `should-panic` for `should_panic`.", "keywords": []},
+  {"topic": "`invalid_html_tags`", "file": "invalid-html-tags.md", "summary": "Open when a comment contains an unclosed `<h1>` or a closing tag without its start.", "keywords": []},
+  {"topic": "`invalid_rust_codeblocks`", "file": "invalid-rust-codeblocks.md", "summary": "Open when an empty block or plain text is treated as Rust and needs `text`.", "keywords": []},
+  {"topic": "`bare_urls`", "file": "bare-urls.md", "summary": "Open when a web address in a comment is not clickable and needs angle brackets.", "keywords": []},
+  {"topic": "`unescaped_backticks`", "file": "unescaped-backticks.md", "summary": "Open when inline code does not render because one of its marks is missing or stray.", "keywords": []},
+  {"topic": "`redundant_explicit_links`", "file": "redundant-explicit-links.md", "summary": "Open when a link repeats a target that rustdoc would find by itself.", "keywords": []},
+  {"topic": "`invalid_markdown_table`", "file": "invalid-markdown-table.md", "summary": "Open when cells disappear because a `|` inside a row is not escaped.", "keywords": []}
+]}

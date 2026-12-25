@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/std/collections/hash-set/entry-enum", "topics": [
+  {"topic": "`std::collections::hash_set::Entry` enum", "file": "entry-enum.md", "summary": "Open when reading the declaration and main documentation of `Entry`, a view into a single entry in a set, which may either be vacant or occupied.", "keywords": []},
+  {"topic": "`hash_set::Entry`: `insert` and `or_insert`", "file": "insert-and-or-insert.md", "summary": "Open when adding an element through its entry, and an `OccupiedEntry` is or is not needed afterwards.", "keywords": ["insert", "or_insert"]},
+  {"topic": "`std::collections::hash_set::Entry`: `get`", "file": "get.md", "summary": "Open when `Entry` code must return a reference to this entry's value.", "keywords": []}
+]}

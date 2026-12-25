@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/language/appendices", "topics": [
+  {"topic": "Syntax index", "file": "syntax-index/INDEX.md", "summary": "Open when a symbol, keyword or code form such as `..=`, `dyn`, `|x| expr` or `&raw const` is unknown and its name and chapter must be found.", "keywords": []},
+  {"topic": "Glossary", "file": "glossary/INDEX.md", "summary": "Open when a language term such as scrutinee, turbofish, dyn-compatible, blanket implementation or uninhabited needs a one-line definition.", "keywords": []},
+  {"topic": "Grammar summary", "file": "grammar-summary/INDEX.md", "summary": "Open when writing a lexer or parser for Rust, or when a grammar rule such as `GenericArgs` or `STRING_LITERAL` is needed without its explanation.", "keywords": []},
+  {"topic": "Macro follow-set ambiguity formal specification", "file": "macro-follow-set-ambiguity-formal/INDEX.md", "summary": "Open when a `macro_rules` matcher is rejected and the exact FIRST, LAST and FOLLOW sets must be worked out.", "keywords": []},
+  {"topic": "Influences: languages Rust took its features from", "file": "influences.md", "summary": "Open when asked where a Rust feature comes from, such as traits from Haskell type classes or channels from Newsqueak.", "keywords": []}
+]}

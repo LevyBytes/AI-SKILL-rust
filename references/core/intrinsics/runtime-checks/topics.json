@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/core/intrinsics/runtime-checks", "topics": [
+  {"topic": "Type validity guards: `assert_inhabited`, `assert_zero_valid` and `assert_mem_uninitialized_valid`", "file": "assert-inhabited-and-valid-initialization.md", "summary": "Open when a function such as `zeroed` or `uninitialized` must panic for a type that has no values or forbids that bit pattern.", "keywords": ["assert_inhabited", "assert_zero_valid", "assert_mem_uninitialized_valid"]},
+  {"topic": "`std::intrinsics::ub_checks`: whether undefined behavior is checked", "file": "ub-checks-function.md", "summary": "Open when an unsafe precondition should be asserted only if the user's crate enables such checks.", "keywords": []},
+  {"topic": "`std::intrinsics::overflow_checks`: whether overflow is checked", "file": "overflow-checks-function.md", "summary": "Open when library arithmetic should panic on overflow only if the user's crate enables that.", "keywords": []},
+  {"topic": "Contract intrinsics: `contract_check_requires` and `contract_check_ensures`", "file": "contract-check-requires-and-ensures.md", "summary": "Open when the code that `#[requires]` and `#[ensures]` expand to must test a pre-condition or a post-condition.", "keywords": ["contract_check_requires", "contract_check_ensures"]}
+]}

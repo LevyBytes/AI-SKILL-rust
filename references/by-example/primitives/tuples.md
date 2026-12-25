@@ -1,0 +1,42 @@
+# Tuples
+
+A tuple is a collection of values of different types. Tuples are constructed
+using parentheses `()`, and each tuple itself is a value with type signature
+`(T1, T2, ...)`, where `T1`, `T2` are the types of its members. Functions can
+use tuples to return multiple values, as tuples can hold any number of values.
+
+The full example is in [tuples-example.rs](../../../assets/by-example/tuples-example.rs), 53 lines. It is marked `editable` upstream.
+
+## Activity
+
+1. *Recap*: Add the `fmt::Display` trait to the `Matrix` struct in the above
+   example, so that if you switch from printing the debug format `{:?}` to the
+   display format `{}`, you see the following output:
+
+   ```text
+   ( 1.1 1.2 )
+   ( 2.1 2.2 )
+   ```
+
+   You may want to refer back to the example for [print display](../hello-world/display.md).
+2. Add a `transpose` function using the `reverse` function as a template, which
+   accepts a matrix as an argument, and returns a matrix in which two elements
+   have been swapped. For example:
+
+   ```rust,ignore
+   println!("Matrix:\n{}", matrix);
+   println!("Transpose:\n{}", transpose(matrix));
+   ```
+
+   Results in the output:
+
+   ```text
+   Matrix:
+   ( 1.1 1.2 )
+   ( 2.1 2.2 )
+   Transpose:
+   ( 1.1 2.1 )
+   ( 1.2 2.2 )
+   ```
+
+Source: [`tuples`](https://doc.rust-lang.org/1.100.1/rust-by-example/primitives/tuples.html).

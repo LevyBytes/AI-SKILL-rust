@@ -1,0 +1,21 @@
+{"schema_version": 1, "owner": "references/by-example/flow-of-control", "topics": [
+  {"topic": "`if`/`else`", "file": "if-else.md", "summary": "Open when branching on a number and assigning the result of the branches.", "keywords": []},
+  {"topic": "`loop` with `break` and `continue`", "file": "loop.md", "summary": "Open when repeating forever and skipping or ending an iteration.", "keywords": []},
+  {"topic": "Nesting and labels", "file": "nesting-and-labels.md", "summary": "Open when an inner loop should break the outer one through `'outer`.", "keywords": []},
+  {"topic": "Returning from loops", "file": "returning-from-loops.md", "summary": "Open when `break counter * 2;` should give a value to `let`.", "keywords": []},
+  {"topic": "`while`", "file": "while.md", "summary": "Open when a FizzBuzz program should run as long as a condition holds.", "keywords": []},
+  {"topic": "`for` loops: for and range", "file": "for-and-range.md", "summary": "Open when counting with `1..101` or the inclusive `1..=100`.", "keywords": []},
+  {"topic": "`for` and iterators", "file": "for-and-iterators.md", "summary": "Open when choosing between `iter`, `into_iter` and `iter_mut` for a loop over names.", "keywords": []},
+  {"topic": "`match`", "file": "match.md", "summary": "Open when matching one value, several values or an inclusive range, or turning a `bool` into a number.", "keywords": []},
+  {"topic": "Destructuring: Tuples in `match`", "file": "destructuring-tuples.md", "summary": "Open when picking an arm by the first or last element with `..` in the middle.", "keywords": []},
+  {"topic": "Destructuring arrays/slices in `match`", "file": "destructuring-arrays-and-slices.md", "summary": "Open when binding the first element and the rest of a list with `tail @ ..`.", "keywords": []},
+  {"topic": "Destructuring enums in `match`", "file": "destructuring-enums.md", "summary": "Open when an arm should name the parts of a color variant such as `RGB(r, g, b)`.", "keywords": []},
+  {"topic": "Destructuring pointers/ref in `match`", "file": "destructuring-pointers-and-ref.md", "summary": "Open when choosing between `*`, `&val`, `ref` and `ref mut` when a reference is matched.", "keywords": []},
+  {"topic": "Destructuring structs in `match` and `let`", "file": "destructuring-structs.md", "summary": "Open when renaming fields in a pattern or ignoring some with `..`.", "keywords": []},
+  {"topic": "Guards in `match` arms", "file": "guards.md", "summary": "Open when an arm needs an `if` condition, and the compiler still asks for a catch-all.", "keywords": []},
+  {"topic": "Binding with `@` in `match`", "file": "binding.md", "summary": "Open when an arm tests a range and also needs the value, as in `n @ 1..=12`.", "keywords": []},
+  {"topic": "`if let`: matching one pattern with `if let` and `else`", "file": "if-let.md", "summary": "Open when a `match` on `Option` has an arm that does nothing.", "keywords": []},
+  {"topic": "`if let` on enums without `PartialEq`", "file": "if-let-on-enums-without-partial-eq.md", "summary": "Open when comparing a variant with `==` fails because the enum derives nothing.", "keywords": []},
+  {"topic": "`let-else`", "file": "let-else.md", "summary": "Open when a refutable pattern should bind or else return, break or panic.", "keywords": []},
+  {"topic": "`while let`", "file": "while-let.md", "summary": "Open when a loop with a `match` and `break` counts through `Some` values.", "keywords": []}
+]}

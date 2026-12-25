@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/std/sync/mpsc/sync-sender-struct", "topics": [
+  {"topic": "`std::sync::mpsc::SyncSender` struct", "file": "sync-sender-struct.md", "summary": "Open when reading the declaration and main documentation of `SyncSender`, the sending-half of Rust's synchronous `sync_channel` type.", "keywords": []},
+  {"topic": "`SyncSender`: `send`", "file": "send.md", "summary": "Open when `SyncSender` code must send a value on this synchronous channel.", "keywords": []},
+  {"topic": "`SyncSender`: `try_send`", "file": "try-send.md", "summary": "Open when a producer must not wait when the bounded buffer is full.", "keywords": []}
+]}

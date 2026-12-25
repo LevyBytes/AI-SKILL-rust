@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/core/cmp/ordering-enum", "topics": [
+  {"topic": "`std::cmp::Ordering` enum", "file": "ordering-enum.md", "summary": "Open when matching on `Less`, `Equal` and `Greater` as the outcome of a comparison.", "keywords": []},
+  {"topic": "`Ordering`: `then` and `then_with`", "file": "then-and-then-with.md", "summary": "Open when ties are broken by a second field when sorting.", "keywords": ["then", "then_with"]},
+  {"topic": "`Ordering`: `reverse`", "file": "reverse.md", "summary": "Open when a sort should run in descending order through its comparator.", "keywords": []},
+  {"topic": "`Ordering`: `is_eq` and `is_ne`", "file": "is-eq-and-is-ne.md", "summary": "Open when a comparison result should answer only whether both sides are equal.", "keywords": ["is_eq", "is_ne"]},
+  {"topic": "`Ordering`: `is_lt`, `is_le`, `is_gt` and `is_ge`", "file": "is-lt-is-le-is-gt-and-is-ge.md", "summary": "Open when a comparison result should become a boolean for less or greater.", "keywords": ["is_lt", "is_le", "is_gt", "is_ge"]}
+]}

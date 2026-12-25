@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/book/common-programming-concepts/functions", "topics": [
+  {"topic": "Functions: defining and calling them", "file": "defining-functions.md", "summary": "Open when naming a function in snake case, calling it, or asking whether it must be declared before its use.", "keywords": []},
+  {"topic": "Parameters of functions", "file": "parameters.md", "summary": "Open when giving a function typed inputs and passing arguments to it.", "keywords": []},
+  {"topic": "Statements and Expressions: Statements compared with expressions", "file": "statements-compared-with-expressions.md", "summary": "Open when the compiler rejects `let x = (let y = 6);` or an assignment used as a value.", "keywords": []},
+  {"topic": "Block expressions that produce a value", "file": "block-expressions-that-produce-a-value.md", "summary": "Open when a block in braces should yield its last line as a value.", "keywords": []},
+  {"topic": "Functions with Return Values: Returning a value from a function", "file": "returning-a-value-from-a-function.md", "summary": "Open when writing `->` with a return type and a tail expression without a semicolon.", "keywords": []},
+  {"topic": "Mismatched types from a trailing semicolon", "file": "mismatched-types-from-a-trailing-semicolon.md", "summary": "Open when a function body ends in a semicolon and the compiler reports that it returns `()`.", "keywords": []}
+]}

@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/std/ascii-ext-trait", "topics": [
+  {"topic": "`std::ascii::AsciiExt`: declaration and `Owned`", "file": "ascii-ext-trait-and-owned.md", "summary": "Open when old code imports this deprecated trait and the inherent methods that replace it are wanted.", "keywords": ["AsciiExt", "Owned", "is_ascii", "to_ascii_uppercase", "to_ascii_lowercase", "eq_ignore_ascii_case", "make_ascii_uppercase", "make_ascii_lowercase"]},
+  {"topic": "`AsciiExt`: `is_ascii`", "file": "is-ascii.md", "summary": "Open when `AsciiExt` code must check if the value is within the ASCII range.", "keywords": []},
+  {"topic": "`AsciiExt`: `to_ascii_uppercase` and `to_ascii_lowercase`", "file": "to-ascii-uppercase-and-to-ascii-lowercase.md", "summary": "Open when old code creates a copy of text in the other case.", "keywords": ["to_ascii_uppercase", "to_ascii_lowercase"]},
+  {"topic": "`AsciiExt`: `eq_ignore_ascii_case`", "file": "eq-ignore-ascii-case.md", "summary": "Open when `AsciiExt` code must check that two values are an ASCII case-insensitive match.", "keywords": []},
+  {"topic": "`AsciiExt`: `make_ascii_uppercase` and `make_ascii_lowercase`", "file": "make-ascii-uppercase-and-make-ascii-lowercase.md", "summary": "Open when old code changes the case of text in place.", "keywords": ["make_ascii_uppercase", "make_ascii_lowercase"]}
+]}

@@ -1,0 +1,21 @@
+# `std::ffi::OsString` struct and its methods
+
+- Open when file names, arguments or environment values may not be valid UTF-8, or the encoding and capacity of the owned type matter. [`std::ffi::OsString` struct](os-string-struct.md).
+- Open when starting from an empty OS string that will be built up. [`OsString`: `new`, `with_capacity` and the empty default](new-with-capacity-and-default.md).
+- Open when an owned OS string must become a byte vector and back, and the safety rules for the bytes matter. [`OsString`: `into_encoded_bytes` and `from_encoded_bytes_unchecked`](encoded-bytes.md).
+- Open when a function wants a `&OsStr` and automatic borrowing is not enough. [`OsString`: `as_os_str`](as-os-str.md).
+- Open when an argument or file name must become a `String`, and the original should be returned when it is not Unicode. [`OsString`: `into_string`](into-string.md).
+- Open when adding text to an OS string, for example a suffix to a file name. [`OsString`: `push`](push.md).
+- Open when an OS string must be emptied for reuse or cut to a length. [`OsString`: `clear` and `truncate`](clear-and-truncate.md).
+- Open when asking how much an OS string can hold before it allocates again. [`OsString`: `capacity`](capacity.md).
+- Open when space should be allocated once before several pushes. [`OsString`: `reserve` and `reserve_exact`](reserve-and-reserve-exact.md).
+- Open when running out of memory while growing an OS string must be an error and not an abort. [`OsString`: `try_reserve` and `try_reserve_exact`](try-reserve-and-try-reserve-exact.md).
+- Open when unused memory of an OS string should be given back. [`OsString`: `shrink_to_fit` and `shrink_to`](shrink-to-fit-and-shrink-to.md).
+- Open when a finished OS string should be stored as a `Box<OsStr>`. [`OsString`: `into_boxed_os_str`](into-boxed-os-str.md).
+- Open when an OS string must live for the rest of the program as a `'static` reference. [`OsString`: `leak`](leak.md).
+- Open when a `String` or `&str` must become an OS string, or an owned one should be boxed or shared. [`OsString`: conversions with `String`, `Box<OsStr>`, `Arc<OsStr>` and `Rc<OsStr>`](conversions-with-strings-box-arc-and-rc.md).
+- Open when a path must become a string or the reverse without copying, or a value is either borrowed or owned. [`OsString`: conversions with `Cow<OsStr>` and `PathBuf`](conversions-with-cow-and-path-buf.md).
+- Open when one OS string must be overwritten with a copy of another without a new allocation. [`OsString`: `clone_from`](clone-from.md).
+- Open when a bound such as `AsRef<Path>`, `Deref`, `Hash` or a comparison with `str` depends on this type. [Traits implemented by `OsString`: conversion, comparison and formatting](implemented-traits.md).
+- Open when collecting or extending an OS string from pieces depends on this type. [Traits implemented by `OsString`: iterator and I/O](iterator-and-io-traits.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

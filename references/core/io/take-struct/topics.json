@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/io/take-struct", "topics": [
+  {"topic": "`std::io::Take` struct", "file": "take-struct.md", "summary": "Open when naming the reader that `Read::take` returns.", "keywords": []},
+  {"topic": "`Take`: `limit`, `set_limit` and `position`", "file": "limit-set-limit-and-position.md", "summary": "Open when code checks or changes how many more bytes a capped reader may return.", "keywords": ["limit", "position", "set_limit"]},
+  {"topic": "`Take`: reaching the reader with `into_inner`, `get_ref` and `get_mut`", "file": "wrapped-reader.md", "summary": "Open when the underlying reader is needed again after a capped read.", "keywords": ["into_inner", "get_ref", "get_mut"]}
+]}

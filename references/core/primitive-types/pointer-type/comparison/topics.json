@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/primitive-types/pointer-type/comparison", "topics": [
+  {"topic": "`pointer`: `guaranteed_eq` on `*const T` and `*mut T`", "file": "guaranteed-eq.md", "summary": "Open when a `const` function wants to know that two pointers are equal and can handle an unknown answer.", "keywords": ["guaranteed_eq"]},
+  {"topic": "`pointer`: `guaranteed_ne` on `*const T` and `*mut T`", "file": "guaranteed-ne.md", "summary": "Open when a `const` function wants to know that two pointers differ and can handle an unknown answer.", "keywords": ["guaranteed_ne"]},
+  {"topic": "`pointer`: `PartialEq`, `Eq`, `PartialOrd` and `Ord`", "file": "impl-partial-eq-eq-partial-ord-and-ord.md", "summary": "Open when using `==`, `<` or `cmp` on raw pointers, which compares addresses and not the values behind them.", "keywords": ["PartialEq", "Eq", "Ord", "PartialOrd"]}
+]}

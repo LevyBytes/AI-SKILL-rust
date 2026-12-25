@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/core/clone/clone-trait", "topics": [
+  {"topic": "`std::clone::Clone` trait and its built-in implementors", "file": "clone-trait-and-additional-implementors.md", "summary": "Open when a type needs explicit duplication, or it is unclear whether a closure or function pointer has it.", "keywords": ["Clone"]},
+  {"topic": "`Clone`: the derive macro", "file": "deriving-clone.md", "summary": "Open when `#[derive(Clone)]` is applied to a struct, also one with a generic parameter.", "keywords": ["Clone"]},
+  {"topic": "`Clone`: implementing it by hand", "file": "implementing-clone.md", "summary": "Open when the derive adds an unwanted `T: Clone` bound, or a `Copy` type needs the matching implementation.", "keywords": []},
+  {"topic": "`Clone`: consistency with `PartialEq`, `Eq` and `Hash`", "file": "consistency-with-partial-eq-and-eq.md", "summary": "Open when a duplicate must compare equal to the original, as map and set keys require.", "keywords": []},
+  {"topic": "`Clone`: `clone` and `clone_from`", "file": "clone-and-clone-from.md", "summary": "Open when a value is duplicated, or copied over an existing one to reuse its allocation.", "keywords": ["clone", "clone_from"]}
+]}

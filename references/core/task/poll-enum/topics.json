@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/core/task/poll-enum", "topics": [
+  {"topic": "`std::task::Poll` enum", "file": "poll-enum.md", "summary": "Open when a hand-written future returns `Ready` or `Pending` and must arrange its own wakeup.", "keywords": []},
+  {"topic": "`Poll`: `map`", "file": "map.md", "summary": "Open when the finished value of a poll result should be converted.", "keywords": []},
+  {"topic": "`Poll`: `is_ready` and `is_pending`", "file": "is-ready-and-is-pending.md", "summary": "Open when a test or combinator only asks whether a value has arrived.", "keywords": ["is_ready", "is_pending"]},
+  {"topic": "`Poll`: `map_ok` for a `Result` and for an optional `Result`", "file": "map-ok.md", "summary": "Open when a hand-written future or stream changes only the success value of its poll result.", "keywords": ["map_ok"]},
+  {"topic": "`Poll`: `map_err` for a `Result` and for an optional `Result`", "file": "map-err.md", "summary": "Open when a hand-written future or stream converts the error of its poll result.", "keywords": ["map_err"]},
+  {"topic": "`Poll` implementations of `From`", "file": "impl-from.md", "summary": "Open when a plain value should become `Poll::Ready` with `into`.", "keywords": ["Poll<T>"]}
+]}

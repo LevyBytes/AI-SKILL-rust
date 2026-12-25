@@ -1,0 +1,11 @@
+{"schema_version": 1, "owner": "references/core/primitive-types/reference-type", "topics": [
+  {"topic": "Primitive type `reference`: borrowing, lifetimes and comparison", "file": "reference-type.md", "summary": "Open when asking how a reference relates to a pointer, when it coerces, or how to compare addresses instead of values.", "keywords": []},
+  {"topic": "Primitive type `reference`: which traits `&T` and `&mut T` implement", "file": "trait-implementations.md", "summary": "Open when a bound needs a trait for a reference, or when asking why `&T` is `Copy` and `&mut T` is not.", "keywords": []},
+  {"topic": "Primitive type `reference`: safety invariants", "file": "safety.md", "summary": "Open when asking what unsafe code may assume about a reference it receives, or must guarantee about one it passes on.", "keywords": []},
+  {"topic": "`Pin<&T>` and `Pin<&mut T>`: `map_unchecked` and `map_unchecked_mut`", "file": "map-unchecked-and-map-unchecked-mut-on-pin.md", "summary": "Open when projecting a pinned struct to a pinned field in unsafe code.", "keywords": ["map_unchecked", "map_unchecked_mut"]},
+  {"topic": "`Pin<&T>`: `get_ref`", "file": "get-ref-on-pin.md", "summary": "Open when getting a plain shared reference out of a pin with the full lifetime, which `Deref` does not give.", "keywords": []},
+  {"topic": "`Pin<&mut T>`: `into_ref`", "file": "into-ref-on-pin.md", "summary": "Open when turning a pinned mutable reference into a pinned shared one.", "keywords": []},
+  {"topic": "`Pin<&mut T>`: `get_mut` and `get_unchecked_mut`", "file": "get-mut-and-get-unchecked-mut-on-pin.md", "summary": "Open when getting `&mut T` out of a pin, safely for `Unpin` types or with a promise not to move the value.", "keywords": ["get_mut", "get_unchecked_mut"]},
+  {"topic": "`Pin<&'static T>`: `static_ref` and `static_mut`", "file": "static-ref-and-static-mut-on-pin.md", "summary": "Open when pinning a value that is borrowed for the whole program.", "keywords": ["static_ref", "static_mut"]},
+  {"topic": "`reference`: `From<&T>` and `From<&mut T>` for `NonNull<T>`", "file": "from-references-for-non-null.md", "summary": "Open when building a pointer that is never null from a borrow, without unsafe code.", "keywords": ["NonNull<T>"]}
+]}

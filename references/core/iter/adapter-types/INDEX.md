@@ -1,0 +1,27 @@
+# Iterator adapter types
+
+- Open when the counting iterator returned by `enumerate` must be named, or its position, default or overflow matters. [`std::iter::Enumerate` struct](enumerate-struct/INDEX.md).
+- Open when a parser or tokenizer looks at the next item before deciding whether to consume it. [`std::iter::Peekable` struct, with its methods](peekable-struct/INDEX.md).
+- Open when working with `ArrayChunks`, an iterator over `N` elements of the iterator at a time. [`std::iter::ArrayChunks` struct](array-chunks-struct.md).
+- Open when working with `ByRefSized`: like `Iterator::by_ref`, but requiring `Sized` so it can forward generics. [`std::iter::ByRefSized` struct](by-ref-sized-struct.md).
+- Open when working with `Cloned`, an iterator that clones the elements of an underlying iterator. [`std::iter::Cloned` struct](cloned-struct.md).
+- Open when working with `Copied`, an iterator that copies the elements of an underlying iterator. [`std::iter::Copied` struct](copied-struct.md).
+- Open when working with `Flatten`, an iterator that flattens one level of nesting in an iterator of things that can be turned into iterators. [`std::iter::Flatten` struct](flatten-struct.md).
+- Open when the return type of `take`, `take_while` or `map_while` must be named, or its trait implementations matter. [`Take`, `TakeWhile` and `MapWhile`: iterators that stop early](take-take-while-and-map-while-structs.md).
+- Open when working with `MapWindows`, an iterator over the mapped windows of another iterator. [`std::iter::MapWindows` struct](map-windows-struct.md).
+- Open when working with `StepBy`, an iterator for stepping iterators by a custom amount. [`std::iter::StepBy` struct](step-by-struct.md).
+- Open when working with `Chain`, an iterator that links two iterators together, in a chain. [`std::iter::Chain` struct](chain-struct.md).
+- Open when working with `Cycle`, an iterator that repeats endlessly. [`std::iter::Cycle` struct](cycle-struct.md).
+- Open when working with `Filter`, an iterator that filters the elements of `iter` with `predicate`. [`std::iter::Filter` struct](filter-struct.md).
+- Open when working with `FilterMap`, an iterator that uses `f` to both filter and map elements from `iter`. [`std::iter::FilterMap` struct](filter-map-struct.md).
+- Open when working with `FlatMap`, an iterator that maps each element to an iterator, and yields the elements of the produced iterators. [`std::iter::FlatMap` struct](flat-map-struct.md).
+- Open when working with `Fuse`, an iterator that yields `None` forever after the underlying iterator yields `None` once. [`std::iter::Fuse` struct](fuse-struct.md).
+- Open when working with `Inspect`, an iterator that calls a function with a reference to each element before yielding it. [`std::iter::Inspect` struct](inspect-struct.md).
+- Open when working with `Map`, an iterator that maps the values of `iter` with `f`. [`std::iter::Map` struct](map-struct.md).
+- Open when working with `Rev`, a double-ended iterator with the direction inverted. [`std::iter::Rev` struct](rev-struct.md).
+- Open when working with `Scan`, an iterator to maintain state while iterating another iterator. [`std::iter::Scan` struct](scan-struct.md).
+- Open when the return type of `skip` or `skip_while` must be named, or its trait implementations matter. [`Skip` and `SkipWhile`: iterators that leave out leading elements](skip-and-skip-while-structs.md).
+- Open when two collections are walked in step without calling `into_iter` first, or the pair iterator's type must be named. [`std::iter::zip` function and the `Zip` struct](zip-function-and-zip-struct.md).
+- Open when the return type of `intersperse` or `intersperse_with` must be named, or its trait implementations matter. [`Intersperse` and `IntersperseWith`: iterators with separators](intersperse-and-intersperse-with-structs.md).
+- Open when two values that are not iterators yet should be joined end to end without calling `into_iter` first. [`std::iter::chain` function](chain-function.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

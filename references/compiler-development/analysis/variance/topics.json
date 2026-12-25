@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/compiler-development/analysis/variance", "topics": [
+  {"topic": "Variance of type and lifetime parameters", "file": "variance-inference.md", "summary": "Open when asking what the inference looks at in a type definition and which paper it follows.", "keywords": []},
+  {"topic": "The variance inference algorithm", "file": "the-algorithm.md", "summary": "Open when constraints on a parameter's uses are refined step by step until every one is met.", "keywords": []},
+  {"topic": "Variance constraints, dependency graph and where clauses", "file": "constraints-and-where-clauses.md", "summary": "Open when asking whether a bound such as `T: Bar` affects variance, or how the inference stays incremental.", "keywords": []},
+  {"topic": "Variance on traits and object types", "file": "object-types-and-traits.md", "summary": "Open when deciding whether `&Trait<A>` could be a subtype of `&Trait<B>`, or reading the historical notes.", "keywords": []},
+  {"topic": "Trait variance and vtable resolution", "file": "trait-variance-and-vtable-resolution.md", "summary": "Open when an impl of `ConvertTo<A>` might serve a bound on a related type in a generic call.", "keywords": []},
+  {"topic": "Variance and associated types", "file": "associated-types.md", "summary": "Open when asking why projections make a trait invariant in all of its inputs.", "keywords": []}
+]}

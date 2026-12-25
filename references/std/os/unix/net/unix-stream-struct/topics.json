@@ -1,0 +1,17 @@
+{"schema_version": 1, "owner": "references/std/os/unix/net/unix-stream-struct", "topics": [
+  {"topic": "`std::os::unix::net::UnixStream` struct", "file": "unix-stream-struct.md", "summary": "Open when a first example of a Unix domain socket client on Unix is wanted, or asking about `SIGPIPE` and close-on-exec.", "keywords": []},
+  {"topic": "`std::os::unix::net::UnixStream`: `connect` and `connect_addr`", "file": "connect-and-connect-addr.md", "summary": "Open when a client on Unix opens a connection to a Unix domain socket by path or by `SocketAddr`.", "keywords": ["connect", "connect_addr"]},
+  {"topic": "`std::os::unix::net::UnixStream`: `pair`", "file": "pair.md", "summary": "Open when two threads, or a parent and child process, need a connected two-way channel without a socket file.", "keywords": []},
+  {"topic": "`std::os::unix::net::UnixStream`: `try_clone`", "file": "try-clone.md", "summary": "Open when one thread on Unix reads from a connection while another writes to it.", "keywords": []},
+  {"topic": "`std::os::unix::net::UnixStream`: `local_addr` and `peer_addr`", "file": "local-addr-and-peer-addr.md", "summary": "Open when code on Unix must know the address of either end of a connection.", "keywords": ["local_addr", "peer_addr"]},
+  {"topic": "`std::os::unix::net::UnixStream`: `read_timeout` and `set_read_timeout`", "file": "read-timeout-and-set-read-timeout.md", "summary": "Open when a read from a connection on Unix must not wait forever for data.", "keywords": ["set_read_timeout", "read_timeout"]},
+  {"topic": "`std::os::unix::net::UnixStream`: `write_timeout` and `set_write_timeout`", "file": "write-timeout-and-set-write-timeout.md", "summary": "Open when a write to a connection on Unix must not block forever.", "keywords": ["set_write_timeout", "write_timeout"]},
+  {"topic": "`std::os::unix::net::UnixStream`: `set_nonblocking`", "file": "set-nonblocking.md", "summary": "Open when reads and writes on a connection on Unix must return at once instead of blocking.", "keywords": []},
+  {"topic": "`std::os::unix::net::UnixStream`: `set_mark`", "file": "set-mark.md", "summary": "Open when packets of a stream socket need a mark for network filtering rules.", "keywords": []},
+  {"topic": "`std::os::unix::net::UnixStream`: `take_error`", "file": "take-error.md", "summary": "Open when checking the pending `SO_ERROR` of a connection on Unix.", "keywords": []},
+  {"topic": "`std::os::unix::net::UnixStream`: `shutdown`", "file": "shutdown.md", "summary": "Open when one end on Unix should signal that it has finished sending or reading while the socket stays open.", "keywords": []},
+  {"topic": "`std::os::unix::net::UnixStream`: `peek`", "file": "peek.md", "summary": "Open when looking at received bytes without taking them out of the stream.", "keywords": []},
+  {"topic": "`std::os::unix::net::UnixStream`: `recv_vectored_with_ancillary`", "file": "recv-vectored-with-ancillary.md", "summary": "Open when receiving file descriptors or credentials that another process sent over a stream.", "keywords": []},
+  {"topic": "`std::os::unix::net::UnixStream`: `send_vectored_with_ancillary`", "file": "send-vectored-with-ancillary.md", "summary": "Open when passing open file descriptors or credentials to another process over a stream.", "keywords": []},
+  {"topic": "`std::os::unix::net::UnixStream`: conversion into `OwnedFd`", "file": "into-owned-fd.md", "summary": "Open when the connection's descriptor must be handed to other code as an owned value.", "keywords": ["OwnedFd"]}
+]}

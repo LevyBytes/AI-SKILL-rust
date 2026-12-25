@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/clippy/development/infrastructure/rust-repository-sync", "topics": [
+  {"topic": "Syncing Clippy with `rust-lang/rust`: why and how often", "file": "sync-schedule-and-purpose.md", "summary": "Open when asking when a merged lint reaches nightly, or why two copies of Clippy exist.", "keywords": []},
+  {"topic": "Patching `git-subtree` for big repositories", "file": "patching-git-subtree.md", "summary": "Open when a subtree command crashes with a recursion error or needs a cache on the first run.", "keywords": []},
+  {"topic": "Performing the sync in both directions", "file": "performing-the-sync.md", "summary": "Open when running the subtree push and pull, resolving the merge and opening the pull requests.", "keywords": []}
+]}

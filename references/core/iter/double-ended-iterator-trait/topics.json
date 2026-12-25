@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/core/iter/double-ended-iterator-trait", "topics": [
+  {"topic": "`std::iter::DoubleEndedIterator` trait", "file": "double-ended-iterator-trait.md", "summary": "Open when `rev()` should work on a custom iterator, or items are taken from both ends until they meet.", "keywords": []},
+  {"topic": "`DoubleEndedIterator`: `next_back`", "file": "next-back.md", "summary": "Open when items are taken from the end one at a time, also mixed with `next` from the front.", "keywords": []},
+  {"topic": "`DoubleEndedIterator`: `next_chunk_back`", "file": "next-chunk-back.md", "summary": "Open when the last `N` items should come off as an array.", "keywords": []},
+  {"topic": "`DoubleEndedIterator`: `advance_back_by`", "file": "advance-back-by.md", "summary": "Open when items at the end are skipped without looking at them, and a shortfall must be reported.", "keywords": []},
+  {"topic": "`DoubleEndedIterator`: `nth_back`", "file": "nth-back.md", "summary": "Open when the item at a position counted from the end is wanted.", "keywords": []},
+  {"topic": "`DoubleEndedIterator`: `try_rfold`", "file": "try-rfold.md", "summary": "Open when an accumulator runs from the last item to the first and may stop early on failure.", "keywords": []},
+  {"topic": "`DoubleEndedIterator`: `rfold`", "file": "rfold.md", "summary": "Open when an accumulator runs from the last item to the first, such as a right-associative expression.", "keywords": []},
+  {"topic": "`DoubleEndedIterator`: `rfind`", "file": "rfind.md", "summary": "Open when the last item that matches a condition is wanted.", "keywords": []}
+]}

@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/std/os/windows/fs/file-ext-trait", "topics": [
+  {"topic": "`std::os::windows::fs::FileExt` trait", "file": "file-ext-trait.md", "summary": "Open when `seek_read` or a sister method is not found because its trait is not in scope, or the trait's stability is in question.", "keywords": []},
+  {"topic": "`std::os::windows::fs::FileExt`: `seek_read` and `seek_read_buf`", "file": "seek-read-and-seek-read-buf.md", "summary": "Open when reading from an offset of a file on Windows, which also moves the cursor and may return fewer bytes than asked for.", "keywords": ["seek_read", "seek_read_buf"]},
+  {"topic": "`std::os::windows::fs::FileExt`: `seek_read_exact`", "file": "seek-read-exact.md", "summary": "Open when a whole buffer must be filled from an offset of a file on Windows, with an error when the file ends early.", "keywords": []},
+  {"topic": "`std::os::windows::fs::FileExt`: `seek_write`", "file": "seek-write.md", "summary": "Open when writing at an offset of a file on Windows, where only part of the data may be written.", "keywords": []},
+  {"topic": "`std::os::windows::fs::FileExt`: `seek_write_all`", "file": "seek-write-all.md", "summary": "Open when a whole buffer must be written at an offset of a file on Windows, retrying partial writes.", "keywords": []}
+]}

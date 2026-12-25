@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/core/error/request-struct", "topics": [
+  {"topic": "`std::error::Request` struct", "file": "request-struct.md", "summary": "Open when learning how a requested type travels between an error and the code that reports it.", "keywords": []},
+  {"topic": "`Request`: `provide_value` and `provide_value_with`", "file": "provide-value-and-provide-value-with.md", "summary": "Open when an error type offers owned context, ready made or built only when asked for.", "keywords": ["provide_value", "provide_value_with"]},
+  {"topic": "`Request`: `provide_ref` and `provide_ref_with`", "file": "provide-ref-and-provide-ref-with.md", "summary": "Open when an error type lends one of its fields, directly or through a closure.", "keywords": ["provide_ref", "provide_ref_with"]},
+  {"topic": "`Request`: `would_be_satisfied_by_value_of` and `would_be_satisfied_by_ref_of`", "file": "would-be-satisfied-by.md", "summary": "Open when expensive context should be built only if the caller still wants that type.", "keywords": ["would_be_satisfied_by_value_of", "would_be_satisfied_by_ref_of"]}
+]}

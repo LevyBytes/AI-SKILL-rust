@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/core/arch/powerpc/altivec", "topics": [
+  {"topic": "AltiVec loads and stores", "file": "load-and-store/INDEX.md", "summary": "Open when a vector or a single element moves between memory and a register, aligned or unaligned.", "keywords": []},
+  {"topic": "AltiVec arithmetic", "file": "arithmetic/INDEX.md", "summary": "Open when lanes are added, subtracted, multiplied, accumulated, averaged or reduced to a sum.", "keywords": []},
+  {"topic": "AltiVec comparisons and predicates", "file": "compare/INDEX.md", "summary": "Open when lanes are compared into a mask, or a branch depends on all or any of them.", "keywords": []},
+  {"topic": "AltiVec bitwise logic", "file": "bit-operations/INDEX.md", "summary": "Open when code combines, selects or counts bits of 128-bit vectors.", "keywords": []},
+  {"topic": "AltiVec shifts and rotates", "file": "shift-and-rotate/INDEX.md", "summary": "Open when lanes or a whole register move left or right by bits, bytes or words.", "keywords": []},
+  {"topic": "AltiVec conversion, packing and rounding", "file": "convert-and-round/INDEX.md", "summary": "Open when lanes change between integer and float, get narrower or wider, or lose their fraction.", "keywords": []},
+  {"topic": "AltiVec and VSX permutes, merges and splats", "file": "permute/INDEX.md", "summary": "Open when elements are inserted, extracted, repeated, interleaved or reordered.", "keywords": []},
+  {"topic": "AltiVec status and control register: `vec_mfvscr`", "file": "vec-mfvscr-status-register.md", "summary": "Open when code must read the VSCR into a vector.", "keywords": []}
+]}

@@ -1,0 +1,22 @@
+{"schema_version": 1, "owner": "references/core/io", "topics": [
+  {"topic": "`std::io::Write` trait and its methods", "file": "write-trait/INDEX.md", "summary": "Open when bytes or formatted text go to a file, socket or buffer, or a new sink is implemented.", "keywords": []},
+  {"topic": "`std::io::Seek` trait and its methods", "file": "seek-trait/INDEX.md", "summary": "Open when the position in a file or stream is moved or read.", "keywords": []},
+  {"topic": "`std::io::Cursor` struct and its methods", "file": "cursor-struct/INDEX.md", "summary": "Open when bytes in memory should be read, written or seeked like a file.", "keywords": []},
+  {"topic": "`std::io::Error` struct and its methods", "file": "error-struct/INDEX.md", "summary": "Open when a failed read or write is inspected for its kind, system error number or inner error.", "keywords": []},
+  {"topic": "`std::io::ErrorKind` enum and its variants", "file": "error-kind-enum/INDEX.md", "summary": "Open when code reacts to one category of I/O failure, such as a missing file or a timeout.", "keywords": []},
+  {"topic": "`std::io::BorrowedBuf` struct and its methods", "file": "borrowed-buf-struct/INDEX.md", "summary": "Open when a reader fills memory that need not be initialized first.", "keywords": []},
+  {"topic": "`std::io::BorrowedCursor` struct and its methods", "file": "borrowed-cursor-struct/INDEX.md", "summary": "Open when a reader writes into the unfilled part of a `BorrowedBuf`.", "keywords": []},
+  {"topic": "`std::io::IoSlice` struct and its methods", "file": "io-slice-struct/INDEX.md", "summary": "Open when buffers for one vectored transfer are wrapped or advanced with `IoSlice`.", "keywords": []},
+  {"topic": "`std::io::IoSliceMut` struct and its methods", "file": "io-slice-mut-struct/INDEX.md", "summary": "Open when buffers for one vectored transfer are wrapped or advanced with `IoSliceMut`.", "keywords": []},
+  {"topic": "`std::io::Take` struct and its methods", "file": "take-struct/INDEX.md", "summary": "Open when a reader should stop after a fixed number of bytes.", "keywords": []},
+  {"topic": "`core::io` and `core::io::prelude` modules", "file": "io-and-prelude-modules.md", "summary": "Open when checking which I/O traits a `no_std` crate can import from `core`.", "keywords": ["io", "prelude"]},
+  {"topic": "`std::io::SeekFrom` enum", "file": "seek-from-enum.md", "summary": "Open when a jump in a file is given from the start, the end or the present position.", "keywords": []},
+  {"topic": "`std::io::const_error` macro", "file": "const-error-macro.md", "summary": "Open when a fixed I/O error message should be a constant that does not allocate.", "keywords": []},
+  {"topic": "`std::io::RawOsError` type alias", "file": "raw-os-error-alias.md", "summary": "Open when a signature holds an operating system error number and its integer type may differ on future platforms.", "keywords": []},
+  {"topic": "`std::io::Result` type alias", "file": "result-alias.md", "summary": "Open when a function that reads or writes should return the short form without naming the error type.", "keywords": []},
+  {"topic": "`std::io::Chain` struct", "file": "chain-struct.md", "summary": "Open when naming the reader that `Read::chain` returns.", "keywords": []},
+  {"topic": "`Chain`: reaching the two readers with `into_inner`, `get_ref` and `get_mut`", "file": "chain-wrapped-readers.md", "summary": "Open when the readers joined by `Read::chain` must be inspected or taken back.", "keywords": ["into_inner", "get_ref", "get_mut"]},
+  {"topic": "`std::io`: `empty` and `Empty`", "file": "empty.md", "summary": "Open when a reader that is at the end from the start or a stream that ignores writes is needed.", "keywords": ["Empty", "empty"]},
+  {"topic": "`std::io`: `repeat` and `Repeat`", "file": "repeat.md", "summary": "Open when a reader should supply the same byte without end, for example to fill a buffer.", "keywords": ["Repeat", "repeat"]},
+  {"topic": "`std::io`: `sink` and `Sink`", "file": "sink.md", "summary": "Open when written data should be thrown away while every write succeeds.", "keywords": ["Sink", "sink"]}
+]}

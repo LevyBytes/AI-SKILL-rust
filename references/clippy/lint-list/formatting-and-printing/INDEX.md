@@ -1,0 +1,32 @@
+# Formatting, printing and debug output
+
+- Open when Clippy reports `clippy::uninlined_format_args`, which flags variables passed as format arguments that could stand inside the string, as in `{x}`. [`clippy::uninlined_format_args` (pedantic)](uninlined-format-args-lint.md).
+- Open when Clippy reports `clippy::useless_format`, which flags `format!` with a plain string and no argument, and `format!("{}", foo)` where `foo` is a string. [`clippy::useless_format` (complexity)](useless-format-lint.md).
+- Open when Clippy reports `clippy::format_in_format_args`, which flags `format!` inside the arguments of another formatting macro such as `println!` or `write!`. [`clippy::format_in_format_args` (perf)](format-in-format-args-lint.md).
+- Open when Clippy reports `clippy::to_string_in_format_args`, which flags `.to_string()` on a value in the arguments of a formatting macro that would format it anyway. [`clippy::to_string_in_format_args` (perf)](to-string-in-format-args-lint.md).
+- Open when Clippy reports `clippy::useless_borrows_in_formatting`, which flags `&x` in the arguments of a formatting macro where `x` is already a reference. [`clippy::useless_borrows_in_formatting` (perf)](useless-borrows-in-formatting-lint.md).
+- Open when Clippy reports `clippy::print_literal`, which flags literals passed as arguments to `print!` or `println!`. [`clippy::print_literal` (style)](print-literal-lint.md).
+- Open when Clippy reports `clippy::write_literal`, which flags literals passed as arguments to `write!` or `writeln!`. [`clippy::write_literal` (style)](write-literal-lint.md).
+- Open when Clippy reports `clippy::literal_string_with_formatting_args`, which flags string literals with placeholders such as `{x}` that no formatting macro uses. [`clippy::literal_string_with_formatting_args` (nursery)](literal-string-with-formatting-args-lint.md).
+- Open when Clippy reports `clippy::unused_format_specs`, which flags formatting parameters such as width or precision that have no effect. [`clippy::unused_format_specs` (complexity)](unused-format-specs-lint.md).
+- Open when Clippy reports `clippy::unnecessary_debug_formatting`, which flags `Debug` formatting (`{:?}`) applied to an `OsStr` or `Path`. [`clippy::unnecessary_debug_formatting` (pedantic)](unnecessary-debug-formatting-lint.md).
+- Open when Clippy reports `clippy::unnecessary_trailing_comma`, which flags a trailing comma before the closing parenthesis of a formatting macro on one line. [`clippy::unnecessary_trailing_comma` (pedantic)](unnecessary-trailing-comma-lint.md).
+- Open when Clippy reports `clippy::use_debug`, which flags `{:?}` formatting left over from debugging. [`clippy::use_debug` (restriction)](use-debug-lint.md).
+- Open when Clippy reports `clippy::pointer_format`, which flags raw pointers and function pointers printed with `{:p}` or `{:?}`, also inside a type that derives `Debug`. [`clippy::pointer_format` (restriction)](pointer-format-lint.md).
+- Open when Clippy reports `clippy::format_push_string`, which flags the result of `format!` appended to an existing `String`, where `write!` would do. [`clippy::format_push_string` (pedantic)](format-push-string-lint.md).
+- Open when Clippy reports `clippy::format_collect`, which flags `.map(|_| format!(..)).collect::<String>()`, which allocates a string for every item. [`clippy::format_collect` (pedantic)](format-collect-lint.md).
+- Open when Clippy reports `clippy::println_empty_string`, which flags `println!("")`, where `println!()` would do. [`clippy::println_empty_string` (style)](println-empty-string-lint.md).
+- Open when Clippy reports `clippy::writeln_empty_string`, which flags `writeln!(buf, "")`, where `writeln!(buf)` would do. [`clippy::writeln_empty_string` (style)](writeln-empty-string-lint.md).
+- Open when Clippy reports `clippy::print_with_newline`, which flags `print!()` with a format string that ends in a newline. [`clippy::print_with_newline` (style)](print-with-newline-lint.md).
+- Open when Clippy reports `clippy::write_with_newline`, which flags `write!()` with a format string that ends in a newline. [`clippy::write_with_newline` (style)](write-with-newline-lint.md).
+- Open when Clippy reports `clippy::dbg_macro`, which flags `dbg!` calls left over from debugging, which should not be released or committed. [`clippy::dbg_macro` (restriction)](dbg-macro-lint.md).
+- Open when Clippy reports `clippy::print_stdout`, which flags `print!` and `println!`, often remnants of debugging. [`clippy::print_stdout` (restriction)](print-stdout-lint.md).
+- Open when Clippy reports `clippy::print_stderr`, which flags `eprint!` and `eprintln!`, often remnants of debugging. [`clippy::print_stderr` (restriction)](print-stderr-lint.md).
+- Open when Clippy reports `clippy::explicit_write`, which flags `write!` or `writeln!` to standard output or standard error, where `println!` or `eprintln!` would do. [`clippy::explicit_write` (complexity)](explicit-write-lint.md).
+- Open when Clippy reports `clippy::inherent_to_string`, which flags an inherent method `to_string(&self) -> String`, where `Display` should be implemented. [`clippy::inherent_to_string` (style)](inherent-to-string-lint.md).
+- Open when Clippy reports `clippy::inherent_to_string_shadow_display`, which flags an inherent `to_string(&self) -> String` on a type that also implements `Display`. [`clippy::inherent_to_string_shadow_display` (correctness)](inherent-to-string-shadow-display-lint.md).
+- Open when Clippy reports `clippy::to_string_trait_impl`, which flags direct implementations of `ToString`, where `Display` should be implemented. [`clippy::to_string_trait_impl` (style)](to-string-trait-impl-lint.md).
+- Open when Clippy reports `clippy::recursive_format_impl`, which flags a `Display` or similar implementation that formats `self` and so calls itself forever. [`clippy::recursive_format_impl` (correctness)](recursive-format-impl-lint.md).
+- Open when Clippy reports `clippy::print_in_format_impl`, which flags `print!`, `println!`, `eprint!` or `eprintln!` in an implementation of a formatting trait. [`clippy::print_in_format_impl` (suspicious)](print-in-format-impl-lint.md).
+- Open when Clippy reports `clippy::missing_fields_in_debug`, which flags manual `core::fmt::Debug` implementations that do not use all fields. [`clippy::missing_fields_in_debug` (pedantic)](missing-fields-in-debug-lint.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

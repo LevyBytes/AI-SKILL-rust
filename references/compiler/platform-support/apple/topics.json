@@ -1,0 +1,14 @@
+{"schema_version": 1, "owner": "references/compiler/platform-support/apple", "topics": [
+  {"topic": "`*-apple-darwin`", "file": "apple-darwin.md", "summary": "Open when building for macOS: minimum OS and Xcode versions, `MACOSX_DEPLOYMENT_TARGET`, `SDKROOT` and cross-compiling with Clang.", "keywords": []},
+  {"topic": "`i686-apple-darwin`", "file": "i686-apple-darwin.md", "summary": "Open when building for macOS on 32-bit Intel processors.", "keywords": []},
+  {"topic": "`x86_64h-apple-darwin`", "file": "x86-64h-apple-darwin.md", "summary": "Open when building for macOS on Intel Haswell and later chips, or an `x86_64h` slice of a universal binary.", "keywords": []},
+  {"topic": "`arm64e-apple-darwin`", "file": "arm64e-apple-darwin.md", "summary": "Open when building for macOS 11 or later on the `arm64e` architecture of M series chips.", "keywords": []},
+  {"topic": "`*-apple-ios`: maintainers and requirements", "file": "apple-ios-maintainers-and-requirements.md", "summary": "Open when checking the Xcode SDK, `SDKROOT` and `IPHONEOS_DEPLOYMENT_TARGET` for iPhone, iPad and simulator builds.", "keywords": []},
+  {"topic": "`*-apple-ios`: building the target, building Rust programs and testing", "file": "apple-ios-building-and-testing.md", "summary": "Open when adding an iOS target with `rustup`, building with Cargo, or running on a device or simulator.", "keywords": []},
+  {"topic": "`*-apple-ios-macabi`", "file": "apple-ios-macabi.md", "summary": "Open when building for Mac Catalyst on ARM64 or x86-64, including the matching `cfg`.", "keywords": []},
+  {"topic": "`arm64e-apple-ios`", "file": "arm64e-apple-ios.md", "summary": "Open when building for iOS 14 or later on the `arm64e` architecture.", "keywords": []},
+  {"topic": "`*-apple-tvos`", "file": "apple-tvos.md", "summary": "Open when building for Apple TV or its simulator: SDK, deployment target and supported parts of `std`.", "keywords": []},
+  {"topic": "`arm64e-apple-tvos`", "file": "arm64e-apple-tvos.md", "summary": "Open when building for tvOS 10 or later on the `arm64e` architecture.", "keywords": []},
+  {"topic": "`*-apple-watchos`", "file": "apple-watchos.md", "summary": "Open when building for Apple Watch or its simulator: SDK, deployment target and running a program.", "keywords": []},
+  {"topic": "`*-apple-visionos`", "file": "apple-visionos.md", "summary": "Open when building for visionOS (xrOS) or its simulator: Xcode version, SDK and deployment target.", "keywords": []}
+]}

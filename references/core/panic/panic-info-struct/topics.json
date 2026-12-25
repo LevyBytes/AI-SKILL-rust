@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/core/panic/panic-info-struct", "topics": [
+  {"topic": "`core::panic::PanicInfo` struct and the `core::panic` module", "file": "panic-info-struct.md", "summary": "Open when writing a function marked `#[panic_handler]`.", "keywords": ["PanicInfo", "message", "location", "payload", "can_unwind", "panic"]},
+  {"topic": "`PanicInfo`: `message`, the `PanicMessage` type and deprecated `payload`", "file": "message-payload-and-panic-message.md", "summary": "Open when a `#[panic_handler]` prints the text of the panic or reads it as a plain string.", "keywords": ["message", "payload", "PanicMessage", "as_str"]},
+  {"topic": "`PanicInfo`: `location`", "file": "location.md", "summary": "Open when a `#[panic_handler]` prints the file and line of the failure.", "keywords": []},
+  {"topic": "`PanicInfo`: `can_unwind`", "file": "can-unwind.md", "summary": "Open when a `#[panic_handler]` decides between unwinding and aborting, as after a panic out of a destructor.", "keywords": []}
+]}

@@ -1,0 +1,11 @@
+{"schema_version": 1, "owner": "references/unsafe-rust/concurrency", "topics": [
+  {"topic": "Concurrency and Parallelism: what the language itself provides", "file": "concurrency-and-parallelism.md", "summary": "Open when asking whether threads and async belong to Rust or to libraries.", "keywords": []},
+  {"topic": "Data Races and Race Conditions", "file": "data-races-and-race-conditions.md", "summary": "Open when safe Rust compiles code whose result still depends on timing.", "keywords": []},
+  {"topic": "Send and Sync", "file": "send-and-sync.md", "summary": "Open when asking which types lack the two traits and when `unsafe impl` is correct.", "keywords": []},
+  {"topic": "Example: a `Carton` type with its own allocation", "file": "a-carton-type-with-its-own-allocation.md", "summary": "Open when building a `Box`-like type on `posix_memalign` before judging its thread safety.", "keywords": []},
+  {"topic": "Deciding whether `Carton` is `Send` and `Sync`", "file": "deciding-whether-carton-is-send-and-sync.md", "summary": "Open when arguing step by step that a pointer type may move between threads.", "keywords": []},
+  {"topic": "Atomics: the C++20 memory model in Rust", "file": "atomics.md", "summary": "Open when asking which memory model governs atomic operations and why it is hard.", "keywords": []},
+  {"topic": "Compiler Reordering and Hardware Reordering", "file": "compiler-and-hardware-reordering.md", "summary": "Open when code runs in another order than it was written, or behaves differently on Arm and x86.", "keywords": []},
+  {"topic": "Data Accesses compared with atomic accesses", "file": "data-accesses.md", "summary": "Open when asking why ordinary reads and writes cannot synchronize threads.", "keywords": []},
+  {"topic": "Sequentially Consistent, Acquire-Release and Relaxed orderings", "file": "choosing-an-atomic-ordering.md", "summary": "Open when picking an `Ordering` for a lock, a counter or a flag.", "keywords": []}
+]}

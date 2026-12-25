@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/core/range/range-inclusive-struct", "topics": [
+  {"topic": "`std::range::RangeInclusive`: random numbers with `Distribution`", "file": "random-sampling/INDEX.md", "summary": "Open when a uniformly distributed integer between two limits is drawn from a random source.", "keywords": []},
+  {"topic": "`std::range::RangeInclusive` struct", "file": "range-inclusive-struct.md", "summary": "Open when working with `RangeInclusive`, a range bounded inclusively below and above.", "keywords": []},
+  {"topic": "`std::range::RangeInclusive`: `contains`", "file": "contains.md", "summary": "Open when a value is tested against the newer `start..=last` type, with integers, floats and `NaN` as examples.", "keywords": []},
+  {"topic": "`std::range::RangeInclusive`: `is_empty`", "file": "is-empty.md", "summary": "Open when the newer `start..=last` type may hold nothing because its limits are reversed or incomparable.", "keywords": []},
+  {"topic": "`std::range::RangeInclusive`: `iter`", "file": "iter.md", "summary": "Open when the newer `start..=last` type should be walked through without giving it up.", "keywords": []},
+  {"topic": "Traits implemented by `std::range::RangeInclusive`, with `RangeBounds` for unsized types", "file": "implemented-traits.md", "summary": "Open when a bound or conversion on the newer `start..=last` type fails to compile, or its limits are references to an unsized type.", "keywords": ["RangeBounds<T>"]},
+  {"topic": "`std::range::RangeInclusive`: conversion from the `std::ops` type", "file": "from-legacy-range-type.md", "summary": "Open when a range written as `a..=b` in the older type must become the newer one, and an exhausted range panics.", "keywords": ["RangeInclusive<T>"]}
+]}

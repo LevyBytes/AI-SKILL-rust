@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/alloc/collections/linked-list", "topics": [
+  {"topic": "`std::collections::LinkedList` struct, with its methods and its trait implementations", "file": "linked-list-struct/INDEX.md", "summary": "Open when calling a method of `LinkedList`: creating, pushing, popping, splitting, iterating or taking a cursor.", "keywords": []},
+  {"topic": "`std::collections::linked_list::Cursor` struct, with its methods", "file": "cursor-struct/INDEX.md", "summary": "Open when a linked list is read from any position, forward and backward, and stays unchanged.", "keywords": []},
+  {"topic": "`std::collections::linked_list::CursorMut` struct, with its methods", "file": "cursor-mut-struct/INDEX.md", "summary": "Open when working with `CursorMut`, a cursor over a `LinkedList` with editing operations.", "keywords": []},
+  {"topic": "`std::collections::linked_list::Iter` struct", "file": "iter-struct.md", "summary": "Open when working with `Iter`, an iterator over the elements of a `LinkedList`.", "keywords": []},
+  {"topic": "`std::collections::linked_list::IterMut` struct", "file": "iter-mut-struct.md", "summary": "Open when working with `IterMut`, a mutable iterator over the elements of a `LinkedList`.", "keywords": []},
+  {"topic": "`std::collections::linked_list::IntoIter` struct", "file": "into-iter-struct.md", "summary": "Open when working with `IntoIter`, an owning iterator over the elements of a `LinkedList`.", "keywords": []},
+  {"topic": "`std::collections::linked_list::ExtractIf` struct", "file": "extract-if-struct.md", "summary": "Open when working with `ExtractIf`: this `struct` is created by the `extract_if` method on `LinkedList`.", "keywords": []}
+]}

@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/std/time/system-time-struct", "topics": [
+  {"topic": "`std::time::SystemTime` struct", "file": "system-time-struct.md", "summary": "Open when reading the declaration and main documentation of `SystemTime`, a measurement of the system clock, useful for talking to external entities like the file system or other processes.", "keywords": []},
+  {"topic": "`SystemTime`: `UNIX_EPOCH`", "file": "unix-epoch.md", "summary": "Open when converting this type to or from seconds since 1970-01-01 UTC.", "keywords": []},
+  {"topic": "`SystemTime`: `MAX` and `MIN`", "file": "max-and-min.md", "summary": "Open when a timestamp needs the latest or earliest value the platform can hold.", "keywords": ["MAX", "MIN"]},
+  {"topic": "`SystemTime`: `now` and `elapsed`", "file": "now-and-elapsed.md", "summary": "Open when reading the system clock, or how long ago a time was, which fails if that time is later than now.", "keywords": ["now", "elapsed"]},
+  {"topic": "`SystemTime`: `duration_since` and `saturating_duration_since`", "file": "duration-since-and-saturating-duration-since.md", "summary": "Open when converting to seconds since the Unix epoch, or when the earlier time may be later.", "keywords": ["duration_since", "saturating_duration_since"]},
+  {"topic": "`SystemTime`: `checked_add`, `checked_sub`, `saturating_add`, `saturating_sub` and the `+` operator", "file": "adding-and-subtracting-a-duration.md", "summary": "Open when shifting a timestamp and overflow should return `None`, clamp to the limit or panic.", "keywords": ["checked_add", "checked_sub", "saturating_add", "saturating_sub", "Add<Duration>"]},
+  {"topic": "Traits implemented by `SystemTime`", "file": "implemented-traits.md", "summary": "Open when a bound or conversion depends on which traits `SystemTime` implements.", "keywords": []}
+]}

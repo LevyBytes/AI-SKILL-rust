@@ -1,0 +1,37 @@
+# Error codes: names, imports and visibility
+
+- Open when the compiler reports E0425: an unresolved name was used. [E0425](e0425.md).
+- Open when the compiler reports E0433: an undeclared crate, module, or type was used. [E0433](e0433.md).
+- Open when the compiler reports E0432: an import was unresolved. [E0432](e0432.md).
+- Open when the compiler reports E0583: a file wasn't found for an out-of-line module. [E0583](e0583.md).
+- Open when the compiler reports E0761: multiple candidate files were found for an out-of-line module. [E0761](e0761.md).
+- Open when the compiler reports E0422: an identifier that is neither defined nor a struct was used. [E0422](e0422.md).
+- Open when the compiler reports E0423: an identifier was used like a function name or a value was expected and the identifier exists but it belongs to a different namespace. [E0423](e0423.md).
+- Open when the compiler reports E0424: the `self` keyword was used inside of an associated function without a "`self` receiver" parameter. [E0424](e0424.md).
+- Open when the compiler reports E0411: the `Self` keyword was used outside an impl, trait, or type definition. [E0411](e0411.md).
+- Open when the compiler reports E0573: something other than a type has been used when one was expected. [E0573](e0573.md).
+- Open when the compiler reports E0574: something other than a struct, variant or union has been used when one was expected. [E0574](e0574.md).
+- Open when the compiler reports E0575: something other than a type or an associated type was given. [E0575](e0575.md).
+- Open when the compiler reports E0603 for a constant, function or type in another module that lacks `pub`. [E0603: A private item named from outside its module](e0603.md).
+- Open when the compiler reports E0616: attempted to access a private field on a struct. [E0616](e0616.md).
+- Open when the compiler reports E0624 for a method or associated item of an `impl` that lacks `pub`. [E0624: A private method called from outside its module](e0624.md).
+- Open when the compiler reports E0451: a struct constructor with private fields was invoked. [E0451](e0451.md).
+- Open when the compiler reports E0364: private items cannot be publicly re-exported. [E0364](e0364.md).
+- Open when the compiler reports E0365: private modules cannot be publicly re-exported. [E0365](e0365.md).
+- Open when the compiler reports E0446: a private type or trait was used in a public associated type signature. [E0446](e0446.md).
+- Open when the compiler reports E0449: a visibility qualifier was used where one is not permitted. [E0449](e0449.md).
+- Open when the compiler reports E0704: an incorrect visibility restriction was specified. [E0704](e0704.md).
+- Open when the compiler reports E0742: visibility is restricted to a module which isn't an ancestor of the current item. [E0742](e0742.md).
+- Open when the compiler reports E0577: something other than a module was found in visibility scope. [E0577](e0577.md).
+- Open when the compiler reports E0428: a type or module has been defined more than once. [E0428](e0428.md).
+- Open when the compiler reports E0252: two items of the same name cannot be imported without rebinding one of the items under a new local name. [E0252](e0252.md).
+- Open when the compiler reports E0255: you can't import a value whose name is the same as another value defined in the module. [E0255](e0255.md).
+- Open when the compiler reports E0254: attempt was made to import an item whereas an extern crate with this name has already been imported. [E0254](e0254.md).
+- Open when the compiler reports E0259: the name chosen for an external crate conflicts with another external crate that has been imported into the current module. [E0259](e0259.md).
+- Open when the compiler reports E0260: the name for an item declaration conflicts with an external crate's name. [E0260](e0260.md).
+- Open when the compiler reports E0124: a struct was declared with two fields having the same name. [E0124](e0124.md).
+- Open when the compiler reports E0415: more than one function parameter have the same name. [E0415](e0415.md).
+- Open when the compiler reports E0659: an item usage is ambiguous. [E0659](e0659.md).
+- Open when the compiler reports E0468: a non-root module tried to import macros from another crate. [E0468](e0468.md).
+- Open when the compiler reports E0469: a macro listed for import was not found. [E0469](e0469.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/primitive-types/char-type/escaping", "topics": [
+  {"topic": "`char`: `escape_unicode`", "file": "escape-unicode.md", "summary": "Open when showing any character as its `\\u{...}` code point.", "keywords": []},
+  {"topic": "`char`: `escape_debug`", "file": "escape-debug.md", "summary": "Open when showing a character as the `Debug` format does, with printable Unicode left as it is.", "keywords": []},
+  {"topic": "`char`: `escape_default`", "file": "escape-default.md", "summary": "Open when showing a character in pure ASCII, close to C++11 escapes, with others as `\\u{...}`.", "keywords": []}
+]}

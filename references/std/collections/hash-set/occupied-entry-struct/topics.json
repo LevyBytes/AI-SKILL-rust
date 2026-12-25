@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/std/collections/hash-set/occupied-entry-struct", "topics": [
+  {"topic": "`std::collections::hash_set::OccupiedEntry` struct", "file": "occupied-entry-struct.md", "summary": "Open when a complete example of matching on a set's entry is wanted, both for reading and for removing the value.", "keywords": []},
+  {"topic": "`std::collections::hash_set::OccupiedEntry`: `get`", "file": "get.md", "summary": "Open when the value that is already in the set should be read, not the one that was looked up.", "keywords": []},
+  {"topic": "`std::collections::hash_set::OccupiedEntry`: `remove`", "file": "remove.md", "summary": "Open when the value should be taken out of the set while the set keeps its allocated memory.", "keywords": []}
+]}

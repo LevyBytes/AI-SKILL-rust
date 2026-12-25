@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/core/arch/powerpc/altivec/convert-and-round", "topics": [
+  {"topic": "AltiVec conversion between float and integer: `vec_ctf`, `vec_cts` and `vec_ctu`", "file": "vec-ctf-vec-cts-and-vec-ctu.md", "summary": "Open when `vector_float` lanes are made from integers or become signed or unsigned integers.", "keywords": ["vec_ctf", "vec_cts", "vec_ctu"]},
+  {"topic": "AltiVec rounding to whole floats: `vec_floor`, `vec_ceil` and `vec_round`", "file": "vec-floor-vec-ceil-and-vec-round.md", "summary": "Open when floating-point lanes lose their fraction, going down, up or to the nearest value.", "keywords": ["vec_floor", "vec_ceil", "vec_round"]},
+  {"topic": "AltiVec logarithm and exponential estimates: `vec_loge` and `vec_expte`", "file": "vec-loge-and-vec-expte.md", "summary": "Open when an approximate base-2 logarithm or exponential of `vector_float` lanes is enough.", "keywords": ["vec_loge", "vec_expte"]},
+  {"topic": "AltiVec packing: `vec_pack`, `vec_packs` and `vec_packsu`", "file": "vec-pack-vec-packs-and-vec-packsu.md", "summary": "Open when two vectors become one with narrower lanes, with or without saturation to a signed or unsigned range.", "keywords": ["vec_pack", "vec_packs", "vec_packsu"]},
+  {"topic": "AltiVec unpacking: `vec_unpackh` and `vec_unpackl`", "file": "vec-unpackh-and-vec-unpackl.md", "summary": "Open when the high or low half of a vector's lanes must become wider ones.", "keywords": ["vec_unpackh", "vec_unpackl"]}
+]}

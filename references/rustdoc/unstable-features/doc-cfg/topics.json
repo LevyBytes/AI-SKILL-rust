@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/rustdoc/unstable-features/doc-cfg", "topics": [
+  {"topic": "`#[doc(cfg(...))]` and `#[doc(auto_cfg)]`", "file": "doc-cfg-and-doc-auto-cfg.md", "summary": "Open when pages should say that an item needs a feature or platform, automatically or by hand.", "keywords": []},
+  {"topic": "`#[doc(auto_cfg(hide(...)))]`: leaving conditions out of the markers", "file": "hiding-cfgs-from-auto-cfg.md", "summary": "Open when a marker such as `unix` should not appear, for the crate or for one module.", "keywords": []},
+  {"topic": "Hiding all or some values of a cfg key", "file": "hiding-cfg-values.md", "summary": "Open when using `values(...)` and `any()` with `feature`, or combining `hide` and `show`.", "keywords": []},
+  {"topic": "`#[doc(auto_cfg(show(...)))]`: showing a hidden condition again", "file": "doc-auto-cfg-show.md", "summary": "Open when a child module should display a marker that its parent turned off.", "keywords": []},
+  {"topic": "How cfg markers pass to child modules and re-exports", "file": "inheritance.md", "summary": "Open when nested conditions are merged on a page, or a `pub use` shows only its own.", "keywords": []}
+]}

@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/alloc/collections/vec-deque/vec-deque-struct/construction", "topics": [
+  {"topic": "`VecDeque`: creating an empty deque with `new`, `with_capacity`, `try_with_capacity` and `Default`", "file": "new-with-capacity-and-default.md", "summary": "Open when a double-ended queue starts without elements, with or without room for a known number.", "keywords": ["new", "with_capacity", "try_with_capacity", "Default"]},
+  {"topic": "`VecDeque`: using a custom allocator with `new_in`, `with_capacity_in` and `allocator`", "file": "new-in-with-capacity-in-and-allocator.md", "summary": "Open when a deque should take its memory from an allocator other than the global one.", "keywords": ["new_in", "with_capacity_in", "allocator"]},
+  {"topic": "`VecDeque`: overwriting with `clone_from`", "file": "impl-clone.md", "summary": "Open when a deque takes over another deque's contents and may reuse its own allocation.", "keywords": ["VecDeque<T, A>"]},
+  {"topic": "`VecDeque`: `From` a vector or array, and into a `Vec`", "file": "vec-and-array-conversions.md", "summary": "Open when a vector or array becomes a deque or a deque a vector, and copies or allocations matter.", "keywords": ["VecDeque<T, A>", "Vec<T, A>", "VecDeque<T>"]}
+]}

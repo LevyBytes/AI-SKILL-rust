@@ -1,0 +1,24 @@
+# SVE: comparisons
+
+- Open when SVE code marks the lanes that match a vector or scalar, for `f32`, `f64` and `s8` to `s64` elements. [SVE: equal comparison with `svcmpeq` on `f32`, `f64` and `s8` to `s64`](svcmpeq-floats-and-signed.md).
+- Open when SVE code marks the lanes that match a vector or scalar, for `u8` to `u64` elements. [SVE: equal comparison with `svcmpeq` on `u8` to `u64`](svcmpeq-unsigned.md).
+- Open when SVE code marks the lanes that differ from a vector or scalar, for `f32`, `f64` and `s8` to `s64` elements. [SVE: not equal comparison with `svcmpne` on `f32`, `f64` and `s8` to `s64`](svcmpne-floats-and-signed.md).
+- Open when SVE code marks the lanes that differ from a vector or scalar, for `u8` to `u64` elements. [SVE: not equal comparison with `svcmpne` on `u8` to `u64`](svcmpne-unsigned.md).
+- Open when SVE code marks the lanes below a vector or scalar, for `f32`, `f64` and `s8` to `s64` elements. [SVE: less than comparison with `svcmplt` on `f32`, `f64` and `s8` to `s64`](svcmplt-floats-and-signed.md).
+- Open when SVE code marks the lanes below a vector or scalar, for `u8` to `u64` elements. [SVE: less than comparison with `svcmplt` on `u8` to `u64`](svcmplt-unsigned.md).
+- Open when SVE code marks the lanes at or below a vector or scalar, for `f32`, `f64` and `s8` to `s64` elements. [SVE: less than or equal comparison with `svcmple` on `f32`, `f64` and `s8` to `s64`](svcmple-floats-and-signed.md).
+- Open when SVE code marks the lanes at or below a vector or scalar, for `u8` to `u64` elements. [SVE: less than or equal comparison with `svcmple` on `u8` to `u64`](svcmple-unsigned.md).
+- Open when SVE code marks the lanes above a vector or scalar, for `f32`, `f64` and `s8` to `s64` elements. [SVE: greater than comparison with `svcmpgt` on `f32`, `f64` and `s8` to `s64`](svcmpgt-floats-and-signed.md).
+- Open when SVE code marks the lanes above a vector or scalar, for `u8` to `u64` elements. [SVE: greater than comparison with `svcmpgt` on `u8` to `u64`](svcmpgt-unsigned.md).
+- Open when SVE code marks the lanes at or above a vector or scalar, for `f32`, `f64` and `s8` to `s64` elements. [SVE: greater than or equal comparison with `svcmpge` on `f32`, `f64` and `s8` to `s64`](svcmpge-floats-and-signed.md).
+- Open when SVE code marks the lanes at or above a vector or scalar, for `u8` to `u64` elements. [SVE: greater than or equal comparison with `svcmpge` on `u8` to `u64`](svcmpge-unsigned.md).
+- Open when SVE code finds the `f32` or `f64` lanes whose two operands have no order. [SVE: unordered comparison with `svcmpuo`](svcmpuo.md).
+- Open when SVE code matches `s8`, `s16` or `s32` lanes with `i64` values without widening them first. [SVE: equal comparison against 64-bit values with `svcmpeq_wide`](svcmpeq-wide.md).
+- Open when SVE code marks `s8`, `s16` or `s32` lanes that differ from `i64` values without widening them first. [SVE: not equal comparison against 64-bit values with `svcmpne_wide`](svcmpne-wide.md).
+- Open when SVE code marks 8, 16 or 32-bit lanes below `i64` or `u64` values without widening them first. [SVE: less than comparison against 64-bit values with `svcmplt_wide`](svcmplt-wide.md).
+- Open when SVE code marks 8, 16 or 32-bit lanes at or below `i64` or `u64` values without widening them first. [SVE: less than or equal comparison against 64-bit values with `svcmple_wide`](svcmple-wide.md).
+- Open when SVE code marks 8, 16 or 32-bit lanes above `i64` or `u64` values without widening them first. [SVE: greater than comparison against 64-bit values with `svcmpgt_wide`](svcmpgt-wide.md).
+- Open when SVE code marks 8, 16 or 32-bit lanes at or above `i64` or `u64` values without widening them first. [SVE: greater than or equal comparison against 64-bit values with `svcmpge_wide`](svcmpge-wide.md).
+- Open when SVE code marks `f32` or `f64` lanes whose magnitude stays at or under that of a vector or scalar. [SVE: absolute less comparisons with `svacle` and `svaclt`](svacle-svaclt.md).
+- Open when SVE code marks `f32` or `f64` lanes whose magnitude reaches or exceeds that of a vector or scalar. [SVE: absolute greater comparisons with `svacge` and `svacgt`](svacge-svacgt.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

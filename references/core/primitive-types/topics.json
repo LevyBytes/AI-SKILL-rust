@@ -1,0 +1,15 @@
+{"schema_version": 1, "owner": "references/core/primitive-types", "topics": [
+  {"topic": "Primitive type `bool`", "file": "bool-type/INDEX.md", "summary": "Open when code turns a condition into an `Option`, a `Result` or a number, or reads a `bool` from text or an integer.", "keywords": []},
+  {"topic": "Primitive type `char`", "file": "char-type/INDEX.md", "summary": "Open when code tests, converts, encodes, decodes or escapes a single character.", "keywords": []},
+  {"topic": "Primitive type `str`: string slices", "file": "str-type/INDEX.md", "summary": "Open when code searches, splits, trims, slices, parses, escapes or converts text through `&str`.", "keywords": []},
+  {"topic": "Primitive type `slice`: `[T]`", "file": "slice-type/INDEX.md", "summary": "Open when code reads, splits, sorts, searches, copies or iterates over the elements of a slice, including one taken from a `Vec` or an array.", "keywords": []},
+  {"topic": "Primitive type `array`: `[T; N]`", "file": "array-type/INDEX.md", "summary": "Open when code creates, maps, splits, iterates over or converts an array of fixed size.", "keywords": []},
+  {"topic": "Primitive type `tuple`: `(T, U, ..)`", "file": "tuple-type/INDEX.md", "summary": "Open when code groups values of different types, compares or collects tuples, or converts them to and from arrays.", "keywords": []},
+  {"topic": "Primitive type `reference`: `&T` and `&mut T`", "file": "reference-type/INDEX.md", "summary": "Open when asking how references behave, which traits they implement, or how to get one out of a `Pin`.", "keywords": []},
+  {"topic": "Primitive type `pointer`: `*const T` and `*mut T`", "file": "pointer-type/INDEX.md", "summary": "Open when unsafe code creates, casts, moves, reads, writes or compares raw pointers.", "keywords": []},
+  {"topic": "Primitive type `fn`: function pointers", "file": "fn-type/INDEX.md", "summary": "Open when code stores, passes, casts or compares a pointer such as `fn(usize) -> bool`, or declares one with a foreign ABI.", "keywords": []},
+  {"topic": "Primitive type `never`: `!`", "file": "never-type/INDEX.md", "summary": "Open when a function does not return, an operation cannot fail, or an error message names the type `!`.", "keywords": []},
+  {"topic": "Float types", "file": "float-types/INDEX.md", "summary": "Open when code tests, compares, clamps or converts float values, or needs the limits, special values or raw bits of the type.", "keywords": ["f16", "f32", "f64", "f128"]},
+  {"topic": "Integer types", "file": "integer-types/INDEX.md", "summary": "Open when calling a method or constant of an integer type from `i8` to `isize` or from `u8` to `usize`.", "keywords": ["i8", "i16", "i32", "i64", "i128", "isize", "u8", "u16", "u32", "u64", "u128", "usize"]},
+  {"topic": "Primitive type `unit`: the value `()` and its traits", "file": "unit-type.md", "summary": "Open when a function has no return type, a semicolon turns the value of a block into `()`, or an iterator of results is collected only for its errors.", "keywords": []}
+]}

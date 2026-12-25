@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/core/ops/ranges/range-inclusive-struct", "topics": [
+  {"topic": "`std::ops::RangeInclusive` struct", "file": "range-inclusive-struct.md", "summary": "Open when working with `RangeInclusive`, a range bounded inclusively below and above (`start..=end`).", "keywords": []},
+  {"topic": "`RangeInclusive`: `new`", "file": "new.md", "summary": "Open when an inclusive range is built with a function call instead of the `..=` syntax.", "keywords": []},
+  {"topic": "`RangeInclusive`: `start`, `end` and `into_inner`", "file": "start-end-and-into-inner.md", "summary": "Open when the two limits are read back, which is unspecified after the range has been iterated.", "keywords": ["start", "end", "into_inner"]},
+  {"topic": "`RangeInclusive`: `contains`", "file": "contains.md", "summary": "Open when code tests membership in `start..=end`, with integers, floats and `NaN` as examples.", "keywords": []},
+  {"topic": "`RangeInclusive`: `is_empty`", "file": "is-empty.md", "summary": "Open when a range may hold nothing because its limits are reversed, incomparable or used up by iteration.", "keywords": []},
+  {"topic": "Traits implemented by `RangeInclusive`, with `RangeBounds` for unsized types", "file": "implemented-traits.md", "summary": "Open when a bound or conversion on `start..=end` fails to compile, or its limits are references to an unsized type.", "keywords": ["RangeBounds<T>"]},
+  {"topic": "`ops::RangeInclusive`: conversion with `From`", "file": "from-new-range-type.md", "summary": "Open when a value of the older range type and `std::range::RangeInclusive` must be converted, and an exhausted range panics.", "keywords": ["RangeInclusive<T>"]},
+  {"topic": "`RangeInclusive`: indexing slices and `str` with `[start..=end]`", "file": "slice-index-for-slices-and-str.md", "summary": "Open when slicing panics because a limit is out of bounds or the start is past the end, or a string is cut inside a character.", "keywords": ["RangeInclusive<usize>"]}
+]}

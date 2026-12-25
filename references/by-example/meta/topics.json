@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/by-example/meta", "topics": [
+  {"topic": "Meta: Documentation built with `cargo doc`", "file": "building-documentation.md", "summary": "Open when opening a crate's pages in the browser, or running only its documentation tests.", "keywords": []},
+  {"topic": "Doc comments with `///` and `//!`", "file": "doc-comments.md", "summary": "Open when describing a function, its arguments and an example in Markdown for `rustdoc`.", "keywords": []},
+  {"topic": "Doc attributes: `inline`, `no_inline` and `hidden`", "file": "doc-attributes.md", "summary": "Open when a re-export should appear in the docs in place, as a link or not at all.", "keywords": []},
+  {"topic": "Playground for documentation examples", "file": "playground.md", "summary": "Open when a \"Run\" button should appear in the docs through `html_playground_url`.", "keywords": []}
+]}

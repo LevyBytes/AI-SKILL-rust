@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/book/smart-pointers/reference-cycles", "topics": [
+  {"topic": "Reference Cycles Can Leak Memory: two lists that point to each other", "file": "two-lists-that-point-to-each-other.md", "summary": "Open when building a cycle from `RefCell<Rc<List>>` to see how it arises.", "keywords": []},
+  {"topic": "How a reference cycle leaks memory", "file": "how-a-reference-cycle-leaks-memory.md", "summary": "Open when counts never reach zero, or printing a structure overflows the stack.", "keywords": []},
+  {"topic": "Preventing Reference Cycles Using `Weak<T>`", "file": "preventing-reference-cycles-using-weak-t.md", "summary": "Open when choosing between strong and weak references with `Rc::downgrade` and `upgrade`.", "keywords": []},
+  {"topic": "Creating a Tree Data Structure of nodes that own their children", "file": "creating-a-tree-data-structure.md", "summary": "Open when a node should be shared by its parent and by a variable.", "keywords": []},
+  {"topic": "Adding a Reference from a Child to Its Parent: a parent field that holds a `Weak` reference", "file": "a-parent-field-that-holds-a-weak-reference.md", "summary": "Open when each node should know its parent without owning it.", "keywords": []},
+  {"topic": "Upgrading a `Weak` reference to reach the parent", "file": "upgrading-a-weak-reference-to-reach-the-parent.md", "summary": "Open when `leaf.parent.borrow().upgrade()` gives `None` first and `Some` later.", "keywords": []},
+  {"topic": "Visualizing Changes to `strong_count` and `weak_count`", "file": "visualizing-strong-count-and-weak-count.md", "summary": "Open when following both counts as an inner scope ends.", "keywords": []}
+]}

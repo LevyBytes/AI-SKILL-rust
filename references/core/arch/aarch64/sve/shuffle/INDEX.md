@@ -1,0 +1,42 @@
+# SVE: broadcasts, element extraction and permutes
+
+- Open when SVE code copies one lane or one `f32` or `f64` scalar everywhere, or into the active lanes only. [SVE: broadcasting floats with `svdup_lane` and `svdup_n`](svdup-f32-f64.md).
+- Open when SVE code copies one lane or one signed scalar everywhere, or into the active lanes only. [SVE: broadcasting `s8`, `s16` and `s32` values with `svdup_lane` and `svdup_n`](svdup-s8-s16-s32.md).
+- Open when SVE code copies one lane or one unsigned scalar everywhere, or into the active lanes only. [SVE: broadcasting `u8`, `u16` and `u32` values with `svdup_lane` and `svdup_n`](svdup-u8-u16-u32.md).
+- Open when SVE code copies one lane or one 64-bit integer everywhere, or into the active lanes only. [SVE: broadcasting `s64` and `u64` values with `svdup_lane` and `svdup_n`](svdup-s64-u64.md).
+- Open when SVE code turns one flag into an all-true or all-false `svbool_t`. [SVE: broadcasting a `bool` to a predicate with `svdup_n_b8` to `svdup_n_b64`](svdup-predicates.md).
+- Open when SVE code repeats four `f32` or two `f64` values, or one 128-bit part of a vector, everywhere. [SVE: broadcasting a quadword of floats with `svdupq_lane` and `svdupq_n`](svdupq-f32-f64.md).
+- Open when SVE code repeats a 128-bit row of `s8` to `s64` values, given as scalars or taken from a vector, everywhere. [SVE: broadcasting a quadword of signed integers with `svdupq_lane` and `svdupq_n`](svdupq-signed.md).
+- Open when SVE code repeats a 128-bit row of `u8` to `u64` values, given as scalars or taken from a vector, everywhere. [SVE: broadcasting a quadword of unsigned integers with `svdupq_lane` and `svdupq_n`](svdupq-unsigned.md).
+- Open when SVE code builds an `svbool_t` from 2, 4, 8 or 16 flags that recur in every quadword. [SVE: repeating a short predicate pattern with `svdupq_n_b8` to `svdupq_n_b64`](svdupq-predicates.md).
+- Open when SVE code needs lanes that hold base, base plus step and so on, such as induction variables. [SVE: linear series with `svindex`](svindex.md).
+- Open when SVE code takes active lanes from the first vector and inactive lanes from the second, as in a vector `if`. [SVE: choosing between two vectors with `svsel`](svsel.md).
+- Open when SVE code extracts the final true lane as a scalar and needs no fallback value. [SVE: the last active element with `svlastb`](svlastb.md).
+- Open when SVE code extracts the lane that follows the last true one as a scalar and needs no fallback value. [SVE: the element after the last active one with `svlasta`](svlasta.md).
+- Open when SVE code carries the last computed value out of a loop and keeps the old one when no lane is active, for `f32`, `f64` and `s8` to `s64` elements. [SVE: the last active element, or a fallback, with `svclastb` on `f32`, `f64` and `s8` to `s64`](svclastb-floats-and-signed.md).
+- Open when SVE code carries the last computed value out of a loop and keeps the old one when no lane is active, for `u8` to `u64` elements. [SVE: the last active element, or a fallback, with `svclastb` on `u8` to `u64`](svclastb-unsigned.md).
+- Open when SVE code carries a value between iterations and wants the lane that follows the last true one, or the old value when no lane is active, for `f32`, `f64` and `s8` to `s64` elements. [SVE: the element after the last active one, or a fallback, with `svclasta` on `f32`, `f64` and `s8` to `s64`](svclasta-floats-and-signed.md).
+- Open when SVE code carries a value between iterations and wants the lane that follows the last true one, or the old value when no lane is active, for `u8` to `u64` elements. [SVE: the element after the last active one, or a fallback, with `svclasta` on `u8` to `u64`](svclasta-unsigned.md).
+- Open when SVE code filters a vector by packing the selected 32 or 64-bit lanes together and filling the rest with zeros. [SVE: packing active elements with `svcompact`](svcompact.md).
+- Open when SVE code takes the active segment of one vector and appends the start of another. [SVE: splicing two vectors with `svsplice`](svsplice.md).
+- Open when SVE code slides across a pair of vectors by an immediate number of elements. [SVE: extracting a window from two vectors with `svext`](svext.md).
+- Open when SVE code moves every lane up by one and puts a new value into lane zero. [SVE: shifting in a scalar with `svinsr`](svinsr.md).
+- Open when SVE code permutes lanes by a vector of indices. [SVE: table lookup in one vector with `svtbl`](svtbl.md).
+- Open when SVE code turns a vector or predicate back to front. [SVE: reversing all elements with `svrev`](svrev.md).
+- Open when SVE code swaps the byte order inside each lane, as for endian conversion, for `s16` to `s64` elements. [SVE: reversing bytes with `svrevb` on `s16` to `s64`](svrevb-s16-s32-s64.md).
+- Open when SVE code swaps the byte order inside each lane, as for endian conversion, for `u16` to `u64` elements. [SVE: reversing bytes with `svrevb` on `u16` to `u64`](svrevb-u16-u32-u64.md).
+- Open when SVE code swaps the 16-bit parts inside 32 or 64-bit lanes. [SVE: reversing halfwords within elements with `svrevh`](svrevh.md).
+- Open when SVE code swaps the two 32-bit halves of 64-bit lanes. [SVE: reversing words within elements with `svrevw`](svrevw.md).
+- Open when SVE code merges the first halves of two vectors element by element. [SVE: interleaving low halves with `svzip1`](svzip1.md).
+- Open when SVE code merges the second halves of two vectors element by element. [SVE: interleaving high halves with `svzip2`](svzip2.md).
+- Open when SVE code separates interleaved data and keeps the first member of each pair. [SVE: concatenating even elements with `svuzp1`](svuzp1.md).
+- Open when SVE code separates interleaved data and keeps the second member of each pair. [SVE: concatenating odd elements with `svuzp2`](svuzp2.md).
+- Open when SVE code transposes 2 by 2 blocks and needs the even-numbered elements of both inputs. [SVE: interleaving even elements with `svtrn1`](svtrn1.md).
+- Open when SVE code transposes 2 by 2 blocks and needs the odd-numbered elements of both inputs. [SVE: interleaving odd elements with `svtrn2`](svtrn2.md).
+- Open when SVE code merges the first halves of two vectors in 128-bit blocks, with the `f64mm` feature. [SVE: interleaving quadwords from low halves with `svzip1q`](svzip1q.md).
+- Open when SVE code merges the second halves of two vectors in 128-bit blocks, with the `f64mm` feature. [SVE: interleaving quadwords from high halves with `svzip2q`](svzip2q.md).
+- Open when SVE code separates interleaved 128-bit blocks and keeps the first of each pair, with the `f64mm` feature. [SVE: concatenating even quadwords with `svuzp1q`](svuzp1q.md).
+- Open when SVE code separates interleaved 128-bit blocks and keeps the second of each pair, with the `f64mm` feature. [SVE: concatenating odd quadwords with `svuzp2q`](svuzp2q.md).
+- Open when SVE code transposes 128-bit blocks and needs the even-numbered ones, with the `f64mm` feature. [SVE: interleaving even quadwords with `svtrn1q`](svtrn1q.md).
+- Open when SVE code transposes 128-bit blocks and needs the odd-numbered ones, with the `f64mm` feature. [SVE: interleaving odd quadwords with `svtrn2q`](svtrn2q.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

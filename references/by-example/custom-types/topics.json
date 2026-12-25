@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/by-example/custom-types", "topics": [
+  {"topic": "Custom Types: Structures", "file": "structures.md", "summary": "Open when writing a unit, tuple or named-field struct and taking its fields apart.", "keywords": []},
+  {"topic": "Enums with different kinds of variants", "file": "enums.md", "summary": "Open when one type should cover events such as a page load, a key press and a click, or an enum name needs a shorter alias.", "keywords": []},
+  {"topic": "`use` for enum variants", "file": "use-for-enum-variants.md", "summary": "Open when writing `Beginner` instead of `Stage::Beginner`.", "keywords": []},
+  {"topic": "C-like enums", "file": "c-like-enums.md", "summary": "Open when variants should have numbers and be cast to integers with `as`.", "keywords": []},
+  {"topic": "Testcase: linked-list", "file": "linked-list-with-an-enum.md", "summary": "Open when building a list from `Cons(u32, Box<List>)` with methods for its length and text.", "keywords": []},
+  {"topic": "Constants: `const` and `static`", "file": "constants.md", "summary": "Open when a program needs a global value with a type annotation, or tries to change one.", "keywords": []}
+]}

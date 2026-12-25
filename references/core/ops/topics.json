@@ -1,0 +1,16 @@
+{"schema_version": 1, "owner": "references/core/ops", "topics": [
+  {"topic": "Overloading arithmetic operators", "file": "arithmetic-operators/INDEX.md", "summary": "Open when `+`, `-`, `*`, `/`, `%`, unary minus or their assignment forms should work on a custom type.", "keywords": []},
+  {"topic": "Overloading bitwise and shift operators", "file": "bitwise-operators/INDEX.md", "summary": "Open when `&`, `|`, `^`, `!`, `<<`, `>>` or their assignment forms should work on a custom type.", "keywords": []},
+  {"topic": "Dereferencing: `Deref`, `DerefMut` and `Receiver`", "file": "deref-trait/INDEX.md", "summary": "Open when a smart pointer should act like the value it points to, through `*v`, coercion or method calls.", "keywords": []},
+  {"topic": "`std::ops::Drop` trait", "file": "drop-trait/INDEX.md", "summary": "Open when implementing, calling or bounding on `Drop`: custom code within the destructor.", "keywords": []},
+  {"topic": "Closure and function pointer traits", "file": "closure-traits/INDEX.md", "summary": "Open when a parameter, field or return value is a closure or function and the right call trait must be chosen.", "keywords": []},
+  {"topic": "Range types and range bound traits", "file": "ranges/INDEX.md", "summary": "Open when `a..b`, `a..=b`, `..` or another range expression is stored, passed as a bound or used for slicing.", "keywords": []},
+  {"topic": "`ControlFlow`, `Try` and the `?` operator", "file": "early-return/INDEX.md", "summary": "Open when an operation should stop early, or `?` should work on a custom type.", "keywords": []},
+  {"topic": "Coroutines: `Coroutine` and `CoroutineState`", "file": "coroutine-trait/INDEX.md", "summary": "Open when code creates, resumes or implements coroutines that yield values.", "keywords": []},
+  {"topic": "`std::ops` module: which operators can be overloaded", "file": "ops-module.md", "summary": "Open when learning what an operator trait should look like, or that `=`, `&&` and `||` have none.", "keywords": []},
+  {"topic": "`std::ops`: overloading `+` and `-` for a `Point` struct", "file": "example-point-with-add-and-sub.md", "summary": "Open when a first complete example of operator overloading is wanted.", "keywords": []},
+  {"topic": "`std::ops::Index` trait", "file": "index-trait.md", "summary": "Open when `container[index]` should read an element of a custom type.", "keywords": ["Output", "index"]},
+  {"topic": "`std::ops::IndexMut` trait", "file": "index-mut-trait.md", "summary": "Open when `container[index] = value` or a mutable borrow by index should work on a custom type.", "keywords": ["index_mut"]},
+  {"topic": "`std::ops::CoerceUnsized` trait", "file": "coerce-unsized-trait.md", "summary": "Open when a smart pointer to a sized type should convert to one that points to `dyn Trait` or a slice.", "keywords": []},
+  {"topic": "`std::ops::DispatchFromDyn` trait", "file": "dispatch-from-dyn-trait.md", "summary": "Open when a method with `self: CustomPointer<Self>` must stay callable on trait objects.", "keywords": []}
+]}

@@ -1,0 +1,24 @@
+# `test` crate
+
+- Open when writing, running or reporting a nightly benchmark. [`test::bench` module](bench/INDEX.md).
+- Open when setting the options of a test run in code, or reading results, metrics and execution times. [`test::test` module](test/INDEX.md).
+- Open when computing the mean, spread or percentiles of measurements. [`test::stats` module](stats/INDEX.md).
+- Open when using the unstable `test` crate for benchmarks or a custom test runner. [`test` crate](test-crate.md).
+- Open when choosing whether test output is colored always, never or by detection. [`test::ColorConfig` enum](color-config-enum.md).
+- Open when working with `OutputFormat`: format of the test results output. [`test::OutputFormat` enum](output-format-enum.md).
+- Open when telling unit tests, integration tests and documentation tests apart in a custom runner. [`test::TestType` enum](test-type-enum.md).
+- Open when deciding whether a test name is padded on the right. [`test::NamePadding` enum](name-padding-enum.md).
+- Open when giving a hand-built test a static, computed or aligned name, or reading that name as text. [`test::TestName` enum](test-name-enum.md).
+- Open when wrapping a static function, a closure or a benchmark so that a custom runner can execute it. [`test::TestFn` enum](test-fn-enum.md).
+- Open when a custom runner needs the number that identifies one test in a run. [`test::TestId` struct](test-id-struct.md).
+- Open when describing a test by its name, source location, ignore reason, expected panic and type. [`test::TestDesc` struct](test-desc-struct.md).
+- Open when pairing a test's description with the code it runs, or building an entry for a documentation test. [`test::TestDescAndFn` struct](test-desc-and-fn-struct.md).
+- Open when working with `TestListOrder`: whether a `TestList`'s tests are known to be sorted by name. [`test::TestListOrder` enum](test-list-order-enum.md).
+- Open when working with `TestList`, a list of tests, tagged with whether they are sorted by name. [`test::TestList` struct](test-list-struct.md).
+- Open when a custom harness executes a list of tests or a single one and reports the results. [`test::run_tests_console`, `run_tests` and `run_test`](run-tests-console-run-tests-and-run-test.md).
+- Open when choosing the entry point that `rustc --test` or a custom harness calls, under unwinding or aborting panics. [`test::test_main`, `test_main_env_args` and `test_main_env_args_abort`](test-main-and-its-env-args-variants.md).
+- Open when using `print_merged_doctests_times`: public API used by rustdoc to display the `total` and `compilation` times in the expected format. [`test::print_merged_doctests_times` function](print-merged-doctests-times-function.md).
+- Open when a test function returns a `Result` or exit code and the harness decides whether it failed. [`test::assert_test_result` function](assert-test-result-function.md).
+- Open when a custom harness selects which tests to run or turns its benchmarks into tests. [`test::filter_tests` and `convert_benchmarks_to_tests`](filter-tests-and-convert-benchmarks-to-tests.md).
+- Open when using `ERROR_EXIT_CODE`: process exit code to be used to indicate test failures. [`test::ERROR_EXIT_CODE` constant](error-exit-code-constant.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

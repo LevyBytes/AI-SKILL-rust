@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/compiler-crates/proc-macro/token-tree-enum", "topics": [
+  {"topic": "`proc_macro::TokenTree` enum", "file": "token-tree-enum.md", "summary": "Open when reading the declaration and main documentation of `TokenTree`, a single token or a delimited sequence of token trees (e.g., `[1, (), ..]`).", "keywords": []},
+  {"topic": "`TokenTree`: `span` and `set_span`", "file": "span-and-set-span.md", "summary": "Open when reading or replacing the source location of any kind of token without matching on its variant.", "keywords": ["span", "set_span"]},
+  {"topic": "`TokenTree`: conversion into `TokenStream` with `From` and `FromIterator`", "file": "impl-from-and-from-iterator.md", "summary": "Open when one token or an iterator of tokens must become a stream.", "keywords": ["From<TokenTree>", "FromIterator<TokenTree>"]},
+  {"topic": "`TokenTree`: printing with `Debug` and `Display`", "file": "impl-debug-and-display.md", "summary": "Open when logging a token or turning it back into source text.", "keywords": ["Debug", "Display"]}
+]}

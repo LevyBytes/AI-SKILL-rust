@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/core/io/borrowed-cursor-struct", "topics": [
+  {"topic": "`std::io::BorrowedCursor` struct", "file": "borrowed-cursor-struct.md", "summary": "Open when learning the two ways of writing into the unfilled part of a `BorrowedBuf`.", "keywords": []},
+  {"topic": "`BorrowedCursor`: `reborrow`", "file": "reborrow.md", "summary": "Open when a cursor is passed to a helper function and still needed afterwards.", "keywords": []},
+  {"topic": "`BorrowedCursor`: `capacity` and `written`", "file": "capacity-and-written.md", "summary": "Open when a reader checks how much room is left or how much it has put in.", "keywords": ["capacity", "written"]},
+  {"topic": "`BorrowedCursor`: `is_init`, `set_init` and `ensure_init`", "file": "is-init-set-init-and-ensure-init.md", "summary": "Open when the unfilled bytes must count as initialized before they are handed out as an ordinary slice.", "keywords": ["is_init", "set_init", "ensure_init"]},
+  {"topic": "`BorrowedCursor`: writing in place with `as_mut`, `advance` and `advance_checked`", "file": "as-mut-advance-and-advance-checked.md", "summary": "Open when code fills the memory directly and must then move the cursor past the new elements.", "keywords": ["as_mut", "advance_checked", "advance"]},
+  {"topic": "`BorrowedCursor`: `append`", "file": "append.md", "summary": "Open when a slice is copied into the free part of the buffer.", "keywords": []},
+  {"topic": "`BorrowedCursor`: back to a `BorrowedBuf` with `with_unfilled_buf` and `From`", "file": "with-unfilled-buf-and-from.md", "summary": "Open when the remaining room is needed as a buffer of its own.", "keywords": ["with_unfilled_buf", "From<BorrowedCursor<'data, T>>"]}
+]}

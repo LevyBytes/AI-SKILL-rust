@@ -1,0 +1,18 @@
+{"schema_version": 1, "owner": "references/core/primitive-types/str-type", "topics": [
+  {"topic": "`str`: subslices and character boundaries", "file": "slicing/INDEX.md", "summary": "Open when taking a part of a string by byte index, dividing it in two, or finding an index that does not cut a character.", "keywords": []},
+  {"topic": "`str`: iterating over characters, bytes and lines", "file": "iterating/INDEX.md", "summary": "Open when a loop walks through text one character, byte or line at a time.", "keywords": []},
+  {"topic": "`str`: searching and matching patterns", "file": "searching/INDEX.md", "summary": "Open when testing for a substring, finding its position, or visiting every match of a character, string or closure.", "keywords": []},
+  {"topic": "`str`: splitting text", "file": "splitting/INDEX.md", "summary": "Open when cutting a string at whitespace, a delimiter or any pattern into parts.", "keywords": []},
+  {"topic": "`str`: trimming and removing prefixes", "file": "trimming/INDEX.md", "summary": "Open when removing whitespace, repeated characters, a prefix or a suffix from the ends of a string.", "keywords": []},
+  {"topic": "`str`: ASCII and letter case", "file": "ascii-and-case/INDEX.md", "summary": "Open when testing text for ASCII, comparing it without regard to case, or changing case in place.", "keywords": []},
+  {"topic": "`str`: escaping for output", "file": "escaping/INDEX.md", "summary": "Open when printing text with special characters shown as escape sequences.", "keywords": []},
+  {"topic": "`str`: UTF-8 bytes, pointers and UTF-16", "file": "utf8-and-bytes/INDEX.md", "summary": "Open when converting between a string slice and bytes, checking UTF-8, or passing the text to an API that wants a pointer or UTF-16.", "keywords": []},
+  {"topic": "Primitive type `str`: literals, representation and the UTF-8 invariant", "file": "str-type.md", "summary": "Open when asking what a `&str` consists of, what `&'static str` means, or what happens when it holds bytes that are not UTF-8.", "keywords": []},
+  {"topic": "`str`: `len` and `is_empty`", "file": "len-and-is-empty.md", "summary": "Open when asking why the length of a string is counted in bytes and not in characters.", "keywords": ["len", "is_empty"]},
+  {"topic": "`str`: `parse`", "file": "parse.md", "summary": "Open when turning text into a number or any type with `FromStr`, or fixing an error that asks for type annotations.", "keywords": []},
+  {"topic": "`str`: `copy_from_str`", "file": "copy-from-str.md", "summary": "Open when overwriting part of a string in place with another of the same byte length.", "keywords": []},
+  {"topic": "`str`: `as_str`", "file": "as-str.md", "summary": "Open when getting a `&str` out of a container such as `Box<str>` or `Arc<str>`.", "keywords": []},
+  {"topic": "`str`: `Ord` and `PartialOrd`", "file": "impl-ord-and-partial-ord.md", "summary": "Open when sorting or comparing strings and asking why the byte order is not alphabetical.", "keywords": ["Ord", "PartialOrd"]},
+  {"topic": "`str`: `Default` for `&str` and `&mut str`", "file": "impl-default.md", "summary": "Open when a field or a generic function needs an empty string slice.", "keywords": ["&str", "&mut str"]},
+  {"topic": "Traits implemented by `str`: indexing, conversion, comparison and formatting", "file": "conversion-comparison-and-formatting-impls.md", "summary": "Open when a bound needs `AsRef`, `Hash`, `PartialEq`, `Display` or `Index` for a string slice.", "keywords": ["Index", "IndexMut", "AsRef", "AsMut", "TryFrom", "Pattern", "CloneToUninit", "StructuralPartialEq", "ConstParamTy_", "PartialEq", "Hash", "Ord", "Eq", "PartialOrd", "Default", "Debug", "Display", "Error", "SliceIndex"]}
+]}

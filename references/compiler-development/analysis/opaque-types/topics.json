@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/compiler-development/analysis/opaque-types", "topics": [
+  {"topic": "Inferring the hidden type of `impl Trait`", "file": "hidden-type-inference/INDEX.md", "summary": "Open when changing how type checking, queries or borrowck find the concrete type behind an opaque type.", "keywords": []},
+  {"topic": "Region restrictions on opaque type arguments", "file": "region-restrictions/INDEX.md", "summary": "Open when borrowck rejects a defining use because of the lifetimes or generic arguments it names.", "keywords": []},
+  {"topic": "Return-position `impl Trait` in traits (RPITIT)", "file": "return-position-impl-trait-in-trait/INDEX.md", "summary": "Open when trait methods that return `impl Trait` or are `async fn` are lowered to synthetic associated types.", "keywords": []},
+  {"topic": "Opaque types: type alias `impl Trait`", "file": "type-alias-impl-trait.md", "summary": "Open when an alias such as `type Foo = impl Bar` should expose only traits, or its desugaring matters.", "keywords": []},
+  {"topic": "Opaque types: defining use sites", "file": "defining-use-sites.md", "summary": "Open when asking which functions, children or siblings may fix the concrete type of an opaque alias.", "keywords": []}
+]}

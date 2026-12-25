@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/book/common-collections", "topics": [
+  {"topic": "Vectors", "file": "vectors/INDEX.md", "summary": "Open when creating, filling, reading or iterating a `Vec<T>`.", "keywords": []},
+  {"topic": "Strings", "file": "strings/INDEX.md", "summary": "Open when building, joining, slicing or iterating UTF-8 text, or indexing it fails.", "keywords": []},
+  {"topic": "Hash maps", "file": "hash-maps/INDEX.md", "summary": "Open when looking up, inserting or updating values by key in a `HashMap<K, V>`.", "keywords": []},
+  {"topic": "Common Collections: vectors, strings and hash maps", "file": "choosing-a-collection.md", "summary": "Open when deciding which standard collection suits the data.", "keywords": []},
+  {"topic": "Common collections: Summary and exercises", "file": "collections-exercises.md", "summary": "Open when wanting practice tasks on vectors, strings and hash maps, such as median and mode or pig latin.", "keywords": []}
+]}

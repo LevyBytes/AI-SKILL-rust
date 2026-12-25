@@ -1,0 +1,28 @@
+# Hexagon scalar: addition, subtraction, averages and absolute values
+
+- Open when summing two registers, a register and an immediate, or a high or low halfword of each, the halfword sums optionally shifted left by 16. [Hexagon scalar: `add` with a 32-bit result, plain (`Q6_R_add_RR`, `Q6_R_add_RI`, `Q6_R_add_RhRl_s16`)](add-32-bit-result-plain.md).
+- Open when a sum of two registers or of two halfwords must clamp instead of wrapping. [Hexagon scalar: `add` with a 32-bit result, saturating (`Q6_R_add_RR_sat`, `Q6_R_add_RhRl_sat_s16`)](add-32-bit-result-saturating.md).
+- Open when summing two register pairs, plain or saturating, or a register and a pair. [Hexagon scalar: `add` with a 64-bit result (`Q6_P_add_PP`, `Q6_P_add_PP_sat`, `Q6_P_add_RP`)](add-64-bit-result.md).
+- Open when taking the difference of two registers, of an immediate and a register, or of a high or low halfword of each, the halfword forms optionally shifted left by 16. [Hexagon scalar: `sub` with a 32-bit result, plain (`Q6_R_sub_RR`, `Q6_R_sub_IR`, `Q6_R_sub_RhRl_s16`)](sub-32-bit-result-plain.md).
+- Open when a difference of two registers or of two halfwords must clamp instead of wrapping. [Hexagon scalar: `sub` with a 32-bit result, saturating (`Q6_R_sub_RR_sat`, `Q6_R_sub_RhRl_sat_s16`)](sub-32-bit-result-saturating.md).
+- Open when subtracting one register pair from another. [Hexagon scalar: `sub` with a 64-bit result (`Q6_P_sub_PP`)](sub-64-bit-result.md).
+- Open when one instruction should compute `Rx += Rs + Rt`, `Rx += Rt - Rs` or `Rx -= Rs + Rt`, two of them also with an immediate. [Hexagon scalar: adding to or subtracting from an accumulator with `addacc`, `subacc` and `addnac`](addacc-subacc-and-addnac.md).
+- Open when combining two registers and an immediate in one instruction, as `Rs + (Ru + #s6)` or `Rs + (#s6 - Ru)`. [Hexagon scalar: three-operand sums with `add_add` and `add_sub`](add-add-and-add-sub.md).
+- Open when a register or register pair needs its magnitude, with a saturating form for `i32`. [Hexagon scalar: absolute value with `abs`](abs.md).
+- Open when flipping the sign of a register or register pair, with a saturating form for `i32`. [Hexagon scalar: negation with `neg`](neg.md).
+- Open when summing bytes, halfwords or words lane by lane, with saturating forms for halfwords and words. [Hexagon scalar: packed addition with `vaddb`, `vaddh` and `vaddw`](vaddb-vaddh-and-vaddw.md).
+- Open when summing unsigned byte or halfword lanes of registers or pairs, including the saturating forms. [Hexagon scalar: packed unsigned addition with `vaddub` and `vadduh`](vaddub-and-vadduh.md).
+- Open when the halfword lanes of two register pairs are summed and the result should fit one 32-bit register. [Hexagon scalar: packed halfword addition saturated to unsigned bytes with `vaddhub`](vaddhub.md).
+- Open when taking lane-by-lane differences of bytes, halfwords or words, with saturating forms for halfwords and words. [Hexagon scalar: packed subtraction with `vsubb`, `vsubh` and `vsubw`](vsubb-vsubh-and-vsubw.md).
+- Open when taking differences of unsigned byte or halfword lanes, including the saturating forms. [Hexagon scalar: packed unsigned subtraction with `vsubub` and `vsubuh`](vsubub-and-vsubuh.md).
+- Open when averaging two halfword or word vectors, plain or with the `rnd` and `crnd` rounding forms. [Hexagon scalar: packed signed averages with `vavgh` and `vavgw`](vavgh-and-vavgw.md).
+- Open when averaging two unsigned byte, halfword or word vectors, plain or rounded. [Hexagon scalar: packed unsigned averages with `vavgub`, `vavguh` and `vavguw`](vavgub-vavguh-and-vavguw.md).
+- Open when averaging one halfword or word vector with the negative of another, plain or with rounding and saturation. [Hexagon scalar: packed negative averages with `vnavgh` and `vnavgw`](vnavgh-and-vnavgw.md).
+- Open when every halfword or word lane of a pair needs its magnitude, optionally saturated. [Hexagon scalar: packed absolute values with `vabsh` and `vabsw`](vabsh-and-vabsw.md).
+- Open when measuring how far apart two register pairs are lane by lane, without summing the distances. [Hexagon scalar: packed absolute differences with `vabsdiffb`, `vabsdiffub`, `vabsdiffh` and `vabsdiffw`](vabsdiffb-vabsdiffub-vabsdiffh-and-vabsdiffw.md).
+- Open when the distances between unsigned bytes of two pairs should be reduced to totals, fresh or added to an accumulator pair. [Hexagon scalar: sums of absolute differences with `vrsadub` and `vrsadubacc`](vrsadub-and-vrsadubacc.md).
+- Open when the byte lanes of two pairs should be added across, fresh or into an accumulator pair. [Hexagon scalar: reducing sums of unsigned bytes with `vraddub` and `vraddubacc`](vraddub-and-vraddubacc.md).
+- Open when the signed or unsigned halfword lanes of two register pairs should be reduced to one 32-bit value. [Hexagon scalar: reducing sums of halfwords with `vraddh` and `vradduh`](vraddh-and-vradduh.md).
+- Open when a register controls which halfword lanes of a pair change sign, with or without reduction into an accumulator pair. [Hexagon scalar: conditional negation of halfwords with `vcnegh` and `vrcneghacc`](vcnegh-and-vrcneghacc.md).
+- Open when a register value should be wrapped by a modulus held in another register in one instruction. [Hexagon scalar: modulo wrap with `modwrap`](modwrap.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

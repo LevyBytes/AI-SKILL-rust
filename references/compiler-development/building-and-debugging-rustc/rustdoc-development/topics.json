@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/compiler-development/building-and-debugging-rustc/rustdoc-development", "topics": [
+  {"topic": "Rustdoc overview: from compiler internals to pages", "file": "rustdoc-overview.md", "summary": "Open when starting on `librustdoc` and asking how it drives `rustc` and which two steps turn a crate into documentation.", "keywords": []},
+  {"topic": "Rustdoc cheat sheet: building, running and testing", "file": "build-and-test-cheat-sheet.md", "summary": "Open when looking up the `./x` commands for a local `rustdoc`, its generated docs, JavaScript checks and test suites.", "keywords": []},
+  {"topic": "Code structure of `src/librustdoc`", "file": "code-structure.md", "summary": "Open when locating the source files for HTML printing, cleaned types, doctests, Markdown or the frontend scripts.", "keywords": []},
+  {"topic": "Rustdoc constraints: no JavaScript, `file:///` pages and unchecked function bodies", "file": "browser-and-type-check-constraints.md", "summary": "Open when a `rustdoc` change relies on a browser feature or on type-checked bodies and must work within what is supported.", "keywords": []},
+  {"topic": "Multiple runs, same output directory: cross-crate files", "file": "multiple-runs-same-output-directory.md", "summary": "Open when documentation of several crates shares one directory and `search-index` or `implementors` files are updated.", "keywords": []},
+  {"topic": "Use cases: standard library docs, docs.rs, local and self-hosted docs", "file": "where-rustdoc-output-is-used.md", "summary": "Open when judging who is affected by a `rustdoc` change and how soon it reaches published documentation.", "keywords": []}
+]}

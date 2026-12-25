@@ -1,0 +1,12 @@
+{"schema_version": 1, "owner": "references/unsafe-rust/implementing-arc-and-mutex", "topics": [
+  {"topic": "Implementing Arc: Layout", "file": "layout.md", "summary": "Open when choosing `NonNull<ArcInner<T>>`, `PhantomData` and an atomic count as fields.", "keywords": []},
+  {"topic": "Base Code: Constructing the Arc", "file": "constructing-the-arc.md", "summary": "Open when writing `new`, which starts the count at 1.", "keywords": []},
+  {"topic": "Base Code: Send and Sync for `Arc`", "file": "send-and-sync.md", "summary": "Open when asking why both traits require `T: Sync + Send`.", "keywords": []},
+  {"topic": "Base Code: Getting the `ArcInner` and Deref", "file": "deref.md", "summary": "Open when turning the inner pointer into `&T`.", "keywords": []},
+  {"topic": "Base Code: the struct, `new`, `Send`, `Sync` and `Deref` together", "file": "base-code-together.md", "summary": "Open when wanting the state of the example before cloning is added.", "keywords": []},
+  {"topic": "Cloning: incrementing the reference count of `Arc`", "file": "incrementing-the-reference-count-of-arc.md", "summary": "Open when asking why `Relaxed` is enough for `fetch_add`.", "keywords": []},
+  {"topic": "Guarding against reference count overflow", "file": "guarding-against-reference-count-overflow.md", "summary": "Open when leaked clones could wrap the counter, so the program aborts past `isize::MAX`.", "keywords": []},
+  {"topic": "Dropping: Decrementing the count and memory ordering", "file": "decrementing-the-count-and-memory-ordering.md", "summary": "Open when choosing `Release` for `fetch_sub` and an `Acquire` fence before the last drop.", "keywords": []},
+  {"topic": "Freeing the data behind an `Arc`", "file": "freeing-the-data-behind-an-arc.md", "summary": "Open when the last owner turns the pointer back into a `Box`.", "keywords": []},
+  {"topic": "Final Code of `Arc`", "file": "final-code.md", "summary": "Open when wanting the complete reference-counted pointer in one file.", "keywords": []}
+]}

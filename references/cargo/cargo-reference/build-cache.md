@@ -1,0 +1,81 @@
+# Build cache: the layout of the `target` and build directories
+
+Cargo stores the output of a build into the "target" and "build" directories. By default,
+both directories point to a directory named `target` in the root of your
+[*workspace*](../appendix-glossary/package-project-workspace-and-member.md#workspace). To change the location of the target-dir, you can set the
+`CARGO_TARGET_DIR` [environment variable](environment-variables/variables-cargo-reads.md), the [`build.target-dir`](configuration/compiler-settings/build-target-dir-and-build-dir.md#buildtarget-dir) config
+value, or the `--target-dir` command-line flag. To change the location of the build-dir, you can set the
+`CARGO_BUILD_BUILD_DIR` [environment variable](environment-variables/variables-cargo-reads.md) or the [`build.build-dir`](configuration/compiler-settings/build-target-dir-and-build-dir.md#buildbuild-dir) config value.
+
+Artifacts are split in two categories:
+
+* Final build artifacts
+  * Final build artifacts are output meant for end users of Cargo
+  * e.g. binaries for bin crates, output of `cargo doc`, Cargo `--timings` reports
+  * Stored in the target-dir
+* Intermediate build artifacts
+  * Intermediate build artifacts are internal to Cargo and the Rust compiler
+  * End users will generally not need to interact with intermediate build artifacts
+  * Stored in the Cargo build-dir
+
+The directory layout depends on whether or not you are using the `--target`
+flag to build for a specific platform. If `--target` is not specified, Cargo
+runs in a mode where it builds for the host architecture. The output goes into
+the root of the target directory, with each [profile](profiles/defining-and-changing-profiles.md) stored in a separate
+subdirectory:
+
+Directory | Description
+----------|------------
+`target/debug/` | Contains output for the `dev` profile.
+`target/release/` | Contains output for the `release` profile (with the `--release` option).
+`target/foo/` | Contains build output for the `foo` profile (with the `--profile=foo` option).
+
+For historical reasons, the `dev` and `test` profiles are stored in the
+`debug` directory, and the `release` and `bench` profiles are stored in the
+`release` directory. User-defined profiles are stored in a directory with the
+same name as the profile.
+
+When building for another target with `--target`, the output is placed in a
+directory with the name of the [target](../appendix-glossary/target-and-test-targets.md#target):
+
+Directory | Example
+----------|--------
+`target/<tuple>/debug/` | `target/thumbv7em-none-eabihf/debug/`
+`target/<tuple>/release/` | `target/thumbv7em-none-eabihf/release/`
+
+> [!NOTE]
+> When not using `--target`, this has a consequence that Cargo will
+> share your dependencies with build scripts and proc macros. [`RUSTFLAGS`](configuration/compiler-settings/build-rustflags-and-rustdocflags.md#buildrustflags)
+> will be shared with every `rustc` invocation. With the `--target` flag,
+> build scripts and proc macros are built separately (for the host
+> architecture), and do not share `RUSTFLAGS`.
+
+Within the profile directory (such as `debug` or `release`), artifacts are
+placed into the following directories:
+
+Directory | Description
+----------|------------
+`target/debug/` | Contains the output of the package being built (the [binary executables](the-manifest-format/cargo-targets/library-and-binaries.md#binaries) and [library targets](the-manifest-format/cargo-targets/library-and-binaries.md#library)).
+`target/debug/examples/` | Contains [example targets](the-manifest-format/cargo-targets/examples.md).
+
+Some commands place their output in dedicated directories in the top level of
+the `target` directory:
+
+Directory | Description
+----------|------------
+`target/doc/` | Contains rustdoc documentation ([`cargo doc`](../cargo-commands/build-commands/cargo-doc/cargo-doc-description.md)).
+`target/package/` | Contains the output of the [`cargo package`](../cargo-commands/publishing-commands/cargo-package/cargo-package-description.md).
+
+Cargo also creates several other directories and files in the build-dir needed for the build
+process. The build-dir layout is considered internal to Cargo, and is subject to
+change. Some of these directories are:
+
+Directory | Description
+----------|------------
+`<build-dir>/debug/incremental/` | `rustc` [incremental output](profiles/incremental.md), a cache used to speed up subsequent builds.
+`<build-dir>/debug/build/` | Build step results including compilation artifacts and [build script](build-scripts/overview-and-life-cycle.md) output.
+
+> [!NOTE]
+> The build-dir layout was changed in Cargo 1.100.0, thus prior versions use a different layout. (see [#15010](https://github.com/rust-lang/cargo/issues/15010))
+
+Source: [`build-cache`](https://doc.rust-lang.org/1.100.1/cargo/reference/build-cache.html).

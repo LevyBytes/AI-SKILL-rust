@@ -1,0 +1,12 @@
+{"schema_version": 1, "owner": "references/core/primitive-types/str-type/splitting", "topics": [
+  {"topic": "`str`: `split_whitespace`", "file": "split-whitespace.md", "summary": "Open when breaking text into words at any run of Unicode whitespace, without empty parts.", "keywords": []},
+  {"topic": "`str`: `split_ascii_whitespace`", "file": "split-ascii-whitespace.md", "summary": "Open when breaking text into words where only ASCII spaces, tabs and line endings separate them.", "keywords": []},
+  {"topic": "`str`: `split`", "file": "split.md", "summary": "Open when cutting text at a delimiter, set of characters or closure, or asking whether the returned iterator can run backward.", "keywords": ["split"]},
+  {"topic": "`str`: `split` examples", "file": "split-examples.md", "summary": "Open when `split` returns unexpected empty strings, or when looking for a model with several delimiters or a closure.", "keywords": []},
+  {"topic": "`str`: `split_inclusive`", "file": "split-inclusive.md", "summary": "Open when cutting text after each match so that every part keeps its delimiter.", "keywords": []},
+  {"topic": "`str`: `rsplit`", "file": "rsplit.md", "summary": "Open when cutting text at a pattern and visiting the last part first.", "keywords": []},
+  {"topic": "`str`: `split_terminator` and `rsplit_terminator`", "file": "split-terminator-and-rsplit-terminator.md", "summary": "Open when each item ends with the delimiter and no empty part should follow the final one.", "keywords": ["split_terminator", "rsplit_terminator"]},
+  {"topic": "`str`: `splitn`", "file": "splitn.md", "summary": "Open when cutting text into at most `n` parts from the front, with the rest left whole in the last part.", "keywords": []},
+  {"topic": "`str`: `rsplitn`", "file": "rsplitn.md", "summary": "Open when cutting text into at most `n` parts from the back, with the front left whole in the last part.", "keywords": []},
+  {"topic": "`str`: `split_once` and `rsplit_once`", "file": "split-once-and-rsplit-once.md", "summary": "Open when dividing text such as `key=value` in two at the first or last delimiter.", "keywords": ["split_once", "rsplit_once"]}
+]}

@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/cargo/cargo-reference/unstable-features/build-scripts-and-host", "topics": [
+  {"topic": "Metabuild: declarative build scripts", "file": "metabuild.md", "summary": "Open when a `metabuild` list of build dependencies should replace a handwritten `build.rs`.", "keywords": []},
+  {"topic": "Multiple build scripts in one package", "file": "multiple-build-scripts.md", "summary": "Open when `package.build` should be an array of files, and code reads each script's directory through `<script-name>_OUT_DIR`.", "keywords": []},
+  {"topic": "Any build script metadata: `cargo::metadata` without `links`", "file": "any-build-script-metadata.md", "summary": "Open when dependent scripts should read `CARGO_DEP_<dep>_<key>` from a package that links no native library.", "keywords": []},
+  {"topic": "`target-applies-to-host` and `host-config`: flags for host artifacts", "file": "host-config-and-target-applies-to-host.md", "summary": "Open when build scripts and proc macros need their own linker or `rustflags` through a `[host]` table while cross compiling.", "keywords": []}
+]}

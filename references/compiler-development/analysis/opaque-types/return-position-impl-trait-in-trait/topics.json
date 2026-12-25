@@ -1,0 +1,11 @@
+{"schema_version": 1, "owner": "references/compiler-development/analysis/opaque-types/return-position-impl-trait-in-trait", "topics": [
+  {"topic": "RPITIT: desugaring to associated types and its stages", "file": "desugaring-overview.md", "summary": "Open when wanting the history of the feature and the order of AST lowering, HIR ty lowering and typeck.", "keywords": []},
+  {"topic": "RPITIT: AST lowering", "file": "ast-lowering.md", "summary": "Open when `in_trait` or `lifetime_mapping` on `hir::OpaqueTy` is read or written.", "keywords": []},
+  {"topic": "RPITIT: HIR ty lowering and synthetic associated types", "file": "synthetic-associated-types.md", "summary": "Open when def-ids for the generated GATs are created and fed to queries on the trait or impl side.", "keywords": []},
+  {"topic": "RPITIT: `generics_of` for the trait and the impl", "file": "generics-of-for-trait-and-impl.md", "summary": "Open when the generated GAT has parameters flattened from the method and the opaque type.", "keywords": []},
+  {"topic": "RPITIT: `opt_rpitit_info` and `explicit_clauses_of`", "file": "opt-rpitit-info-and-explicit-clauses.md", "summary": "Open when a query would cycle if fed eagerly and must detect that an associated type is synthetic.", "keywords": []},
+  {"topic": "RPITIT: `assumed_wf_types` and well-formedness checking", "file": "assumed-wf-types.md", "summary": "Open when the lowered GAT mentions a method's argument types and must still pass WF checks.", "keywords": []},
+  {"topic": "RPITIT: the inference algorithm", "file": "inference-algorithm.md", "summary": "Open when an impl method signature is compared with the trait's in `collect_return_position_impl_trait_in_trait_tys`.", "keywords": []},
+  {"topic": "RPITIT: type-checking a default trait body", "file": "default-trait-body.md", "summary": "Open when a provided method must see its projection normalize to the opaque type it returns.", "keywords": []},
+  {"topic": "RPITIT: specialization and missing variances", "file": "known-problems.md", "summary": "Open when a bug involves specialized trait methods or a projection that relates lifetimes too strictly.", "keywords": []}
+]}

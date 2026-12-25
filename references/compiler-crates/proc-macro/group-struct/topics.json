@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/compiler-crates/proc-macro/group-struct", "topics": [
+  {"topic": "`proc_macro::Group` struct", "file": "group-struct.md", "summary": "Open when reading the declaration and main documentation of `Group`, a delimited token stream.", "keywords": []},
+  {"topic": "`Group`: `new`, `delimiter` and `stream`", "file": "new-delimiter-and-stream.md", "summary": "Open when wrapping tokens in parentheses, braces or brackets, or reading what such a group holds.", "keywords": ["new", "delimiter", "stream"]},
+  {"topic": "`Group`: `span`, `span_open`, `span_close` and `set_span`", "file": "span-span-open-span-close-and-set-span.md", "summary": "Open when an error should point at a whole delimited group or at one of its delimiters.", "keywords": ["span", "span_open", "span_close", "set_span"]},
+  {"topic": "`Group` implementations of `Display`", "file": "impl-display.md", "summary": "Open when `Group` is used through `Display`: prints the group as a string that should be losslessly convertible back into the same group (modulo spans).", "keywords": []}
+]}

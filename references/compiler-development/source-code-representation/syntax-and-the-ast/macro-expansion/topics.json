@@ -1,0 +1,11 @@
+{"schema_version": 1, "owner": "references/compiler-development/source-code-representation/syntax-and-the-ast/macro-expansion", "topics": [
+  {"topic": "Macro expansion: where the code lives and its data structures", "file": "code-and-data-structures.md", "summary": "Open when looking up `ExtCtxt`, `Annotatable`, `MacResult` or the `rustc_expand` modules.", "keywords": []},
+  {"topic": "Expansion and AST integration, with name resolution and error recovery", "file": "expansion-and-ast-integration.md", "summary": "Open when following the queue in `fully_expand_fragment`, or an unresolved macro still has to compile further.", "keywords": []},
+  {"topic": "Eager expansion of macro arguments", "file": "eager-expansion.md", "summary": "Open when a built-in macro needs a literal and its argument is itself a macro call.", "keywords": []},
+  {"topic": "Hygiene and hierarchies: `ExpnId` and `HygieneData`", "file": "hygiene-and-hierarchies.md", "summary": "Open when identifiers from a macro body and its caller share a name and must not collide.", "keywords": []},
+  {"topic": "The expansion order and call-site hierarchies, and backtraces", "file": "expansion-order-and-call-site.md", "summary": "Open when `ExpnData::parent` and `ExpnData::call_site` give different answers for a nested invocation.", "keywords": []},
+  {"topic": "The macro definition hierarchy: `SyntaxContextData`", "file": "the-macro-definition-hierarchy.md", "summary": "Open when a macro defines another macro and marks must be applied to `SyntaxContext` in order.", "keywords": []},
+  {"topic": "Producing macro output: macros by example (MBE)", "file": "macros-by-example.md", "summary": "Open when seeing how `macro_rules!` patterns bind `$mvar` tokens and substitute them.", "keywords": []},
+  {"topic": "The MBE parser: `parse_tt` and its result", "file": "the-mbe-parser.md", "summary": "Open when a `macro_rules!` matcher is ambiguous or fails, and the NFA-like matching must be traced.", "keywords": []},
+  {"topic": "Procedural macros: expansion of proc macros and custom derive", "file": "procedural-macros.md", "summary": "Open when token streams are passed to a third-party crate during expansion.", "keywords": []}
+]}

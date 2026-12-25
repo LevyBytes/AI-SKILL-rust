@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/language/special-types-and-traits", "topics": [
+  {"topic": "Special types: `Box<T>`, `Rc<T>`, `Arc<T>`, `Pin<P>`, `UnsafeCell<T>`, `PhantomData<T>` and `VaList<'_>`", "file": "smart-pointers-cells-and-markers.md", "summary": "Open when asking what the compiler lets only `Box` do, which pointers a method may take as `self`, or how interior mutability and variance are marked.", "keywords": []},
+  {"topic": "Special traits for operators and values: `Deref`, `Drop`, `Copy`, `Clone` and `Termination`", "file": "operators-drop-copy-clone-and-termination.md", "summary": "Open when asking which types can be copied without an implementation, what `*x` calls, or what `main` may return.", "keywords": []},
+  {"topic": "`Send`, `Sync`, the other auto traits and `Sized`", "file": "send-sync-auto-traits-and-sized.md", "summary": "Open when asking when a closure, pointer or struct gets an auto trait, or where `?Sized` applies.", "keywords": []}
+]}

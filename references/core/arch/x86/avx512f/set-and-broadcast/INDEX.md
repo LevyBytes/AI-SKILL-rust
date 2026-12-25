@@ -1,0 +1,21 @@
+# AVX-512F: creating vectors from constants and repeated values
+
+- Open when a register must start with every lane cleared. [AVX-512F: all-zero 512-bit vectors with `setzero`, `setzero_si512`, `setzero_epi32`, `setzero_ps` and `setzero_pd`](setzero.md).
+- Open when an `i8`, `i16` or `i32` scalar is splatted across a vector; the 32-bit form also takes lane masks. [AVX-512F: filling every lane with one 8-bit, 16-bit or 32-bit integer, `set1_epi8`, `set1_epi16` and `set1_epi32`](set1-epi8-set1-epi16-and-set1-epi32.md).
+- Open when an `i64` scalar is splatted across a vector, optionally keeping or zeroing lanes by mask. [AVX-512F: filling every lane with one 64-bit integer, `set1_epi64`](set1-epi64.md).
+- Open when an `f32` or `f64` scalar is splatted across a 512-bit vector. [AVX-512F: filling every lane with one float, `set1_ps` and `set1_pd`](set1-ps-and-set1-pd.md).
+- Open when every `i8` lane gets its own value, `e63` first. [AVX-512F: a 512-bit vector from 64 listed 8-bit integers with `set_epi8`](set-epi8.md).
+- Open when every `i16` lane gets its own value, `e31` first. [AVX-512F: a 512-bit vector from 32 listed 16-bit integers with `set_epi16`](set-epi16.md).
+- Open when every `i32` lane gets its own value, in either argument order. [AVX-512F: a 512-bit vector from 16 listed 32-bit integers with `set_epi32` and `setr_epi32`](set-epi32-and-setr-epi32.md).
+- Open when every `i64` lane gets its own value, in either argument order. [AVX-512F: a 512-bit vector from eight listed 64-bit integers with `set_epi64` and `setr_epi64`](set-epi64-and-setr-epi64.md).
+- Open when every `f32` lane gets its own value, in either argument order. [AVX-512F: a 512-bit vector from 16 listed single-precision floats with `set_ps` and `setr_ps`](set-ps-and-setr-ps.md).
+- Open when every `f64` lane gets its own value, in either argument order. [AVX-512F: a 512-bit vector from eight listed double-precision floats with `set_pd` and `setr_pd`](set-pd-and-setr-pd.md).
+- Open when a pattern of four `i32` or `i64` values should fill a 512-bit vector. [AVX-512F: repeating four listed integers with `set4_epi32`, `setr4_epi32`, `set4_epi64` and `setr4_epi64`](set4-and-setr4-integers.md).
+- Open when a pattern of four `f32` or `f64` values should fill a 512-bit vector. [AVX-512F: repeating four listed floats with `set4_ps`, `setr4_ps`, `set4_pd` and `setr4_pd`](set4-and-setr4-floats.md).
+- Open when the `i32` to repeat already sits in lane 0 of a `__m128i`, optionally keeping or zeroing lanes by mask. [AVX-512F: copying the lowest 32-bit integer to every lane with `broadcastd_epi32`](broadcastd-epi32.md).
+- Open when the `i64` to repeat already sits in lane 0 of a `__m128i`, optionally keeping or zeroing lanes by mask. [AVX-512F: copying the lowest 64-bit integer to every lane with `broadcastq_epi64`](broadcastq-epi64.md).
+- Open when the `f32` or `f64` to repeat already sits in lane 0 of a 128-bit vector, optionally keeping or zeroing lanes by mask. [AVX-512F: copying the lowest float to every lane with `broadcastss_ps` and `broadcastsd_pd`](broadcastss-ps-and-broadcastsd-pd.md).
+- Open when a 128-bit or 256-bit integer vector should fill a wider one. [AVX-512F: repeating a block of four integers with `broadcast_i32x4` and `broadcast_i64x4`](broadcast-i32x4-and-broadcast-i64x4.md).
+- Open when a 128-bit `f32` or 256-bit `f64` vector should fill a wider one. [AVX-512F: repeating a block of four floats with `broadcast_f32x4` and `broadcast_f64x4`](broadcast-f32x4-and-broadcast-f64x4.md).
+- Open when a placeholder operand is needed, or when asking how these functions differ from `MaybeUninit`. [AVX-512F: 512-bit vectors with indeterminate contents, `undefined`, `undefined_epi32`, `undefined_ps` and `undefined_pd`](undefined.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

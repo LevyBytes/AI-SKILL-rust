@@ -1,0 +1,58 @@
+# Rust 1.26.0 (2018-05-10): Libraries and Stabilized APIs
+
+## Libraries
+
+- [Implemented `From<u16> for usize` & `From<{u8, i16}> for isize`.](https://github.com/rust-lang/rust/pull/49305)
+- [Added hexadecimal formatting for integers with fmt::Debug](https://github.com/rust-lang/rust/pull/48978)
+  e.g. `assert!(format!("{:02x?}", b"Foo\0") == "[46, 6f, 6f, 00]")`
+- [Implemented `Default, Hash` for `cmp::Reverse`.](https://github.com/rust-lang/rust/pull/48628)
+- [Optimized `str::repeat` being 8x faster in large cases.](https://github.com/rust-lang/rust/pull/48657)
+- [`ascii::escape_default` is now available in libcore.](https://github.com/rust-lang/rust/pull/48735)
+- [Trailing commas are now supported in std and core macros.](https://github.com/rust-lang/rust/pull/48056)
+- [Implemented `Copy, Clone` for `cmp::Reverse`](https://github.com/rust-lang/rust/pull/47379)
+- [Implemented `Clone` for `char::{ToLowercase, ToUppercase}`.](https://github.com/rust-lang/rust/pull/48629)
+
+## Stabilized APIs
+
+- [`*const T::add`](../../core/primitive-types/pointer-type/arithmetic/add-and-byte-add-on-const-pointers.md#add)
+- [`*const T::copy_to_nonoverlapping`](../../core/primitive-types/pointer-type/reading-and-writing/copy-to-and-copy-from-nonoverlapping.md)
+- [`*const T::copy_to`](../../core/primitive-types/pointer-type/reading-and-writing/copy-to-and-copy-from.md)
+- [`*const T::read_unaligned`](../../core/primitive-types/pointer-type/reading-and-writing/read-and-read-unaligned.md)
+- [`*const T::read_volatile`](../../core/primitive-types/pointer-type/reading-and-writing/read-volatile-and-write-volatile.md)
+- [`*const T::read`](../../core/primitive-types/pointer-type/reading-and-writing/read-and-read-unaligned.md)
+- [`*const T::sub`](../../core/primitive-types/pointer-type/arithmetic/sub-and-byte-sub-on-const-pointers.md#sub)
+- [`*const T::wrapping_add`](../../core/primitive-types/pointer-type/arithmetic/wrapping-add-and-wrapping-byte-add-on-const.md#wrapping_add)
+- [`*const T::wrapping_sub`](../../core/primitive-types/pointer-type/arithmetic/wrapping-sub-and-wrapping-byte-sub-on-const.md#wrapping_sub)
+- [`*mut T::add`](../../core/primitive-types/pointer-type/arithmetic/add-and-byte-add-on-mut-pointers.md)
+- [`*mut T::copy_to_nonoverlapping`](../../core/primitive-types/pointer-type/reading-and-writing/copy-to-and-copy-from-nonoverlapping.md)
+- [`*mut T::copy_to`](../../core/primitive-types/pointer-type/reading-and-writing/copy-to-and-copy-from.md)
+- [`*mut T::read_unaligned`](../../core/primitive-types/pointer-type/reading-and-writing/read-and-read-unaligned.md)
+- [`*mut T::read_volatile`](../../core/primitive-types/pointer-type/reading-and-writing/read-volatile-and-write-volatile.md)
+- [`*mut T::read`](../../core/primitive-types/pointer-type/reading-and-writing/read-and-read-unaligned.md)
+- [`*mut T::replace`](../../core/primitive-types/pointer-type/reading-and-writing/replace-and-swap.md#replace)
+- [`*mut T::sub`](../../core/primitive-types/pointer-type/arithmetic/sub-and-byte-sub-on-mut-pointers.md)
+- [`*mut T::swap`](../../core/primitive-types/pointer-type/reading-and-writing/replace-and-swap.md#swap)
+- [`*mut T::wrapping_add`](../../core/primitive-types/pointer-type/arithmetic/wrapping-add-and-wrapping-byte-add-on-mut.md)
+- [`*mut T::wrapping_sub`](../../core/primitive-types/pointer-type/arithmetic/wrapping-sub-and-wrapping-byte-sub-on-mut.md)
+- [`*mut T::write_bytes`](../../core/primitive-types/pointer-type/reading-and-writing/write-bytes.md)
+- [`*mut T::write_unaligned`](../../core/primitive-types/pointer-type/reading-and-writing/write-and-write-unaligned.md#write_unaligned)
+- [`*mut T::write_volatile`](../../core/primitive-types/pointer-type/reading-and-writing/read-volatile-and-write-volatile.md#write_volatile)
+- [`*mut T::write`](../../core/primitive-types/pointer-type/reading-and-writing/write-and-write-unaligned.md#write)
+- [`Box::leak`](../../alloc/boxed/box-struct/raw-pointers/leak.md)
+- [`FromUtf8Error::as_bytes`](../../alloc/string/from-utf8-error-struct/as-bytes-and-into-bytes.md#as_bytes)
+- [`LocalKey::try_with`](../../std/thread/local-key-struct/with-and-try-with.md#try_with)
+- [`Option::cloned`](../../core/option/option-enum/cloned.md#cloned)
+- [`btree_map::Entry::and_modify`](../../alloc/collections/btree-map/entry-enum/and-modify.md)
+- [`fs::read_to_string`](../../std/fs/read-and-read-to-string.md)
+- [`fs::read`](../../std/fs/read-and-read-to-string.md)
+- [`fs::write`](../../std/fs/write-function.md)
+- [`hash_map::Entry::and_modify`](../../std/collections/hash-map/entry-enum/and-modify.md)
+- [`iter::FusedIterator`](../../core/iter/fused-iterator-trait.md)
+- [`ops::RangeInclusive`](../../core/ops/ranges/range-inclusive-struct/range-inclusive-struct.md)
+- [`ops::RangeToInclusive`](../../core/ops/ranges/range-toinclusive-struct/range-toinclusive-struct.md)
+- [`process::id`](../../std/process/id-function.md)
+- [`slice::rotate_left`](../../core/primitive-types/slice-type/rearranging/rotate-left-and-rotate-right.md#rotate_left)
+- [`slice::rotate_right`](../../core/primitive-types/slice-type/rearranging/rotate-left-and-rotate-right.md#rotate_right)
+- [`String::retain`](../../alloc/string/string-struct/removing-text/retain.md)
+
+Source: [`RELEASES.md`](https://github.com/rust-lang/rust/blob/1.100.1/RELEASES.md).

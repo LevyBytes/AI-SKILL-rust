@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/book/common-programming-concepts/variables", "topics": [
+  {"topic": "Common Programming Concepts: immutable variables and the reassignment error", "file": "immutable-variables.md", "summary": "Open when the compiler reports E0384, cannot assign twice to immutable variable.", "keywords": []},
+  {"topic": "Making a variable mutable with `mut`", "file": "making-a-variable-mutable-with-mut.md", "summary": "Open when a value has to change after its `let`, and the choice between `mut` and immutability matters.", "keywords": []},
+  {"topic": "Declaring Constants with `const`", "file": "declaring-constants.md", "summary": "Open when a fixed value needs a name, a type annotation and a scope wider than a function.", "keywords": []},
+  {"topic": "Shadowing", "file": "shadowing.md", "summary": "Open when declaring a second variable with the same name, for example to change its type, and comparing that with `mut`.", "keywords": []}
+]}

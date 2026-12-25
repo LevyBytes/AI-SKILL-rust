@@ -1,0 +1,24 @@
+# Contributing to Rust
+
+- Open when a pull request to `rust-lang/rust` is opened, reviewed, rebased, approved, merged, backported or reverted. [PR lifecycle](pr-lifecycle/INDEX.md).
+- Open when asking who maintains `rustc`, where they talk and meet, or how to become a member. [About the compiler team](about-the-compiler-team/INDEX.md).
+- Open when Git gets in the way of a contribution: remotes, rebasing, conflicts, squashing, submodules or a failed push. [Using Git](using-git/INDEX.md).
+- Open when writing, disclosing or reviewing a contribution made with the help of a language model. [Working with LLMs](running-llms/INDEX.md).
+- Open when following an example first contribution that turns an `E-needs-test` issue into a merged regression test. [Walkthrough: adding a new test](walkthrough-adding-a-new-test/INDEX.md).
+- Open when building an unstable language feature or `-Z` flag and taking it from approval through nightly testing. [Implementing new language features](implementing-new-language-features/INDEX.md).
+- Open when marking standard library items stable, unstable, const-stable or deprecated, or stabilizing a library feature. [Stability attributes](stability-attributes/INDEX.md).
+- Open when moving a language feature from nightly to stable: its documentation, report, pull request, team approval and report template. [Stabilizing language features](stabilizing-language-features/INDEX.md).
+- Open when following the `?` macro repetition operator from first idea to stable Rust as an example of the process. [Walkthrough: a new language feature](walkthrough-a-new-language-feature/INDEX.md).
+- Open when writing compiler code or commits in the style reviewers expect. [Coding conventions](coding-conventions/INDEX.md).
+- Open when a bug or soundness fix in the compiler will stop existing code from compiling and needs warnings and a transition. [Procedures for breaking changes](procedures-for-breaking-changes/INDEX.md).
+- Open when a change concerns Clippy, Miri, Cargo or another project that lives in `rust-lang/rust` as a subtree, submodule or crate. [Using external repositories](using-external-repositories/INDEX.md).
+- Open when searching for internal compiler errors by compiling many generated programs, or reporting such a crash. [Fuzzing](fuzzing/INDEX.md).
+- Open when an issue needs platform experts who can be pinged through rustbot, or you want to receive such pings. [Notification groups](notification-groups/INDEX.md).
+- Open when changing how `rustc`, its lints or the standard library behave in a certain Rust edition. [Editions](editions/INDEX.md).
+- Open when reporting a compiler bug, or looking for the page that governs a certain kind of contribution. [Contribution procedures: bug reports and where the others are documented](bug-reports-and-other-procedures.md).
+- Open when editing a page of this guide and checking its style, date marks, links and where to send the change. [Writing rustc-dev-guide documentation](writing-rustc-dev-guide-documentation.md).
+- Open when someone outside the organization needs to take an issue or set `S-waiting-on-review`. [Mastering `@rustbot`: claiming issues and changing labels](mastering-rustbot.md).
+- Open when asking which RFCs define what Rust keeps compatible and which internal tools are not covered. [Stability guarantees: RFCs, posts and exemptions](stability-guarantees.md).
+- Open when the declaration of a language feature in `rustc_feature` must move between unstable, removed and accepted. [Feature gates: adding, removing, renaming and stabilizing](feature-gates.md).
+- Open when reviewing code copied, adapted or ported from another project, or adding a dependency under other terms. [`rust-lang/rust` licenses](rust-lang-rust-licenses.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

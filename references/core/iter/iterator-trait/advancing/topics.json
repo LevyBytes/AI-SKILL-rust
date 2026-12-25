@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/core/iter/iterator-trait/advancing", "topics": [
+  {"topic": "`Iterator`: `next`", "file": "next.md", "summary": "Open when items are fetched by hand, or the one required method must be implemented.", "keywords": []},
+  {"topic": "`Iterator`: `next_chunk`", "file": "next-chunk.md", "summary": "Open when the next `N` items should arrive together as an array.", "keywords": []},
+  {"topic": "`Iterator`: `size_hint`", "file": "size-hint.md", "summary": "Open when the lower and upper number of remaining items helps to reserve capacity, or an implementation must report it correctly.", "keywords": []},
+  {"topic": "`Iterator`: `advance_by`", "file": "advance-by.md", "summary": "Open when `n` items are thrown away eagerly and a shortfall must be reported.", "keywords": []},
+  {"topic": "`Iterator`: `nth`", "file": "nth.md", "summary": "Open when the item at a position is wanted, and repeated calls continue after it.", "keywords": []},
+  {"topic": "`Iterator`: `by_ref`", "file": "by-ref.md", "summary": "Open when an adapter should consume only part of an iterator that is used again afterwards.", "keywords": []}
+]}

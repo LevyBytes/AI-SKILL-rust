@@ -1,0 +1,59 @@
+# Iterator adapters, consumers and iterator types
+
+- Open when Clippy reports `clippy::manual_filter_map`, which flags `_.filter(_).map(_)`, where `filter_map(_)` would do. [`clippy::manual_filter_map` (complexity)](manual-filter-map-lint.md).
+- Open when Clippy reports `clippy::manual_find_map`, which flags `_.find(_).map(_)`, where `find_map(_)` would do. [`clippy::manual_find_map` (complexity)](manual-find-map-lint.md).
+- Open when Clippy reports `clippy::filter_map_next`, which flags `_.filter_map(_).next()`, where `find_map` would do. [`clippy::filter_map_next` (pedantic)](filter-map-next-lint.md).
+- Open when Clippy reports `clippy::filter_next`, which flags `_.filter(_).next()`, where `find` would do. [`clippy::filter_next` (complexity)](filter-next-lint.md).
+- Open when Clippy reports `clippy::unnecessary_filter_map`, which flags `filter_map` calls that only filter or only map. [`clippy::unnecessary_filter_map` (complexity)](unnecessary-filter-map-lint.md).
+- Open when Clippy reports `clippy::unnecessary_find_map`, which flags `find_map` calls that only find or only map. [`clippy::unnecessary_find_map` (complexity)](unnecessary-find-map-lint.md).
+- Open when Clippy reports `clippy::option_filter_map`, which flags `.filter(Option::is_some).map(Option::unwrap)`, where `.flatten()` would do. [`clippy::option_filter_map` (complexity)](option-filter-map-lint.md).
+- Open when Clippy reports `clippy::result_filter_map`, which flags iterators of `Result`s using `.filter(Result::is_ok).map(Result::unwrap)` that may be replaced with a `.flatten()` call. [`clippy::result_filter_map` (complexity)](result-filter-map-lint.md).
+- Open when Clippy reports `clippy::iter_filter_is_some`, which flags `.filter(Option::is_some)`, which `.flatten()` may replace. [`clippy::iter_filter_is_some` (pedantic)](iter-filter-is-some-lint.md).
+- Open when Clippy reports `clippy::iter_filter_is_ok`, which flags `.filter(Result::is_ok)`, which `.flatten()` may replace. [`clippy::iter_filter_is_ok` (pedantic)](iter-filter-is-ok-lint.md).
+- Open when Clippy reports `clippy::filter_map_bool_then`, which flags `bool::then` inside `Iterator::filter_map`, where `filter` and `map` would do. [`clippy::filter_map_bool_then` (style)](filter-map-bool-then-lint.md).
+- Open when Clippy reports `clippy::search_is_some`, which flags `find()`, `position()` or `rposition()` followed by `is_some()` or `is_none()`, where `any()` or `contains()` would do. [`clippy::search_is_some` (nursery)](search-is-some-lint.md).
+- Open when Clippy reports `clippy::skip_while_next`, which flags `_.skip_while(condition).next()`, where `find` would do. [`clippy::skip_while_next` (complexity)](skip-while-next-lint.md).
+- Open when Clippy reports `clippy::map_flatten`, which flags `_.map(_).flatten(_)` on an iterator, `Option` or `Result`, where `flat_map` or `and_then` would do. [`clippy::map_flatten` (complexity)](map-flatten-lint.md).
+- Open when Clippy reports `clippy::flat_map_option`, which flags `Iterator::flat_map()` with a closure that returns an `Option`, where `filter_map()` would do. [`clippy::flat_map_option` (pedantic)](flat-map-option-lint.md).
+- Open when Clippy reports `clippy::flat_map_identity`, which flags `flat_map(|x| x)`, where `flatten()` would do. [`clippy::flat_map_identity` (complexity)](flat-map-identity-lint.md).
+- Open when Clippy reports `clippy::map_identity`, which flags `map(f)` where `f` is the identity function. [`clippy::map_identity` (complexity)](map-identity-lint.md).
+- Open when Clippy reports `clippy::filter_map_identity`, which flags `filter_map(|x| x)`, where `flatten()` would do. [`clippy::filter_map_identity` (complexity)](filter-map-identity-lint.md).
+- Open when Clippy reports `clippy::map_all_any_identity`, which flags `.map(…)` followed by `.all(identity)` or `.any(identity)`, where one call of `all` or `any` with the closure would do. [`clippy::map_all_any_identity` (complexity)](map-all-any-identity-lint.md).
+- Open when Clippy reports `clippy::suspicious_map`, which flags `map` followed by `count`. [`clippy::suspicious_map` (suspicious)](suspicious-map-lint.md).
+- Open when Clippy reports `clippy::manual_inspect`, which flags a `map` whose closure returns the original item, where `inspect` would do. [`clippy::manual_inspect` (complexity)](manual-inspect-lint.md).
+- Open when Clippy reports `clippy::inspect_for_each`, which flags `inspect().for_each()`, where one `for_each()` would do. [`clippy::inspect_for_each` (complexity)](inspect-for-each-lint.md).
+- Open when Clippy reports `clippy::map_collect_result_unit`, which flags `_.map(_).collect::<Result<(), _>>()`, where `try_for_each` would do. [`clippy::map_collect_result_unit` (style)](map-collect-result-unit-lint.md).
+- Open when Clippy reports `clippy::map_with_unused_argument_over_ranges`, which flags `map` over a range whose closure ignores its parameter, where `repeat_n` or `repeat` with `take` would be clearer. [`clippy::map_with_unused_argument_over_ranges` (restriction)](map-with-unused-argument-over-ranges-lint.md).
+- Open when Clippy reports `clippy::iter_next_slice`, which flags `iter().next()` and `iter_mut().next()` on a slice or array. [`clippy::iter_next_slice` (style)](iter-next-slice-lint.md).
+- Open when Clippy reports `clippy::iter_nth`, which flags `.iter().nth()` and `.iter_mut().nth()` on types that have `.get()` and `.get_mut()`. [`clippy::iter_nth` (style)](iter-nth-lint.md).
+- Open when Clippy reports `clippy::iter_nth_zero`, which flags `iter.nth(0)`, where `iter.next()` would do. [`clippy::iter_nth_zero` (style)](iter-nth-zero-lint.md).
+- Open when Clippy reports `clippy::iter_skip_next`, which flags `.skip(x).next()` on iterators, where `.nth(x)` would do. [`clippy::iter_skip_next` (style)](iter-skip-next-lint.md).
+- Open when Clippy reports `clippy::iter_skip_zero`, which flags `.skip(0)` on iterators, which does nothing and was probably meant to be `.skip(1)`. [`clippy::iter_skip_zero` (correctness)](iter-skip-zero-lint.md).
+- Open when Clippy reports `clippy::iter_out_of_bounds`, which flags `.take(x)` or `.skip(x)` where `x` is greater than the number of items. [`clippy::iter_out_of_bounds` (suspicious)](iter-out-of-bounds-lint.md).
+- Open when Clippy reports `clippy::double_ended_iterator_last`, which flags `Iterator::last` on a `DoubleEndedIterator`, where `next_back` would do. [`clippy::double_ended_iterator_last` (perf)](double-ended-iterator-last-lint.md).
+- Open when Clippy reports `clippy::manual_next_back`, which flags `.rev().next()`, where `.next_back()` would do. [`clippy::manual_next_back` (style)](manual-next-back-lint.md).
+- Open when Clippy reports `clippy::iter_count`, which flags `.iter().count()`, where `.len()` would do. [`clippy::iter_count` (complexity)](iter-count-lint.md).
+- Open when Clippy reports `clippy::needless_collect`, which flags an iterator collected into a collection only to count, search or iterate it. [`clippy::needless_collect` (nursery)](needless-collect-lint.md).
+- Open when Clippy reports `clippy::unnecessary_fold`, which flags `fold` where `any`, `all`, `sum`, `product` or `map_or` would do. [`clippy::unnecessary_fold` (style)](unnecessary-fold-lint.md).
+- Open when Clippy reports `clippy::manual_try_fold`, which flags `Iterator::fold` whose result type implements `Try`, where `try_fold` would stop at the first failure. [`clippy::manual_try_fold` (perf)](manual-try-fold-lint.md).
+- Open when Clippy reports `clippy::iter_cloned_collect`, which flags `.cloned().collect()` on a slice, where `.to_vec()` would do. [`clippy::iter_cloned_collect` (style)](iter-cloned-collect-lint.md).
+- Open when Clippy reports `clippy::iter_overeager_cloned`, which flags `.cloned()` early in an iterator chain, where cloning later would copy fewer values. [`clippy::iter_overeager_cloned` (perf)](iter-overeager-cloned-lint.md).
+- Open when Clippy reports `clippy::redundant_iter_cloned`, which flags `Iterator::cloned` where the items could be used by reference. [`clippy::redundant_iter_cloned` (perf)](redundant-iter-cloned-lint.md).
+- Open when Clippy reports `clippy::into_iter_on_ref`, which flags `into_iter` on a reference, where `iter` or `iter_mut` would do. [`clippy::into_iter_on_ref` (style)](into-iter-on-ref-lint.md).
+- Open when Clippy reports `clippy::iter_kv_map`, which flags an iterator over a map that ignores either the keys or the values. [`clippy::iter_kv_map` (complexity)](iter-kv-map-lint.md).
+- Open when Clippy reports `clippy::iter_with_drain`, which flags `.drain(..)` on a `Vec` or `VecDeque` that is only iterated, where `into_iter` would do. [`clippy::iter_with_drain` (nursery)](iter-with-drain-lint.md).
+- Open when Clippy reports `clippy::range_zip_with_len`, which flags a collection zipped with `0..x.len()`, where `enumerate()` would do. [`clippy::range_zip_with_len` (complexity)](range-zip-with-len-lint.md).
+- Open when Clippy reports `clippy::manual_repeat_n`, which flags `repeat().take()`, where `repeat_n()` would do. [`clippy::manual_repeat_n` (style)](manual-repeat-n-lint.md).
+- Open when Clippy reports `clippy::iter_on_single_items`, which flags calls to `iter`, `iter_mut` or `into_iter` on collections containing a single item. [`clippy::iter_on_single_items` (nursery)](iter-on-single-items-lint.md).
+- Open when Clippy reports `clippy::iter_on_empty_collections`, which flags calls to `iter`, `iter_mut` or `into_iter` on empty collections. [`clippy::iter_on_empty_collections` (nursery)](iter-on-empty-collections-lint.md).
+- Open when Clippy reports `clippy::default_instead_of_iter_empty`, which flags `std::iter::Empty::default()`, where `std::iter::empty()` would do. [`clippy::default_instead_of_iter_empty` (style)](default-instead-of-iter-empty-lint.md).
+- Open when Clippy reports `clippy::infinite_iter`, which flags iteration that is guaranteed to be infinite. [`clippy::infinite_iter` (correctness)](infinite-iter-lint.md).
+- Open when Clippy reports `clippy::maybe_infinite_iter`, which flags iteration that may be infinite. [`clippy::maybe_infinite_iter` (pedantic)](maybe-infinite-iter-lint.md).
+- Open when Clippy reports `clippy::iterator_step_by_zero`, which flags `.step_by(0)`, which panics. [`clippy::iterator_step_by_zero` (correctness)](iterator-step-by-zero-lint.md).
+- Open when Clippy reports `clippy::unused_peekable`, which flags a `peekable` iterator on which `peek()` is never called. [`clippy::unused_peekable` (nursery)](unused-peekable-lint.md).
+- Open when Clippy reports `clippy::by_ref_peekable_peek`, which flags `Iterator::by_ref().peekable().peek()`, which takes an item from the original iterator. [`clippy::by_ref_peekable_peek` (suspicious)](by-ref-peekable-peek-lint.md).
+- Open when Clippy reports `clippy::iter_without_into_iter`, which flags an `iter` or `iter_mut` method on a type without `IntoIterator` for its references. [`clippy::iter_without_into_iter` (pedantic)](iter-without-into-iter-lint.md).
+- Open when Clippy reports `clippy::into_iter_without_iter`, which flags an `IntoIterator` implementation for `&Type` or `&mut Type` without an `iter` or `iter_mut` method on the type. [`clippy::into_iter_without_iter` (pedantic)](into-iter-without-iter-lint.md).
+- Open when Clippy reports `clippy::iter_not_returning_iterator`, which flags methods named `iter` or `iter_mut` that do not have a return type that implements `Iterator`. [`clippy::iter_not_returning_iterator` (pedantic)](iter-not-returning-iterator-lint.md).
+- Open when Clippy reports `clippy::copy_iterator`, which flags types that implement `Copy` as well as `Iterator`. [`clippy::copy_iterator` (pedantic)](copy-iterator-lint.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/language/type-system/type-coercions", "topics": [
+  {"topic": "Type coercions: coercion sites in `let` statements, arguments and literals", "file": "coercion-sites-in-lets-arguments-and-fields.md", "summary": "Open when a value changes its type without `as`, and asking at which places that happens.", "keywords": []},
+  {"topic": "Coercion sites: function results, assignments and nested expressions", "file": "coercion-sites-in-results-and-nested-expressions.md", "summary": "Open when a returned value, array element, tuple or block tail is converted implicitly.", "keywords": []},
+  {"topic": "Coercion types: which types coerce to which", "file": "coercion-types.md", "summary": "Open when checking whether `&mut T` to `&T`, a reference through `Deref` or a closure to `fn` is automatic.", "keywords": []},
+  {"topic": "Unsized coercions", "file": "unsized-coercions.md", "summary": "Open when `[T; N]` becomes `[T]`, or a concrete type becomes `dyn Trait` behind a pointer.", "keywords": []},
+  {"topic": "Least upper bound coercions", "file": "least-upper-bound-coercions.md", "summary": "Open when `if` branches, `match` arms or array elements have different types that must be unified.", "keywords": []}
+]}

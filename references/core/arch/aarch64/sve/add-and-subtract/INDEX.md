@@ -1,0 +1,31 @@
+# SVE: addition, subtraction and absolute values
+
+- Open when SVE code adds two vectors, or one scalar to every lane, for `f32` and `f64` elements. [SVE: addition with `svadd` on `f32` and `f64`](svadd-f32-f64.md).
+- Open when SVE code adds two vectors, or one scalar to every lane, for `s8` and `s16` elements. [SVE: addition with `svadd` on `s8` and `s16`](svadd-s8-s16.md).
+- Open when SVE code adds two vectors, or one scalar to every lane, for `s32` and `s64` elements. [SVE: addition with `svadd` on `s32` and `s64`](svadd-s32-s64.md).
+- Open when SVE code adds two vectors, or one scalar to every lane, for `u8` and `u16` elements. [SVE: addition with `svadd` on `u8` and `u16`](svadd-u8-u16.md).
+- Open when SVE code adds two vectors, or one scalar to every lane, for `u32` and `u64` elements. [SVE: addition with `svadd` on `u32` and `u64`](svadd-u32-u64.md).
+- Open when SVE code takes a vector or scalar away from a vector, for `f32` and `f64` elements. [SVE: subtraction with `svsub` on `f32` and `f64`](svsub-f32-f64.md).
+- Open when SVE code takes a vector or scalar away from a vector, for `s8` and `s16` elements. [SVE: subtraction with `svsub` on `s8` and `s16`](svsub-s8-s16.md).
+- Open when SVE code takes a vector or scalar away from a vector, for `s32` and `s64` elements. [SVE: subtraction with `svsub` on `s32` and `s64`](svsub-s32-s64.md).
+- Open when SVE code takes a vector or scalar away from a vector, for `u8` and `u16` elements. [SVE: subtraction with `svsub` on `u8` and `u16`](svsub-u8-u16.md).
+- Open when SVE code takes a vector or scalar away from a vector, for `u32` and `u64` elements. [SVE: subtraction with `svsub` on `u32` and `u64`](svsub-u32-u64.md).
+- Open when SVE code takes the first operand away from the second, as in a scalar minus a vector, for `f32` and `f64` elements. [SVE: reversed subtraction with `svsubr` on `f32` and `f64`](svsubr-f32-f64.md).
+- Open when SVE code takes the first operand away from the second, as in a scalar minus a vector, for `s8` and `s16` elements. [SVE: reversed subtraction with `svsubr` on `s8` and `s16`](svsubr-s8-s16.md).
+- Open when SVE code takes the first operand away from the second, as in a scalar minus a vector, for `s32` and `s64` elements. [SVE: reversed subtraction with `svsubr` on `s32` and `s64`](svsubr-s32-s64.md).
+- Open when SVE code takes the first operand away from the second, as in a scalar minus a vector, for `u8` and `u16` elements. [SVE: reversed subtraction with `svsubr` on `u8` and `u16`](svsubr-u8-u16.md).
+- Open when SVE code takes the first operand away from the second, as in a scalar minus a vector, for `u32` and `u64` elements. [SVE: reversed subtraction with `svsubr` on `u32` and `u64`](svsubr-u32-u64.md).
+- Open when SVE code adds integers without a predicate and clamps at the type's limits, for `s8` to `s64` and `u8` to `u64` elements. [SVE: saturating addition with `svqadd` on `s8` to `s64` and `u8` to `u64`](svqadd.md).
+- Open when SVE code subtracts integers without a predicate and clamps at the type's limits, for `s8` to `s64` and `u8` to `u64` elements. [SVE: saturating subtraction with `svqsub` on `s8` to `s64` and `u8` to `u64`](svqsub.md).
+- Open when SVE code flips the sign of every active lane, for `f32` and `f64` elements. [SVE: negation with `svneg` on `f32` and `f64`](svneg-f32-f64.md).
+- Open when SVE code flips the sign of every active lane, for `s8` to `s64` elements. [SVE: negation with `svneg` on `s8` to `s64`](svneg-signed.md).
+- Open when SVE code drops the sign of every active lane, for `f32` and `f64` elements. [SVE: absolute value with `svabs` on `f32` and `f64`](svabs-f32-f64.md).
+- Open when SVE code drops the sign of every active lane, for `s8` to `s64` elements. [SVE: absolute value with `svabs` on `s8` to `s64`](svabs-signed.md).
+- Open when SVE code computes the distance between two vectors in each lane, for `f32` and `f64` elements. [SVE: absolute difference with `svabd` on `f32` and `f64`](svabd-f32-f64.md).
+- Open when SVE code computes the distance between two vectors in each lane, for `s8` and `s16` elements. [SVE: absolute difference with `svabd` on `s8` and `s16`](svabd-s8-s16.md).
+- Open when SVE code computes the distance between two vectors in each lane, for `s32` and `s64` elements. [SVE: absolute difference with `svabd` on `s32` and `s64`](svabd-s32-s64.md).
+- Open when SVE code computes the distance between two vectors in each lane, for `u8` and `u16` elements. [SVE: absolute difference with `svabd` on `u8` and `u16`](svabd-u8-u16.md).
+- Open when SVE code computes the distance between two vectors in each lane, for `u32` and `u64` elements. [SVE: absolute difference with `svabd` on `u32` and `u64`](svabd-u32-u64.md).
+- Open when SVE code reduces the active lanes to one scalar, in strict lane order for floats or in any order. [SVE: summing a vector with `svadda` and `svaddv`](svadda-svaddv.md).
+- Open when SVE code adds complex numbers stored as pairs and applies a rotation given as an immediate. [SVE: complex addition with `svcadd` on `f32` and `f64`](svcadd.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

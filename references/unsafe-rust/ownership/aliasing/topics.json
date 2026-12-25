@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/unsafe-rust/ownership/aliasing", "topics": [
+  {"topic": "References and Aliasing", "file": "references-and-aliasing.md", "summary": "Open when needing the two rules of references and a working definition of alias.", "keywords": []},
+  {"topic": "Why Aliasing Matters: Optimizations that aliasing would break", "file": "optimizations-that-aliasing-would-break.md", "summary": "Open when seeing how caching a value in a register goes wrong when input and output overlap.", "keywords": []},
+  {"topic": "How Rust rules out aliased input", "file": "how-rust-rules-out-aliased-input.md", "summary": "Open when asking what the compiler may assume about `&mut`, and why writes through a pointer matter most.", "keywords": []}
+]}

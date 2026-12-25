@@ -1,0 +1,18 @@
+{"schema_version": 1, "owner": "references/core/cmp", "topics": [
+  {"topic": "`std::cmp::PartialEq` trait, with its methods", "file": "partial-eq-trait/INDEX.md", "summary": "Open when `==` and `!=` should work on a type, or between two types.", "keywords": []},
+  {"topic": "`std::cmp::PartialOrd` trait, with its methods", "file": "partial-ord-trait/INDEX.md", "summary": "Open when `<`, `<=`, `>` and `>=` should work on a type, also where some values have no order.", "keywords": []},
+  {"topic": "`std::cmp::Ord` trait, with its methods", "file": "ord-trait/INDEX.md", "summary": "Open when a type should be sortable or usable as an ordered key.", "keywords": []},
+  {"topic": "`std::cmp::Ordering` enum", "file": "ordering-enum/INDEX.md", "summary": "Open when working with `Ordering`, the result of a comparison between two values.", "keywords": []},
+  {"topic": "`std::cmp` module: which trait or function does what", "file": "cmp-module.md", "summary": "Open when choosing between `PartialEq`, `Eq`, `PartialOrd`, `Ord`, `Ordering` and `Reverse`.", "keywords": []},
+  {"topic": "`std::cmp::Eq` trait and its derive macro", "file": "eq-trait-and-derive.md", "summary": "Open when a type is used as a map key or needs `Ord`, and every value equals itself, unlike floats.", "keywords": ["Eq"]},
+  {"topic": "`std::cmp::Reverse` struct", "file": "reverse-struct.md", "summary": "Open when `sort_by_key` or part of a sort key should run in descending order.", "keywords": []},
+  {"topic": "`std::cmp::ClampBounds` trait", "file": "clamp-bounds-trait.md", "summary": "Open when implementing, calling or bounding on `ClampBounds`: trait for ranges supported by `Ord::clamp_to`.", "keywords": ["clamp"]},
+  {"topic": "`std::cmp::min` function", "file": "min-function.md", "summary": "Open when the smaller of two values is wanted, and which one is returned when they are equal.", "keywords": []},
+  {"topic": "`std::cmp::min_by` and `min_by_key`", "file": "min-by-and-min-by-key-functions.md", "summary": "Open when the smaller of two values is decided by a comparison function or a derived key.", "keywords": ["min_by", "min_by_key"]},
+  {"topic": "`std::cmp::max` function", "file": "max-function.md", "summary": "Open when the larger of two values is wanted, and which one is returned when they are equal.", "keywords": []},
+  {"topic": "`std::cmp::max_by` and `max_by_key`", "file": "max-by-and-max-by-key-functions.md", "summary": "Open when the larger of two values is decided by a comparison function or a derived key.", "keywords": ["max_by", "max_by_key"]},
+  {"topic": "`std::cmp::minmax` function", "file": "minmax-function.md", "summary": "Open when two values are needed as an ordered pair in one call.", "keywords": []},
+  {"topic": "`std::cmp::minmax_by` and `minmax_by_key`", "file": "minmax-by-and-minmax-by-key-functions.md", "summary": "Open when two values are put in order by a comparison function or a derived key.", "keywords": ["minmax_by", "minmax_by_key"]},
+  {"topic": "`std::cmp::smallest` function", "file": "smallest-function.md", "summary": "Open when the minimum of three or more arguments is wanted in one call.", "keywords": []},
+  {"topic": "`std::cmp::largest` function", "file": "largest-function.md", "summary": "Open when the maximum of three or more arguments is wanted in one call.", "keywords": []}
+]}

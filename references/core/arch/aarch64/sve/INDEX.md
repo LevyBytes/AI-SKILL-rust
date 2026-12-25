@@ -1,0 +1,26 @@
+# SVE intrinsics
+
+- Open when SVE code builds a loop predicate with `svwhilelt` or `svptrue`, breaks it at a condition, tests it or combines two `svbool_t` values. [SVE: creating, testing and combining predicates](predicates/INDEX.md).
+- Open when SVE code needs the number of lanes in a vector or predicate, or steps a counter by that number, as with `svcntw`, `svcntp` and `svqincp`. [SVE: vector length, active lanes and saturating counters](element-counts/INDEX.md).
+- Open when SVE code reads consecutive memory into vectors: plain, extending, replicating, structure (`svld2` to `svld4`) or non-temporal loads. [SVE: contiguous loads](load/INDEX.md).
+- Open when SVE code loads each lane from its own address with `svld1_gather` or an extending form such as `svld1sb_gather`. [SVE: gather loads](gather-load/INDEX.md).
+- Open when SVE code reads past a point it has checked, with `svldff1` or `svldnf1`, and then asks the first-fault register which lanes arrived. [SVE: first-faulting and non-faulting loads](fault-tolerant-load/INDEX.md).
+- Open when a speculative gather may touch unmapped memory after its first active lane, with `svldff1_gather` or an extending form. [SVE: first-faulting gather loads](first-faulting-gather-load/INDEX.md).
+- Open when SVE code writes vectors to consecutive memory: plain, truncating, structure (`svst2` to `svst4`) or non-temporal stores. [SVE: contiguous stores](store/INDEX.md).
+- Open when SVE code stores each lane to its own address with `svst1_scatter` or a truncating form such as `svst1b_scatter`. [SVE: scatter stores](scatter-store/INDEX.md).
+- Open when SVE code prepares the address vector of a gather or scatter with `svadrb`, `svadrh`, `svadrw` or `svadrd`. [SVE: computing vector addresses](vector-addresses/INDEX.md).
+- Open when SVE code asks for data to be brought into cache before a load, store, gather or scatter, with `svprfb`, `svprfh`, `svprfw` or `svprfd`. [SVE: prefetches](prefetch/INDEX.md).
+- Open when SVE code groups vectors for structure loads and stores, or needs a placeholder vector, with `svcreate2`, `svget3`, `svset4` or `svundef`. [SVE: vector tuples and uninitialized vectors](tuples/INDEX.md).
+- Open when SVE code fills a vector from a scalar, picks single elements, or reorders lanes with `svdup`, `svlastb`, `svtbl`, `svzip1` or `svuzp1`. [SVE: broadcasts, element extraction and permutes](shuffle/INDEX.md).
+- Open when SVE code views a vector as another element type without changing a bit, with `svreinterpret`. [SVE: reinterpreting vector bits](reinterpret/INDEX.md).
+- Open when SVE code changes element types with `svcvt`, extends the low bits of a lane with `svextb`, or rounds floats to integral values with `svrintn`. [SVE: conversions, extension and rounding](convert/INDEX.md).
+- Open when SVE code turns a lane-by-lane comparison into a predicate, with `svcmpeq`, `svcmplt`, a `_wide` form or the absolute `svacge`. [SVE: comparisons](compare/INDEX.md).
+- Open when SVE code picks the smaller or larger value per lane or finds the extreme of a whole vector, with `svmin`, `svmaxnm` or `svmaxv`. [SVE: minimum and maximum](minimum-and-maximum/INDEX.md).
+- Open when SVE code adds, subtracts, negates, sums a whole vector or takes absolute values, with `svadd`, `svsub`, `svaddv` or `svabd`. [SVE: addition, subtraction and absolute values](add-and-subtract/INDEX.md).
+- Open when SVE code multiplies or divides lanes without accumulating, with `svmul`, `svmulh`, `svmulx`, `svdiv` or `svdivr`. [SVE: multiplication and division](multiply/INDEX.md).
+- Open when SVE code adds or subtracts products in one step, with `svmla`, `svmad`, `svmls`, `svdot`, `svcmla` or `svmmla`. [SVE: multiply-accumulate, dot products and matrix multiplication](multiply-accumulate/INDEX.md).
+- Open when SVE code approximates or computes a math function with `svrecpe`, `svsqrt`, `svscale`, `svexpa` or `svtmad`. [SVE: reciprocals, square roots, exponents and trigonometry](math-functions/INDEX.md).
+- Open when SVE code combines or inverts the bits of integer vectors, or reduces a vector with a bitwise operation, as with `svand`, `svbic`, `svnot` and `svorv`. [SVE: bitwise logic on vectors](logic/INDEX.md).
+- Open when SVE code shifts integer lanes left or right by a vector, scalar or immediate count, with `svlsl`, `svlsr`, `svasr` or `svasrd`. [SVE: shifts](shift/INDEX.md).
+- Open when SVE code counts set, leading zero or sign bits in each lane or mirrors a lane's bits, with `svcnt`, `svclz`, `svcls` or `svrbit`. [SVE: counting and reversing bits](bit-counting/INDEX.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

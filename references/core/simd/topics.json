@@ -1,0 +1,18 @@
+{"schema_version": 1, "owner": "references/core/simd", "topics": [
+  {"topic": "`std::simd::Simd` struct", "file": "simd-struct/INDEX.md", "summary": "Open when working with `Simd`, a SIMD vector with the shape of `[T; N]` but the operations of `T`.", "keywords": []},
+  {"topic": "`core::simd` vector types by element type", "file": "vector-types/INDEX.md", "summary": "Open when a fixed-size SIMD vector alias such as `f32x4` or `u8x16` is named or chosen.", "keywords": []},
+  {"topic": "`std::simd::Mask` struct, with its methods", "file": "mask-struct/INDEX.md", "summary": "Open when lanes are marked true or false, as the result of a comparison or to select other lanes.", "keywords": []},
+  {"topic": "`core::simd` mask types by element width", "file": "mask-types/INDEX.md", "summary": "Open when a SIMD mask alias such as `mask32x4` is named or matched to its vector type.", "keywords": []},
+  {"topic": "Numeric SIMD traits: `SimdFloat`, `SimdInt` and `SimdUint`", "file": "num/INDEX.md", "summary": "Open when lanes of numbers are converted, classified, saturated, counted or reduced to a scalar.", "keywords": []},
+  {"topic": "SIMD comparison traits: `SimdPartialEq`, `SimdPartialOrd` and `SimdOrd`", "file": "cmp/INDEX.md", "summary": "Open when vectors are compared lane by lane, or lanes are limited to a range.", "keywords": []},
+  {"topic": "`std::simd::ptr` module: vectors of raw pointers", "file": "ptr/INDEX.md", "summary": "Open when a vector holds one raw pointer per lane and is built, offset or cast.", "keywords": []},
+  {"topic": "`core::simd` module, with `core::simd::num` and `core::simd::cmp`", "file": "simd-module-with-num-and-cmp.md", "summary": "Open when starting with portable SIMD, or finding out which submodule holds the number and comparison traits.", "keywords": ["simd", "num", "cmp"]},
+  {"topic": "`core::simd::prelude` module", "file": "prelude-module.md", "summary": "Open when one glob import should bring in `Simd`, `Mask`, the aliases and the SIMD traits.", "keywords": []},
+  {"topic": "`core::simd::Select` trait: choosing lanes with a mask", "file": "select-trait.md", "summary": "Open when two vectors or masks are merged lane by lane, the vector form of `if` and `else`.", "keywords": ["select"]},
+  {"topic": "`core::simd::ToBytes` trait: vectors as bytes", "file": "to-bytes-trait.md", "summary": "Open when lanes are reinterpreted as `u8` in native, big or little endian order, or read back from them.", "keywords": ["Bytes", "to_ne_bytes", "to_be_bytes", "to_le_bytes", "from_ne_bytes", "from_be_bytes", "from_le_bytes"]},
+  {"topic": "`core::simd::SimdCast`: elements that `cast` can convert", "file": "simd-cast-trait.md", "summary": "Open when generic SIMD code bounds the target type of `Simd::cast`.", "keywords": []},
+  {"topic": "`core::simd::MaskElement`: integer types a mask can hold", "file": "mask-element-trait.md", "summary": "Open when generic code is written over `Mask<T, N>` and must bound `T`.", "keywords": []},
+  {"topic": "`core::simd::Swizzle` trait: compile-time element rearrangement", "file": "swizzle-trait.md", "summary": "Open when a generic or computed index pattern picks elements from one or two vectors.", "keywords": ["INDEX", "swizzle", "concat_swizzle", "swizzle_mask", "concat_swizzle_mask"]},
+  {"topic": "`core::simd::SimdElement`: types a vector can hold", "file": "simd-element-trait.md", "summary": "Open when generic code is written over `Simd<T, N>` and must bound `T` or name its mask type.", "keywords": ["Mask"]},
+  {"topic": "`core::simd::simd_swizzle` macro", "file": "simd-swizzle-macro.md", "summary": "Open when elements of one or two vectors are rearranged with an index list written in place.", "keywords": []}
+]}

@@ -1,0 +1,40 @@
+# `std::ptr` module
+
+- Open when unsafe code reads or writes through a raw pointer and its soundness conditions must be checked. [`std::ptr` module: valid and aligned pointers](ptr-module-validity-and-alignment.md).
+- Open when unsafe code writes `&*ptr` or `&mut *ptr` and must check aliasing, initialization and lifetime. [`std::ptr`: converting a pointer to a reference](pointer-to-reference-conversion.md).
+- Open when pointer arithmetic must stay inside one object, or when judging size limits and read-only memory. [`std::ptr`: what an allocation is](allocation.md).
+- Open when two pointers hold the same address but only one may be used for the access. [`std::ptr`: pointer provenance](provenance.md).
+- Open when a pointer is turned into a `usize` and back, and the way to keep its access rights must be chosen. [`std::ptr`: pointers versus integers](pointers-versus-integers.md).
+- Open when an `as` cast between pointers and integers should be replaced, or pointer bits are tagged and Miri should accept it. [`std::ptr`: Strict Provenance](strict-provenance.md).
+- Open when an integer-to-pointer cast cannot be avoided, as with memory-mapped registers or platform APIs. [`std::ptr`: Exposed Provenance](exposed-provenance.md).
+- Open when a raw pointer that is never null is created, moved, read, written or cast. [`std::ptr::NonNull` struct and its methods](non-null-struct/INDEX.md).
+- Open when generic code separates pointers that carry a length or vtable from those that hold only an address. [`std::ptr`: `Pointee` and `Thin`](pointee-and-thin.md).
+- Open when unsafe code reads the size, alignment or vtable of a trait object. [`std::ptr::DynMetadata` struct](dyn-metadata-struct.md).
+- Open when a slice or trait object pointer is taken apart or rebuilt from an address and its metadata. [`std::ptr`: wide pointers with `from_raw_parts`, `from_raw_parts_mut` and `metadata`](from-raw-parts-and-metadata.md).
+- Open when elements move between two separate regions, as with C `memcpy`. [`std::ptr::copy_nonoverlapping` function](copy-nonoverlapping-function.md).
+- Open when elements move within one buffer and the regions may overlap, as with C `memmove`. [`std::ptr::copy` function](copy-function.md).
+- Open when memory is filled with one byte value, as with C `memset`. [`std::ptr::write_bytes` function](write-bytes-function.md).
+- Open when a value behind a raw pointer must be destroyed without moving it, or it is a trait object. [`std::ptr::drop_in_place` function](drop-in-place-function.md).
+- Open when a raw pointer is needed that points to nothing. [`std::ptr`: `null` and `null_mut`](null-and-null-mut.md).
+- Open when a bare address should be stored in a pointer type and carries no right to access memory. [`std::ptr`: `without_provenance` and `without_provenance_mut`](without-provenance.md).
+- Open when a type that allocates lazily needs an aligned placeholder pointer. [`std::ptr`: `dangling` and `dangling_mut`](dangling-and-dangling-mut.md).
+- Open when an integer address must become a usable pointer, replacing an `as` cast. [`std::ptr`: `with_exposed_provenance` and `with_exposed_provenance_mut`](with-exposed-provenance.md).
+- Open when `&T` should become `*const T` without an `as` cast that could change type or mutability. [`std::ptr::from_ref` function](from-ref-function.md).
+- Open when `&mut T` should become `*mut T` without an `as` cast that could change type. [`std::ptr::from_mut` function](from-mut-function.md).
+- Open when a raw `*const [T]` or `*mut [T]` is needed without creating a reference to the elements. [`std::ptr`: `slice_from_raw_parts` and `slice_from_raw_parts_mut`](slice-from-raw-parts.md).
+- Open when two values behind raw pointers change places and may overlap or be uninitialized. [`std::ptr::swap` function](swap-function.md).
+- Open when two separate blocks of several elements change places. [`std::ptr::swap_nonoverlapping` function](swap-nonoverlapping-function.md).
+- Open when a value behind a raw pointer gets a successor and the old one is still needed. [`std::ptr::replace` function](replace-function.md).
+- Open when a value is copied out of raw memory and the source must not be dropped as well. [`std::ptr::read` function](read-function.md).
+- Open when writing a manual swap, or avoiding a double drop after copying a value bit by bit. [`std::ptr::read`: examples and ownership of the returned value](read-ownership-and-examples.md).
+- Open when a value is loaded from a packed struct or byte buffer at any address. [`std::ptr::read_unaligned` function](read-unaligned-function.md).
+- Open when uninitialized memory gets its first value and nothing may be dropped there. [`std::ptr::write` function](write-function.md).
+- Open when a value is stored into a packed struct or byte buffer at any address. [`std::ptr::write_unaligned` function](write-unaligned-function.md).
+- Open when I/O memory such as a peripheral register is read and the compiler must not remove the access. [`std::ptr::read_volatile` function](read-volatile-function.md).
+- Open when I/O memory such as a peripheral register is written and the compiler must not remove the access. [`std::ptr::write_volatile` function](write-volatile-function.md).
+- Open when code asks whether two references are the same object, with or without comparing vtables and lengths. [`std::ptr`: comparing pointers with `eq` and `addr_eq`](eq-and-addr-eq.md).
+- Open when two callbacks are compared, although equal functions may differ and different ones may be merged. [`std::ptr::fn_addr_eq` function](fn-addr-eq-function.md).
+- Open when a map or set should identify objects by address instead of by value. [`std::ptr::hash` function](hash-function.md).
+- Open when a pointer to a packed or uninitialized field is needed for reading, as with `&raw const`. [`std::ptr::addr_of` macro](addr-of-macro.md).
+- Open when a pointer to a packed or uninitialized field is needed for writing, as with `&raw mut`. [`std::ptr::addr_of_mut` macro](addr-of-mut-macro.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

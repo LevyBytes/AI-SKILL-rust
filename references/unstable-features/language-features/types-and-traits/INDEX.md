@@ -1,0 +1,28 @@
+# Unstable language features: types, traits and compiler internals
+
+- Open when a method should take `self: SmartPtr<Self>`, or when designing a smart pointer with `Receiver` or `Deref`. [`arbitrary_self_types` language feature: Types suitable for use as smart pointers and as `self`](arbitrary-self-types-feature.md).
+- Open when a method on a smart pointer and one on its target share a name, or when a call resolves differently through the `Receiver` chain. [`arbitrary_self_types` language feature: Changes to method lookup and avoiding shadowing](arbitrary-self-types-method-lookup.md).
+- Open when nightly code uses the `arbitrary_self_types_pointers` feature: this extends the arbitrary self types feature to allow methods to receive `self` by pointer. [`arbitrary_self_types_pointers` language feature](arbitrary-self-types-pointers-feature.md).
+- Open when declaring your own trait like `Send` with `auto trait`, which can have neither items nor supertraits. [`auto_traits` language feature: defining an auto trait, its items and supertraits](auto-traits-feature.md).
+- Open when asking which types get an auto trait by themselves, or how recursive types are decided. [`auto_traits` language feature: Automatic trait implementations and coinduction](auto-traits-automatic-implementations.md).
+- Open when nightly code uses the `negative_impls` feature: with the feature gate `negative_impls`, you can write negative impls as well as positive ones. [`negative_impls` language feature](negative-impls-feature.md).
+- Open when several implementations of one trait without items may overlap, by marking the trait with `#[marker]`. [`marker_trait_attr` language feature](marker-trait-attr-feature.md).
+- Open when nightly code uses the `trait_alias` feature: the `trait_alias` feature adds support for trait aliases. [`trait_alias` language feature](trait-alias-feature.md).
+- Open when nightly code uses the `import_trait_associated_functions` feature: this feature allows importing associated functions and constants from traits and then using them like regular items. [`import_trait_associated_functions` language feature](import-trait-associated-functions-feature.md).
+- Open when a type alias should name an `impl Trait` type, for example in a struct field and in the function that returns it. [`type_alias_impl_trait` language feature: naming a hidden type](type-alias-impl-trait-feature.md).
+- Open when a function takes the alias as a parameter, which means one fixed type and not any type with the trait. [`type_alias_impl_trait` language feature: the alias as an argument type](type-alias-impl-trait-in-argument-position.md).
+- Open when a struct field should have a constant default, so that `Pet { name, .. }` may omit it. [`default_field_values` language feature](default-field-values-feature.md).
+- Open when `Foo { a, ..old }` should build the same struct with another type or lifetime argument (RFC 2528). [`type_changing_struct_update` language feature](type-changing-struct-update-feature.md).
+- Open when nightly code uses the `offset_of_enum` feature: when the `offset_of_enum` feature is enabled, the `offset_of!` macro may be used to obtain the offsets of fields of `enum`s. [`offset_of_enum` language feature](offset-of-enum-feature.md).
+- Open when `offset_of!` should give the offset of a last field of type `[T]`. [`offset_of_slice` language feature](offset-of-slice-feature.md).
+- Open when nightly code uses the `transparent_unions` feature: the `transparent_unions` feature allows you mark `union`s as `#[repr(transparent)]`. [`transparent_unions` language feature](transparent-unions-feature.md).
+- Open when nightly code uses the `new_range` feature: switch the syntaxes `a..`, `a..b`, and `a..=b` to resolve the new range types. [`new_range` language feature](new-range-feature.md).
+- Open when nightly code uses the `f16` feature: enable the `f16` type for IEEE 16-bit floating numbers (half precision). [`f16` language feature](f16-feature.md).
+- Open when nightly code uses the `f128` feature: enable the `f128` type for IEEE 128-bit floating numbers (quad precision). [`f128` language feature](f128-feature.md).
+- Open when nightly code uses the `f16b` feature: enable the `core::num::f16b` type for values stored in the bfloat16 format. [`f16b` language feature](f16b-feature.md).
+- Open when declaring a compiler intrinsic with `#[rustc_intrinsic]`, with or without a fallback body, or lowered to MIR. [`intrinsics` language feature](intrinsics-feature.md).
+- Open when defining what the compiler expects from a library with `#[lang = "..."]`, or when a missing lang item stops a build without the standard library. [`lang_items` language feature](lang-items-feature.md).
+- Open when nightly code uses the `rustc_private` feature: this feature allows access to unstable internal compiler crates such as `rustc_driver`. [`rustc_private` language feature](rustc-private-feature.md).
+- Open when a feature-gate error names it: an internal detail behind `#[global_allocator]` that is not meant for other code. [`allocator_internals` language feature](allocator-internals-feature.md).
+- Open when nightly code or a feature-gate error involves types, traits, patterns and compiler internals, for example `anonymous_lifetime_in_impl_trait`, `mut_restriction` and `with_negative_coherence`. [Unstable language features: types, traits, patterns and compiler internals](types-and-traits-features.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

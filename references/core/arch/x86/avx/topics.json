@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/core/arch/x86/avx", "topics": [
+  {"topic": "AVX loads and stores", "file": "load-and-store/INDEX.md", "summary": "Open when 256-bit vectors move to or from memory, whole, in halves, masked, broadcast or non-temporal.", "keywords": []},
+  {"topic": "AVX vector construction and casts", "file": "set-and-cast/INDEX.md", "summary": "Open when a 256-bit vector is built from scalars, halves or zeros, or reinterpreted, narrowed or extended as another type.", "keywords": []},
+  {"topic": "AVX float arithmetic", "file": "float-arithmetic/INDEX.md", "summary": "Open when computing with `__m256` or `__m256d` lanes: sums, products, quotients, roots, extremes, rounding and dot products.", "keywords": []},
+  {"topic": "AVX compares, tests and bitwise logic", "file": "compare-and-logical/INDEX.md", "summary": "Open when comparing float lanes by predicate, combining masks, or branching on the bits of a 256-bit vector.", "keywords": []},
+  {"topic": "AVX conversions", "file": "convert/INDEX.md", "summary": "Open when lanes change between `i32`, `f32` and `f64`, or the first element is returned as a scalar.", "keywords": []},
+  {"topic": "AVX shuffles, blends and lane access", "file": "shuffle-and-blend/INDEX.md", "summary": "Open when float lanes change position, two vectors are merged, or a lane or 128-bit half is read or replaced.", "keywords": []},
+  {"topic": "AVX: clearing YMM registers with `_mm256_zeroall` and `_mm256_zeroupper`", "file": "zeroall-and-zeroupper.md", "summary": "Open when all YMM registers, or only their upper halves, are zeroed, or when asking whether that affects program state.", "keywords": ["zeroall", "_mm256_zeroall", "zeroupper", "_mm256_zeroupper"]}
+]}

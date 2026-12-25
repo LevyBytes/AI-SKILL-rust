@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/compiler-development/mir-to-binaries/sanitizers-support", "topics": [
+  {"topic": "Sanitizers support: the available sanitizers and `-Z sanitizer`", "file": "available-sanitizers.md", "summary": "Open when choosing between address, memory, thread, leak or CFI checks, or looking for their Clang documentation.", "keywords": []},
+  {"topic": "How sanitizers are implemented in rustc", "file": "implementation-in-rustc.md", "summary": "Open when instrumentation passes, function attributes or the linking of runtime libraries must change.", "keywords": []},
+  {"topic": "Testing sanitizers and enabling one on a new target", "file": "testing-and-new-targets.md", "summary": "Open when `supported_sanitizers` or `needs-sanitizer-*` directives must be extended.", "keywords": []}
+]}

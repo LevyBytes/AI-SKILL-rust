@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/std/os/windows/net", "topics": [
+  {"topic": "`std::os::windows::net::SocketAddr` struct and its methods", "file": "socket-addr-struct/INDEX.md", "summary": "Open when code on Windows creates or inspects the address of a Unix domain socket.", "keywords": []},
+  {"topic": "`std::os::windows::net::UnixListener` struct and its methods", "file": "unix-listener-struct/INDEX.md", "summary": "Open when a server on Windows accepts clients on a Unix domain socket.", "keywords": []},
+  {"topic": "`std::os::windows::net::UnixStream` struct and its methods", "file": "unix-stream-struct/INDEX.md", "summary": "Open when a client or server on Windows exchanges bytes over a Unix domain socket.", "keywords": []},
+  {"topic": "`std::os::windows::net::Incoming` struct", "file": "incoming-struct.md", "summary": "Open when naming or storing the iterator that `UnixListener::incoming` returns on Windows.", "keywords": []}
+]}

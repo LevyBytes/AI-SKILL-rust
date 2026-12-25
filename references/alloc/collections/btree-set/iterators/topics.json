@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/alloc/collections/btree-set/iterators", "topics": [
+  {"topic": "`std::collections::btree_set::Iter` struct", "file": "iter-struct.md", "summary": "Open when naming the type that `BTreeSet::iter` returns, which visits elements in ascending order.", "keywords": []},
+  {"topic": "`std::collections::btree_set::IntoIter` struct", "file": "into-iter-struct.md", "summary": "Open when working with `IntoIter`, an owning iterator over the items of a `BTreeSet` in ascending order.", "keywords": []},
+  {"topic": "`std::collections::btree_set::Range` struct", "file": "range-struct.md", "summary": "Open when working with `Range`, an iterator over a sub-range of items in a `BTreeSet`.", "keywords": []},
+  {"topic": "`btree_set`: the iterators `Difference`, `SymmetricDifference`, `Intersection` and `Union`", "file": "set-operation-iterators.md", "summary": "Open when naming or storing the lazy iterator that a set operation on two `BTreeSet`s returns.", "keywords": ["Difference", "SymmetricDifference", "Intersection", "Union"]},
+  {"topic": "`std::collections::btree_set::ExtractIf` struct", "file": "extract-if-struct.md", "summary": "Open when working with `ExtractIf`: this `struct` is created by the `extract_if` method on `BTreeSet`.", "keywords": []}
+]}

@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/editions/rust-2024/standard-library", "topics": [
+  {"topic": "Changes to the prelude: `Future` and `IntoFuture`", "file": "changes-to-the-prelude.md", "summary": "Open when a `poll` or `into_future` call becomes ambiguous.", "keywords": []},
+  {"topic": "Add `IntoIterator` for `Box<[T]>`", "file": "into-iterator-for-boxed-slices.md", "summary": "Open when `into_iter()` on a boxed slice yields values instead of references.", "keywords": []},
+  {"topic": "Unsafe functions: `set_var`, `remove_var` and `before_exec`", "file": "newly-unsafe-functions.md", "summary": "Open when changing environment variables in code suddenly needs an `unsafe` block.", "keywords": []}
+]}

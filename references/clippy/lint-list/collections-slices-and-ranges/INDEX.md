@@ -1,0 +1,48 @@
+# Vectors, slices, maps, sets and ranges
+
+- Open when Clippy reports `clippy::useless_vec`, which flags `vec![..]` when using `[..]` would be possible. [`clippy::useless_vec` (perf)](useless-vec-lint.md).
+- Open when Clippy reports `clippy::vec_init_then_push`, which flags `push` right after a new `Vec` was created, where `vec![..]` would do. [`clippy::vec_init_then_push` (perf)](vec-init-then-push-lint.md).
+- Open when Clippy reports `clippy::slow_vector_initialization`, which flags a `Vec` that is created first and then filled with zeros, where `vec![0; len]` would do. [`clippy::slow_vector_initialization` (perf)](slow-vector-initialization-lint.md).
+- Open when Clippy reports `clippy::reserve_after_initialization`, which flags a new `Vec` followed by `reserve`, where `Vec::with_capacity` would do. [`clippy::reserve_after_initialization` (complexity)](reserve-after-initialization-lint.md).
+- Open when Clippy reports `clippy::repeat_vec_with_capacity`, which flags `vec![Vec::with_capacity(x); n]`, whose clones do not keep the capacity. [`clippy::repeat_vec_with_capacity` (suspicious)](repeat-vec-with-capacity-lint.md).
+- Open when Clippy reports `clippy::with_capacity_zero`, which flags calls to `with_capacity(0)` on standard library collections and types. [`clippy::with_capacity_zero` (pedantic)](with-capacity-zero-lint.md).
+- Open when Clippy reports `clippy::rc_clone_in_vec_init`, which flags `vec![Rc::new(x); n]` and similar code, whose elements all share one value. [`clippy::rc_clone_in_vec_init` (suspicious)](rc-clone-in-vec-init-lint.md).
+- Open when Clippy reports `clippy::zero_repeat_side_effects`, which flags `[f(); 0]` and `vec![f(); 0]`, where the expression has side effects. [`clippy::zero_repeat_side_effects` (suspicious)](zero-repeat-side-effects-lint.md).
+- Open when Clippy reports `clippy::indexing_slicing`, which flags indexing or slicing that may panic at runtime. [`clippy::indexing_slicing` (restriction)](indexing-slicing-lint.md).
+- Open when Clippy reports `clippy::out_of_bounds_indexing`, which flags an array indexed with a constant that is out of bounds. [`clippy::out_of_bounds_indexing` (correctness)](out-of-bounds-indexing-lint.md).
+- Open when Clippy reports `clippy::missing_asserts_for_indexing`, which flags repeated slice indexing without an assertion on the length before it. [`clippy::missing_asserts_for_indexing` (restriction)](missing-asserts-for-indexing-lint.md).
+- Open when Clippy reports `clippy::redundant_slicing`, which flags slicing over the full range that does not change the type. [`clippy::redundant_slicing` (complexity)](redundant-slicing-lint.md).
+- Open when Clippy reports `clippy::get_first`, which flags `x.get(0)`, where `x.first()` or `x.front()` would do. [`clippy::get_first` (style)](get-first-lint.md).
+- Open when Clippy reports `clippy::get_last_with_len`, which flags `x.get(x.len() - 1)`, where `x.last()` would do. [`clippy::get_last_with_len` (complexity)](get-last-with-len-lint.md).
+- Open when Clippy reports `clippy::unnecessary_get_then_check`, which flags `.get().is_some()` and `.get().is_none()` on maps and sets, where `contains` or `contains_key` would do. [`clippy::unnecessary_get_then_check` (complexity)](unnecessary-get-then-check-lint.md).
+- Open when Clippy reports `clippy::unnecessary_first_then_check`, which flags `.first().is_some()` and `.first().is_none()`, where `.is_empty()` would do. [`clippy::unnecessary_first_then_check` (complexity)](unnecessary-first-then-check-lint.md).
+- Open when Clippy reports `clippy::chunks_exact_to_as_chunks`, which flags `chunks_exact` and `chunks_exact_mut` with a constant size, where `as_chunks` would do. [`clippy::chunks_exact_to_as_chunks` (style)](chunks-exact-to-as-chunks-lint.md).
+- Open when Clippy reports `clippy::len_zero`, which flags `.len()` compared with zero, where `.is_empty()` would do. [`clippy::len_zero` (style)](len-zero-lint.md).
+- Open when Clippy reports `clippy::comparison_to_empty`, which flags comparisons with `""` or `[]`, where `.is_empty()` would do. [`clippy::comparison_to_empty` (style)](comparison-to-empty-lint.md).
+- Open when Clippy reports `clippy::const_is_empty`, which flags `.is_empty()` on a constant value, whose result is always the same. [`clippy::const_is_empty` (suspicious)](const-is-empty-lint.md).
+- Open when Clippy reports `clippy::len_without_is_empty`, which flags items that implement `.len()` but not `.is_empty()`. [`clippy::len_without_is_empty` (style)](len-without-is-empty-lint.md).
+- Open when Clippy reports `clippy::manual_clear`, which flags `.truncate(0)`, where `.clear()` would do. [`clippy::manual_clear` (perf)](manual-clear-lint.md).
+- Open when Clippy reports `clippy::vec_resize_to_zero`, which flags occurrences of `Vec::resize(0, an_int)`. [`clippy::vec_resize_to_zero` (correctness)](vec-resize-to-zero-lint.md).
+- Open when Clippy reports `clippy::clear_with_drain`, which flags `.drain(..)` that only clears a collection, where `clear()` would do. [`clippy::clear_with_drain` (nursery)](clear-with-drain-lint.md).
+- Open when Clippy reports `clippy::drain_collect`, which flags `.drain(..).collect()` that moves a whole collection, where `mem::take` would do. [`clippy::drain_collect` (perf)](drain-collect-lint.md).
+- Open when Clippy reports `clippy::extend_with_drain`, which flags `a.extend(b.drain(..))` on vectors, where `append` would do. [`clippy::extend_with_drain` (perf)](extend-with-drain-lint.md).
+- Open when Clippy reports `clippy::manual_retain`, which flags a collection that is filtered and collected into itself, where `.retain()` would do. [`clippy::manual_retain` (perf)](manual-retain-lint.md).
+- Open when Clippy reports `clippy::manual_pop_if`, which flags a test of the first or last element of a `Vec` or `VecDeque` followed by a call that pops it, where `pop_if` or its front and back forms would do. [`clippy::manual_pop_if` (complexity)](manual-pop-if-lint.md).
+- Open when Clippy reports `clippy::manual_contains`, which flags `iter().any()` on slices, where `contains()` would do. [`clippy::manual_contains` (perf)](manual-contains-lint.md).
+- Open when Clippy reports `clippy::naive_bytecount`, which flags bytes counted with `filter` and `count`, where the `bytecount` crate is faster. [`clippy::naive_bytecount` (pedantic)](naive-bytecount-lint.md).
+- Open when Clippy reports `clippy::unnecessary_sort_by`, which flags `sort_by` with a closure that compares one property, where `sort` or `sort_by_key` would do. [`clippy::unnecessary_sort_by` (complexity)](unnecessary-sort-by-lint.md).
+- Open when Clippy reports `clippy::stable_sort_primitive`, which flags `sort()` on integers, characters or other primitive values, where `sort_unstable()` is usually faster. [`clippy::stable_sort_primitive` (pedantic)](stable-sort-primitive-lint.md).
+- Open when Clippy reports `clippy::map_entry`, which flags `contains_key` followed by `insert` on a `HashMap` or `BTreeMap`, where `entry` would do. [`clippy::map_entry` (perf)](map-entry-lint.md).
+- Open when Clippy reports `clippy::set_contains_or_insert`, which flags `contains` followed by `insert` on a set, where the result of `insert` would do. [`clippy::set_contains_or_insert` (nursery)](set-contains-or-insert-lint.md).
+- Open when Clippy reports `clippy::mutable_key_type`, which flags maps and sets whose key type has interior mutability. [`clippy::mutable_key_type` (suspicious)](mutable-key-type-lint.md).
+- Open when Clippy reports `clippy::zero_sized_map_values`, which flags maps whose values have no size, such as `HashMap<K, ()>`, where a set would do. [`clippy::zero_sized_map_values` (pedantic)](zero-sized-map-values-lint.md).
+- Open when Clippy reports `clippy::collection_is_never_read`, which flags a collection that is filled but never read. [`clippy::collection_is_never_read` (nursery)](collection-is-never-read-lint.md).
+- Open when Clippy reports `clippy::linkedlist`, which flags the type `LinkedList`, where a `Vec` or `VecDeque` is usually better. [`clippy::linkedlist` (pedantic)](linkedlist-lint.md).
+- Open when Clippy reports `clippy::manual_range_contains`, which flags `x >= 3 && x < 8`, where `(3..8).contains(&x)` would do. [`clippy::manual_range_contains` (style)](manual-range-contains-lint.md).
+- Open when Clippy reports `clippy::reversed_empty_ranges`, which flags a range such as `10..0` that is empty because its start is above its end. [`clippy::reversed_empty_ranges` (correctness)](reversed-empty-ranges-lint.md).
+- Open when Clippy reports `clippy::almost_complete_range`, which flags half open ranges such as `'a'..'z'` or `'0'..'9'` that leave out their last letter or digit. [`clippy::almost_complete_range` (suspicious)](almost-complete-range-lint.md).
+- Open when Clippy reports `clippy::range_plus_one`, which flags `x..(y+1)`, where `x..=y` would do. [`clippy::range_plus_one` (pedantic)](range-plus-one-lint.md).
+- Open when Clippy reports `clippy::range_minus_one`, which flags `x..=(y-1)`, where `x..y` would do. [`clippy::range_minus_one` (pedantic)](range-minus-one-lint.md).
+- Open when Clippy reports `clippy::single_range_in_vec_init`, which flags `vec![0..200]` and `[0..200]`, which hold one range instead of its numbers. [`clippy::single_range_in_vec_init` (suspicious)](single-range-in-vec-init-lint.md).
+- Open when Clippy reports `clippy::needless_parens_on_range_literals`, which flags parentheses around the literals of a range, such as `(0)..(9)`. [`clippy::needless_parens_on_range_literals` (style)](needless-parens-on-range-literals-lint.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

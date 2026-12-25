@@ -1,0 +1,71 @@
+# `std::ptr::copy` function
+
+```rust
+pub const unsafe fn copy<T>(src: *const T, dst: *mut T, count: usize)
+```
+
+`std::ptr::copy`, also `core::ptr::copy`. Stable since 1.0.0; const since 1.83.0.
+
+Copies `count * size_of::<T>()` bytes from `src` to `dst`. The source
+and destination may overlap.
+
+If the source and destination will *never* overlap,
+[`copy_nonoverlapping`](copy-nonoverlapping-function.md) can be used instead.
+
+`copy` is semantically equivalent to C's [`memmove`](https://en.cppreference.com/w/c/string/byte/memmove), but
+with the source and destination arguments swapped,
+and `count` counting the number of `T`s instead of bytes.
+Copying takes place as if the bytes were copied from `src`
+to a temporary array and then copied from the array to `dst`.
+
+The copy is "untyped" in the sense that data may be uninitialized or otherwise violate the
+requirements of `T`. The initialization state is preserved exactly.
+
+## Safety
+
+Behavior is undefined if any of the following conditions are violated:
+
+* `src` must be [valid](ptr-module-validity-and-alignment.md#safety) for reads of `count * size_of::<T>()` bytes or that number must be 0.
+
+* `dst` must be [valid](ptr-module-validity-and-alignment.md#safety) for writes of `count * size_of::<T>()` bytes or that number must be 0,
+  and `dst` must remain valid even when `src` is read for `count * size_of::<T>()` bytes. (This
+  means if the memory ranges overlap, the `dst` pointer must not be invalidated by `src` reads.)
+
+* Both `src` and `dst` must be properly aligned.
+
+Like [`read`](read-function.md), `copy` creates a bitwise copy of `T`, regardless of
+whether `T` is [`Copy`](../marker/copy-trait/copy-trait.md). If `T` is not [`Copy`](../marker/copy-trait/copy-trait.md), using both the values
+in the region beginning at `*src` and the region beginning at `*dst` can
+[violate memory safety](read-ownership-and-examples.md#ownership-of-the-returned-value).
+
+Note that even if the effectively copied size (`count * size_of::<T>()`) is
+`0`, the pointers must be properly aligned.
+
+## Examples
+
+Efficiently create a Rust vector from an unsafe buffer:
+
+```rust
+use std::ptr;
+
+/// # Safety
+///
+/// * `ptr` must be correctly aligned for its type and non-zero.
+/// * `ptr` must be valid for reads of `elts` contiguous elements of type `T`.
+/// * Those elements must not be used after calling this function unless `T: Copy`.
+# #[allow(dead_code)]
+unsafe fn from_buf_raw<T>(ptr: *const T, elts: usize) -> Vec<T> {
+    let mut dst = Vec::with_capacity(elts);
+
+    // SAFETY: Our precondition ensures the source is aligned and valid,
+    // and `Vec::with_capacity` ensures that we have usable space to write them.
+    unsafe { ptr::copy(ptr, dst.as_mut_ptr(), elts); }
+
+    // SAFETY: We created it with this much capacity earlier,
+    // and the previous `copy` has initialized these elements.
+    unsafe { dst.set_len(elts); }
+    dst
+}
+```
+
+Source: [`ptr`](https://github.com/rust-lang/rust/blob/1.100.1/library/core/src/ptr/mod.rs#L650).

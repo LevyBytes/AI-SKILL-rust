@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/error-codes/retired/traits", "topics": [
+  {"topic": "Retired error code E0192: a negative impl on an ordinary trait", "file": "e0192.md", "summary": "Open when older compiler output shows E0192 for `impl !Trait` on a trait that is not an auto trait.", "keywords": []},
+  {"topic": "Retired error code E0205: `Copy` on an enum with a variant that is not `Copy`", "file": "e0205.md", "summary": "Open when older compiler output shows E0205 for `Copy` on an enum that holds a `Vec` or another type without it.", "keywords": []},
+  {"topic": "Retired error code E0329: an associated constant through a type parameter", "file": "e0329.md", "summary": "Open when older compiler output shows E0329 for `F::BAR` or `Self::BAR`, which old compilers read only through a concrete type.", "keywords": []},
+  {"topic": "Retired error code E0376: `CoerceUnsized` between types that are not structs", "file": "e0376.md", "summary": "Open when older compiler output shows E0376 for `CoerceUnsized` or `DispatchFromDyn` implemented on something other than structs.", "keywords": []},
+  {"topic": "Retired error code E0399: an overridden associated type without its default methods", "file": "e0399.md", "summary": "Open when older compiler output shows E0399 for an impl that sets a defaulted associated type and keeps the default methods.", "keywords": []}
+]}

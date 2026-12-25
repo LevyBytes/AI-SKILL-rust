@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/std/os/wasi/fs", "topics": [
+  {"topic": "`std::os::wasi::fs::FileExt` trait, with its methods", "file": "file-ext-trait/INDEX.md", "summary": "Open when code on WASI reads or writes a file at given offsets, for example from several threads that share one `File`.", "keywords": []},
+  {"topic": "`std::os::wasi::fs`: `OpenOptionsExt::custom_flags`, `DirEntryExt::ino` and `symlink_path`", "file": "open-options-dir-entry-and-symlink-path.md", "summary": "Open when code for WASI opens a file with flags of its own, reads the inode of a directory entry or creates a symbolic link.", "keywords": ["fs", "OpenOptionsExt", "custom_flags", "DirEntryExt", "ino", "symlink_path"]},
+  {"topic": "`std::os::wasi::fs`: `MetadataExt` and `FileTypeExt`", "file": "metadata-and-file-type-traits.md", "summary": "Open when code for WASI reads the device, inode or link count of a file, or recognizes devices and sockets.", "keywords": ["MetadataExt", "dev", "ino", "nlink", "FileTypeExt", "is_block_device", "is_char_device", "is_socket"]}
+]}

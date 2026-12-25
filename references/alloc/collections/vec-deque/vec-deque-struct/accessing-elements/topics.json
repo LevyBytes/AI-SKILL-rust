@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/alloc/collections/vec-deque/vec-deque-struct/accessing-elements", "topics": [
+  {"topic": "`VecDeque`: reading by index with `get` and `get_mut`", "file": "get-and-get-mut.md", "summary": "Open when an element at a position from the front is read or changed, and a bad index should give `None`.", "keywords": ["get", "get_mut"]},
+  {"topic": "`VecDeque`: the first element with `front` and `front_mut`", "file": "front-and-front-mut.md", "summary": "Open when the head of a deque is read or changed without removing it.", "keywords": ["front", "front_mut"]},
+  {"topic": "`VecDeque`: the last element with `back` and `back_mut`", "file": "back-and-back-mut.md", "summary": "Open when the tail of a deque is read or changed without removing it.", "keywords": ["back", "back_mut"]},
+  {"topic": "`VecDeque`: iterating with `iter`, `iter_mut` and `IntoIterator`", "file": "iter-iter-mut-and-into-iterator.md", "summary": "Open when a loop visits all elements front to back and borrows, changes or consumes them.", "keywords": ["iter", "iter_mut", "IntoIterator"]},
+  {"topic": "`VecDeque`: the contents as two slices with `as_slices` and `as_mut_slices`", "file": "as-slices-and-as-mut-slices.md", "summary": "Open when elements are processed in bulk although the ring buffer may wrap around.", "keywords": ["as_slices", "as_mut_slices"]},
+  {"topic": "`VecDeque`: iterating over a range with `range` and `range_mut`", "file": "range-and-range-mut.md", "summary": "Open when only the elements between two indexes are read or changed.", "keywords": ["range", "range_mut"]},
+  {"topic": "`VecDeque`: `make_contiguous`", "file": "make-contiguous.md", "summary": "Open when a deque must be sorted, or passed on as one single slice.", "keywords": []}
+]}

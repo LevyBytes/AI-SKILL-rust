@@ -1,0 +1,13 @@
+{"schema_version": 1, "owner": "references/core/result", "topics": [
+  {"topic": "`std::result::Result` enum: every method and trait", "file": "result-enum/INDEX.md", "summary": "Open when a particular method or trait of `Result` is needed.", "keywords": []},
+  {"topic": "`std::result` module: returning and matching errors", "file": "result-module.md", "summary": "Open when a function can fail and its caller should decide what to do with success and failure.", "keywords": []},
+  {"topic": "`Result` method overview: querying, references, extracting and transforming", "file": "method-overview.md", "summary": "Open when the right method for a task is not known and a grouped list of them helps.", "keywords": []},
+  {"topic": "`Result`: handling the `unused_must_use` warning", "file": "results-must-be-used.md", "summary": "Open when the compiler complains that a returned error is ignored, as after a write to a file.", "keywords": []},
+  {"topic": "`Result`: the `?` operator", "file": "the-question-mark-operator.md", "summary": "Open when errors from several calls should be passed up without nested `match` blocks.", "keywords": []},
+  {"topic": "`Result`: size and ABI guarantees", "file": "representation.md", "summary": "Open when FFI or unsafe code relies on `Result<T, ()>` being laid out like a non-zero integer or pointer.", "keywords": []},
+  {"topic": "`Result`: truth tables of `and`, `or`, `and_then` and `or_else`", "file": "boolean-operators.md", "summary": "Open when two fallible outcomes are combined and the result for each mix of `Ok` and `Err` must be known.", "keywords": []},
+  {"topic": "`Result`: comparison operators", "file": "comparison-operators.md", "summary": "Open when results are compared or sorted and the order of `Ok` and `Err` matters.", "keywords": []},
+  {"topic": "`Result`: using it as an iterator", "file": "iterating-over-result.md", "summary": "Open when several fallible operations run in an iterator chain and failures should be skipped with `flatten`.", "keywords": []},
+  {"topic": "`Result`: collecting, summing and multiplying iterators of results", "file": "collecting-into-result.md", "summary": "Open when a whole iterator should fail on the first error.", "keywords": []},
+  {"topic": "`std::result`: iterator structs `Iter`, `IterMut` and `IntoIter`", "file": "iter-iter-mut-and-into-iter-structs.md", "summary": "Open when the type returned by iterating over an `Ok` value must be named in a field or signature.", "keywords": ["Iter", "IterMut", "IntoIter"]}
+]}

@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/unsafe-rust/type-conversions", "topics": [
+  {"topic": "Type Conversions: rebuilding a struct by hand", "file": "type-conversions.md", "summary": "Open when weighing field-by-field conversion against casts and transmutes.", "keywords": []},
+  {"topic": "Coercions", "file": "coercions.md", "summary": "Open when asking where the compiler converts implicitly, and why that never helps to match a trait.", "keywords": []},
+  {"topic": "The Dot Operator: Method lookup through auto-ref and deref", "file": "method-lookup-through-auto-ref-and-deref.md", "summary": "Open when asking in which order `value.foo()` tries by-value, autoref, deref and unsizing.", "keywords": []},
+  {"topic": "How `clone` resolves with and without a bound", "file": "how-clone-resolves-with-and-without-a-bound.md", "summary": "Open when `.clone()` on `&T` returns a reference, or a derived `Clone` behaves unexpectedly.", "keywords": []},
+  {"topic": "Casts with `as`", "file": "casts.md", "summary": "Open when converting pointers, integers or slices explicitly, and asking what length a cast slice has.", "keywords": []},
+  {"topic": "Transmutes with `mem::transmute`", "file": "transmutes.md", "summary": "Open when reinterpreting the bits of a value, and avoiding the ways it causes undefined behavior.", "keywords": []}
+]}

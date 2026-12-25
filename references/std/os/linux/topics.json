@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/std/os/linux", "topics": [
+  {"topic": "`std::os::linux::fs::MetadataExt` trait, with its methods", "file": "metadata-ext-trait/INDEX.md", "summary": "Open when code on Linux needs the `stat` fields of a file that `fs::Metadata` does not show: inode, owner, mode, links, blocks or raw timestamps.", "keywords": []},
+  {"topic": "`std::os::linux::net` module", "file": "net/INDEX.md", "summary": "Open when a socket on Linux needs an abstract name, sender credentials or eager acknowledgements.", "keywords": []},
+  {"topic": "`std::os::linux::process` module", "file": "process/INDEX.md", "summary": "Open when a child on Linux should be controlled through a process descriptor.", "keywords": []},
+  {"topic": "`std::os::linux` and `std::os::linux::fs` modules", "file": "linux-and-fs-modules.md", "summary": "Open when checking what the Linux-only parts of `std` are for and which target they need.", "keywords": ["linux", "fs"]},
+  {"topic": "`std::os::linux::raw`: the type aliases from `dev_t` to `time_t`", "file": "raw-type-aliases.md", "summary": "Open when old Linux code names `dev_t`, `mode_t`, `pthread_t`, `blkcnt_t`, `blksize_t`, `ino_t`, `nlink_t` or `off_t` from `std` and their integer types matter.", "keywords": ["raw", "dev_t", "mode_t", "pthread_t", "blkcnt_t", "blksize_t", "ino_t", "nlink_t", "off_t", "time_t"]},
+  {"topic": "`std::os::linux::raw::stat` struct", "file": "stat-struct.md", "summary": "Open when reading the fields of the raw structure that `as_raw_stat` returns on Linux.", "keywords": []}
+]}

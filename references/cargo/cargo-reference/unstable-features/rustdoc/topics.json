@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/cargo/cargo-reference/unstable-features/rustdoc", "topics": [
+  {"topic": "`rustdoc-map`: links to documentation hosted elsewhere", "file": "rustdoc-map.md", "summary": "Open when docs built with `--no-deps` should link to docs.rs or to another address per registry.", "keywords": []},
+  {"topic": "`-Z rustdoc-scrape-examples`: call sites as documentation", "file": "scrape-examples.md", "summary": "Open when API pages should show usages found in the package's `examples`.", "keywords": []},
+  {"topic": "Unstable rustdoc features of Cargo: `--output-format`, `-Z rustdoc-depinfo` and `-Z rustdoc-mergeable-info`", "file": "output-format-depinfo-and-mergeable-info.md", "summary": "Open when documentation should come out as JSON, be regenerated only when an included file changed, or build in parallel with one search index.", "keywords": []}
+]}

@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/alloc/ffi-c-str", "topics": [
+  {"topic": "`std::ffi::c_str::CString` struct, with its methods and its trait implementations", "file": "cstring-struct/INDEX.md", "summary": "Open when working with `CString`, a type representing an owned, C-compatible, nul-terminated string with no nul bytes in the middle.", "keywords": []},
+  {"topic": "`alloc::ffi::c_str` module", "file": "c-str-module.md", "summary": "Open when choosing what to use from `alloc::ffi::c_str`: `CString` and its related types.", "keywords": []},
+  {"topic": "`std::ffi::c_str::NulError` struct", "file": "nul-error-struct.md", "summary": "Open when `CString::new` failed on an interior nul byte, and its position or the original bytes are needed.", "keywords": ["nul_position", "into_vec"]},
+  {"topic": "`std::ffi::c_str::FromVecWithNulError` struct", "file": "from-vec-with-nul-error-struct.md", "summary": "Open when `CString::from_vec_with_nul` failed and the rejected bytes are needed.", "keywords": ["as_bytes", "into_bytes"]},
+  {"topic": "`std::ffi::c_str::IntoStringError` struct", "file": "into-string-error-struct.md", "summary": "Open when `CString::into_string` failed, and the original C string or the UTF-8 error is needed.", "keywords": ["into_cstring", "utf8_error"]},
+  {"topic": "`CStr`: `to_string_lossy`", "file": "to-string-lossy.md", "summary": "Open when a `CStr` should become text and invalid UTF-8 may be replaced.", "keywords": []},
+  {"topic": "`CStr`: `into_c_string`", "file": "into-c-string.md", "summary": "Open when a `Box<CStr>` becomes an owned `CString` without copying.", "keywords": []}
+]}

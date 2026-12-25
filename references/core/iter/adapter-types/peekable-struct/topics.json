@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/core/iter/adapter-types/peekable-struct", "topics": [
+  {"topic": "`std::iter::Peekable` struct", "file": "peekable-struct.md", "summary": "Open when working with `Peekable`, an iterator with a `peek()` that returns an optional reference to the next element.", "keywords": []},
+  {"topic": "`Peekable`: looking ahead with `peek` and `peek_mut`", "file": "peek-and-peek-mut.md", "summary": "Open when the upcoming item must be inspected or edited while it stays in the iterator.", "keywords": ["peek", "peek_mut"]},
+  {"topic": "`Peekable`: consuming on a condition with `next_if` and `next_if_eq`", "file": "next-if-and-next-if-eq.md", "summary": "Open when the upcoming item is taken only if it passes a test or equals an expected token.", "keywords": ["next_if", "next_if_eq"]},
+  {"topic": "`Peekable`: consuming and converting with `next_if_map` and `next_if_map_mut`", "file": "next-if-map-and-next-if-map-mut.md", "summary": "Open when the upcoming item is taken only if a closure can turn it into something else.", "keywords": ["next_if_map", "next_if_map_mut"]},
+  {"topic": "`Peekable::next_if_map`: parsing digits and merging nodes", "file": "next-if-map-examples.md", "summary": "Open when a worked example of a number parser or of joining neighboring items with this method is wanted.", "keywords": []}
+]}

@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/compiler-development/analysis/drop-elaboration", "topics": [
+  {"topic": "Dynamic drops and drop elaboration with drop flags", "file": "dynamic-drops-and-drop-flags.md", "summary": "Open when newly built MIR contains `Drop` terminators for values that may already have been moved.", "keywords": []},
+  {"topic": "Drop obligations", "file": "drop-obligations.md", "summary": "Open when working out which fields or locals still need dropping after a partial move.", "keywords": []},
+  {"topic": "Drop elaboration in `rustc`: `Open` drops and cleanup paths", "file": "drop-elaboration-in-rustc.md", "summary": "Open when changing the pass that turns imprecise drops into static, conditional or open ones.", "keywords": []},
+  {"topic": "Drop elaboration and const-eval", "file": "drop-elaboration-and-const-eval.md", "summary": "Open when a non-const `Drop` impl is reported in a const fn although the value was moved out.", "keywords": []}
+]}

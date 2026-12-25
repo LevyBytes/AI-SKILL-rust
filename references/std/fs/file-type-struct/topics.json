@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/std/fs/file-type-struct", "topics": [
+  {"topic": "`std::fs::FileType` struct", "file": "file-type-struct.md", "summary": "Open when asking where a `FileType` comes from, or whether two can be compared or hashed.", "keywords": []},
+  {"topic": "`FileType`: `is_dir`", "file": "is-dir.md", "summary": "Open when an entry's type must be tested for a directory; a symbolic link to one does not count.", "keywords": []},
+  {"topic": "`FileType`: `is_file`", "file": "is-file.md", "summary": "Open when an entry's type must be tested for a regular file, or special files such as pipes should still be opened.", "keywords": []},
+  {"topic": "`FileType`: `is_symlink`", "file": "is-symlink.md", "summary": "Open when an entry's type must be tested for a symbolic link, which needs `symlink_metadata`.", "keywords": []}
+]}

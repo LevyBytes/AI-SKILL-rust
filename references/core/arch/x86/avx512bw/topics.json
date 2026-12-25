@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/core/arch/x86/avx512bw", "topics": [
+  {"topic": "AVX-512BW: loads and stores of 8-bit and 16-bit elements", "file": "load-and-store/INDEX.md", "summary": "Open when vectors of bytes or 16-bit integers move between registers and unaligned memory, whole, masked or narrowed on the way out.", "keywords": []},
+  {"topic": "AVX-512BW: addition, subtraction, averages and absolute differences", "file": "add-and-subtract/INDEX.md", "summary": "Open when 8-bit or 16-bit integers are added, subtracted, averaged, summed across a vector, made absolute or compared by absolute difference.", "keywords": []},
+  {"topic": "AVX-512BW: multiplication and sums of products", "file": "multiply/INDEX.md", "summary": "Open when 16-bit integers are multiplied keeping the low or high half, or products of bytes or 16-bit integers are added.", "keywords": []},
+  {"topic": "AVX-512BW: comparisons, bit tests, minimum and maximum", "file": "compare/INDEX.md", "summary": "Open when 8-bit or 16-bit integers are compared into a mask, tested for set bits, or reduced to their minimum or maximum.", "keywords": []},
+  {"topic": "AVX-512BW: shifts and bitwise reductions", "file": "shift-and-logic/INDEX.md", "summary": "Open when 16-bit elements are shifted, 128-bit lanes are shifted by bytes, or a vector is folded with bitwise AND or OR.", "keywords": []},
+  {"topic": "AVX-512BW: 8-bit and 16-bit integer conversions", "file": "convert/INDEX.md", "summary": "Open when bytes are widened to 16-bit integers, or 16-bit integers are narrowed to bytes with truncation or saturation.", "keywords": []},
+  {"topic": "AVX-512BW: shuffles, packing, blends and broadcasts", "file": "shuffle/INDEX.md", "summary": "Open when 8-bit or 16-bit elements are packed, interleaved, permuted, blended, copied under a mask or repeated.", "keywords": []},
+  {"topic": "AVX-512BW: operations on `__mmask32` and `__mmask64`", "file": "mask-registers/INDEX.md", "summary": "Open when 32-bit or 64-bit mask values are combined, tested, shifted, loaded, stored, or converted from and to vectors and integers.", "keywords": []}
+]}

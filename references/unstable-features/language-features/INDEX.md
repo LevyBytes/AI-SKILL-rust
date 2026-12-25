@@ -1,0 +1,12 @@
+# Unstable language features
+
+- Open when nightly code needs another calling convention, assembly on more architectures, FFI attributes or link modifiers, such as `abi_ptx`, `asm_experimental_arch` and `ffi_pure`. [Unstable language features: ABIs, inline assembly, foreign functions and linkage](abis-and-linkage/INDEX.md).
+- Open when nightly code computes array lengths from generic parameters or uses structs and enums as const parameters, such as with `generic_const_exprs`, `gca_min_const_items` and `adt_const_params`. [Unstable language features: const generics](const-generics/INDEX.md).
+- Open when nightly code extends types, trait implementations, `self` types or language items, such as `auto_traits`, `negative_impls` and `f16`. [Unstable language features: types, traits and compiler internals](types-and-traits/INDEX.md).
+- Open when nightly code uses macro metavariable expressions, custom error messages or attributes for loops, coverage and tests, such as `macro_metavar_expr`, `diagnostic_on_unknown` and `loop_match`. [Unstable language features: macros, attributes and diagnostics](macros-and-attributes/INDEX.md).
+- Open when nightly code matches through smart pointers, uses postfix `match` or changes how `&` patterns bind, such as with `deref_patterns` and `postfix_match`. [Unstable language features: patterns and matching](patterns/INDEX.md).
+- Open when nightly documentation should show platform limits, hide a crate's types, highlight a trait or link to pointer methods, such as with `doc_cfg` and `doc_notable_trait`. [Unstable language features: rustdoc attributes and links](documentation/INDEX.md).
+- Open when nightly code uses `yield`, `try { }`, `do yeet` or the `rust-call` ABI, such as with `coroutines`, `try_blocks` and `unboxed_closures`. [Unstable language features: coroutines, `try` blocks, closures and const syntax](async-const-and-coroutines/INDEX.md).
+- Open when nightly code compiles differently by compiler version, sanitizer or object file format, or a `cfg` name needs a feature gate, such as `cfg_version` and `cfg_sanitize`. [Unstable language features: `cfg` predicates](cfg-options/INDEX.md).
+- Open when a target feature of a processor needs a feature gate, for example `aarch64_unstable_target_feature`, `m68k_target_feature` or `xtensa_target_feature`. [Unstable language features: CPU target features](cpu-target-features.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

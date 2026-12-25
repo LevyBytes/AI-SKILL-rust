@@ -1,0 +1,13 @@
+{"schema_version": 1, "owner": "references/compiler-development/supporting-infrastructure/errors-and-lints/lints", "topics": [
+  {"topic": "Lints: when they run and lint definition terms", "file": "when-lints-run-and-their-kinds.md", "summary": "Open when choosing between pre-expansion, early, late and MIR passes, or asking what built-in and tool lints are.", "keywords": []},
+  {"topic": "Declaring a lint with `declare_lint!`", "file": "declaring-a-lint.md", "summary": "Open when implementing a built-in lint in `rustc_lint` or `rustc_lint_defs`.", "keywords": []},
+  {"topic": "Lint naming", "file": "lint-naming.md", "summary": "Open when choosing a name that reads well after `allow`, such as `unused_variables`.", "keywords": []},
+  {"topic": "Edition-gated and feature-gated lints", "file": "edition-and-feature-gated-lints.md", "summary": "Open when a lint's default level changes with the edition, or the lint should exist only while a language feature is enabled.", "keywords": []},
+  {"topic": "Future-incompatible lints: `@future_incompatible`", "file": "future-incompatible-lints.md", "summary": "Open when a lint warns about code that a later version or edition will reject.", "keywords": []},
+  {"topic": "Lint groups: `add_lint_group!`", "file": "lint-groups.md", "summary": "Open when several lints should be switched together, as `nonstandard_style` does.", "keywords": []},
+  {"topic": "Renaming or removing a lint", "file": "renaming-or-removing-a-lint.md", "summary": "Open when an old lint name must keep working with a warning through `register_renamed` or `register_removed`.", "keywords": []},
+  {"topic": "Linting early in the compiler with `buffer_lint`", "file": "linting-early-in-the-compiler.md", "summary": "Open when a lint must fire during parsing or macro expansion, before lint levels are known.", "keywords": []},
+  {"topic": "Lints vs. lint passes, and the `LintStore`", "file": "lint-store-and-lint-passes.md", "summary": "Open when asking how a declaration made with `declare_lint!` differs from the code that checks for it.", "keywords": []},
+  {"topic": "Registration of internal, builtin and driver lints", "file": "lint-registration.md", "summary": "Open when a lint or pass must be added to the `LintStore`, also from Clippy or another driver.", "keywords": []},
+  {"topic": "Compiler lint passes are combined into one pass", "file": "combined-lint-passes.md", "summary": "Open when asking why `BuiltinCombinedLateLintModPass` exists instead of many registered passes.", "keywords": []}
+]}

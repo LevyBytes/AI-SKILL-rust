@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/alloc/collections", "topics": [
+  {"topic": "`std::collections::vec_deque` module: `VecDeque` and its helper types", "file": "vec-deque/INDEX.md", "summary": "Open when a queue grows and shrinks at both ends.", "keywords": []},
+  {"topic": "`std::collections::btree_map` module: `BTreeMap` and its helper types", "file": "btree-map/INDEX.md", "summary": "Open when a map must keep its entries sorted by key: lookups, ranges, entries, cursors or iterator types.", "keywords": []},
+  {"topic": "`std::collections::btree_set` module: `BTreeSet` and its helper types", "file": "btree-set/INDEX.md", "summary": "Open when a set must keep its elements sorted: set operations, ranges, entries, cursors or iterator types.", "keywords": []},
+  {"topic": "`std::collections::binary_heap` module: `BinaryHeap` and its helper types", "file": "binary-heap/INDEX.md", "summary": "Open when a priority queue is needed that gives out its greatest item first.", "keywords": []},
+  {"topic": "`std::collections::linked_list` module: `LinkedList` and its helper types", "file": "linked-list/INDEX.md", "summary": "Open when a doubly-linked list is used or edited through cursors.", "keywords": []},
+  {"topic": "`alloc::collections` module", "file": "collections-module.md", "summary": "Open when choosing what to use from `alloc::collections`: collection types.", "keywords": []},
+  {"topic": "`std::collections::TryReserveError` struct", "file": "try-reserve-error-struct.md", "summary": "Open when a `try_reserve` call failed and the error is inspected or converted into an `io::Error`.", "keywords": ["kind"]},
+  {"topic": "`std::collections::TryReserveErrorKind` enum", "file": "try-reserve-error-kind-enum.md", "summary": "Open when code tells a capacity overflow from a failed allocation after `try_reserve`.", "keywords": []}
+]}

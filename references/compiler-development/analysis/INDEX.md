@@ -1,0 +1,29 @@
+# Analysis: types, traits and borrow checking
+
+- Open when an overview is needed of how type inference, trait solving and borrow checking divide the work across compilation. [Analysis: how the compiler's checks are spread over its IRs](analysis.md).
+- Open when compiler code creates, compares or matches on `Ty`, ADTs, generic arguments or parameters. [The `ty` module: representing types](the-ty-module-representing-types/INDEX.md).
+- Open when compiler code needs the type, const or lifetime parameters an item declares, including those inherited from a parent such as a trait or impl. [Generic parameter definitions: `ty::Generics`](generic-parameter-definitions.md).
+- Open when a type or signature read from an item still mentions that item's own generics and must be given concrete arguments first. [`EarlyBinder` and instantiating parameters](early-binder-instantiation.md).
+- Open when compiler code opens a `for<'a>` type or where clause and must replace its bound variables. [Binders and higher ranked regions](binders-and-higher-ranked-regions/INDEX.md).
+- Open when a function's lifetime parameters behave differently in turbofish, coercion to `fn` pointers or `Fn*` bounds. [Early vs late bound parameters](early-vs-late-bound-parameters/INDEX.md).
+- Open when compiler code replaces types nested inside a larger value, or `fold_with` and `super_fold_with` need telling apart. [`TypeFoldable` and `TypeFolder`: how a folder walks types](type-foldable-and-type-folder.md).
+- Open when a compiler struct must support substitution or folding, by hand or with the derive macro. [Writing a `TypeFoldable` implementation](implementing-type-foldable.md).
+- Open when associated types, `type` aliases or opaque types must be replaced by the type they stand for. [Aliases and normalization](aliases-and-normalization/INDEX.md).
+- Open when a type system operation needs the where clauses in scope and the current compiler phase. [Typing and parameter environments](typing-param-envs/INDEX.md).
+- Open when code uses an `InferCtxt`, inference variables, unification, snapshots or region constraints. [Type inference](type-inference/INDEX.md).
+- Open when an obligation must be proven, an impl chosen or the old, Chalk-based or new solver understood. [Trait solving](trait-solving/INDEX.md).
+- Open when the compiler checks that types and items meet their own where clauses, or skips doing so. [Well-formedness](well-formedness/INDEX.md).
+- Open when changing how overlapping trait or inherent impls are detected, or explaining why two impls conflict. [Coherence: overlap checks and negative impl checks](coherence.md).
+- Open when the compiler infers whether a generic parameter is covariant, contravariant or invariant. [Variance](variance/INDEX.md).
+- Open when function bodies are type checked, expressions convert implicitly or a method call is resolved. [HIR type checking, coercions and method lookup](hir-type-checking/INDEX.md).
+- Open when changing how `async` closures are typed, captured, borrow checked or called. [Async closures ("coroutine-closures")](async-closures-coroutine-closures/INDEX.md).
+- Open when rustc decides whether a closure borrows, mutates or moves a variable, and which `Fn*` trait it gets. [Closure capture inference](closure-capture-inference/INDEX.md).
+- Open when the compiler infers, restricts or lowers `impl Trait` in aliases, return types or trait methods. [Opaque types (`impl Trait`)](opaque-types/INDEX.md).
+- Open when array lengths and const arguments are represented, checked or rejected by the compiler. [Const generics](const-generics/INDEX.md).
+- Open when `const Trait` and `[const] Trait` bounds are collected, enforced or proven. [Const traits and const condition checking](const-traits-and-const-condition-checking/INDEX.md).
+- Open when the compiler must report missing or unreachable `match` arms. [Pattern and exhaustiveness checking](pattern-and-exhaustiveness-checking/INDEX.md).
+- Open when changing which operations require an `unsafe` block, or how the THIR walk tracks the unsafe context. [Unsafety checking: `check_unsafety` and the `unused_unsafe` lint](unsafety-checking.md).
+- Open when an analysis over MIR needs a state per location, such as initialized or borrowed places. [MIR dataflow](mir-dataflow/INDEX.md).
+- Open when MIR drops must become flag checks, static drops or nothing, depending on what was moved. [Drop elaboration](drop-elaboration/INDEX.md).
+- Open when changing MIR borrowck: moves, two-phase borrows, drop check or lifetime errors. [The borrow checker](the-borrow-checker/INDEX.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

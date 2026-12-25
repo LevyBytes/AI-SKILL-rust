@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/std/path/prefix-enum", "topics": [
+  {"topic": "`std::path::Prefix` enum", "file": "prefix-enum.md", "summary": "Open when matching the kinds of Windows prefixes: `Disk`, `UNC`, `DeviceNS` and the verbatim forms.", "keywords": []},
+  {"topic": "`Prefix`: `is_verbatim`", "file": "is-verbatim.md", "summary": "Open when code must tell whether a Windows path starts with `\\\\?\\`.", "keywords": []},
+  {"topic": "Traits implemented by `Prefix`", "file": "implemented-traits.md", "summary": "Open when Windows prefixes must be copied, compared, ordered, hashed or printed.", "keywords": []}
+]}

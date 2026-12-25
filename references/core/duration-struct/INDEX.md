@@ -1,0 +1,29 @@
+# `std::time::Duration` struct and its methods
+
+- Open when learning how a span of time is stored and why it has no `Display` impl. [`std::time::Duration` struct](duration-struct.md).
+- Open when a time span is given as whole seconds plus additional nanoseconds. [`Duration`: `new`](new.md).
+- Open when a sleep, timeout or interval is given as a whole number of seconds or smaller units. [`Duration`: `from_secs`, `from_millis` and `from_micros`](from-secs-from-millis-and-from-micros.md).
+- Open when a nanosecond count becomes a time span and may not fit in a `u64`. [`Duration`: `from_nanos` and `from_nanos_u128`](from-nanos-and-from-nanos-u128.md).
+- Open when a period is given as a whole number of hours or minutes and overflow panics. [`Duration`: `from_hours` and `from_mins`](from-hours-and-from-mins.md).
+- Open when a long period is given in whole weeks or 24-hour days and overflow panics. [`Duration`: `from_weeks` and `from_days`](from-weeks-and-from-days.md).
+- Open when a fractional number of seconds in double precision becomes a time span and negative or non-finite input must be handled. [`Duration`: `from_secs_f64` and `try_from_secs_f64`](from-secs-f64-and-try-from-secs-f64.md).
+- Open when a fractional number of seconds in single precision becomes a time span and rounding or invalid input matters. [`Duration`: `from_secs_f32` and `try_from_secs_f32`](from-secs-f32-and-try-from-secs-f32.md).
+- Open when an elapsed time must be printed, stored or compared as one total integer. [`Duration`: whole units with `as_secs`, `as_millis`, `as_micros` and `as_nanos`](whole-seconds-millis-micros-and-nanos.md).
+- Open when only the part of a time span below one second is wanted. [`Duration`: `subsec_millis`, `subsec_micros` and `subsec_nanos`](subsec-millis-micros-and-nanos.md).
+- Open when a time span is needed as one fractional number of seconds or milliseconds. [`Duration`: `as_secs_f64`, `as_secs_f32`, `as_millis_f64` and `as_millis_f32`](as-secs-and-as-millis-floats.md).
+- Open when converting floating-point seconds to a `Duration` fails and the error must be named or printed, or when comparing ways to build a time span. [`core::time` module and `TryFromFloatSecsError`](time-module-and-float-seconds-error.md).
+- Open when a timeout should read as a multiple of a named unit constant of one second or less. [`Duration`: `SECOND`, `MILLISECOND`, `MICROSECOND` and `NANOSECOND`](second-to-nanosecond-constants.md).
+- Open when an expiry period should read as a multiple of a constant for seven days or 24 hours. [`Duration`: `WEEK` and `DAY`](week-and-day-constants.md).
+- Open when an interval should read as a multiple of a constant for 60 minutes or 60 seconds. [`Duration`: `HOUR` and `MINUTE`](hour-and-minute-constants.md).
+- Open when code needs an empty time span as a start value or must test for one. [`Duration`: `ZERO` and `is_zero`](zero-and-is-zero.md).
+- Open when a time span should stand for the longest possible wait, or an overflow limit is needed. [`Duration`: `MAX`](max.md).
+- Open when the gap between two time spans is wanted whichever is longer. [`Duration`: `abs_diff`](abs-diff.md).
+- Open when two time spans are summed and an overflow should give `None` or the maximum instead of a panic. [`Duration`: `checked_add` and `saturating_add`](checked-add-and-saturating-add.md).
+- Open when a remaining time is computed and a negative result should give `None` or zero instead of a panic. [`Duration`: `checked_sub` and `saturating_sub`](checked-sub-and-saturating-sub.md).
+- Open when a time span is scaled by an integer and an overflow should give `None` or the maximum. [`Duration`: `checked_mul` and `saturating_mul`](checked-mul-and-saturating-mul.md).
+- Open when a time span is split into an integer number of parts and the divisor may be zero. [`Duration`: `checked_div`](checked-div.md).
+- Open when a time span is multiplied by a fractional number, or when checking which factors panic. [`Duration`: scaling with `mul_f64` and `mul_f32`](mul-f64-and-mul-f32.md).
+- Open when a time span is divided by a fractional number, or when checking which divisors panic. [`Duration`: `div_f64` and `div_f32`](div-f64-and-div-f32.md).
+- Open when code asks how many times one time span fits into another, as a ratio or a whole count. [`Duration`: `div_duration_f64`, `div_duration_f32`, `div_duration_floor` and `div_duration_ceil`](dividing-by-another-duration.md).
+- Open when adding, scaling, comparing or summing time spans with operators, or checking a bound. [Traits implemented by `Duration`](implemented-traits.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/std/path/path-struct/building", "topics": [
+  {"topic": "`Path`: `has_trailing_sep`, `with_trailing_sep` and `trim_trailing_sep`", "file": "trailing-separator.md", "summary": "Open when a slash at the end of a path must be detected, added or removed.", "keywords": ["has_trailing_sep", "with_trailing_sep", "trim_trailing_sep"]},
+  {"topic": "`Path`: `join`", "file": "join.md", "summary": "Open when a new path should be a directory plus a child, and an absolute child would replace the directory.", "keywords": []},
+  {"topic": "`Path`: `with_file_name`", "file": "with-file-name.md", "summary": "Open when a sibling of a file in the same directory is needed.", "keywords": []},
+  {"topic": "`Path`: `with_extension` and `with_added_extension`", "file": "with-extension-and-with-added-extension.md", "summary": "Open when deriving a file name by replacing the last suffix, `foo.rs` to `foo.txt`, or by adding one, `foo.rs.txt`.", "keywords": ["with_extension", "with_added_extension"]}
+]}

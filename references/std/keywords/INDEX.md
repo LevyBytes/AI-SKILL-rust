@@ -1,0 +1,48 @@
+# Rust keywords
+
+- Open when code uses the `as` keyword: cast between types, rename an import, or qualify paths to associated items. [Keyword `as`](as-keyword.md).
+- Open when code uses the `break` keyword: exit early from a loop or labelled block. [Keyword `break`](break-keyword.md).
+- Open when code uses the `const` keyword: compile-time constants, compile-time blocks, compile-time evaluable functions, and raw pointers. [Keyword `const`](const-keyword.md).
+- Open when code uses the `continue` keyword: skip to the next iteration of a loop. [Keyword `continue`](continue-keyword.md).
+- Open when code uses the `crate` keyword: a Rust binary or library. [Keyword `crate`](crate-keyword.md).
+- Open when code uses the `else` keyword: what expression to evaluate when an `if` condition evaluates to `false`. [Keyword `else`](else-keyword.md).
+- Open when code uses the `enum` keyword: a type that can be any one of several variants. [Keyword `enum`](enum-keyword.md).
+- Open when code uses the `extern` keyword: link to or import external code. [Keyword `extern`](extern-keyword.md).
+- Open when writing a `bool` value or a condition for `if`, `while` or a match guard. [Keywords `true` and `false`](true-and-false.md).
+- Open when code uses the `fn` keyword: a function or function pointer. [Keyword `fn`](fn-keyword.md).
+- Open when code uses the `for` keyword: iteration with `in`, trait implementation with `impl`, or higher-ranked trait bounds (`for<'a>`). [Keyword `for`](for-keyword.md).
+- Open when code uses the `if` keyword: evaluate a block if a condition holds. [Keyword `if`](if-keyword.md).
+- Open when code uses the `impl` keyword: implementations of functionality for a type, or a type implementing some functionality. [Keyword `impl`](impl-keyword.md).
+- Open when code uses the `in` keyword: iterate over a series of values with `for`. [Keyword `in`](in-keyword.md).
+- Open when code uses the `let` keyword: bind a value to a variable. [Keyword `let`](let-keyword.md).
+- Open when code uses the `loop` keyword: loop indefinitely. [Keyword `loop`](loop-keyword.md).
+- Open when code uses the `match` keyword: control flow based on pattern matching. [Keyword `match`](match-keyword.md).
+- Open when code uses the `mod` keyword: organize code into modules. [Keyword `mod`](mod-keyword.md).
+- Open when code uses the `move` keyword: capture a closure's environment by value. [Keyword `move`](move-keyword.md).
+- Open when code uses the `mut` keyword: a mutable variable, reference, or pointer. [Keyword `mut`](mut-keyword.md).
+- Open when code uses the `pub` keyword: make an item visible to others. [Keyword `pub`](pub-keyword.md).
+- Open when code uses the `ref` keyword: bind by reference during pattern matching. [Keyword `ref`](ref-keyword.md).
+- Open when code uses the `return` keyword: returns a value from a function. [Keyword `return`](return-keyword.md).
+- Open when writing or reading `become` in Rust code: perform a tail-call of a function. [`become` keyword](become-keyword.md).
+- Open when a guaranteed tail call is rejected because of signatures, closures, varargs or `track_caller`, or drops locals early. [Keyword `become`: drop order and tail call requirements](become-drop-order-and-tail-call-requirements.md).
+- Open when code uses the `self` keyword: the receiver of a method, or the current module. [Keyword `self`](self-keyword.md).
+- Open when code names the current type as `Self` in a `trait`, an `impl` or a recursive type definition. [Keyword `Self` (the implementing type)](self-ty-keyword.md).
+- Open when code uses the `static` keyword: a static item is a value which is valid for the entire duration of your program (a `'static` lifetime). [Keyword `static`](static-keyword.md).
+- Open when declaring a type made of other types and choosing its form, its name's capitalization or `pub` fields. [Keyword `struct`: named fields, tuple structs, unit structs and style conventions](struct-keyword.md).
+- Open when building a value with field init shorthand or with `..` to take the remaining fields from another value. [Keyword `struct`: creating instances](struct-instantiation.md).
+- Open when code uses the `super` keyword: the parent of the current module. [Keyword `super`](super-keyword.md).
+- Open when writing or reading `trait` in Rust code: a common interface for a group of types. [`trait` keyword](trait-keyword.md).
+- Open when declaring a trait, building one on another, or taking and returning types by trait. [Keyword `trait`: associated types, generics, supertraits and `impl Trait`](trait-examples.md).
+- Open when values of different types should be used through one trait at run time with `dyn`. [Keyword `trait`: trait objects](trait-objects.md).
+- Open when deciding whether the author of an `impl` or the caller of a method must uphold a contract. [Keyword `unsafe`: unsafe traits versus unsafe methods in traits](unsafe-traits-and-methods.md).
+- Open when old code declares a trait method with a parameter type but no parameter name. [Keyword `trait`: parameter patterns in the 2015 and 2018 editions](trait-differences-between-editions.md).
+- Open when code uses the `type` keyword: define an alias for an existing type. [Keyword `type`](type-keyword.md).
+- Open when asking what only unsafe code may do, or whether an `unsafe` declares a contract or claims to uphold one. [Keyword `unsafe`: its two meanings and the abilities it adds](unsafe-keyword-and-abilities.md).
+- Open when documenting the safety contract of an unsafe function or trait, or stating why a call upholds it. [Keyword `unsafe`: marking items and using blocks and `impl`s](unsafe-functions-blocks-and-impls.md).
+- Open when code uses the `use` keyword: import or rename items from other crates or modules, use values under ergonomic clones semantic. [Keyword `use`](use-keyword.md).
+- Open when writing or reading `where` in Rust code: add constraints that must be upheld to use an item. [`where` keyword](where-keyword.md).
+- Open when code uses the `while` keyword: loop while a condition is upheld. [Keyword `while`](while-keyword.md).
+- Open when writing a function that returns a `Future`, or waiting for one without blocking the thread. [Keywords `async` and `await`](async-and-await.md).
+- Open when code uses the `dyn` keyword: `dyn` is a prefix of a trait object's type. [Keyword `dyn`](dyn-keyword.md).
+- Open when code uses the `union` keyword: the Rust equivalent of a C-style union. [Keyword `union`](union-keyword.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

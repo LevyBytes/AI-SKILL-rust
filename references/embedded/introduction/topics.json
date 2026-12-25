@@ -1,0 +1,16 @@
+{"schema_version": 1, "owner": "references/embedded/introduction", "topics": [
+  {"topic": "Introduction: Who Embedded Rust is For, Scope and Who This Book is For", "file": "about-the-embedded-book.md", "summary": "Open when checking the assumed knowledge, or wanting other books and translations for embedded Rust.", "keywords": []},
+  {"topic": "How to Use This Book with an STM32F3DISCOVERY board", "file": "how-to-use-this-book.md", "summary": "Open when asking in which order to read the chapters and which board the examples need.", "keywords": []},
+  {"topic": "Meet Your Hardware: the STM32F3DISCOVERY", "file": "meet-your-hardware.md", "summary": "Open when asking which processor, memory, sensors and LEDs the example board has.", "keywords": []},
+  {"topic": "A `no_std` Rust Environment", "file": "a-no-std-rust-environment.md", "summary": "Open when deciding between hosted and bare metal, or asking what `libcore` offers without `std`.", "keywords": []},
+  {"topic": "Tooling: `cargo-generate`, `cargo-binutils` and `qemu-system-arm`", "file": "tooling.md", "summary": "Open when asking which programs the embedded examples need and why.", "keywords": []},
+  {"topic": "Tooling for Embedded Rust Debugging", "file": "tooling-for-embedded-rust-debugging.md", "summary": "Open when choosing between GDB, OpenOCD, `probe-rs` and hardware probes.", "keywords": []},
+  {"topic": "Installing the tools: compilation targets and Cargo subcommands", "file": "installing-the-tools.md", "summary": "Open when adding a `thumbv7em-none-eabihf` target and `cargo-binutils` with `rustup`.", "keywords": []},
+  {"topic": "Linux: Packages", "file": "installing-packages-on-linux.md", "summary": "Open when installing `gdb-multiarch`, OpenOCD and QEMU on Ubuntu, Debian, Fedora or Arch.", "keywords": []},
+  {"topic": "udev rules on Linux", "file": "udev-rules.md", "summary": "Open when OpenOCD should reach the ST-LINK without root privilege.", "keywords": []},
+  {"topic": "macOS: installing with Homebrew or MacPorts", "file": "macos.md", "summary": "Open when the Arm GDB, OpenOCD and QEMU are missing on a Mac.", "keywords": []},
+  {"topic": "Windows: installers for GDB, OpenOCD, QEMU and the ST-LINK driver", "file": "windows.md", "summary": "Open when setting up the embedded tools on a PC without a package manager.", "keywords": []},
+  {"topic": "Verify Installation of OpenOCD and the board connection", "file": "verify-installation.md", "summary": "Open when checking the USB cable, the ST-LINK version and the OpenOCD configuration file.", "keywords": []},
+  {"topic": "Contributing to This Book", "file": "contributing-to-this-book.md", "summary": "Open when an instruction in the embedded book is wrong and should be reported or fixed.", "keywords": []},
+  {"topic": "Re-using This Material: licenses", "file": "re-using-this-material.md", "summary": "Open when text, pictures or code of the embedded book should be copied into other work.", "keywords": []}
+]}

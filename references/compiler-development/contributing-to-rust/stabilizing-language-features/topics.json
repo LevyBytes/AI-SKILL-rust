@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/compiler-development/contributing-to-rust/stabilizing-language-features", "topics": [
+  {"topic": "Request for stabilization: RFC, documentation PRs and report", "file": "before-the-stabilization-pr.md", "summary": "Open when a feature is well tested and its Reference text, Unstable Book page and summary must be prepared first.", "keywords": []},
+  {"topic": "Stabilization PR: moving the feature gate to accepted", "file": "stabilization-pr.md", "summary": "Open when editing `declare_features!`, dropping `#![feature]` uses and removing gate checks from the compiler.", "keywords": []},
+  {"topic": "Team nominations, proposing FCP and merging stabilizations", "file": "team-nominations-and-fcp.md", "summary": "Open when the pull request is open and the lang team and other relevant teams must review and approve before `r+`.", "keywords": []},
+  {"topic": "Stabilization report template: summary and design", "file": "report-template-summary-and-design.md", "summary": "Open when copying the first part of the form: what is stabilized, Reference changes, RFC history and open doors.", "keywords": []},
+  {"topic": "Stabilization report template: feedback, history, acknowledgments and open items", "file": "report-template-feedback-and-closing.md", "summary": "Open when filling in the call for testing, nightly use, important issues and contributors.", "keywords": []},
+  {"topic": "Stabilization report template: implementation", "file": "report-template-implementation.md", "summary": "Open when describing major parts, test coverage, outstanding bugs, tool changes and breaking changes.", "keywords": []},
+  {"topic": "Stabilization report template: type system, opsem and common interactions", "file": "report-template-types-and-interactions.md", "summary": "Open when answering how the feature affects soundness, temporaries, drop order, edition hygiene and SemVer.", "keywords": []}
+]}

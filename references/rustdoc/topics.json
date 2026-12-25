@@ -1,0 +1,12 @@
+{"schema_version": 1, "owner": "references/rustdoc", "topics": [
+  {"topic": "First steps with rustdoc", "file": "what-is-rustdoc/INDEX.md", "summary": "Open when running `rustdoc` or `cargo doc` for the first time, on a crate or a Markdown file.", "keywords": []},
+  {"topic": "Command-line arguments", "file": "command-line-arguments/INDEX.md", "summary": "Open when looking up a stable `rustdoc` flag: output, dependencies, doctests, themes or injected HTML.", "keywords": []},
+  {"topic": "Reading and searching rustdoc output", "file": "how-to-read-rustdoc-output/INDEX.md", "summary": "Open when navigating a generated page, changing its settings or searching by name or type signature.", "keywords": []},
+  {"topic": "Writing documentation", "file": "how-to-write-documentation/INDEX.md", "summary": "Open when writing doc comments: structure, Markdown, links, examples, re-exports and `#[doc]` attributes.", "keywords": []},
+  {"topic": "Rustdoc's own lints", "file": "rustdoc-specific-lints/INDEX.md", "summary": "Open when rustdoc warns about a link, code block, HTML tag or missing documentation, or such a check should be enabled.", "keywords": []},
+  {"topic": "Advanced features", "file": "advanced-features/INDEX.md", "summary": "Open when documenting items of other platforms, showing a type's `repr`, or making docs easier to search.", "keywords": []},
+  {"topic": "Unstable features", "file": "unstable-features/INDEX.md", "summary": "Open when using nightly-only rustdoc: `#[doc(cfg)]`, JSON output, coverage or another `-Z unstable-options` flag.", "keywords": []},
+  {"topic": "Scraped examples: showing uses from `examples/` in the docs", "file": "scraped-examples.md", "summary": "Open when generated pages should include real calls of an item, locally or on docs.rs.", "keywords": []},
+  {"topic": "Deprecated features: passes", "file": "deprecated-features.md", "summary": "Open when an old command customizes passes, for example to skip `strip-private`.", "keywords": []},
+  {"topic": "Further reading on rustdoc: guides, RFCs and issues", "file": "references.md", "summary": "Open when looking for the API guidelines, the documentation RFCs or the issue tracker.", "keywords": []}
+]}

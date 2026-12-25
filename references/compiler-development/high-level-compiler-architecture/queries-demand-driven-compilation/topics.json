@@ -1,0 +1,13 @@
+{"schema_version": 1, "owner": "references/compiler-development/high-level-compiler-architecture/queries-demand-driven-compilation", "topics": [
+  {"topic": "Incremental compilation", "file": "incremental-compilation/INDEX.md", "summary": "Open when asking how query results are reused between compiler runs, or debugging the dependency graph.", "keywords": []},
+  {"topic": "Salsa", "file": "salsa/INDEX.md", "summary": "Open when learning the incremental computation library used by `rust-analyzer` and related to rustc's queries.", "keywords": []},
+  {"topic": "Queries: demand-driven compilation, invoking queries and how they execute", "file": "invoking-and-executing-queries.md", "summary": "Open when calling a method such as `tcx.type_of` and asking what the cache does with its result.", "keywords": []},
+  {"topic": "Providers: the functions that compute a query", "file": "providers.md", "summary": "Open when asking how a query on an item reaches the crate-local or external implementation.", "keywords": []},
+  {"topic": "How providers are set up and registered", "file": "how-providers-are-set-up.md", "summary": "Open when a crate's `provide` function must fill a field of the `Providers` struct.", "keywords": []},
+  {"topic": "How queries interact with external crate metadata", "file": "queries-and-external-crate-metadata.md", "summary": "Open when a query about a dependency is answered from its `.rmeta` through `rustc_metadata`.", "keywords": []},
+  {"topic": "Adding a new query with `rustc_queries!`", "file": "adding-a-new-query.md", "summary": "Open when declaring a query's name, key, description and result type in `rustc_middle`.", "keywords": []},
+  {"topic": "The query evaluation model: queries, memoization and input data", "file": "query-evaluation-model.md", "summary": "Open when asking why query providers must be pure and how results form a directed acyclic graph.", "keywords": []},
+  {"topic": "An example execution trace of some queries", "file": "example-execution-trace.md", "summary": "Open when following which queries run, and in what order, while a small crate is type checked.", "keywords": []},
+  {"topic": "Cycles between queries and the \"cycle error\"", "file": "cycles.md", "summary": "Open when a query calls itself, directly or through others, and compilation aborts.", "keywords": []},
+  {"topic": "\"Steal\" queries: results that are taken out of the cache", "file": "steal-queries.md", "summary": "Open when a `Steal<T>` value, such as MIR, was already stolen or must be read before it is.", "keywords": []}
+]}

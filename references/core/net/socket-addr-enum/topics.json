@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/core/net/socket-addr-enum", "topics": [
+  {"topic": "`std::net::SocketAddr` enum", "file": "socket-addr-enum.md", "summary": "Open when a server or client needs one type for an IP address of either version and a port.", "keywords": []},
+  {"topic": "`SocketAddr`: `new`", "file": "new.md", "summary": "Open when an `IpAddr` and a port should become one endpoint.", "keywords": []},
+  {"topic": "`SocketAddr`: `ip` and `set_ip`", "file": "ip-and-set-ip.md", "summary": "Open when the host part of an address of either IP version is read or replaced.", "keywords": ["ip", "set_ip"]},
+  {"topic": "`SocketAddr`: `port` and `set_port`", "file": "port-and-set-port.md", "summary": "Open when the port of an address of either IP version is read or replaced.", "keywords": ["port", "set_port"]},
+  {"topic": "`SocketAddr`: `parse_ascii`", "file": "parse-ascii.md", "summary": "Open when an endpoint such as `127.0.0.1:8080` or `[::1]:443` is read from bytes.", "keywords": []},
+  {"topic": "`SocketAddr`: `is_ipv4` and `is_ipv6`", "file": "is-ipv4-and-is-ipv6.md", "summary": "Open when code branches on the IP version of an endpoint.", "keywords": ["is_ipv4", "is_ipv6"]},
+  {"topic": "`SocketAddr`: `unspecified_from`", "file": "unspecified-from.md", "summary": "Open when a client socket must bind to any local address in the same IP version as the remote peer.", "keywords": []},
+  {"topic": "`SocketAddr`: `From` a `SocketAddrV4`, `SocketAddrV6` or `(ip, port)` tuple", "file": "from-v4-v6-and-ip-port-tuples.md", "summary": "Open when an endpoint is built with `from` or `into` from a pair or a version-specific address.", "keywords": []}
+]}

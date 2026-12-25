@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/language/panic", "topics": [
+  {"topic": "Panic: behavior and panic strategy", "file": "panic-and-panic-strategy.md", "summary": "Open when asking what a panic does, or how `unwind` and `abort` are chosen.", "keywords": []},
+  {"topic": "The `panic_handler` attribute", "file": "the-panic-handler-attribute.md", "summary": "Open when a `no_std` binary must define what happens on `panic!`.", "keywords": []},
+  {"topic": "Panic: Unwinding, `catch_unwind` and FFI boundaries", "file": "unwinding-across-ffi-boundaries.md", "summary": "Open when a panic must be stopped before it reaches foreign code, or a C++ exception enters Rust.", "keywords": []}
+]}

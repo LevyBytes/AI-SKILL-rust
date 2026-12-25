@@ -1,0 +1,21 @@
+# CPU feature detection macros
+
+- Open when an x86 program tests for AVX2 or another extension before it calls an intrinsic. [`std::arch::is_x86_feature_detected` macro](is-x86-feature-detected-macro.md).
+- Open when asking whether the check uses `cpuid` or is constant because of `-Ctarget-feature`, and how features are spelled. [`is_x86_feature_detected!`: how detection works](is-x86-feature-detected-runtime-and-compile-time.md).
+- Open when looking up the string for SSE, AVX, BMI, AES or another x86 extension. [`is_x86_feature_detected!`: supported feature names](is-x86-feature-detected-supported-arguments.md).
+- Open when a 64-bit Arm program tests for an extension before it calls an intrinsic, or its feature string is rejected. [`std::arch::is_aarch64_feature_detected` macro](is-aarch64-feature-detected-macro.md).
+- Open when testing for an architecture version such as `v8.5a`, or the check always returns false outside Linux. [`is_aarch64_feature_detected!`: version arms and how detection works](is-aarch64-feature-detected-architecture-version.md).
+- Open when looking up the string for `neon`, `sve`, `lse` or another 64-bit Arm feature. [`is_aarch64_feature_detected!`: supported feature names](is-aarch64-feature-detected-supported-arguments.md).
+- Open when a 32-bit Arm program tests for `neon`, `crc`, `aes` or a `vfp` version. [`std::arch::is_arm_feature_detected` macro](is-arm-feature-detected-macro.md).
+- Open when a RISC-V program tests for an extension, or its feature string is rejected. [`std::arch::is_riscv_feature_detected` macro](is-riscv-feature-detected-macro.md).
+- Open when testing for a `zvk` extension, or asking when the check is constant at compile time. [`is_riscv_feature_detected!`: vector cryptography arms and how detection works](is-riscv-feature-detected-vector-cryptography.md).
+- Open when enabling one extension should also report its subsets, or results differ between platforms and kernel versions. [`is_riscv_feature_detected!`: platform differences and implied features](is-riscv-feature-detected-availability.md).
+- Open when looking up the string for a RISC-V base or extension and the Linux version that reports it. [`is_riscv_feature_detected!`: ratified unprivileged extensions](is-riscv-feature-detected-unprivileged.md).
+- Open when a reported extension has limits, such as blocked performance counters or the hidden `zkr` seed, or is still a draft. [`is_riscv_feature_detected!`: footnotes and draft instruction sets](is-riscv-feature-detected-unprivileged-footnotes.md).
+- Open when choosing a code path by whether unaligned scalar or vector loads are fast. [`is_riscv_feature_detected!`: performance hints for unaligned access](is-riscv-feature-detected-performance-hints.md).
+- Open when checking at run time for `altivec`, `vsx`, `power8` or `power9`. [`is_powerpc_feature_detected!` and `is_powerpc64_feature_detected!`](is-powerpc-and-is-powerpc64-feature-detected.md).
+- Open when checking at run time for `msa`. [`is_mips_feature_detected!` and `is_mips64_feature_detected!`](is-mips-and-is-mips64-feature-detected.md).
+- Open when a LoongArch program tests for LSX, LASX or another extension. [`std::arch::is_loongarch_feature_detected` macro](is-loongarch-feature-detected-macro.md).
+- Open when an s390x program tests for vector or other facilities. [`std::arch::is_s390x_feature_detected` macro](is-s390x-feature-detected-macro.md).
+- Open when standard library source defines a feature name for the runtime detection macros. [`std::arch::detect_feature` macro](detect-feature-macro.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

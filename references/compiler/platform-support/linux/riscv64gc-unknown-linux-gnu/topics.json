@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/compiler/platform-support/linux/riscv64gc-unknown-linux-gnu", "topics": [
+  {"topic": "`riscv64gc-unknown-linux-gnu`: maintainers and requirements", "file": "maintainers-and-requirements.md", "summary": "Open when checking the lowest Linux kernel and glibc versions for RISC-V.", "keywords": []},
+  {"topic": "`riscv64gc-unknown-linux-gnu`: building the target, building Rust programs and testing", "file": "building-and-testing.md", "summary": "Open when adding the target with `rustup` and compiling a program for a RISC-V board.", "keywords": []},
+  {"topic": "`riscv64gc-unknown-linux-gnu`: cross-compilation toolchains and C code", "file": "c-code.md", "summary": "Open when installing the RISC-V GCC, setting it as linker, or running the test suite in QEMU.", "keywords": []}
+]}

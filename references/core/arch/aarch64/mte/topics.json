@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/arch/aarch64/mte", "topics": [
+  {"topic": "AArch64 MTE `__arm_mte_create_random_tag`, `__arm_mte_increment_tag` and `__arm_mte_exclude_tag`: tagging pointers", "file": "arm-mte-create-increment-and-exclude-tag.md", "summary": "Open when a pointer needs a random or neighbouring logical tag, and some tags must not be chosen.", "keywords": ["__arm_mte_create_random_tag", "__arm_mte_increment_tag", "__arm_mte_exclude_tag"]},
+  {"topic": "AArch64 MTE `__arm_mte_set_tag` and `__arm_mte_get_tag`: allocation tags in memory", "file": "arm-mte-set-tag-and-get-tag.md", "summary": "Open when a 16-byte granule must be given the tag of a pointer, or a pointer the tag of its memory.", "keywords": ["__arm_mte_set_tag", "__arm_mte_get_tag"]},
+  {"topic": "AArch64 MTE `__arm_mte_ptrdiff`: distance of tagged pointers", "file": "arm-mte-ptrdiff.md", "summary": "Open when two pointers with different tags are subtracted by address alone.", "keywords": []}
+]}

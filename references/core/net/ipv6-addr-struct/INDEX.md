@@ -1,0 +1,23 @@
+# `std::net::Ipv6Addr` struct and its methods
+
+- Open when parsing or printing colon-separated text, or telling IPv4-mapped from IPv4-compatible addresses. [`std::net::Ipv6Addr` struct](ipv6-addr-struct.md).
+- Open when an address is written as eight 16-bit numbers in code. [`Ipv6Addr`: `new`](new.md).
+- Open when an address is masked, counted or stored as a `u128`. [`Ipv6Addr`: `BITS`, `to_bits` and `from_bits`](bits-to-bits-and-from-bits.md).
+- Open when code needs `::1` as a value or must recognize it. [`Ipv6Addr`: `LOCALHOST` and `is_loopback`](localhost-and-is-loopback.md).
+- Open when code needs `::` as a value or must recognize it. [`Ipv6Addr`: `UNSPECIFIED` and `is_unspecified`](unspecified-and-is-unspecified.md).
+- Open when the eight 16-bit groups of an address are read or used to build one. [`Ipv6Addr`: `segments` and `from_segments`](segments-and-from-segments.md).
+- Open when code must tell public internet addresses from mapped, local, test and reserved ranges. [`Ipv6Addr`: `is_global`](is-global.md).
+- Open when a private address in `fc00::/7` should be recognized. [`Ipv6Addr`: `is_unique_local`](is-unique-local.md).
+- Open when code separates single-host addresses from multicast, or keeps only the globally routable ones. [`Ipv6Addr`: `is_unicast` and `is_unicast_global`](is-unicast-and-is-unicast-global.md).
+- Open when an address with the prefix `fe80::/10` should be recognized. [`Ipv6Addr`: `is_unicast_link_local`](is-unicast-link-local.md).
+- Open when addresses from ranges set aside for examples or network tests should be recognized. [`Ipv6Addr`: `is_documentation` and `is_benchmarking`](is-documentation-and-is-benchmarking.md).
+- Open when a group address in `ff00::/8` must be recognized or its reach read. [`Ipv6Addr`: `is_multicast` and `multicast_scope`](is-multicast-and-multicast-scope.md).
+- Open when an address in `::ffff:0:0/96` that stands for an IPv4 host should be recognized. [`Ipv6Addr`: `is_ipv4_mapped`](is-ipv4-mapped.md).
+- Open when an address such as `::ffff:a.b.c.d` should turn back into the IPv4 address it holds. [`Ipv6Addr`: `to_ipv4`, `to_ipv4_mapped` and `to_canonical`](converting-to-ipv4.md).
+- Open when the sixteen bytes of an address are read, borrowed or used to build one. [`Ipv6Addr`: `octets`, `from_octets` and `as_octets`](octets-from-octets-and-as-octets.md).
+- Open when colon-separated text is read from bytes without converting them to `str` first. [`Ipv6Addr`: `parse_ascii`](parse-ascii.md).
+- Open when an address is converted from or to one large integer, or wrapped in the enum. [`Ipv6Addr`: `From` conversions with `u128` and `IpAddr`](from-u128-and-into-ip-addr.md).
+- Open when an address is built from an array with `from` or `into`. [`Ipv6Addr`: `From` a `[u8; 16]` or `[u16; 8]`](from-octet-and-segment-arrays.md).
+- Open when the printed address must follow the RFC 5952 canonical style. [`Ipv6Addr`: text form written by `Display`](display.md).
+- Open when a bound, parse, comparison or bitwise operator on addresses must be checked. [Traits implemented by `Ipv6Addr`](implemented-traits.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

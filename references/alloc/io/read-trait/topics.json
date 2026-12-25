@@ -1,0 +1,16 @@
+{"schema_version": 1, "owner": "references/alloc/io/read-trait", "topics": [
+  {"topic": "`std::io::Read` trait", "file": "read-trait.md", "summary": "Open when reading the declaration and main documentation of `Read`, the `Read` trait allows for reading bytes from a source.", "keywords": []},
+  {"topic": "`Read::read` method", "file": "read.md", "summary": "Open when one call should fetch some bytes, possibly fewer than the buffer holds, or `Ok(0)` must be understood.", "keywords": []},
+  {"topic": "`Read`: filling several buffers with `read_vectored` and `is_read_vectored`", "file": "read-vectored-and-is-read-vectored.md", "summary": "Open when one read should fill a list of buffers in order.", "keywords": ["read_vectored", "is_read_vectored"]},
+  {"topic": "`Read`: `read_to_end`", "file": "read-to-end.md", "summary": "Open when all remaining bytes of a reader are needed in a `Vec<u8>`.", "keywords": []},
+  {"topic": "`Read`: `read_to_string`", "file": "read-to-string.md", "summary": "Open when all remaining text of a reader is appended to a `String`.", "keywords": []},
+  {"topic": "`Read`: `read_exact`", "file": "read-exact.md", "summary": "Open when a buffer must be filled completely or the read should fail.", "keywords": []},
+  {"topic": "`Read`: reading into uninitialized memory with `read_buf` and `read_buf_exact`", "file": "read-buf-and-read-buf-exact.md", "summary": "Open when a buffer should not be zeroed before it is filled through a `BorrowedCursor`.", "keywords": ["read_buf", "read_buf_exact"]},
+  {"topic": "`Read`: `by_ref`", "file": "by-ref.md", "summary": "Open when an adapter such as `take` should only borrow a reader that is used again afterwards.", "keywords": []},
+  {"topic": "`Read`: `bytes`", "file": "bytes.md", "summary": "Open when a loop goes over the data of a reader one byte at a time.", "keywords": []},
+  {"topic": "`Read`: `chain`", "file": "chain.md", "summary": "Open when two readers should be read one after the other as if they were one.", "keywords": []},
+  {"topic": "`Read`: `take`", "file": "take.md", "summary": "Open when no more than a given number of bytes should be read from a source.", "keywords": []},
+  {"topic": "`Read`: `read_array`", "file": "read-array.md", "summary": "Open when the next bytes of an input are needed as an array of a fixed length.", "keywords": []},
+  {"topic": "`Read`: reading numbers with `read_le` and `read_be`", "file": "read-le-and-read-be.md", "summary": "Open when a binary format stores integers in little-endian or big-endian order.", "keywords": ["read_le", "read_be"]},
+  {"topic": "`Read` for `&[u8]` and `Repeat`", "file": "implementations-for-byte-slices-and-repeat.md", "summary": "Open when bytes are read from an in-memory slice, or an endless `io::repeat` is read to its end.", "keywords": []}
+]}

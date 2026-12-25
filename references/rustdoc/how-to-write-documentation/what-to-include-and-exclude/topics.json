@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/rustdoc/how-to-write-documentation/what-to-include-and-exclude", "topics": [
+  {"topic": "Finding undocumented items with `#![warn(missing_docs)]`", "file": "finding-undocumented-items.md", "summary": "Open when a project should reach complete documentation and the gaps have to be listed.", "keywords": []},
+  {"topic": "Keeping examples simple: hidden error handling and no `unwrap`", "file": "error-handling-in-examples.md", "summary": "Open when a doc example uses `?` or async code and does not compile without setup the reader need not see.", "keywords": []},
+  {"topic": "Leaving implementation details out with `#[doc(hidden)]`", "file": "hiding-implementation-details.md", "summary": "Open when an internal macro, error type or `impl` clutters the public documentation.", "keywords": []},
+  {"topic": "Styling the output with a custom CSS file or theme", "file": "customizing-the-output.md", "summary": "Open when the generated site should follow a project's own look, such as a dark design.", "keywords": []}
+]}

@@ -1,0 +1,12 @@
+{"schema_version": 1, "owner": "references/language/items/external-blocks", "topics": [
+  {"topic": "External blocks: declaring items from another language", "file": "external-blocks.md", "summary": "Open when writing `unsafe extern \"C\" { ... }` and the meaning of `safe` and `unsafe` items inside it is needed.", "keywords": []},
+  {"topic": "External blocks: functions, statics and attributes on function parameters", "file": "foreign-functions-and-statics.md", "summary": "Open when declaring a C function or global variable, or when passing its address as a function pointer.", "keywords": []},
+  {"topic": "Calling conventions and standard ABI strings", "file": "standard-abi-strings.md", "summary": "Open when choosing between `\"C\"`, `\"system\"`, `\"C-unwind\"` and `\"custom\"` for a foreign interface.", "keywords": []},
+  {"topic": "Platform-specific ABI strings", "file": "platform-specific-abi-strings.md", "summary": "Open when a function uses `\"win64\"`, `\"sysv64\"`, `\"aapcs\"`, `\"fastcall\"` or another convention tied to one processor.", "keywords": []},
+  {"topic": "Variadic functions in extern blocks", "file": "variadic-functions.md", "summary": "Open when declaring a foreign function that ends in `...`, and its ABI string or a `safe` qualifier is in question.", "keywords": []},
+  {"topic": "Attributes on extern blocks: the `link` attribute", "file": "the-link-attribute.md", "summary": "Open when naming a native library to link and its `kind`, or a WebAssembly import module.", "keywords": []},
+  {"topic": "Linking modifiers: `bundle`, `whole-archive` and `verbatim`", "file": "linking-modifiers.md", "summary": "Open when deciding whether a static native library is packed into an rlib, keeps all its object files, or is named without the usual prefix and suffix.", "keywords": []},
+  {"topic": "`dylib` versus `raw-dylib`, and the `import_name_type` key", "file": "raw-dylib-and-the-import-name-type-key.md", "summary": "Open when linking a Windows DLL without an import library, or when 32-bit symbol names are decorated.", "keywords": []},
+  {"topic": "The `link_name` attribute", "file": "the-link-name-attribute.md", "summary": "Open when a foreign symbol has a different name than the Rust declaration for it.", "keywords": []},
+  {"topic": "The `link_ordinal` attribute", "file": "the-link-ordinal-attribute.md", "summary": "Open when a DLL exports a function by number instead of by name.", "keywords": []}
+]}

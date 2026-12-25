@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/compiler-development/high-level-compiler-architecture/rustdoc-internals", "topics": [
+  {"topic": "Rustdoc search", "file": "search/INDEX.md", "summary": "Open when changing the search index format or the matching of names and types in `search.js`.", "keywords": []},
+  {"topic": "Rustdoc test suites", "file": "test-suites/INDEX.md", "summary": "Open when writing or fixing a test in `rustdoc-html`, `rustdoc-gui`, `rustdoc-js` or `rustdoc-json`.", "keywords": []},
+  {"topic": "Rustdoc internals: from crate to clean", "file": "from-crate-to-clean.md", "summary": "Open when asking how `core.rs` and the `clean_*` functions turn HIR and `ty` data into rustdoc's own types.", "keywords": []},
+  {"topic": "Passes between cleaning and rendering", "file": "passes.md", "summary": "Open when adding or finding a step such as `collect-intra-doc-links`, `strip-private` or `propagate-doc-cfg`.", "keywords": []},
+  {"topic": "From clean to HTML: `run_format`, `Context` and templates", "file": "from-clean-to-html.md", "summary": "Open when changing how item pages, static files or `all.html` are rendered.", "keywords": []},
+  {"topic": "Other tricks up its sleeve: standalone Markdown files and doctests", "file": "markdown-files-and-doctests.md", "summary": "Open when asking how `rustdoc` renders a `.md` file or collects code examples to run.", "keywords": []},
+  {"topic": "Testing locally with an HTTP server", "file": "testing-locally.md", "summary": "Open when a feature of the generated pages needs local storage and fails when opened from disk.", "keywords": []}
+]}

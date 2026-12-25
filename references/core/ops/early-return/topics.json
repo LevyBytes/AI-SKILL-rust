@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/core/ops/early-return", "topics": [
+  {"topic": "`std::ops::ControlFlow` enum, with its methods", "file": "control-flow-enum/INDEX.md", "summary": "Open when a closure or visitor tells its caller to continue or to break with a value.", "keywords": []},
+  {"topic": "`std::ops::Try` trait, with its methods", "file": "try-trait/INDEX.md", "summary": "Open when generic code uses `?` on any fallible type, or a custom type should support it.", "keywords": []},
+  {"topic": "`std::ops::FromResidual` trait", "file": "from-residual-trait.md", "summary": "Open when `?` reports that a failure cannot be converted to the function's return type, or a custom type must accept one.", "keywords": ["from_residual"]},
+  {"topic": "`std::ops::Residual` trait", "file": "residual-trait.md", "summary": "Open when a success type and a failure part should be put back together into `Option` or `Result` in generic code.", "keywords": ["TryType"]},
+  {"topic": "`std::ops::Yeet` struct", "file": "yeet-struct.md", "summary": "Open when working with `Yeet`: implement `FromResidual<Yeet<T>>` on your type to enable `do yeet expr` syntax in functions returning your type.", "keywords": []}
+]}

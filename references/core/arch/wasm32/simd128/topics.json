@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/core/arch/wasm32/simd128", "topics": [
+  {"topic": "WebAssembly SIMD loads and stores", "file": "load-and-store/INDEX.md", "summary": "Open when a `v128`, part of one or a single lane moves between linear memory and a vector.", "keywords": []},
+  {"topic": "WebAssembly SIMD vector creation, lane access and shuffles", "file": "lanes/INDEX.md", "summary": "Open when a `v128` is built from scalars, one lane is read or changed, or lanes are reordered.", "keywords": []},
+  {"topic": "WebAssembly SIMD comparisons and tests", "file": "compare/INDEX.md", "summary": "Open when lanes are compared into a mask, or a branch or scalar mask is derived from a vector.", "keywords": []},
+  {"topic": "WebAssembly SIMD bitwise logic and shifts", "file": "bitwise-and-shift/INDEX.md", "summary": "Open when bits of a `v128` are combined, selected, counted or moved.", "keywords": []},
+  {"topic": "WebAssembly SIMD arithmetic", "file": "arithmetic/INDEX.md", "summary": "Open when lanes are added, subtracted, multiplied, divided, averaged or bounded.", "keywords": []},
+  {"topic": "WebAssembly SIMD conversion and rounding", "file": "convert-and-round/INDEX.md", "summary": "Open when lanes change between integer and float, get narrower or wider, or lose their fraction.", "keywords": []}
+]}

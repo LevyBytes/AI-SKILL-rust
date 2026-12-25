@@ -1,0 +1,22 @@
+# `std::ffi::OsStr` struct and its methods
+
+- Open when asking how `&OsStr` relates to `OsString`, as `&str` does to `String`. [`std::ffi::OsStr` struct](os-str-struct.md).
+- Open when a `&str` or `String` should be used as an OS string without copying, or an empty one is needed. [`OsStr`: `new` and the empty default](new-and-default.md).
+- Open when an OS string must be searched or split as bytes and turned back, and the safety rules for the split points matter. [`OsStr`: `as_encoded_bytes` and `from_encoded_bytes_unchecked`](encoded-bytes.md).
+- Open when an OS string must become Rust text, and content that is not valid Unicode should be reported or replaced. [`OsStr`: `to_str` and `to_string_lossy`](to-str-and-to-string-lossy.md).
+- Open when a borrowed or boxed OS string must become an owned `OsString`. [`OsStr`: `to_os_string` and `into_os_string`](to-os-string-and-into-os-string.md).
+- Open when sizing a buffer for an OS string, where the length is not that of the native form on Windows. [`OsStr`: `len` and `is_empty`](len-and-is-empty.md).
+- Open when an OS string must be cut in two at a byte index, with a panic or `None` when the index is not valid. [`OsStr`: `split_at` and `split_at_checked`](split-at-and-split-at-checked.md).
+- Open when a part of an OS string is wanted by byte range without `unsafe`. [`OsStr`: `slice_encoded_bytes`](slice-encoded-bytes.md).
+- Open when changing the case of ASCII letters in place. [`OsStr`: `make_ascii_lowercase` and `make_ascii_uppercase`](make-ascii-lowercase-and-uppercase.md).
+- Open when a copy with ASCII letters in the other case is needed. [`OsStr`: `to_ascii_lowercase` and `to_ascii_uppercase`](to-ascii-lowercase-and-uppercase.md).
+- Open when testing whether an OS string holds only characters below 128. [`OsStr`: `is_ascii`](is-ascii.md).
+- Open when comparing file extensions or names without regard to case. [`OsStr`: `eq_ignore_ascii_case`](eq-ignore-ascii-case.md).
+- Open when printing an OS string in a message with `{}`. [`OsStr`: `display`](display.md).
+- Open when a `Box<OsStr>` or `Arc<OsStr>` must be passed as a plain `&OsStr`. [`OsStr`: `as_os_str`](as-os-str.md).
+- Open when a borrowed OS string or an `OsString` should be stored in a box. [`OsStr`: conversions with `Box<OsStr>`](conversions-to-boxed-os-str.md).
+- Open when a borrowed OS string should be shared between owners or threads. [`OsStr`: conversions into `Cow<OsStr>`, `Arc<OsStr>` and `Rc<OsStr>`](conversions-to-cow-arc-and-rc.md).
+- Open when generic code converts an OS string to `&str` and must handle text that is not Unicode. [`OsStr`: `TryFrom` into `&str`](try-into-str.md).
+- Open when a bound such as `AsRef<OsStr>`, `Hash`, `Ord` or a comparison with `str` or `Path` depends on this type. [Traits implemented by `OsStr`: conversion and comparison](conversion-and-comparison-traits.md).
+- Open when printing with `{:?}`, or collecting or joining OS string slices, depends on this type. [Traits implemented by `OsStr`: formatting, iterator and I/O](formatting-iterator-and-io-traits.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

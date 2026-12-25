@@ -1,0 +1,12 @@
+{"schema_version": 1, "owner": "references/core/ops/ranges", "topics": [
+  {"topic": "`std::ops::Range` struct (`start..end`)", "file": "range-struct/INDEX.md", "summary": "Open when a half-open range `start..end` is stored, iterated, tested or used to slice.", "keywords": []},
+  {"topic": "`std::ops::RangeInclusive` struct (`start..=end`)", "file": "range-inclusive-struct/INDEX.md", "summary": "Open when a range `start..=end` that contains its end is built, read, iterated or used to slice.", "keywords": []},
+  {"topic": "`std::ops::RangeFrom` struct (`start..`)", "file": "range-from-struct/INDEX.md", "summary": "Open when a range `start..` without an end is stored, iterated or used to slice off the front.", "keywords": []},
+  {"topic": "`std::ops::RangeTo` struct (`..end`)", "file": "range-to-struct/INDEX.md", "summary": "Open when a range `..end` without a start is stored, tested or used to slice off the tail.", "keywords": []},
+  {"topic": "`std::ops::RangeToInclusive` struct (`..=end`)", "file": "range-toinclusive-struct/INDEX.md", "summary": "Open when a range `..=end` that contains its end but has no start is stored, tested or used to slice.", "keywords": []},
+  {"topic": "`std::ops::RangeFull` struct (`..`)", "file": "range-full-struct/INDEX.md", "summary": "Open when the unbounded range `..` is used to take a whole slice or is passed as a bound.", "keywords": []},
+  {"topic": "`std::ops::RangeBounds` trait, with its methods", "file": "range-bounds-trait/INDEX.md", "summary": "Open when a function should accept any kind of range as an argument.", "keywords": []},
+  {"topic": "`std::ops::Bound` enum, with its methods", "file": "bound-enum/INDEX.md", "summary": "Open when a range endpoint is included, excluded or missing, as in `BTreeMap::range`.", "keywords": []},
+  {"topic": "`std::ops::IntoBounds` trait", "file": "into-bounds-trait.md", "summary": "Open when implementing, calling or bounding on `IntoBounds`: used to convert a range into start and end bounds, consuming the range by value.", "keywords": ["into_bounds", "intersect"]},
+  {"topic": "`OneSidedRange` trait and `OneSidedRangeBound` enum", "file": "one-sided-range-and-one-sided-range-bound.md", "summary": "Open when a function such as `split_off` accepts only ranges that are open at one end.", "keywords": ["OneSidedRange", "bound", "OneSidedRangeBound"]}
+]}

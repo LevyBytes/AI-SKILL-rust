@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/core/cell/covariant-unsafe-cell-struct", "topics": [
+  {"topic": "`std::cell::CovariantUnsafeCell` struct", "file": "covariant-unsafe-cell-struct.md", "summary": "Open when the invariance of `UnsafeCell` over its contents is in the way.", "keywords": []},
+  {"topic": "`CovariantUnsafeCell`: `new` and `into_inner`", "file": "new-and-into-inner.md", "summary": "Open when a value goes into the covariant cell or is taken back by consuming it.", "keywords": ["new", "into_inner"]},
+  {"topic": "`CovariantUnsafeCell`: raw pointers with `get` and `raw_get`", "file": "get-and-raw-get.md", "summary": "Open when unsafe code needs a `NonNull` to the contents, starting from a reference or from a raw pointer to the cell.", "keywords": ["get", "raw_get"]},
+  {"topic": "`CovariantUnsafeCell`: `get_mut`", "file": "get-mut.md", "summary": "Open when the wrapper is held exclusively and safe code can reach its contents.", "keywords": []}
+]}

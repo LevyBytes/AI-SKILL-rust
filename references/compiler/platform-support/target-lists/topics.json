@@ -1,0 +1,13 @@
+{"schema_version": 1, "owner": "references/compiler/platform-support/target-lists", "topics": [
+  {"topic": "Platform Support: the three target tiers", "file": "what-the-tiers-mean.md", "summary": "Open when asking what a target triple is and where each kind of guarantee is explained.", "keywords": []},
+  {"topic": "Tier 1 with Host Tools and Tier 1 without Host Tools", "file": "tier-one-targets.md", "summary": "Open when choosing a platform that the project guarantees to work and tests on every change.", "keywords": []},
+  {"topic": "Tier 2 with Host Tools", "file": "tier-two-targets-with-host-tools.md", "summary": "Open when checking which platforms have official `rustc` and `cargo` builds but no promise that tests pass.", "keywords": []},
+  {"topic": "Tier 2 without Host Tools: guarantees and table columns", "file": "tier-two-guarantees-without-host-tools.md", "summary": "Open when asking what \"guaranteed to build\" means and how to read the `std` column of these targets.", "keywords": []},
+  {"topic": "Tier 2 without Host Tools: the targets", "file": "tier-two-targets-without-host-tools.md", "summary": "Open when looking for a target that `rustup target add` can install, such as an iOS, Android, WebAssembly, UEFI or embedded one.", "keywords": []},
+  {"topic": "Tier 3: guarantees and table columns", "file": "tier-three-guarantees-and-columns.md", "summary": "Open when a platform has no official builds, or when `*`, `?` and the host column of the lists need explaining.", "keywords": []},
+  {"topic": "Tier 3 Arm targets", "file": "tier-three-arm-targets.md", "summary": "Open when looking up an `aarch64`, `arm`, `armv7` or `thumb` triple that is not in the higher tiers.", "keywords": []},
+  {"topic": "Tier 3 x86 targets", "file": "tier-three-x86-targets.md", "summary": "Open when looking up an `i386`, `i586`, `i686` or `x86_64` triple that is not in the higher tiers.", "keywords": []},
+  {"topic": "Tier 3 RISC-V and MIPS targets", "file": "tier-three-risc-v-and-mips-targets.md", "summary": "Open when looking up a `riscv32`, `riscv64`, `mips` or `mips64` triple that is not in the higher tiers.", "keywords": []},
+  {"topic": "Tier 3 PowerPC, SPARC and s390x targets", "file": "tier-three-powerpc-sparc-and-s390x-targets.md", "summary": "Open when looking up a `powerpc`, `powerpc64`, `sparc`, `sparc64` or `s390x` triple that is not in the higher tiers.", "keywords": []},
+  {"topic": "Tier 3 targets for microcontrollers, GPUs, BPF, C-SKY, Hexagon, m68k, WebAssembly and Xtensa", "file": "tier-three-microcontroller-gpu-and-wasm-targets.md", "summary": "Open when looking up a triple such as `avr-none`, `amdgcn-amd-amdhsa`, `msp430-none-elf` or `wasm64-unknown-unknown`.", "keywords": []}
+]}

@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/arch/x86/avx512bitalg", "topics": [
+  {"topic": "AVX-512 BITALG: `popcnt_epi8`, set bits per 8-bit element", "file": "popcnt-epi8.md", "summary": "Open when the ones in each byte are counted separately in 128-, 256- or 512-bit vectors, with or without a mask.", "keywords": []},
+  {"topic": "AVX-512 BITALG: `popcnt_epi16`, set bits per 16-bit element", "file": "popcnt-epi16.md", "summary": "Open when a population count of each 16-bit integer is needed in 128-, 256- or 512-bit vectors, with or without a mask.", "keywords": []},
+  {"topic": "AVX-512 BITALG: `bitshuffle_epi64_mask`, chosen bits of 64-bit elements", "file": "bitshuffle-epi64-mask.md", "summary": "Open when single bits of 64-bit integers are gathered into a mask by the bit positions held in a byte vector, in 128-, 256- or 512-bit vectors, with or without an input mask.", "keywords": []}
+]}

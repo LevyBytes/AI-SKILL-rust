@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/core/primitive-types/slice-type/filling-and-copying", "topics": [
+  {"topic": "`slice`: `fill` and `fill_with`", "file": "fill-and-fill-with.md", "summary": "Open when setting every element to a cloned value or to values that a closure returns.", "keywords": ["fill", "fill_with"]},
+  {"topic": "`slice`: `clone_from_slice`", "file": "clone-from-slice.md", "summary": "Open when copying elements that are only `Clone` from another slice of the same length.", "keywords": []},
+  {"topic": "`slice`: `copy_from_slice`", "file": "copy-from-slice.md", "summary": "Open when copying `Copy` elements from another slice of the same length, or explaining the panic for different lengths.", "keywords": []},
+  {"topic": "`slice`: `copy_within`", "file": "copy-within.md", "summary": "Open when moving a range of `Copy` elements to another position in the same slice, where both ranges may overlap.", "keywords": []},
+  {"topic": "`slice`: `swap_with_slice`", "file": "swap-with-slice.md", "summary": "Open when exchanging the contents of two slices of the same length, or of two parts of one slice after `split_at_mut`.", "keywords": []}
+]}

@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/embedded/interoperability", "topics": [
+  {"topic": "Interoperability: `core::ffi` and C types", "file": "types-shared-with-c.md", "summary": "Open when matching integer, string and `void` types between the languages, or combining Cargo with make or CMake.", "keywords": []},
+  {"topic": "A little C with your Rust: Defining the interface", "file": "defining-the-interface.md", "summary": "Open when a C header must be translated into `extern \"C\"` items by hand or with `bindgen`.", "keywords": []},
+  {"topic": "A little C with your Rust: Building your C/C++ code", "file": "building-your-c-cpp-code.md", "summary": "Open when C sources should be compiled by `build.rs` with the `cc` crate or by an existing build system.", "keywords": []},
+  {"topic": "A little Rust with your C: Setting up a project and Building a `C` API", "file": "building-a-c-api.md", "summary": "Open when a Rust crate should become a `staticlib` or `cdylib` for a C program.", "keywords": []},
+  {"topic": "Linking and greater project context: headers from `cbindgen`", "file": "linking-and-greater-project-context.md", "summary": "Open when the C side needs a header and must find the built library.", "keywords": []}
+]}

@@ -1,0 +1,22 @@
+# Error codes: loops, closures, coroutines and async
+
+- Open when the compiler reports E0268: a loop keyword (`break` or `continue`) was used outside of a loop. [E0268](e0268.md).
+- Open when the compiler reports E0267: a loop keyword (`break` or `continue`) was used inside a closure but outside of any loop. [E0267](e0267.md).
+- Open when the compiler reports E0571: a `break` statement with an argument appeared in a non-`loop` loop. [E0571](e0571.md).
+- Open when the compiler reports E0426: an undeclared label was used. [E0426](e0426.md).
+- Open when the compiler reports E0767: an unreachable label was used. [E0767](e0767.md).
+- Open when the compiler reports E0695: a `break` statement without a label appeared inside a labeled block. [E0695](e0695.md).
+- Open when the compiler reports E0696: a function is using `continue` keyword incorrectly. [E0696](e0696.md).
+- Open when the compiler reports E0590: `break` or `continue` keywords were used in a condition of a `while` loop without a label. [E0590](e0590.md).
+- Open when the compiler reports E0572: a return statement was found outside of a function body. [E0572](e0572.md).
+- Open when the compiler reports E0434: a variable used inside an inner function comes from a dynamic environment. [E0434](e0434.md).
+- Open when the compiler reports E0644: a closure or generator was constructed that references its own type. [E0644](e0644.md).
+- Open when the compiler reports E0697: a closure has been used as `static`. [E0697](e0697.md).
+- Open when the compiler reports E0591 for `transmute(foo)` on a function, which is zero-sized until it is cast to a pointer. [E0591: A function item transmuted to a function pointer](e0591.md).
+- Open when the compiler reports E0728: `await` has been used outside `async` function or `async` block. [E0728](e0728.md).
+- Open when the compiler reports E0670: Rust 2015 does not permit the use of `async fn`. [E0670](e0670.md).
+- Open when the compiler reports E0733: an `async` function used recursion without boxing. [E0733](e0733.md).
+- Open when the compiler reports E0727: a `yield` clause was used in an `async` context. [E0727](e0727.md).
+- Open when the compiler reports E0627: a yield expression was used outside of the coroutine literal. [E0627](e0627.md).
+- Open when the compiler reports E0628: more than one parameter was used for a coroutine. [E0628](e0628.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

@@ -1,0 +1,24 @@
+# Operating systems besides Linux, Windows and Apple's: Android, OpenHarmony, Fuchsia, BSD, Solaris and QNX
+
+- Open when a Rust program must run on an OpenHarmony device and the SDK's Clang and linker have to be set up. [`*-unknown-linux-ohos`](unknown-linux-ohos/INDEX.md).
+- Open when building, packaging, running or debugging Rust programs for Fuchsia. [Fuchsia: `aarch64-unknown-fuchsia` and `x86_64-unknown-fuchsia`](fuchsia/INDEX.md).
+- Open when building for the QNX Software Development Platform 7.0, 7.1 or 8.0. [QNX](qnx/INDEX.md).
+- Open when building user-space programs for the HelenOS operating system and copying them into its image. [`*-unknown-helenos`](unknown-helenos.md).
+- Open when building Rust for Android with the NDK, checking the minimum API level, or choosing CPU features per architecture. [`*-linux-android` and `*-linux-androideabi`](linux-android-and-linux-androideabi.md).
+- Open when building for GNU/Hurd, natively or from another system. [`i686-unknown-hurd-gnu` and `x86_64-unknown-hurd-gnu`](i686-and-x86-64-unknown-hurd-gnu.md).
+- Open when building applications for Trusty, the trusted execution environment of Android, and checking which parts of `std` it has. [`aarch64-unknown-trusty` and `armv7-unknown-trusty`](aarch64-and-armv7-unknown-trusty.md).
+- Open when building for illumos, on the system itself or with its prebuilt sysroot. [`aarch64-unknown-illumos` and `x86_64-unknown-illumos`](aarch64-and-x86-64-unknown-illumos.md).
+- Open when building for the LynxOS-178 real-time operating system. [`*-lynxos178-*`](lynxos178.md).
+- Open when checking the support state of OpenBSD on 32-bit PowerPC. [`powerpc-unknown-openbsd`: designated maintainers](powerpc-unknown-openbsd.md).
+- Open when building for the AIX operating system on 64-bit PowerPC. [`powerpc64-ibm-aix`](powerpc64-ibm-aix.md).
+- Open when building for Oracle Solaris 11.4, or looking for a machine to test on. [`sparcv9-sun-solaris` and `x86_64-pc-solaris`](sparcv9-sun-solaris-and-x86-64-pc-solaris.md).
+- Open when compiling an application into a Hermit unikernel image and running it in QEMU or Uhyve. [`*-unknown-hermit`](unknown-hermit.md).
+- Open when building for FreeBSD and checking which of its releases `rustc`, `std` and `libc` support. [`*-unknown-freebsd`](unknown-freebsd.md).
+- Open when building programs for the Managarm operating system and its mlibc C library. [`*-unknown-managarm-mlibc`](unknown-managarm-mlibc.md).
+- Open when building for Motor OS, an operating system for virtual machines. [`x86_64-unknown-motor`](x86-64-unknown-motor.md).
+- Open when looking up a NetBSD port's target name and who builds its toolchain in pkgsrc. [`*-unknown-netbsd`: target list, maintainers and requirements](unknown-netbsd-maintainers-and-requirements.md).
+- Open when installing Rust on NetBSD from `pkgsrc`, or cross-building it with NetBSD's `build.sh` trees. [`*-unknown-netbsd`: building, cross-compilation and testing](unknown-netbsd-building-and-testing.md).
+- Open when building for OpenBSD on one of its processor architectures. [`*-unknown-openbsd`](unknown-openbsd.md).
+- Open when building programs for Redox OS with `redoxer`, or a compiler that targets it with `relibc`. [`*-unknown-redox`](unknown-redox.md).
+- Open when building for the VxWorks operating system on one of its processor architectures. [`*-wrs-vxworks`](wrs-vxworks.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

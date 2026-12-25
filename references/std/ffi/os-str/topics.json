@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/std/ffi/os-str", "topics": [
+  {"topic": "`std::ffi::OsString` struct and its methods", "file": "os-string-struct/INDEX.md", "summary": "Open when an owned OS string must be built, changed, converted or given memory.", "keywords": []},
+  {"topic": "`std::ffi::OsStr` struct and its methods", "file": "os-str-struct/INDEX.md", "summary": "Open when a borrowed OS string must be read, compared, split, converted or printed.", "keywords": []},
+  {"topic": "`std::ffi::os_str` module and its `Display` struct", "file": "display-struct.md", "summary": "Open when naming the value that `OsStr::display` returns, or asking how text that is not valid Unicode is printed.", "keywords": []}
+]}

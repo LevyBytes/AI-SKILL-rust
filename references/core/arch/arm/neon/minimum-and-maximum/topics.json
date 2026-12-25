@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/core/arch/arm/neon/minimum-and-maximum", "topics": [
+  {"topic": "NEON `vmax` and `vmaxq` for floats and signed integers: maximum", "file": "vmax-floats-signed.md", "summary": "Open when the larger of two `f16`, `f32` or signed lanes is wanted, or such lanes need a lower bound.", "keywords": []},
+  {"topic": "NEON `vmax` and `vmaxq` for unsigned integers: maximum", "file": "vmax-unsigned.md", "summary": "Open when the larger of two `u8`, `u16` or `u32` lanes is wanted, or such lanes need a lower bound.", "keywords": []},
+  {"topic": "NEON `vmin` and `vminq` for floats and signed integers: minimum", "file": "vmin-floats-signed.md", "summary": "Open when the smaller of two `f16`, `f32` or signed lanes is wanted, or such lanes need an upper bound.", "keywords": []},
+  {"topic": "NEON `vmin` and `vminq` for unsigned integers: minimum", "file": "vmin-unsigned.md", "summary": "Open when the smaller of two `u8`, `u16` or `u32` lanes is wanted, or such lanes need an upper bound.", "keywords": []},
+  {"topic": "NEON `vmaxnm` and `vmaxnmq`: float maximum number", "file": "vmaxnm-maximum-number.md", "summary": "Open when the larger of two float lanes is wanted through the maximum-number operation instead of `vmax`.", "keywords": []},
+  {"topic": "NEON `vminnm` and `vminnmq`: float minimum number", "file": "vminnm-minimum-number.md", "summary": "Open when the smaller of two float lanes is wanted through the minimum-number operation instead of `vmin`.", "keywords": []},
+  {"topic": "NEON `vpmax`: folding maximum of adjacent lanes", "file": "vpmax-pairwise-maximum.md", "summary": "Open when neighbouring lanes of two D registers are folded to the larger value.", "keywords": []},
+  {"topic": "NEON `vpmin`: folding minimum of adjacent lanes", "file": "vpmin-pairwise-minimum.md", "summary": "Open when neighbouring lanes of two D registers are folded to the smaller value.", "keywords": []}
+]}

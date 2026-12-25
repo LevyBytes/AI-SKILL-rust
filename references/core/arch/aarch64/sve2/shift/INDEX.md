@@ -1,0 +1,27 @@
+# SVE2: saturating, rounding, narrowing and inserting shifts
+
+- Open when SVE2 code shifts by signed counts from a vector or scalar and rounds, for `s8` and `s16` elements. [SVE2: rounding left shift with `svrshl` on `s8` and `s16`](svrshl-s8-s16.md).
+- Open when SVE2 code shifts by signed counts from a vector or scalar and rounds, for `s32` and `s64` elements. [SVE2: rounding left shift with `svrshl` on `s32` and `s64`](svrshl-s32-s64.md).
+- Open when SVE2 code shifts by signed counts from a vector or scalar and rounds, for `u8` and `u16` elements. [SVE2: rounding left shift with `svrshl` on `u8` and `u16`](svrshl-u8-u16.md).
+- Open when SVE2 code shifts by signed counts from a vector or scalar and rounds, for `u32` and `u64` elements. [SVE2: rounding left shift with `svrshl` on `u32` and `u64`](svrshl-u32-u64.md).
+- Open when SVE2 code shifts by signed counts from a vector or scalar and clamps lanes that overflow, for `s8` and `s16` elements. [SVE2: saturating left shift with `svqshl` on `s8` and `s16`](svqshl-s8-s16.md).
+- Open when SVE2 code shifts by signed counts from a vector or scalar and clamps lanes that overflow, for `s32` and `s64` elements. [SVE2: saturating left shift with `svqshl` on `s32` and `s64`](svqshl-s32-s64.md).
+- Open when SVE2 code shifts by signed counts from a vector or scalar and clamps lanes that overflow, for `u8` and `u16` elements. [SVE2: saturating left shift with `svqshl` on `u8` and `u16`](svqshl-u8-u16.md).
+- Open when SVE2 code shifts by signed counts from a vector or scalar and clamps lanes that overflow, for `u32` and `u64` elements. [SVE2: saturating left shift with `svqshl` on `u32` and `u64`](svqshl-u32-u64.md).
+- Open when SVE2 code shifts by signed counts from a vector or scalar, rounds and clamps lanes that overflow, for `s8` and `s16` elements. [SVE2: saturating rounding left shift with `svqrshl` on `s8` and `s16`](svqrshl-s8-s16.md).
+- Open when SVE2 code shifts by signed counts from a vector or scalar, rounds and clamps lanes that overflow, for `s32` and `s64` elements. [SVE2: saturating rounding left shift with `svqrshl` on `s32` and `s64`](svqrshl-s32-s64.md).
+- Open when SVE2 code shifts by signed counts from a vector or scalar, rounds and clamps lanes that overflow, for `u8` and `u16` elements. [SVE2: saturating rounding left shift with `svqrshl` on `u8` and `u16`](svqrshl-u8-u16.md).
+- Open when SVE2 code shifts by signed counts from a vector or scalar, rounds and clamps lanes that overflow, for `u32` and `u64` elements. [SVE2: saturating rounding left shift with `svqrshl` on `u32` and `u64`](svqrshl-u32-u64.md).
+- Open when SVE2 code shifts signed lanes by an immediate count and clamps negative results to zero. [SVE2: saturating left shift from signed to unsigned with `svqshlu`](svqshlu.md).
+- Open when SVE2 code divides by a power of two with an immediate count and rounds the result, for `s8` to `s64` elements. [SVE2: rounding right shift with `svrshr` on `s8` to `s64`](svrshr-signed.md).
+- Open when SVE2 code divides by a power of two with an immediate count and rounds the result, for `u8` to `u64` elements. [SVE2: rounding right shift with `svrshr` on `u8` to `u64`](svrshr-unsigned.md).
+- Open when SVE2 code adds lanes divided by a power of two onto a running vector, with or without rounding. [SVE2: right shift and accumulate with `svsra` and `svrsra`](svsra-svrsra.md).
+- Open when SVE2 code extends the even or odd-numbered narrow elements and scales them by a power of two. [SVE2: widening left shift with `svshllb` and `svshllt`](svshllb-svshllt.md).
+- Open when SVE2 code shifts wide lanes right by an immediate count and narrows them without rounding or clamping. [SVE2: narrowing right shift with `svshrnb` and `svshrnt`](svshrnb-svshrnt.md).
+- Open when SVE2 code shifts wide lanes right, rounds and narrows them without clamping. [SVE2: rounding narrowing right shift with `svrshrnb` and `svrshrnt`](svrshrnb-svrshrnt.md).
+- Open when SVE2 code shifts wide lanes right and clamps them to the narrow type of the same sign. [SVE2: saturating narrowing right shift with `svqshrnb` and `svqshrnt`](svqshrnb-svqshrnt.md).
+- Open when SVE2 code scales results down, rounds and clamps them to the narrow type of the same sign. [SVE2: saturating rounding narrowing right shift with `svqrshrnb` and `svqrshrnt`](svqrshrnb-svqrshrnt.md).
+- Open when SVE2 code shifts signed wide lanes right and clamps them to a narrow unsigned type. [SVE2: saturating narrowing right shift to unsigned with `svqshrunb` and `svqshrunt`](svqshrunb-svqshrunt.md).
+- Open when SVE2 code scales signed results down, rounds and clamps them to a narrow unsigned type. [SVE2: saturating rounding narrowing right shift to unsigned with `svqrshrunb` and `svqrshrunt`](svqrshrunb-svqrshrunt.md).
+- Open when SVE2 code packs bit fields by shifting one vector left or right into another and keeping the uncovered bits. [SVE2: shift and insert with `svsli` and `svsri`](svsli-svsri.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

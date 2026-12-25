@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/std/error", "topics": [
+  {"topic": "`std::error::Report` struct", "file": "report-struct/INDEX.md", "summary": "Open when working with `Report`, an error reporter that prints an error and its sources.", "keywords": []},
+  {"topic": "`std::error` module: error handling in Rust", "file": "error-module-and-error-handling-in-rust.md", "summary": "Open when deciding whether a failure should be a `Result` or a panic, or converting one into the other.", "keywords": ["error"]},
+  {"topic": "`std::error`: wording `expect` messages", "file": "common-message-styles.md", "summary": "Open when deciding whether an `expect` message states the error or the reason why success was expected.", "keywords": []}
+]}

@@ -1,0 +1,12 @@
+{"schema_version": 1, "owner": "references/compiler-development/building-and-debugging-rustc/testing-the-compiler/running-tests", "topics": [
+  {"topic": "Running tests: the whole collection with `./x test`", "file": "whole-test-collection.md", "summary": "Open when every suite should run locally, or the cached results and saved output of earlier tests must be found.", "keywords": []},
+  {"topic": "Running a subset of the test suites", "file": "running-a-subset-of-the-test-suites.md", "summary": "Open when a change needs only `tests/ui`, tidy or the standard library tests, at a chosen compiler stage.", "keywords": []},
+  {"topic": "Running an individual test or unit test module with `--test-args`", "file": "running-one-test-with-test-args.md", "summary": "Open when only the UI test being fixed, or the unit tests of one compiler source file, should run.", "keywords": []},
+  {"topic": "Changing how tests compile: `--compiletest-rustc-args`, `--pass` and `--compare-mode`", "file": "rustc-args-pass-and-compare-mode.md", "summary": "Open when existing tests should run with an extra `-Z` flag, only as `check-pass`, or under Polonius.", "keywords": []},
+  {"topic": "Editing and updating the reference files with `--bless`", "file": "blessing-reference-files.md", "summary": "Open when an intentional change of compiler output makes `.stderr`, `.stdout` or `.fixed` snapshots differ.", "keywords": []},
+  {"topic": "Configuring test running: `rust.verbose-tests` and `RUST_TEST_THREADS`", "file": "test-output-and-thread-count.md", "summary": "Open when test names should be printed instead of dots, or fewer tests should run at once.", "keywords": []},
+  {"topic": "Running tests manually with `rustc +stage1`", "file": "running-tests-manually.md", "summary": "Open when compiling a single test file by hand is quicker than going through compiletest.", "keywords": []},
+  {"topic": "Running tests on a remote machine with `remote-test-server`", "file": "remote-test-server.md", "summary": "Open when test programs for another architecture must execute on real hardware over the network.", "keywords": []},
+  {"topic": "Testing on emulators with QEMU", "file": "testing-on-emulators.md", "summary": "Open when tests for an ARM or other unavailable platform should run under emulation as CI does.", "keywords": []},
+  {"topic": "Testing on WASI: `wasm32-wasip1` and the wasi sdk", "file": "testing-wasm32-wasip1.md", "summary": "Open when WebAssembly-only tests need `--target` and a sysroot from the wasi sdk.", "keywords": []}
+]}

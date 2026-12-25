@@ -1,0 +1,11 @@
+{"schema_version": 1, "owner": "references/std/os/unix/net", "topics": [
+  {"topic": "`std::os::unix::net::UnixStream` struct and its methods", "file": "unix-stream-struct/INDEX.md", "summary": "Open when a client or server on Unix exchanges bytes over a Unix domain socket.", "keywords": []},
+  {"topic": "`std::os::unix::net::UnixListener` struct and its methods", "file": "unix-listener-struct/INDEX.md", "summary": "Open when a server on Unix accepts clients on a Unix domain socket.", "keywords": []},
+  {"topic": "`std::os::unix::net::UnixDatagram` struct and its methods", "file": "unix-datagram-struct/INDEX.md", "summary": "Open when single messages are sent between processes on one Unix machine.", "keywords": []},
+  {"topic": "`std::os::unix::net::SocketAddr` struct and its methods", "file": "socket-addr-struct/INDEX.md", "summary": "Open when code on Unix creates or inspects the address of a Unix domain socket.", "keywords": []},
+  {"topic": "`std::os::unix::net::SocketAncillary` struct and its methods", "file": "socket-ancillary-struct/INDEX.md", "summary": "Open when descriptors or credentials travel over a Unix socket as control messages.", "keywords": []},
+  {"topic": "`std::os::unix::net` module", "file": "net-module.md", "summary": "Open when only the module's path and purpose are wanted, not one of its types.", "keywords": []},
+  {"topic": "`std::os::unix::net`: `Messages`, `AncillaryData`, `ScmRights`, `ScmCredentials` and `SocketCred`", "file": "control-message-types.md", "summary": "Open when iterating over the control messages received on a Unix socket and taking out passed file descriptors or sender credentials.", "keywords": ["Messages", "AncillaryData", "ScmRights", "ScmCredentials", "SocketCred"]},
+  {"topic": "`std::os::unix::net::AncillaryError` enum", "file": "ancillary-error-enum.md", "summary": "Open when a received control message has a level or type that `std` does not know.", "keywords": []},
+  {"topic": "`std::os::unix::net::Incoming` struct", "file": "incoming-struct.md", "summary": "Open when naming or storing the iterator that `UnixListener::incoming` returns on Unix.", "keywords": []}
+]}

@@ -1,0 +1,15 @@
+{"schema_version": 1, "owner": "references/core/net/ip-addr-enum", "topics": [
+  {"topic": "`std::net::IpAddr` enum", "file": "ip-addr-enum.md", "summary": "Open when one variable should hold an address of either IP version.", "keywords": []},
+  {"topic": "`IpAddr`: `is_unspecified` and `unspecified_from`", "file": "is-unspecified-and-unspecified-from.md", "summary": "Open when a socket must bind to an unspecified local address in the same IP version as a peer, or that address must be recognized.", "keywords": ["is_unspecified", "unspecified_from"]},
+  {"topic": "`IpAddr`: `is_loopback`", "file": "is-loopback.md", "summary": "Open when a peer of either IP version should be recognized as the local machine.", "keywords": []},
+  {"topic": "`IpAddr`: `is_global`", "file": "is-global.md", "summary": "Open when a peer of either IP version should be public rather than from a private or reserved range.", "keywords": []},
+  {"topic": "`IpAddr`: `is_multicast`", "file": "is-multicast.md", "summary": "Open when a group address of either IP version should be recognized.", "keywords": []},
+  {"topic": "`IpAddr`: `is_documentation` and `is_benchmarking`", "file": "is-documentation-and-is-benchmarking.md", "summary": "Open when addresses from ranges set aside for examples or network tests should be recognized.", "keywords": ["is_documentation", "is_benchmarking"]},
+  {"topic": "`IpAddr`: `is_ipv4` and `is_ipv6`", "file": "is-ipv4-and-is-ipv6.md", "summary": "Open when code branches on the IP version without matching the variant.", "keywords": ["is_ipv4", "is_ipv6"]},
+  {"topic": "`IpAddr`: `to_canonical`", "file": "to-canonical.md", "summary": "Open when an address such as `::ffff:a.b.c.d` should compare equal to its IPv4 form.", "keywords": []},
+  {"topic": "`IpAddr`: `as_octets`", "file": "as-octets.md", "summary": "Open when the four or sixteen bytes of an address are borrowed as a slice.", "keywords": []},
+  {"topic": "`IpAddr`: `parse_ascii`", "file": "parse-ascii.md", "summary": "Open when an address of either version is read from bytes without converting them to `str` first.", "keywords": []},
+  {"topic": "`IpAddr`: `From` an `Ipv4Addr`, `Ipv6Addr` or `[u8; 4]`", "file": "from-ipv4-ipv6-and-four-octets.md", "summary": "Open when a version-specific address or four bytes must become the enum.", "keywords": []},
+  {"topic": "`IpAddr`: `From` a `[u8; 16]` or `[u16; 8]`", "file": "from-ipv6-octets-and-segments.md", "summary": "Open when sixteen bytes or eight segments must become an IPv6 variant.", "keywords": []},
+  {"topic": "Traits implemented by `IpAddr`", "file": "implemented-traits.md", "summary": "Open when a bound or conversion depends on which traits `IpAddr` implements.", "keywords": []}
+]}

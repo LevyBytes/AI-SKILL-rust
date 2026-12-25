@@ -1,0 +1,19 @@
+{"schema_version": 1, "owner": "references/language/items", "topics": [
+  {"topic": "Use declarations", "file": "use-declarations/INDEX.md", "summary": "Open when a `use` line is refused or imports the wrong name: braces, `self`, globs, `as` renames, `pub use` and restrictions.", "keywords": []},
+  {"topic": "Functions", "file": "functions/INDEX.md", "summary": "Open when a `fn` signature or its qualifiers are in question: parameters, generics, `const`, `async`, `extern \"C\"`, unwinding, or a definition that ends in `...`.", "keywords": []},
+  {"topic": "Enumerations", "file": "enumerations/INDEX.md", "summary": "Open when declaring an `enum`, giving its variants numbers, or reading a discriminant with `as` or `mem::discriminant`.", "keywords": []},
+  {"topic": "Unions", "file": "unions/INDEX.md", "summary": "Open when declaring a `union`, or when reading, writing, borrowing or matching its fields needs `unsafe`.", "keywords": []},
+  {"topic": "Constant items", "file": "constant-items/INDEX.md", "summary": "Open when declaring `const NAME: Type = ...;` or `const _`, and its evaluation, destructor or missing name matters.", "keywords": []},
+  {"topic": "Static items", "file": "static-items/INDEX.md", "summary": "Open when declaring a `static` or `static mut`, using one inside generic code, or choosing between it and a `const`.", "keywords": []},
+  {"topic": "Traits", "file": "traits/INDEX.md", "summary": "Open when defining a trait with bounds, supertraits or generics, or when asking why it is not dyn compatible.", "keywords": []},
+  {"topic": "Implementations", "file": "implementations/INDEX.md", "summary": "Open when an `impl` block is refused, such as by the orphan rule, by overlapping implementations or by an unconstrained type parameter.", "keywords": []},
+  {"topic": "External blocks", "file": "external-blocks/INDEX.md", "summary": "Open when calling C or other foreign code: `unsafe extern \"C\" { ... }`, ABI strings, `#[link]`, `link_name`, `raw-dylib` and variadic functions.", "keywords": []},
+  {"topic": "Generic parameters", "file": "generic-parameters/INDEX.md", "summary": "Open when declaring `<'a, T, const N: usize>`, passing const arguments, or writing a `where` clause on an item.", "keywords": []},
+  {"topic": "Associated items", "file": "associated-items/INDEX.md", "summary": "Open when a trait or `impl` block holds methods, a `self` receiver, `type Item` or `const NAME`, including generic associated types (GATs).", "keywords": []},
+  {"topic": "Items: the kinds of items and where they can be declared", "file": "items.md", "summary": "Open when asking which declarations count as items, or whether they may sit inside a function body.", "keywords": []},
+  {"topic": "Modules: `mod` declarations and attributes on modules", "file": "modules.md", "summary": "Open when declaring an inline or file module, or when checking which attributes have an effect on it.", "keywords": []},
+  {"topic": "Module source filenames and the `path` attribute", "file": "module-files-and-the-path-attribute.md", "summary": "Open when `mod name;` does not find its file, or when choosing between `name.rs` and `name/mod.rs`.", "keywords": []},
+  {"topic": "Extern crate declarations, `extern crate self` and the `no_link` attribute", "file": "extern-crate-and-no-link.md", "summary": "Open when a crate must be linked, renamed or imported for its macros without a `use` path.", "keywords": []},
+  {"topic": "Type aliases", "file": "type-aliases.md", "summary": "Open when writing `type Name = ...;`, or when an alias of a tuple struct cannot be used as a constructor.", "keywords": []},
+  {"topic": "Structs: field, tuple and unit-like structs", "file": "structs.md", "summary": "Open when declaring a `struct` and the form of its fields or its constructor is in question.", "keywords": []}
+]}

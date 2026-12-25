@@ -1,0 +1,13 @@
+{"schema_version": 1, "owner": "references/by-example/traits", "topics": [
+  {"topic": "Traits: definition, implementation and default methods", "file": "traits.md", "summary": "Open when a `Sheep` type should implement `Animal`.", "keywords": []},
+  {"topic": "Derive for standard traits", "file": "derive.md", "summary": "Open when listing what `#[derive]` can generate and trying it on units of length.", "keywords": []},
+  {"topic": "Returning Traits with `dyn`", "file": "returning-traits-with-dyn.md", "summary": "Open when a function returns a `Sheep` or a `Cow` chosen at run time as `Box<dyn Animal>`.", "keywords": []},
+  {"topic": "Operator Overloading with `Add`", "file": "operator-overloading.md", "summary": "Open when `Foo + Bar` should compile and give a third type.", "keywords": []},
+  {"topic": "Drop: running code when a value goes out of scope", "file": "drop.md", "summary": "Open when watching the order of destructors, or removing a temporary file automatically.", "keywords": []},
+  {"topic": "Iterators: implementing `next` for a Fibonacci sequence", "file": "iterators.md", "summary": "Open when a type should work with `for`, `take` and `skip`.", "keywords": []},
+  {"topic": "`impl Trait` As an argument type", "file": "impl-trait-as-an-argument-type.md", "summary": "Open when a generic `R: BufRead` parameter should be written more briefly.", "keywords": []},
+  {"topic": "`impl Trait` As a return type", "file": "impl-trait-as-a-return-type.md", "summary": "Open when the type of a chained iterator or a closure is too long or impossible to write.", "keywords": []},
+  {"topic": "Clone and Copy", "file": "clone-and-copy.md", "summary": "Open when a unit struct copies on assignment while a pair of boxes must be cloned.", "keywords": []},
+  {"topic": "Supertraits", "file": "supertraits.md", "summary": "Open when a trait such as `CompSciStudent` should require `Programmer` and `Student`.", "keywords": []},
+  {"topic": "Disambiguating overlapping traits with `<Form as Trait>::get`", "file": "disambiguating-overlapping-traits.md", "summary": "Open when a form implements two traits that both have `get`.", "keywords": []}
+]}

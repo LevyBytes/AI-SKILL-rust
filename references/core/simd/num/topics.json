@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/simd/num", "topics": [
+  {"topic": "`std::simd::num::SimdFloat` trait, with its methods", "file": "simd-float-trait/INDEX.md", "summary": "Open when vectors of floats are converted, classified, limited or reduced.", "keywords": []},
+  {"topic": "`std::simd::num::SimdInt` trait, with its methods", "file": "simd-int-trait/INDEX.md", "summary": "Open when vectors of signed integers are converted, saturated, counted by bits or reduced.", "keywords": []},
+  {"topic": "`std::simd::num::SimdUint` trait, with its methods", "file": "simd-uint-trait/INDEX.md", "summary": "Open when vectors of unsigned integers are converted, saturated, counted by bits or reduced.", "keywords": []}
+]}

@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/core/arch/loongarch64/types", "topics": [
+  {"topic": "LSX integer vector type `m128i`, with the LASX aliases `v8f32` and `v4f64`", "file": "m128i-and-lasx-float-aliases.md", "summary": "Open when 128 bits hold signed or unsigned integers and their layout, alignment or lane interpretation matters.", "keywords": []},
+  {"topic": "LSX floating-point vector types `m128` and `m128d`, with the aliases `v16i8` to `v2f64`", "file": "m128-m128d-and-lsx-aliases.md", "summary": "Open when a 128-bit vector holds `f32` or `f64` values, or a name such as `v4i32` must be traced to its register type.", "keywords": ["m128", "m128d", "v16i8", "v8i16", "v4i32", "v2i64", "v16u8", "v8u16", "v4u32", "v2u64", "v4f32", "v2f64"]},
+  {"topic": "LASX integer vector type: `m256i`", "file": "m256i.md", "summary": "Open when 256 bits hold signed or unsigned integers and their layout, alignment or lane interpretation matters.", "keywords": []},
+  {"topic": "LASX floating-point vector types `m256` and `m256d`, with the aliases `v32i8` to `v4u64`", "file": "m256-m256d-and-lasx-integer-aliases.md", "summary": "Open when a 256-bit vector holds `f32` or `f64` values, or a name such as `v8i32` must be traced to `m256i`.", "keywords": ["m256", "m256d", "v32i8", "v16i16", "v8i32", "v4i64", "v32u8", "v16u16", "v8u32", "v4u64"]}
+]}

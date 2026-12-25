@@ -1,0 +1,15 @@
+{"schema_version": 1, "owner": "references/compiler-development/source-code-representation/syntax-and-the-ast", "topics": [
+  {"topic": "Macro expansion", "file": "macro-expansion/INDEX.md", "summary": "Open when macros are expanded into the AST, hygiene is tracked or a macro parser is changed.", "keywords": []},
+  {"topic": "Name resolution", "file": "name-resolution/INDEX.md", "summary": "Open when the compiler works out what a path or identifier refers to.", "keywords": []},
+  {"topic": "Syntax and the AST: the steps before HIR", "file": "syntax-and-the-ast.md", "summary": "Open when asking in which order lexing, expansion, resolution and validation run.", "keywords": []},
+  {"topic": "Lexing and parsing: `rustc_lexer` and `rustc_parse`", "file": "lexing-and-parsing.md", "summary": "Open when source text becomes tokens and then AST nodes, or a parser entry point is wanted.", "keywords": []},
+  {"topic": "Attributes: builtin/inert and active", "file": "attributes.md", "summary": "Open when deciding whether an attribute is resolved by path, expanded as a macro or kept for later passes.", "keywords": []},
+  {"topic": "The `#[test]` attribute: generated re-exports", "file": "test-attribute-and-re-exports.md", "summary": "Open when tests in private modules must be reachable through `__test_reexports`.", "keywords": []},
+  {"topic": "`#[test]`: harness and test object generation", "file": "test-harness-generation.md", "summary": "Open when the generated `main`, `TestDescAndFn` objects or the expanded source must be inspected.", "keywords": []},
+  {"topic": "Panicking step 1: invocation of the `panic!` macro in `core` and `std`", "file": "panic-macro-in-core-and-std.md", "summary": "Open when tracing `panic_impl`, `rust_begin_unwind` and `panic_with_hook` before the runtime takes over.", "keywords": []},
+  {"topic": "Panicking step 2: `panic_abort` and `panic_unwind`", "file": "the-panic-runtime.md", "summary": "Open when `__rust_start_panic` hands a payload to the unwinder or aborts the process.", "keywords": []},
+  {"topic": "AST validation: `ast_passes` checks after expansion", "file": "ast-validation.md", "summary": "Open when adding a simple syntactic check on items that needs no types or resolution.", "keywords": []},
+  {"topic": "Feature gate checking: definitions and collecting `#![feature]`", "file": "feature-gate-definitions.md", "summary": "Open when locating the unstable, accepted and removed tables and the active `Features` set.", "keywords": []},
+  {"topic": "Feature gate checking: parser gating, the checking pass and diagnostics", "file": "feature-gate-checking-pass.md", "summary": "Open when syntax, an attribute or a `cfg` option must be rejected without its nightly feature.", "keywords": []},
+  {"topic": "Lang items: `#[lang = \"...\"]`", "file": "lang-items.md", "summary": "Open when the compiler calls library code for an operator, panic or allocation, or a `no_core` crate must provide one.", "keywords": []}
+]}

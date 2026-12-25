@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/core/primitive-types/slice-type/views-and-pointers", "topics": [
+  {"topic": "`slice`: `as_ptr` and `as_mut_ptr`", "file": "as-ptr-and-as-mut-ptr.md", "summary": "Open when passing the buffer of a slice to unsafe or foreign code, or asking how long the pointer stays valid.", "keywords": ["as_ptr", "as_mut_ptr"]},
+  {"topic": "`slice`: `as_ptr_range` and `as_mut_ptr_range`", "file": "as-ptr-range-and-as-mut-ptr-range.md", "summary": "Open when an interface wants start and end pointers, or when testing whether a pointer lies inside a slice.", "keywords": ["as_ptr_range", "as_mut_ptr_range"]},
+  {"topic": "`slice`: `as_array` and `as_mut_array`", "file": "as-array-and-as-mut-array.md", "summary": "Open when turning a slice of exactly `N` elements into an array reference, with `None` for any other length.", "keywords": ["as_array", "as_mut_array"]},
+  {"topic": "`slice`: `align_to` and `align_to_mut`", "file": "align-to-and-align-to-mut.md", "summary": "Open when unsafe code views the aligned middle of a slice as another element type and handles both ends apart.", "keywords": ["align_to", "align_to_mut"]},
+  {"topic": "`slice`: `as_simd` and `as_simd_mut`", "file": "as-simd-and-as-simd-mut.md", "summary": "Open when splitting a slice into aligned SIMD vectors with scalar elements before and after them.", "keywords": ["as_simd", "as_simd_mut"]},
+  {"topic": "`slice`: `as_slice` and `as_mut_slice`", "file": "as-slice-and-as-mut-slice.md", "summary": "Open when getting a plain slice out of a container such as `Box<[T]>` or `Arc<[T]>`.", "keywords": ["as_slice", "as_mut_slice"]}
+]}

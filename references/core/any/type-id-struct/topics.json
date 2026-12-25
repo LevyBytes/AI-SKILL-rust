@@ -1,0 +1,16 @@
+{"schema_version": 1, "owner": "references/core/any/type-id-struct", "topics": [
+  {"topic": "`std::any::TypeId` struct", "file": "type-id-struct.md", "summary": "Open when an identifier for a type is stored or compared, and its ordering between releases or the `'static` limit matters.", "keywords": []},
+  {"topic": "`TypeId`: `of`", "file": "of.md", "summary": "Open when the identifier of a named type is needed, for example as a map key.", "keywords": []},
+  {"topic": "`TypeId`: `info`", "file": "info.md", "summary": "Open when compile-time reflection should describe what kind of type this is.", "keywords": []},
+  {"topic": "`TypeId`: `is_signed`", "file": "is-signed.md", "summary": "Open when compile-time reflection must tell `i32` from `u32`.", "keywords": []},
+  {"topic": "`TypeId`: `element_ty` and `array_len`", "file": "element-ty-and-array-len.md", "summary": "Open when compile-time reflection over an array or slice needs its item type or length.", "keywords": ["element_ty", "array_len"]},
+  {"topic": "`TypeId`: `size`", "file": "size.md", "summary": "Open when compile-time reflection needs the bytes a type takes, or `None` for unsized ones.", "keywords": []},
+  {"topic": "`TypeId`: `variants` and `variant`", "file": "variants-and-variant.md", "summary": "Open when compile-time reflection counts the cases of an enum or picks one by index.", "keywords": ["variants", "variant"]},
+  {"topic": "`TypeId`: `fields`", "file": "fields.md", "summary": "Open when compile-time reflection needs the number of fields of a struct or enum case.", "keywords": []},
+  {"topic": "`TypeId`: `field`", "file": "field.md", "summary": "Open when compile-time reflection picks one field by index and asks for its type or offset.", "keywords": []},
+  {"topic": "`TypeId`: `non_exhaustive`", "file": "non-exhaustive.md", "summary": "Open when compile-time reflection must respect a type that may grow new fields or variants.", "keywords": []},
+  {"topic": "`TypeId`: `generics`", "file": "generics.md", "summary": "Open when compile-time reflection lists the arguments that a generic type was given.", "keywords": []},
+  {"topic": "`TypeId`: `points_to` and `points_mutably`", "file": "points-to-and-points-mutably.md", "summary": "Open when compile-time reflection over a reference or raw pointer needs the pointee or its mutability.", "keywords": ["points_to", "points_mutably"]},
+  {"topic": "`TypeId`: `function_ptr`", "file": "function-ptr.md", "summary": "Open when compile-time reflection needs the arguments, return type or ABI of a `fn` type.", "keywords": []},
+  {"topic": "`TypeId`: `trait_info_of` and `trait_info_of_trait_type_id`", "file": "trait-info-of-and-trait-type-id.md", "summary": "Open when compile-time code asks whether a type implements a trait and wants its vtable.", "keywords": ["trait_info_of", "trait_info_of_trait_type_id"]}
+]}

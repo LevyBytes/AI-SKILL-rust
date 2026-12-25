@@ -1,0 +1,12 @@
+{"schema_version": 1, "owner": "references/compiler/platform-support/webassembly", "topics": [
+  {"topic": "`wasm32-wasip1`", "file": "wasm32-wasip1/INDEX.md", "summary": "Open when building WASI preview 1 modules, the target once named `wasm32-wasi`.", "keywords": []},
+  {"topic": "`wasm32-wasip1-threads`", "file": "wasm32-wasip1-threads/INDEX.md", "summary": "Open when a WASI program needs threads and shared memory.", "keywords": []},
+  {"topic": "`wasm32-wasip3`", "file": "wasm32-wasip3/INDEX.md", "summary": "Open when building components that use native async from WASI 0.3.", "keywords": []},
+  {"topic": "`wasm32-unknown-emscripten`", "file": "wasm32-unknown-emscripten/INDEX.md", "summary": "Open when porting C, C++ and Rust code to the web with Emscripten.", "keywords": []},
+  {"topic": "`wasm32-unknown-unknown`", "file": "wasm32-unknown-unknown/INDEX.md", "summary": "Open when compiling Rust for browsers or other hosts without WASI, often with `wasm-bindgen`.", "keywords": []},
+  {"topic": "`wasm32-wasip2`", "file": "wasm32-wasip2.md", "summary": "Open when building WASI preview 2 components with the component model: runtimes, `wasi-sdk`, tests and the matching `cfg`.", "keywords": []},
+  {"topic": "`wasm32-wali-linux-*`", "file": "wasm32-wali-linux.md", "summary": "Open when building WebAssembly modules that make Linux system calls through WALI.", "keywords": []},
+  {"topic": "`wasm32v1-none`: maintainers, requirements and rationale relative to wasm32-unknown-unknown", "file": "wasm32v1-none-requirements-and-rationale.md", "summary": "Open when a module built on `core` and `alloc` must use only WebAssembly 1.0, or when comparing this target with `-Ctarget-cpu=mvp`.", "keywords": []},
+  {"topic": "`wasm32v1-none`: conditionally compiling code, WebAssembly features and unwinding", "file": "wasm32v1-none-cfg-features-and-unwinding.md", "summary": "Open when listing the proposals this target leaves off, turning one on, or writing its `cfg`.", "keywords": []},
+  {"topic": "`wasm64-unknown-unknown`", "file": "wasm64-unknown-unknown.md", "summary": "Open when a module needs 64-bit memory addresses through the memory64 proposal.", "keywords": []}
+]}

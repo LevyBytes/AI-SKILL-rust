@@ -1,0 +1,13 @@
+{"schema_version": 1, "owner": "references/compiler-development/high-level-compiler-architecture", "topics": [
+  {"topic": "Overview of the compiler", "file": "overview-of-the-compiler/INDEX.md", "summary": "Open when following a program through `rustc` from the command line to machine code, or asking why it is built around queries.", "keywords": []},
+  {"topic": "Queries: demand-driven compilation", "file": "queries-demand-driven-compilation/INDEX.md", "summary": "Open when calling, defining or understanding a compiler query, its providers, cache, cycles and incremental reuse.", "keywords": []},
+  {"topic": "Serialization in rustc", "file": "serialization-in-rustc/INDEX.md", "summary": "Open when compiler data must be written to crate metadata or the incremental cache and read back.", "keywords": []},
+  {"topic": "Parallel compilation", "file": "parallel-compilation/INDEX.md", "summary": "Open when asking which parts of `rustc` run on several threads, or making compiler code safe for `-Z threads`.", "keywords": []},
+  {"topic": "Rustdoc internals", "file": "rustdoc-internals/INDEX.md", "summary": "Open when changing how `rustdoc` turns a crate into HTML, how its search works or how its output is tested.", "keywords": []},
+  {"topic": "GPU offload internals", "file": "gpu-offload-internals/INDEX.md", "summary": "Open when building, using or changing the experimental `std::offload` support for running Rust on GPUs.", "keywords": []},
+  {"topic": "Autodiff internals", "file": "autodiff-internals/INDEX.md", "summary": "Open when installing, building, debugging or changing `std::autodiff`, which differentiates Rust functions with Enzyme.", "keywords": []},
+  {"topic": "High-level compiler architecture: how the following parts are organized", "file": "how-the-guide-explains-the-compiler.md", "summary": "Open when deciding which later part of the guide to read about a stage of compilation.", "keywords": []},
+  {"topic": "High-level overview of the compiler source: workspace structure", "file": "layout-of-the-rust-repository.md", "summary": "Open when locating `rustdoc`, the test suite, the build system, `std`, CI files or books in the `rust-lang/rust` tree.", "keywords": []},
+  {"topic": "The `rustc_*` crates in `compiler/` and how they depend on each other", "file": "compiler-crates-and-their-dependencies.md", "summary": "Open when asking which crate drives compilation, defines shared types or implements a phase.", "keywords": []},
+  {"topic": "Memory management in rustc: arenas, interning and `tcx` lifetimes", "file": "memory-management-in-rustc.md", "summary": "Open when compiler types carry `'tcx`, or a value should be allocated once and compared by pointer.", "keywords": []}
+]}

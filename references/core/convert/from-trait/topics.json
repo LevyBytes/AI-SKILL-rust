@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/convert/from-trait", "topics": [
+  {"topic": "`std::convert::From` trait, its `from` method and what it implies", "file": "from-trait-and-method.md", "summary": "Open when one type should convert into another, and it is unclear whether `Into` follows or whether `T` converts to itself.", "keywords": ["From", "from"]},
+  {"topic": "`From`: when to implement it", "file": "when-to-implement.md", "summary": "Open when deciding whether a conversion is infallible, lossless and obvious enough for the trait.", "keywords": []},
+  {"topic": "`From`: converting strings and building an error type for `?`", "file": "converting-strings-and-errors.md", "summary": "Open when a custom error enum should absorb `io::Error` or a parse error.", "keywords": []}
+]}

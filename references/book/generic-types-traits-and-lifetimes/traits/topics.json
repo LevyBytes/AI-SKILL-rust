@@ -1,0 +1,11 @@
+{"schema_version": 1, "owner": "references/book/generic-types-traits-and-lifetimes/traits", "topics": [
+  {"topic": "Defining Shared Behavior with Traits: Defining a Trait", "file": "defining-a-trait.md", "summary": "Open when several types should offer the same method signatures, such as `summarize`.", "keywords": []},
+  {"topic": "Implementing a Trait on a Type: implementing `Summary` on two types", "file": "implementing-summary-on-two-types.md", "summary": "Open when writing `impl Summary for NewsArticle` with its own method bodies.", "keywords": []},
+  {"topic": "Calling trait methods and the orphan rule", "file": "calling-trait-methods-and-the-orphan-rule.md", "summary": "Open when a method is not found until the trait is imported, or implementing a foreign trait on a foreign type is refused.", "keywords": []},
+  {"topic": "Using Default Implementations: A default method implementation in a trait", "file": "a-default-method-implementation-in-a-trait.md", "summary": "Open when implementors should be able to keep or override a ready-made method body.", "keywords": []},
+  {"topic": "Default methods that call required methods", "file": "default-methods-that-call-required-methods.md", "summary": "Open when most behavior can be given once if each type supplies one small method.", "keywords": []},
+  {"topic": "Using Traits as Parameters with `impl Trait`", "file": "using-traits-as-parameters.md", "summary": "Open when a function should accept any type that implements a trait.", "keywords": []},
+  {"topic": "Trait Bound Syntax: `T: Trait`, `+` and `where` Clauses", "file": "trait-bound-syntax.md", "summary": "Open when two arguments must share one type, a parameter needs several traits, or a signature has become hard to read.", "keywords": []},
+  {"topic": "Returning Types That Implement Traits", "file": "returning-types-that-implement-traits.md", "summary": "Open when a function returns `impl Trait`, or its branches return two different types and it does not compile.", "keywords": []},
+  {"topic": "Using Trait Bounds to Conditionally Implement Methods", "file": "using-trait-bounds-to-conditionally-implement.md", "summary": "Open when a method should exist only for types that implement `Display` and `PartialOrd`, or meeting a blanket implementation.", "keywords": []}
+]}

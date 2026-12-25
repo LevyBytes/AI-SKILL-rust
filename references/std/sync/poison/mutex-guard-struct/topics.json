@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/std/sync/poison/mutex-guard-struct", "topics": [
+  {"topic": "`std::sync::poison::MutexGuard` struct", "file": "mutex-guard-struct.md", "summary": "Open when reading the declaration and main documentation of `MutexGuard`, an RAII implementation of a \"scoped lock\" of a mutex.", "keywords": []},
+  {"topic": "`MutexGuard`: `map` and `filter_map`", "file": "map-and-filter-map.md", "summary": "Open when returning a guard for one field or an optional part of the locked data.", "keywords": ["map", "filter_map"]},
+  {"topic": "`MutexGuard`: `Send` and `Sync`", "file": "impl-send-and-sync.md", "summary": "Open when a guard cannot be moved to another thread.", "keywords": ["Send", "Sync"]}
+]}

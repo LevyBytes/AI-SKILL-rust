@@ -1,0 +1,23 @@
+# AVX-512BW: addition, subtraction, averages and absolute differences
+
+- Open when 8-bit elements of two vectors are added without saturation, in 512-bit vectors, or in narrower ones under a mask. [AVX-512BW: `add_epi8`, addition of 8-bit integers](add-epi8.md).
+- Open when 16-bit elements of two vectors are added without saturation, in 512-bit vectors, or in narrower ones under a mask. [AVX-512BW: `add_epi16`, addition of 16-bit integers](add-epi16.md).
+- Open when sums of signed 8-bit elements must clamp to the type's range instead of wrapping, in 512-bit vectors, or in narrower ones under a mask. [AVX-512BW: `adds_epi8`, saturating addition of signed 8-bit integers](adds-epi8.md).
+- Open when sums of signed 16-bit elements must clamp to the type's range instead of wrapping, in 512-bit vectors, or in narrower ones under a mask. [AVX-512BW: `adds_epi16`, saturating addition of signed 16-bit integers](adds-epi16.md).
+- Open when sums of unsigned 8-bit elements must clamp to the type's range instead of wrapping, in 512-bit vectors, or in narrower ones under a mask. [AVX-512BW: `adds_epu8`, saturating addition of unsigned 8-bit integers](adds-epu8.md).
+- Open when sums of unsigned 16-bit elements must clamp to the type's range instead of wrapping, in 512-bit vectors, or in narrower ones under a mask. [AVX-512BW: `adds_epu16`, saturating addition of unsigned 16-bit integers](adds-epu16.md).
+- Open when 8-bit elements of one vector are subtracted from another without saturation, in 512-bit vectors, or in narrower ones under a mask. [AVX-512BW: `sub_epi8`, subtraction of 8-bit integers](sub-epi8.md).
+- Open when 16-bit elements of one vector are subtracted from another without saturation, in 512-bit vectors, or in narrower ones under a mask. [AVX-512BW: `sub_epi16`, subtraction of 16-bit integers](sub-epi16.md).
+- Open when differences of signed 8-bit elements must clamp to the type's range instead of wrapping, in 512-bit vectors, or in narrower ones under a mask. [AVX-512BW: `subs_epi8`, saturating subtraction of signed 8-bit integers](subs-epi8.md).
+- Open when differences of signed 16-bit elements must clamp to the type's range instead of wrapping, in 512-bit vectors, or in narrower ones under a mask. [AVX-512BW: `subs_epi16`, saturating subtraction of signed 16-bit integers](subs-epi16.md).
+- Open when differences of unsigned 8-bit elements must clamp to the type's range instead of wrapping, in 512-bit vectors, or in narrower ones under a mask. [AVX-512BW: `subs_epu8`, saturating subtraction of unsigned 8-bit integers](subs-epu8.md).
+- Open when differences of unsigned 16-bit elements must clamp to the type's range instead of wrapping, in 512-bit vectors, or in narrower ones under a mask. [AVX-512BW: `subs_epu16`, saturating subtraction of unsigned 16-bit integers](subs-epu16.md).
+- Open when signed 8-bit elements must become their magnitudes in 512-bit vectors, or in narrower ones under a mask. [AVX-512BW: `abs_epi8`, absolute value of 8-bit integers](abs-epi8.md).
+- Open when signed 16-bit elements must become their magnitudes in 512-bit vectors, or in narrower ones under a mask. [AVX-512BW: `abs_epi16`, absolute value of 16-bit integers](abs-epi16.md).
+- Open when unsigned 8-bit samples of two vectors are averaged pair by pair in 512-bit vectors, or in narrower ones under a mask. [AVX-512BW: `avg_epu8`, average of unsigned 8-bit integers](avg-epu8.md).
+- Open when unsigned 16-bit samples of two vectors are averaged pair by pair in 512-bit vectors, or in narrower ones under a mask. [AVX-512BW: `avg_epu16`, average of unsigned 16-bit integers](avg-epu16.md).
+- Open when two 512-bit byte vectors need the absolute differences of each group of eight bytes added into 64-bit sums. [AVX-512BW: `sad_epu8`, sums of absolute differences of bytes](sad-epu8.md).
+- Open when groups of four unsigned bytes are compared by the sum of their absolute differences in 128-bit vectors, with or without a mask. [AVX-512BW: `dbsad_epu8`, sums of absolute differences of byte quadruplets, 128-bit vectors](dbsad-epu8-128-bit.md).
+- Open when groups of four unsigned bytes are compared by the sum of their absolute differences in 256-bit or 512-bit vectors, with or without a mask. [AVX-512BW: `dbsad_epu8`, sums of absolute differences of byte quadruplets, 256-bit and 512-bit vectors](dbsad-epu8-256-bit-and-512-bit.md).
+- Open when all 8-bit or 16-bit elements of a 128- or 256-bit vector, or only those a mask selects, are summed to one value. [AVX-512BW: `reduce_add_epi8` and `reduce_add_epi16`, sum of all elements](reduce-add-epi8-and-epi16.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

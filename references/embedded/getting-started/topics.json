@@ -1,0 +1,16 @@
+{"schema_version": 1, "owner": "references/embedded/getting-started", "topics": [
+  {"topic": "Running and debugging on QEMU", "file": "qemu-emulation/INDEX.md", "summary": "Open when an embedded program should run in an emulator, without a board.", "keywords": []},
+  {"topic": "Running on the discovery board", "file": "discovery-board/INDEX.md", "summary": "Open when a program should be flashed to real hardware and debugged there.", "keywords": []},
+  {"topic": "Memory Mapped Registers: levels of hardware crates and the Board Crate", "file": "layers-of-hardware-crates.md", "summary": "Open when choosing between a micro-architecture crate, a PAC, a HAL and a board crate.", "keywords": []},
+  {"topic": "Micro-architecture crate `cortex-m` and SysTick", "file": "micro-architecture-crate.md", "summary": "Open when the core's timer should count without a vendor crate.", "keywords": []},
+  {"topic": "Using a Peripheral Access Crate (PAC): reading, writing and modifying registers", "file": "using-a-peripheral-access-crate-pac.md", "summary": "Open when calling `read()`, `write(|w| ...)` or `modify` on a register from `svd2rust`.", "keywords": []},
+  {"topic": "Using a HAL crate with `constrain()` and `split()`", "file": "using-a-hal-crate.md", "summary": "Open when a serial port should be configured from typed clocks and pins.", "keywords": []},
+  {"topic": "Printing to the host with semihosting: `hprintln!`", "file": "printing-to-the-host-with-semihosting.md", "summary": "Open when log messages should reach the debugger's console, and asking why that is slow.", "keywords": []},
+  {"topic": "Panicking with `panic-halt`, `panic-itm` and other crates", "file": "panicking.md", "summary": "Open when choosing what a microcontroller does on a panic, by build profile.", "keywords": []},
+  {"topic": "An example of a panic with `panic-semihosting`", "file": "a-panic-from-an-out-of-bounds-index.md", "summary": "Open when seeing the message that an invalid array access prints on the host.", "keywords": []},
+  {"topic": "Exiting QEMU from a panic", "file": "exiting-qemu-from-a-panic.md", "summary": "Open when a `no_std` test in the emulator should end with a failure status.", "keywords": []},
+  {"topic": "Exceptions: declaring a handler with `#[exception]`, and a complete example", "file": "exceptions-and-the-systick-handler.md", "summary": "Open when a `SysTick` function should run every second.", "keywords": []},
+  {"topic": "The default exception handler `DefaultHandler`", "file": "the-default-exception-handler.md", "summary": "Open when an exception without a handler ends in an endless loop.", "keywords": []},
+  {"topic": "The hard fault handler `HardFault`", "file": "the-hard-fault-handler.md", "summary": "Open when a program reads an invalid address and the `ExceptionFrame` should be printed.", "keywords": []},
+  {"topic": "Interrupts with `#[interrupt]`", "file": "interrupts.md", "summary": "Open when a timer or pin of the vendor's chip should call a function, or priorities must be set.", "keywords": []}
+]}

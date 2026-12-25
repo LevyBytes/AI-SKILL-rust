@@ -1,0 +1,24 @@
+# Integer conversions to and from other types
+
+- Open when `i8` is converted with `from`, `into`, `try_from` or `try_into`. [`i8`: `From`, `Into`, `TryFrom` and the other conversion traits](i8/INDEX.md).
+- Open when `i16` is converted with `from`, `into`, `try_from` or `try_into`. [`i16`: `From`, `Into`, `TryFrom` and the other conversion traits](i16/INDEX.md).
+- Open when `i32` is converted with `from`, `into`, `try_from` or `try_into`. [`i32`: `From`, `Into`, `TryFrom` and the other conversion traits](i32/INDEX.md).
+- Open when `i64` is converted with `from`, `into`, `try_from` or `try_into`. [`i64`: `From`, `Into`, `TryFrom` and the other conversion traits](i64/INDEX.md).
+- Open when `i128` is converted with `from`, `into`, `try_from` or `try_into`. [`i128`: `From`, `Into`, `TryFrom` and the other conversion traits](i128/INDEX.md).
+- Open when `isize` is converted with `from`, `into`, `try_from` or `try_into`. [`isize`: `From`, `Into`, `TryFrom` and the other conversion traits](isize/INDEX.md).
+- Open when `u8` is converted with `from`, `into`, `try_from` or `try_into`. [`u8`: `From`, `Into`, `TryFrom` and the other conversion traits](u8/INDEX.md).
+- Open when `u16` is converted with `from`, `into`, `try_from` or `try_into`. [`u16`: `From`, `Into`, `TryFrom` and the other conversion traits](u16/INDEX.md).
+- Open when `u32` is converted with `from`, `into`, `try_from` or `try_into`. [`u32`: `From`, `Into`, `TryFrom` and the other conversion traits](u32/INDEX.md).
+- Open when `u64` is converted with `from`, `into`, `try_from` or `try_into`. [`u64`: `From`, `Into`, `TryFrom` and the other conversion traits](u64/INDEX.md).
+- Open when `u128` is converted with `from`, `into`, `try_from` or `try_into`. [`u128`: `From`, `Into`, `TryFrom` and the other conversion traits](u128/INDEX.md).
+- Open when `usize` is converted with `from`, `into`, `try_from` or `try_into`. [`usize`: `From`, `Into`, `TryFrom` and the other conversion traits](usize/INDEX.md).
+- Open when a negative signed integer should keep its bit pattern, or become zero, as an unsigned integer. [Signed integer types: conversion to an unsigned integer that always succeeds with `cast_unsigned` and `saturating_cast_unsigned`](cast-unsigned-and-saturating-cast-unsigned.md).
+- Open when an integer outside the target's range is an error: return `None`, panic, or rule it out in `unsafe` code. [Integer types: conversion to any integer type that must fit with `checked_cast`, `strict_cast` and `unchecked_cast`](checked-cast-strict-cast-and-unchecked-cast.md).
+- Open when a negative signed integer must not turn into an unsigned integer: return `None` or panic. [Signed integer types: conversion to an unsigned integer that can fail with `checked_cast_unsigned` and `strict_cast_unsigned`](checked-cast-unsigned-and-strict-cast-unsigned.md).
+- Open when an integer moves to a type of the same size or smaller and high bits may be lost: `truncate` or `saturating_truncate`. [Integer types: `truncate` and `saturating_truncate`](truncate-and-saturating-truncate.md).
+- Open when an integer moves to a type of the same size or smaller and high bits may be lost: `checked_truncate`. [Integer types: `checked_truncate`](checked-truncate.md).
+- Open when an integer outside the target's range should clamp at its bounds or wrap around. [Integer types: conversion to any integer type that always succeeds with `saturating_cast` and `wrapping_cast`](saturating-cast-and-wrapping-cast.md).
+- Open when a value moves to a larger integer type and must not change. [Integer types: `widen` to a type of the same size or larger](widen.md).
+- Open when an unsigned integer above the signed `MAX` should keep its bit pattern, or clamp, as a signed integer. [Unsigned integer types: conversion to a signed integer that always succeeds with `cast_signed` and `saturating_cast_signed`](cast-signed-and-saturating-cast-signed.md).
+- Open when an unsigned integer above the signed `MAX` must not turn into a signed integer: return `None` or panic. [Unsigned integer types: conversion to a signed integer that can fail with `checked_cast_signed` and `strict_cast_signed`](checked-cast-signed-and-strict-cast-signed.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

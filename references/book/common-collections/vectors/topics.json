@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/book/common-collections/vectors", "topics": [
+  {"topic": "Storing Lists of Values with Vectors: Creating a New Vector", "file": "creating-a-vector.md", "summary": "Open when starting a list with `Vec::new` or `vec!`, and its element type must be known.", "keywords": []},
+  {"topic": "Updating a Vector with `push`", "file": "updating-a-vector.md", "summary": "Open when adding elements to a list that already exists.", "keywords": []},
+  {"topic": "Reading Elements of Vectors: indexing a vector compared with `get`", "file": "indexing-a-vector-compared-with-get.md", "summary": "Open when choosing between a panic and `None` for a position past the end.", "keywords": []},
+  {"topic": "Borrow errors when pushing while holding a reference", "file": "borrow-errors-when-pushing-while-holding.md", "summary": "Open when the compiler reports E0502 on `push` while an element is still borrowed.", "keywords": []},
+  {"topic": "Iterating Over the Values in a Vector", "file": "iterating-over-the-values-in-a-vector.md", "summary": "Open when each element should be read or changed in a `for` loop.", "keywords": []},
+  {"topic": "Using an Enum to Store Multiple Types in a vector", "file": "using-an-enum-to-store-multiple-types.md", "summary": "Open when one list must hold integers, floats and text, like cells of a spreadsheet row.", "keywords": []},
+  {"topic": "Dropping a Vector Drops Its Elements", "file": "dropping-a-vector-drops-its-elements.md", "summary": "Open when asking what happens to the contents when the list goes out of scope.", "keywords": []}
+]}

@@ -1,0 +1,28 @@
+# Error codes: lifetimes and outlives bounds
+
+- Open when the compiler reports E0106: a lifetime is missing from a type. [E0106](e0106.md).
+- Open when the compiler reports E0261: an undeclared lifetime was used. [E0261](e0261.md).
+- Open when the compiler reports E0637: `'_` lifetime name or `&T` without an explicit lifetime name has been used in an illegal place. [E0637](e0637.md).
+- Open when the compiler reports E0262: an invalid name was used for a lifetime parameter. [E0262](e0262.md).
+- Open when the compiler reports E0496: a lifetime name is shadowing another lifetime name. [E0496](e0496.md).
+- Open when the compiler reports E0726: an argument lifetime was elided in an async function. [E0726](e0726.md).
+- Open when the compiler reports E0621: mismatch between the lifetimes appearing in the function signature (i.e., the parameter types and the return type) and the data-flow found. [E0621](e0621.md).
+- Open when the compiler reports E0623: a lifetime didn't match what was expected. [E0623](e0623.md).
+- Open when the compiler reports E0310: a parameter type is missing a lifetime constraint or has a lifetime that does not live long enough. [E0310](e0310.md).
+- Open when the compiler reports E0309: a parameter type is missing an explicit lifetime bound and may not live long enough. [E0309](e0309.md).
+- Open when the compiler reports E0311: an unsatisfied outlives bound involving an elided region and a generic type parameter or associated type. [E0311](e0311.md).
+- Open when the compiler reports E0478: a lifetime bound was not satisfied. [E0478](e0478.md).
+- Open when the compiler reports E0491: a reference has a longer lifetime than the data it references. [E0491](e0491.md).
+- Open when the compiler reports E0476: the coerced type does not outlive the value being coerced to. [E0476](e0476.md).
+- Open when the compiler reports E0195: the lifetime parameters of the method do not match the trait declaration. [E0195](e0195.md).
+- Open when the compiler reports E0803: a trait implementation returns a reference without an explicit lifetime linking it to `self`. [E0803](e0803.md).
+- Open when the compiler reports E0228: the lifetime bound for this object type cannot be deduced from context and must be specified. [E0228](e0228.md).
+- Open when the compiler reports E0227 for a `dyn` field whose supertraits bring in more than one lifetime. [E0227: A trait object with several possible lifetime bounds](e0227.md).
+- Open when the compiler reports E0226: more than one explicit lifetime bound was used on a trait object. [E0226](e0226.md).
+- Open when the compiler reports E0700: the `impl Trait` return type captures lifetime parameters that do not appear within the `impl Trait` itself. [E0700](e0700.md).
+- Open when the compiler reports E0657: an `impl Trait` captured a higher-ranked lifetime, which is not supported. [E0657](e0657.md).
+- Open when the compiler reports E0581: in a `fn` type, a lifetime appears only in the return type and not in the arguments types. [E0581](e0581.md).
+- Open when the compiler reports E0582: a lifetime is only present in an associated-type binding, and not in the input types to the trait. [E0582](e0582.md).
+- Open when the compiler reports E0316: a `where` clause contains a nested quantification over lifetimes. [E0316](e0316.md).
+- Open when the compiler reports E0794 for `foo::<'static>` when the lifetime appears only in argument types. [E0794: A lifetime argument for a late-bound lifetime](e0794.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

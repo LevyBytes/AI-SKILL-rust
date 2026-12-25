@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/core/error/error-trait", "topics": [
+  {"topic": "`std::error::Error` trait", "file": "error-trait.md", "summary": "Open when defining a custom error type, or checking what `Display`, `Debug` and `source` should each say.", "keywords": []},
+  {"topic": "`Error`: following the cause chain with `source`, `sources` and the `Source` iterator", "file": "source-and-sources.md", "summary": "Open when a wrapped lower-level error must be exposed, or a report should print every underlying error.", "keywords": ["source", "sources", "Source"]},
+  {"topic": "`Error`: deprecated `description` and `cause`", "file": "description-and-cause.md", "summary": "Open when old error code implements or calls these methods and needs their replacements.", "keywords": ["description", "cause"]},
+  {"topic": "`Error`: `provide`", "file": "provide.md", "summary": "Open when a custom error should offer typed context to whoever reports it.", "keywords": []},
+  {"topic": "`Error`: downcasting `dyn Error` with `is`, `downcast_ref` and `downcast_mut`", "file": "downcasting.md", "summary": "Open when a boxed or borrowed trait object must be tested for a concrete error type or turned back into it, with or without `Send` and `Sync`.", "keywords": ["is", "downcast_ref", "downcast_mut"]}
+]}

@@ -1,0 +1,21 @@
+# More about Cargo and Crates.io
+
+- Open when setting `opt-level` for `[profile.dev]` or `[profile.release]`. [More About Cargo and Crates.io: Customizing Builds with Release Profiles](customizing-builds-with-release-profiles.md).
+- Open when writing `///` comments with Examples, Panics, Errors and Safety sections, and building them with `cargo doc`. [Publishing a Crate to Crates.io: Making Useful Documentation Comments](making-useful-documentation-comments.md).
+- Open when an example in a doc comment should run under `cargo test`. [Documentation Comments as Tests](documentation-comments-as-tests.md).
+- Open when documenting a whole crate or module at the top of its file. [Contained Item Comments with `//!`](contained-item-comments.md).
+- Open when users must write deep paths because the public API mirrors the internal modules. [Exporting a Convenient Public API: A library whose structure is hard to browse](a-library-whose-structure-is-hard-to-browse.md).
+- Open when types should be importable from the crate root without moving them. [Re-exporting items with `pub use`](re-exporting-items-with-pub-use.md).
+- Open when seeing how the front page of the docs and a caller's imports change after a re-export. [Documentation and use of the re-exported items](documentation-and-use-of-the-re-exported-items.md).
+- Open when an API token is needed before the first publish, or a token leaked. [Setting Up a Crates.io Account and `cargo login`](setting-up-a-crates-io-account.md).
+- Open when `cargo publish` fails for a missing description or license, or choosing an SPDX identifier. [Adding Metadata to a New Crate](adding-metadata-to-a-new-crate.md).
+- Open when releasing a crate for the first time, or raising its version by semantic versioning. [Publishing to Crates.io and Publishing a New Version](publishing-to-crates-io.md).
+- Open when a broken release should not be picked by new projects. [Deprecating Versions from Crates.io with `cargo yank`](deprecating-versions-with-cargo-yank.md).
+- Open when several related packages should share one `Cargo.lock` and target directory. [Cargo Workspaces: Creating a Workspace](creating-a-workspace.md).
+- Open when a library crate should join the binary crate under `members`. [Creating the Second Package in the Workspace: Adding a second package to a workspace](adding-a-second-package-to-a-workspace.md).
+- Open when one member should use another by path, or run with `cargo run -p`. [Depending on a package in the same workspace](depending-on-a-package-in-the-same-workspace.md).
+- Open when each member must declare a crate such as `rand` itself, although all share its version. [Depending on an External Package in a workspace](depending-on-an-external-package.md).
+- Open when running the tests of all members or of one crate with `-p`. [Adding a Test to a Workspace](adding-a-test-to-a-workspace.md).
+- Open when a command line tool from crates.io should be installed locally. [Installing Binaries with `cargo install`](installing-binaries-with-cargo-install.md).
+- Open when a `cargo-something` program on the `PATH` should run as a subcommand. [Extending Cargo with Custom Commands](extending-cargo-with-custom-commands.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

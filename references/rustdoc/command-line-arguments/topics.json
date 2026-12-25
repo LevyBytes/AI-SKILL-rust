@@ -1,0 +1,18 @@
+{"schema_version": 1, "owner": "references/rustdoc/command-line-arguments", "topics": [
+  {"topic": "`--help`, `--version` and `--verbose`", "file": "help-version-and-verbose.md", "summary": "Open when asking which flags exist, which release is installed or its commit and LLVM version.", "keywords": []},
+  {"topic": "`--out-dir` and `--emit`: where output goes and what is written", "file": "out-dir-and-emit.md", "summary": "Open when a build system needs another target folder, only the shared static files, or a dep-info file.", "keywords": []},
+  {"topic": "`--crate-name` and `--crate-version`", "file": "crate-name-and-crate-version.md", "summary": "Open when the docs show the file's name as the title, or the sidebar should print a release number.", "keywords": []},
+  {"topic": "`--document-private-items`", "file": "document-private-items.md", "summary": "Open when internal modules and functions should appear in the generated docs, marked with a lock.", "keywords": []},
+  {"topic": "`--library-path`, `--extern` and `--sysroot`: finding dependencies", "file": "library-path-extern-and-sysroot.md", "summary": "Open when calling rustdoc without Cargo and a crate or the standard library cannot be found.", "keywords": []},
+  {"topic": "`--cfg` and `--check-cfg`", "file": "cfg-and-check-cfg.md", "summary": "Open when documenting code behind a feature or custom condition, or checking the names used in conditions.", "keywords": []},
+  {"topic": "`--codegen`: passing `-C` options to rustc", "file": "codegen.md", "summary": "Open when docs or doctests need a target feature or another compiler code generation setting.", "keywords": []},
+  {"topic": "`--remap-path-prefix`", "file": "remap-path-prefix.md", "summary": "Open when local folder names should not show up in compiler messages and other output.", "keywords": []},
+  {"topic": "Running doctests: `--test`, `--test-args`, `--test-run-directory` and `--test-runtool`", "file": "running-doctests.md", "summary": "Open when code examples should run with filters, from another folder, or under valgrind or an emulator.", "keywords": []},
+  {"topic": "`--target`: documenting for another platform", "file": "target.md", "summary": "Open when docs should describe the API as it is on a different triple than the host.", "keywords": []},
+  {"topic": "Themes and styling: `--default-theme`, `--theme`, `--check-theme` and `--extend-css`", "file": "themes-and-extra-css.md", "summary": "Open when adding a custom theme file, checking it against `light`, or appending rules to the style sheet.", "keywords": []},
+  {"topic": "Markdown input: `--markdown-css`, `--markdown-playground-url` and `--markdown-no-toc`", "file": "rendering-markdown-files.md", "summary": "Open when converting a `.md` file and changing its style sheet, `Run` buttons or table of contents.", "keywords": []},
+  {"topic": "`--html-in-header`, `--html-before-content` and `--html-after-content`", "file": "inserting-html.md", "summary": "Open when every page needs an analytics script, a banner or a footer from a file.", "keywords": []},
+  {"topic": "`--edition`", "file": "edition.md", "summary": "Open when code or examples written for Rust 2018 or later fail to parse when rustdoc is called directly.", "keywords": []},
+  {"topic": "`-` and `@path`: reading source from stdin and flags from a file", "file": "stdin-and-argument-files.md", "summary": "Open when a tool pipes code into rustdoc, or a command line has become too long.", "keywords": []},
+  {"topic": "Deprecated flags: `--passes`, `--no-defaults` and `--input-format`", "file": "deprecated-flags.md", "summary": "Open when an old script customizes passes or sets the input format on the command line, and the effect is unclear.", "keywords": []}
+]}

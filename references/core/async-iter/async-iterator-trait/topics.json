@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/core/async-iter/async-iterator-trait", "topics": [
+  {"topic": "`std::async_iter::AsyncIterator` trait and its `Item` type", "file": "async-iterator-trait.md", "summary": "Open when implementing or bounding on the trait for values that arrive asynchronously.", "keywords": ["AsyncIterator", "Item", "poll_next", "size_hint"]},
+  {"topic": "`AsyncIterator`: `poll_next`", "file": "poll-next.md", "summary": "Open when polling for the next value, reading what `Pending`, `Some` and `None` mean, or avoiding a poll after the end.", "keywords": []},
+  {"topic": "`AsyncIterator`: `size_hint`", "file": "size-hint.md", "summary": "Open when code wants lower and upper bounds on how many values are still to come.", "keywords": []}
+]}

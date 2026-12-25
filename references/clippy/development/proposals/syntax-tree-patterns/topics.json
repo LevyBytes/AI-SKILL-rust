@@ -1,0 +1,21 @@
+{"schema_version": 1, "owner": "references/clippy/development/proposals/syntax-tree-patterns", "topics": [
+  {"topic": "Syntax tree patterns: the problem and the proposed language", "file": "motivation-and-approach.md", "summary": "Open when asking why nested `if let` matching in lints is hard and what a declarative alternative offers.", "keywords": []},
+  {"topic": "The `pattern!` macro in a lint", "file": "the-pattern-macro.md", "summary": "Open when seeing how a pattern is declared and its result used inside `check_expr`.", "keywords": []},
+  {"topic": "Matching anything, a node or a literal: `_`, `Lit(...)` and `'x'`", "file": "any-node-and-literal-patterns.md", "summary": "Open when writing the simplest patterns, such as an `If` with a boolean condition.", "keywords": []},
+  {"topic": "Alternations, the empty pattern, sequences and repetitions", "file": "alternations-sequences-and-repetitions.md", "summary": "Open when matching one of several forms, a missing else branch, or a list of elements with `*`, `+`, `?` and `{n,m}`.", "keywords": []},
+  {"topic": "Named submatches and the result struct", "file": "named-submatches.md", "summary": "Open when a lint needs the matched part itself, captured with `#name`.", "keywords": []},
+  {"topic": "All pattern syntax in one table", "file": "pattern-syntax-table.md", "summary": "Open when looking up the notation for a concept without its explanation.", "keywords": []},
+  {"topic": "Names that only some alternatives define", "file": "optional-names-from-alternations.md", "summary": "Open when a captured field is an `Option`, or the same name is used in several branches.", "keywords": []},
+  {"topic": "Lints in two stages, and `collapsible_if` as an example", "file": "two-stage-lints.md", "summary": "Open when combining a coarse pattern with extra tests such as macro checks.", "keywords": []},
+  {"topic": "How `pattern!` is processed: parsing and lowering", "file": "overview-and-parsing.md", "summary": "Open when following a pattern from its text to the tree that is matched, or asking why one is invalid.", "keywords": []},
+  {"topic": "`PatternTree`: the data structure behind a pattern", "file": "pattern-tree.md", "summary": "Open when asking how alternatives, sequences and optional nodes are represented.", "keywords": []},
+  {"topic": "The `IsMatch` trait: matching patterns against AST or HIR", "file": "is-match-trait.md", "summary": "Open when connecting patterns to another syntax tree implementation.", "keywords": []},
+  {"topic": "Drawbacks of syntax tree patterns: speed and lints they cannot express", "file": "drawbacks.md", "summary": "Open when weighing two-stage matching and a mixed code base against hand-written checks.", "keywords": []},
+  {"topic": "Advantages over manual matching, and prior art", "file": "advantages-and-prior-art.md", "summary": "Open when asking how patterns protect lints from compiler changes and whether other linters do the same.", "keywords": []},
+  {"topic": "Alternative design: a Rust-like pattern syntax, and its problems", "file": "alternatives.md", "summary": "Open when asking why patterns are not written like ordinary code with placeholders, as in `quote!`.", "keywords": []},
+  {"topic": "Unresolved questions: several possible matches", "file": "unresolved-questions.md", "summary": "Open when a node can match a pattern in more than one way and the captured parts differ.", "keywords": []},
+  {"topic": "Future work: more Rust syntax and other languages", "file": "supporting-more-syntax-and-languages.md", "summary": "Open when asking what it takes to cover new nodes, another language or patterns themselves.", "keywords": []},
+  {"topic": "Future pattern syntax: early filtering, descendants and negation", "file": "filtering-descendant-and-negation-operators.md", "summary": "Open when a check cannot be expressed yet, such as a condition during matching or a node anywhere below.", "keywords": []},
+  {"topic": "Future work: composing patterns from named parts", "file": "functional-composition.md", "summary": "Open when two patterns repeat the same piece and it should be defined once.", "keywords": []},
+  {"topic": "Future work: generating a pattern from Rust code", "file": "clippy-pattern-author.md", "summary": "Open when looking for an equivalent of the `author` lint for `pattern!`.", "keywords": []}
+]}

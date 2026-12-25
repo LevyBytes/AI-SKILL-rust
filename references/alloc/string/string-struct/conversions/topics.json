@@ -1,0 +1,14 @@
+{"schema_version": 1, "owner": "references/alloc/string/string-struct/conversions", "topics": [
+  {"topic": "`String`: raw parts with `from_raw_parts` and `into_raw_parts`", "file": "from-raw-parts-and-into-raw-parts.md", "summary": "Open when unsafe code splits a string into pointer, length and capacity or builds one from them.", "keywords": ["into_raw_parts", "from_raw_parts"]},
+  {"topic": "`String`: its UTF-8 bytes with `as_bytes` and `into_bytes`", "file": "as-bytes-and-into-bytes.md", "summary": "Open when an API wants `&[u8]` or a `Vec<u8>` instead of text.", "keywords": ["into_bytes", "as_bytes"]},
+  {"topic": "`String`: the whole text as a slice with `as_str` and `as_mut_str`", "file": "as-str-and-as-mut-str.md", "summary": "Open when a `&str` or `&mut str` over the entire text is needed explicitly.", "keywords": ["as_str", "as_mut_str"]},
+  {"topic": "`String`: `as_mut_vec`", "file": "as-mut-vec.md", "summary": "Open when unsafe code edits the bytes behind a string and keeps them valid UTF-8 itself.", "keywords": []},
+  {"topic": "`String`: `into_chars`", "file": "into-chars.md", "summary": "Open when a string is used up by an iterator that yields its `char`s.", "keywords": []},
+  {"topic": "`String`: `into_boxed_str`", "file": "into-boxed-str.md", "summary": "Open when finished text should drop its excess capacity and become a `Box<str>`.", "keywords": []},
+  {"topic": "`String`: `leak`", "file": "leak.md", "summary": "Open when a string built at run time is needed as `&'static mut str` or `&'static str`.", "keywords": []},
+  {"topic": "`String`: `From` into `Box<dyn Error>` and `Rc<str>`, and `From<&str>`", "file": "boxed-error-and-rc-conversions-and-from-str.md", "summary": "Open when a message becomes a boxed error, text is shared through an `Rc`, or a string literal becomes a `String`.", "keywords": ["Box<dyn Error + Send + Sync + 'a>", "Box<dyn Error + 'a>", "Rc<str>"]},
+  {"topic": "`String`: `From<&mut str>`, `From<&String>` and conversions with `Box<str>`", "file": "from-mut-str-string-reference-and-boxed-str.md", "summary": "Open when a borrowed string is copied into a new one, or a boxed string slice and a `String` are exchanged.", "keywords": ["Box<str>"]},
+  {"topic": "`String`: `From` conversions with `Cow<str>`", "file": "cow-conversions.md", "summary": "Open when a clone-on-write string must be owned, or a `String` is passed where a `Cow` is expected.", "keywords": ["Cow<'a, str>"]},
+  {"topic": "`String`: `From` into `Vec<u8>` and `Arc<str>`, and `From<char>`", "file": "bytes-char-and-arc-conversions.md", "summary": "Open when text turns into bytes, is shared between threads, or a single character becomes a string.", "keywords": ["Vec<u8>", "Arc<str>"]},
+  {"topic": "`String`: `TryFrom<CString>` and `TryFrom<Vec<u8>>`", "file": "try-from-c-string-and-bytes.md", "summary": "Open when a C string or byte vector converts through `try_into` and may fail on invalid UTF-8.", "keywords": []}
+]}

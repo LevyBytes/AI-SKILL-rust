@@ -1,0 +1,21 @@
+# AVX-512F intrinsics
+
+- Open when filling a 512-bit vector with zeros, listed values, one repeated value or a repeated block. [AVX-512F: creating vectors from constants and repeated values](set-and-broadcast/INDEX.md).
+- Open when reading contiguous memory into a register, aligned or unaligned, whole or under a mask. [AVX-512F: loading vectors from memory](load/INDEX.md).
+- Open when writing a register to contiguous memory, aligned or unaligned, under a mask, or with a non-temporal hint. [AVX-512F: storing vectors to memory](store/INDEX.md).
+- Open when a vector is read from or written to memory addresses that another vector holds as 32-bit or 64-bit indices. [AVX-512F: gathering and scattering lanes by index](gather-and-scatter/INDEX.md).
+- Open when combining, testing, shifting, loading or converting the 16-bit masks that select lanes. [AVX-512F: operations on `__mmask16` masks](mask-registers/INDEX.md).
+- Open when lanes are summed, subtracted or made positive, packed or scalar, with masks or a stated rounding mode. [AVX-512F: addition, subtraction and absolute value](add-and-subtract/INDEX.md).
+- Open when multiplying or dividing lanes, taking square roots, or approximating reciprocals. [AVX-512F: multiplication, division, square roots and reciprocals](multiply/INDEX.md).
+- Open when a product and a sum are computed in one operation, packed or scalar, with masks or a stated rounding mode. [AVX-512F: fused multiply-add in all sign variants](fused-multiply-add/INDEX.md).
+- Open when keeping the smaller or larger of two values in each lane. [AVX-512F: lane-by-lane minimum and maximum](min-and-max/INDEX.md).
+- Open when all lanes of a 512-bit vector must collapse into a single sum, product, minimum, maximum or bitwise result. [AVX-512F: reducing a vector to one value](reduce/INDEX.md).
+- Open when two vectors are compared or tested lane by lane into a `__mmask8` or `__mmask16`, or two scalars into 0 or 1. [AVX-512F: comparisons and bit tests](compare/INDEX.md).
+- Open when moving bits inside integer lanes, or combining vectors with AND, OR, XOR or any three-input truth table. [AVX-512F: shifts, rotates and bitwise logic](shift-and-logic/INDEX.md).
+- Open when lanes move to other positions, two vectors are interleaved or merged, or a 128-bit or 256-bit part is taken out or put in. [AVX-512F: permutes, unpacks, lane inserts and extracts, and mask blends](shuffle/INDEX.md).
+- Open when filtering a vector so that selected lanes become contiguous, or when putting contiguous values back into selected lanes. [AVX-512F: packing and spreading the lanes a mask selects](compress-and-expand/INDEX.md).
+- Open when changing number formats: `f32`, `f64` and half precision among themselves, or floats to and from `i32` and `u32`. [AVX-512F: converting between floats and 32-bit integers, and between float formats](convert/INDEX.md).
+- Open when sign or zero extending integer lanes, or truncating and saturating them to fewer bits in a register or in memory. [AVX-512F: changing the width of packed integers](widen-and-narrow-integers/INDEX.md).
+- Open when taking floats apart, scaling them by a second vector, rounding to a number of fraction bits, or correcting results with `fixupimm`. [AVX-512F: exponents, mantissas, scaling, rounding and fixups of floats](float-parts-and-rounding/INDEX.md).
+- Open when the same bits need another vector type, or a 128-bit or 256-bit vector must become part of a 512-bit one or the reverse. [AVX-512F: casts between vector types without conversion](reinterpret/INDEX.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

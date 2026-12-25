@@ -1,0 +1,34 @@
+# Expressions
+
+- Open when asking what an expression evaluates to in general, or which kinds end in a block. [Expressions: the expression kinds and their grammar](expressions.md).
+- Open when an expression with several operators, `as`, `return` or a closure needs parentheses. [Expression precedence](expression-precedence.md).
+- Open when operands have side effects and it matters which runs first. [Evaluation order of operands](evaluation-order-of-operands.md).
+- Open when code borrows or assigns to an expression, and it must refer to a mutable memory location. [Place expressions and value expressions, mutability and temporaries](place-and-value-expressions.md).
+- Open when using a variable or field makes it unusable afterwards, or moving out of an expression is refused. [Moved and copied types](moved-and-copied-types.md).
+- Open when a temporary passed to one of these macros lives longer, or is dropped too early. [Super macros: extended temporaries of `format_args!` and `pin!`](super-macros.md).
+- Open when an operator, index or method call borrows its operand without a written `&`. [Implicit borrows and overloading traits](implicit-borrows-and-overloading-traits.md).
+- Open when `#[cfg]` or a lint attribute in front of an expression is refused. [Expression attributes](expression-attributes.md).
+- Open when asking which value and type a written number, character, string, byte string or `true` has in code. [Literal expressions](literal-expressions/INDEX.md).
+- Open when a bare name such as a local, constant or function is used as a value, and reading a `static mut` needs `unsafe`. [Path expressions](path-expressions.md).
+- Open when code stands in `{ ... }`, `async { }`, `const { }` or `unsafe { }`, and its value, type or captures are in question. [Block expressions](block-expressions/INDEX.md).
+- Open when an operator is in question: overflow, `&`, `&raw`, `*`, `?`, comparison, `&&`, `as`, `=` or `+=`, and the trait that overloads it. [Operator expressions](operator-expressions/INDEX.md).
+- Open when parentheses change evaluation order, or a function stored in a field is called. [Grouped expressions](grouped-expressions.md).
+- Open when building `[a, b, c]` or `[x; N]`, including repeats of values that are not `Copy`. [Array and array index expressions: array expressions](array-expressions.md).
+- Open when `a[i]` panics, is checked at compile time, or goes through `Index`. [Array and slice indexing expressions](array-and-slice-indexing-expressions.md).
+- Open when building `(a, b)` or reading `t.0`, or when a one-element tuple needs its comma. [Tuple and tuple indexing expressions](tuple-and-tuple-indexing-expressions.md).
+- Open when building a struct, variant or unit struct, with braces or by calling its constructor. [Struct expressions](struct-expressions.md).
+- Open when setting fields by name, or taking the remaining ones from another value. [Field struct expression and functional update syntax `..base`](field-values-and-functional-update-syntax.md).
+- Open when calling a function, closure or function pointer, and asking what can be called and what it returns. [Call expressions](call-expressions.md).
+- Open when two traits define the same method name and the call must name one of them. [Disambiguating function calls](disambiguating-function-calls.md).
+- Open when `x.f()` finds an unexpected method, or none, and the candidate types must be listed. [Method-call expressions and receiver lookup](method-call-expressions.md).
+- Open when reading `x.field` through a pointer, or borrowing two fields at the same time. [Field access expressions: automatic dereferencing and borrowing](field-access-expressions.md).
+- Open when writing a lambda with typed parameters, a return type or `move`. [Closure expressions: syntax, trait implementations and an example](closure-expressions.md).
+- Open when a closure should return a future that borrows from its captures. [Async closures](async-closures.md).
+- Open when writing `loop`, `while`, `while let` or `for`, or leaving them with `break`, `continue`, a label or a value. [Loop expressions](loop-expressions/INDEX.md).
+- Open when `a..b`, `a..=b` or `..` is used as a value and the resulting library type is needed. [Range expressions](range-expressions.md).
+- Open when writing `if`, `else`, `if let` or a chain with `&&`, and the condition or the type of the branches is refused. [`if` expressions](if-expressions/INDEX.md).
+- Open when writing `match`: moving out of the scrutinee, bindings and types of the arms, and guards with `if` or `if let`. [`match` expressions](match-expressions/INDEX.md).
+- Open when leaving a function early and the type of `return` itself matters. [`return` expressions](return-expressions.md).
+- Open when `.await` is refused outside `async` code, or its polling steps must be known. [Await expressions: task context and desugaring](await-expressions.md).
+- Open when a value is discarded on the left side of an assignment, as in `(a, _) = f()`. [`_` expressions](underscore-expressions.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

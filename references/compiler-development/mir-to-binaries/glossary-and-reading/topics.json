@@ -1,0 +1,11 @@
+{"schema_version": 1, "owner": "references/compiler-development/mir-to-binaries/glossary-and-reading", "topics": [
+  {"topic": "Glossary: compiler terms for types and traits", "file": "glossary-types-and-traits.md", "summary": "Open when an abbreviation such as APIT, DST, RPITIT, TAIT or ZST or a term such as binder is unknown.", "keywords": []},
+  {"topic": "Glossary: compiler terms for stages, data structures and the project", "file": "glossary-stages-and-data-structures.md", "summary": "Open when a name such as CGU, CTFE, HIR, ICE, `tcx`, span or trans is unknown.", "keywords": []},
+  {"topic": "Code index: key data structures of the compiler", "file": "code-index.md", "summary": "Open when finding the source file and chapter for a type such as `Compiler`, `Session` or `TyCtxt`.", "keywords": []},
+  {"topic": "Further reading about compilers: books, courses and wikis", "file": "compiler-books-and-courses.md", "summary": "Open when wanting recommended textbooks or lectures on compilers and type systems in general.", "keywords": []},
+  {"topic": "Compiler lecture series: recorded talks", "file": "compiler-lecture-series.md", "summary": "Open when learning about type checking, Chalk, Polonius, Miri or codegen from videos.", "keywords": []},
+  {"topic": "Reading club sessions on the dev guide", "file": "reading-club-sessions.md", "summary": "Open when looking for Zulip discussions of a chapter such as HIR, bootstrap or name resolution.", "keywords": []},
+  {"topic": "Rust bibliography: type system, concurrency and other prior research", "file": "research-that-influenced-rust.md", "summary": "Open when looking for the papers on regions, uniqueness or work stealing behind the language's design.", "keywords": []},
+  {"topic": "Rust bibliography: papers about Rust", "file": "papers-about-rust.md", "summary": "Open when looking for academic publications that formalize, evaluate or use the language.", "keywords": []},
+  {"topic": "Humor in Rust", "file": "humor-in-rust.md", "summary": "Open when looking for the weird expressions test, the Bastion of the Turbofish or other jokes in the project.", "keywords": []}
+]}

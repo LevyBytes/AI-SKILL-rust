@@ -1,0 +1,9 @@
+{"schema_version": 1, "owner": "references/by-example/macro-rules", "topics": [
+  {"topic": "`macro_rules!`: a first macro and why macros are useful", "file": "macro-rules.md", "summary": "Open when writing `say_hello!()` and weighing repetition, small languages and variadic calls.", "keywords": []},
+  {"topic": "Syntax: Designators such as `ident`, `expr` and `ty`", "file": "designators.md", "summary": "Open when a macro should create a function from a name or print an expression with its result.", "keywords": []},
+  {"topic": "Overload a macro with several arms", "file": "overload.md", "summary": "Open when one macro should accept both `and` and `or` forms.", "keywords": []},
+  {"topic": "Repeat arguments with `$(...),+`", "file": "repeat.md", "summary": "Open when a `find_min!` macro should take any number of values.", "keywords": []},
+  {"topic": "DRY (Don't Repeat Yourself)", "file": "dry-dont-repeat-yourself.md", "summary": "Open when the same operator functions and tests would be written for `+=`, `*=` and `-=`.", "keywords": []},
+  {"topic": "Domain Specific Languages (DSLs) with macros", "file": "domain-specific-languages-dsls.md", "summary": "Open when a `calculate! { eval 1 + 2 }` syntax should be defined.", "keywords": []},
+  {"topic": "Variadic Interfaces with macros", "file": "variadic-interfaces.md", "summary": "Open when one call should take several `eval` lines and handle them by recursion.", "keywords": []}
+]}

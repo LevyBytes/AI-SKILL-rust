@@ -1,0 +1,28 @@
+# Symbol Mangling
+
+- Open when exporting an unmangled function with `#[no_mangle]`, or decoding a name with `rustfilt` or `rustc-demangle`. [Symbol Mangling: controlling and decoding names](controlling-and-decoding-symbol-names.md).
+- Open when starting to write a demangler, or reading the notation that the other pages of this folder use. [v0 Symbol Format: properties, extensions and grammar notation](v0-format-and-grammar-notation.md).
+- Open when splitting a mangled symbol into version, path, instantiating crate and suffix. [Symbol name: the `_R` prefix and its parts](symbol-name.md).
+- Open when looking up which tag letter starts which kind of path in a mangled name. [Symbol path: the kinds of path](path-productions.md).
+- Open when decoding the crate name and its disambiguator at the start of a path. [Path: Crate root (`C`)](path-crate-root.md).
+- Open when decoding a method defined in an `impl Type` block. [Path: Inherent impl (`M`)](path-inherent-impl.md).
+- Open when decoding a method defined in an `impl Trait for Type` block. [Path: Trait impl (`X`)](path-trait-impl.md).
+- Open when finding out how a mangled name tells apart several `impl` blocks in one module. [Path: Impl, the location of an `impl` block](path-impl.md).
+- Open when decoding a default method that a trait provides for a type. [Path: Trait definition (`Y`)](path-trait-definition.md).
+- Open when decoding modules, functions, closures and shims inside a crate. [Path: Nested path (`N`) and its namespace letter](path-nested-path-and-namespace.md).
+- Open when decoding the types, lifetimes and constants of a monomorphized function. [Path: Generic arguments (`I`)](path-generic-arguments.md).
+- Open when decoding a length-prefixed name, including Unicode names that start with `u`. [Identifier: names, lengths and Punycode](identifier.md).
+- Open when two items with the same path get different mangled names. [Disambiguator (`s`)](disambiguator.md).
+- Open when decoding erased or higher-ranked lifetimes such as those from `for<'a>`. [Lifetime (`L`) and binder (`G`)](lifetime-and-binder.md).
+- Open when decoding const generic arguments: integers, `bool`, `char`, strings, references, arrays, tuples and structs. [Const: mangled constant values](const-generic-values.md).
+- Open when looking up the tag of a primitive such as `i32`, `str` or `!`, or which productions a mangled type can have. [Type: the kinds of type, and the letters of the basic types](type-tags-for-basic-types.md).
+- Open when decoding a compound type that starts with `A`, `S`, `T`, `R`, `Q`, `P`, `O` or `F`. [Type: arrays, slices, tuples, references, raw pointers and function pointers](type-arrays-tuples-references-pointers-and-functions.md).
+- Open when decoding a `dyn Trait` type, a type with a value range, or a struct or enum given by its path. [Type: pattern types, trait objects and named types](type-trait-objects-pattern-types-and-named-types.md).
+- Open when a mangled name is shorter than expected because it reuses a part it already contains. [Backref (`B`): references to earlier parts of a symbol](backref.md).
+- Open when a symbol ends in a second crate path that shows where a generic function was compiled. [Instantiating crate](instantiating-crate.md).
+- Open when a symbol ends in extra bytes after a `.` or `$`, such as `.llvm.` and a number. [Vendor-specific suffix](vendor-specific-suffix.md).
+- Open when reading lengths and indices, where a base-62 value ends in an underscore and is off by one. [Common rules and base-62-number: how numbers are written](decimal-and-base-62-numbers.md).
+- Open when the complete grammar is needed in one place to implement a parser. [Symbol grammar summary: Symbol grammar for paths, types and constants](symbol-grammar-for-paths-types-and-constants.md).
+- Open when the short grammar rules for vendor suffixes and number tokens are needed. [Symbol grammar for suffixes and numbers](symbol-grammar-for-suffixes-and-numbers.md).
+- Open when writing a mangler and asking which path a function, method, static or default method must get. [Encoding of Rust entities](encoding-of-rust-entities.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

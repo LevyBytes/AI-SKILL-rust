@@ -1,0 +1,12 @@
+{"schema_version": 1, "owner": "references/core/primitive-types/slice-type/searching", "topics": [
+  {"topic": "`slice`: `contains`", "file": "contains.md", "summary": "Open when testing whether any element equals a value, in a slice that is not sorted.", "keywords": []},
+  {"topic": "`slice`: `starts_with` and `ends_with`", "file": "starts-with-and-ends-with.md", "summary": "Open when testing a slice for a prefix or suffix, including the empty one.", "keywords": ["starts_with", "ends_with"]},
+  {"topic": "`slice`: `strip_prefix` and `strip_suffix`", "file": "strip-prefix-and-strip-suffix.md", "summary": "Open when removing elements from the front or back only if they match, with `None` when they do not.", "keywords": ["strip_prefix", "strip_suffix"]},
+  {"topic": "`slice`: `strip_circumfix`", "file": "strip-circumfix.md", "summary": "Open when removing a matching prefix and suffix together, such as an opening and a closing delimiter.", "keywords": []},
+  {"topic": "`slice`: `trim_prefix` and `trim_suffix`", "file": "trim-prefix-and-trim-suffix.md", "summary": "Open when removing an optional prefix or suffix and getting the slice unchanged when it is absent.", "keywords": ["trim_prefix", "trim_suffix"]},
+  {"topic": "`slice`: `binary_search`", "file": "binary-search.md", "summary": "Open when finding a value or its insertion point in a sorted slice by the order of the elements themselves.", "keywords": []},
+  {"topic": "`slice`: `binary_search_by` and `binary_search_by_key`", "file": "binary-search-by-and-binary-search-by-key.md", "summary": "Open when finding an element in a slice that is sorted by a comparator or by one field.", "keywords": ["binary_search_by", "binary_search_by_key"]},
+  {"topic": "`slice`: `partition_point`", "file": "partition-point.md", "summary": "Open when finding the first index where a predicate turns false in a slice that is already divided by it.", "keywords": []},
+  {"topic": "`slice`: `element_offset`", "file": "element-offset.md", "summary": "Open when recovering the index of an element from a reference into the slice, by address and not by value.", "keywords": []},
+  {"topic": "`slice`: `subslice_range`", "file": "subslice-range.md", "summary": "Open when recovering the index range of a part from the borrowed subslice, by address and not by value.", "keywords": []}
+]}

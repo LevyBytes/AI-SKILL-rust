@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/book/web-server-project", "topics": [
+  {"topic": "A single-threaded web server", "file": "single-threaded-server/INDEX.md", "summary": "Open when accepting TCP connections, reading HTTP requests and writing responses.", "keywords": []},
+  {"topic": "A thread pool for the web server", "file": "thread-pool/INDEX.md", "summary": "Open when one slow request blocks others and a fixed number of worker threads should serve them.", "keywords": []},
+  {"topic": "Graceful shutdown and cleanup", "file": "graceful-shutdown/INDEX.md", "summary": "Open when worker threads should finish their requests and stop when the server ends.", "keywords": []},
+  {"topic": "Final Project: Building a Multithreaded Web Server", "file": "building-a-multithreaded-web-server.md", "summary": "Open when asking what the last project builds and why its code is not meant for production.", "keywords": []}
+]}

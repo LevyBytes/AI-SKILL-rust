@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/core/arch/hexagon", "topics": [
+  {"topic": "Hexagon scalar intrinsics (`core::arch::hexagon::scalar`)", "file": "scalar/INDEX.md", "summary": "Open when Hexagon code works on 32-bit registers, 64-bit pairs and predicates without HVX: arithmetic, multiplies, shifts, compares, floats, cache and DMA.", "keywords": []},
+  {"topic": "HVX intrinsics for 64-byte vectors (`core::arch::hexagon::v64`)", "file": "v64/INDEX.md", "summary": "Open when Hexagon Vector Extensions code runs in 64-byte mode (`hvx-length64b`) and needs a `Q6_V`, `Q6_W` or `Q6_Q` operation.", "keywords": []},
+  {"topic": "HVX intrinsics for 128-byte vectors (`core::arch::hexagon::v128`)", "file": "v128/INDEX.md", "summary": "Open when Hexagon Vector Extensions code runs in 128-byte mode (`hvx-length128b`) and needs a `Q6_V`, `Q6_W` or `Q6_Q` operation.", "keywords": []},
+  {"topic": "`core::arch::hexagon`: the Hexagon intrinsics module", "file": "hexagon-module.md", "summary": "Open when checking what `core::arch::hexagon` covers and which nightly feature and target it needs.", "keywords": []}
+]}

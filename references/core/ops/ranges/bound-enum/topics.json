@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/core/ops/ranges/bound-enum", "topics": [
+  {"topic": "`std::ops::Bound` enum", "file": "bound-enum.md", "summary": "Open when working with `Bound`, an endpoint of a range of keys.", "keywords": []},
+  {"topic": "`Bound`: `as_ref` and `as_mut`", "file": "as-ref-and-as-mut.md", "summary": "Open when the endpoint inside must be borrowed without moving it.", "keywords": ["as_ref", "as_mut"]},
+  {"topic": "`Bound`: `map`", "file": "map.md", "summary": "Open when the endpoint must be converted to another type and keep its kind.", "keywords": []},
+  {"topic": "`Bound`: `copied` and `cloned`", "file": "copied-and-cloned.md", "summary": "Open when an endpoint borrowed as `Bound<&T>` is needed as an owned one.", "keywords": ["copied", "cloned"]}
+]}

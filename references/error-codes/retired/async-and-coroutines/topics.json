@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/error-codes/retired/async-and-coroutines", "topics": [
+  {"topic": "Retired error code E0698: a type not known inside a coroutine", "file": "e0698.md", "summary": "Open when older compiler output shows E0698 for an awaited generic `async fn` whose type parameter nothing determines.", "keywords": []},
+  {"topic": "Retired error code E0706: `async fn` in traits", "file": "e0706.md", "summary": "Open when older compiler output shows E0706 for an `async fn` declared in a trait, which those versions did not support.", "keywords": []},
+  {"topic": "Retired error code E0708: `async` closures with parameters but without `move`", "file": "e0708.md", "summary": "Open when older compiler output shows E0708 for an `async |x|` closure that lacks `move`.", "keywords": []},
+  {"topic": "Retired error code E0744: `.await` in a const context", "file": "e0744.md", "summary": "Open when older compiler output shows E0744 for `.await` in a `const`, `static` or `const fn`.", "keywords": []},
+  {"topic": "Retired error code E0760: `Self` with a borrowed lifetime as an async return type", "file": "e0760.md", "summary": "Open when older compiler output shows E0760 for an `async fn` that returns `Self` or a projection that hides a lifetime.", "keywords": []}
+]}

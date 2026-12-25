@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/clippy/development/proposals/roadmap-2021", "topics": [
+  {"topic": "Roadmap 2021: goals, motivation, priorities and drawbacks", "file": "goals-and-priorities.md", "summary": "Open when asking why the plan was written, which problems came first and what was left for 2022.", "keywords": []},
+  {"topic": "Roadmap 2021: usability and reliability for users", "file": "user-facing.md", "summary": "Open when looking up plans for missing output after `cargo check`, `lints.toml`, lint groups or false positives.", "keywords": []},
+  {"topic": "Roadmap 2021: managing the team, meetings and triage", "file": "management.md", "summary": "Open when looking up plans for member expectations, team growth or the issue backlog.", "keywords": []},
+  {"topic": "Roadmap 2021: processes, tools and `rustc` integration for contributors", "file": "development.md", "summary": "Open when looking up plans for classifying lints, `cargo dev`, a contributor guide or an easier subtree sync.", "keywords": []}
+]}

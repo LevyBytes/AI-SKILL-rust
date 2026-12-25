@@ -1,0 +1,55 @@
+# AArch64 NEON `vmuld_lane`, `vmuls_lane`, `vmulh_f16` and `vmulh_lane`: multiplying a scalar
+
+AArch64 NEON intrinsics, `std::arch::aarch64`. Stable since 1.59.0 unless an entry says otherwise.
+
+## `vmuld`
+
+```rust
+/// Floating-point multiply
+/// [Arm's documentation](https://developer.arm.com/architectures/instruction-sets/intrinsics/vmuld_lane_f64)
+#[target_feature(enable = "neon")]
+pub fn vmuld_lane_f64(a: f64, b: float64x1_t, const LANE: i32) -> f64;
+
+/// Floating-point multiply
+/// [Arm's documentation](https://developer.arm.com/architectures/instruction-sets/intrinsics/vmuld_laneq_f64)
+#[target_feature(enable = "neon")]
+pub fn vmuld_laneq_f64(a: f64, b: float64x2_t, const LANE: i32) -> f64;
+```
+
+## `vmuls`
+
+```rust
+/// Floating-point multiply
+/// [Arm's documentation](https://developer.arm.com/architectures/instruction-sets/intrinsics/vmuls_lane_f32)
+#[target_feature(enable = "neon")]
+pub fn vmuls_lane_f32(a: f32, b: float32x2_t, const LANE: i32) -> f32;
+
+/// Floating-point multiply
+/// [Arm's documentation](https://developer.arm.com/architectures/instruction-sets/intrinsics/vmuls_laneq_f32)
+#[target_feature(enable = "neon")]
+pub fn vmuls_laneq_f32(a: f32, b: float32x4_t, const LANE: i32) -> f32;
+```
+
+## `vmulh`
+
+```rust
+/// Add
+/// [Arm's documentation](https://developer.arm.com/architectures/instruction-sets/intrinsics/vmulh_f16)
+// Nightly-only: `stdarch_neon_f16`
+#[target_feature(enable = "neon,fp16")]
+pub fn vmulh_f16(a: f16, b: f16) -> f16;
+
+/// Floating-point multiply
+/// [Arm's documentation](https://developer.arm.com/architectures/instruction-sets/intrinsics/vmulh_lane_f16)
+// Nightly-only: `stdarch_neon_f16`
+#[target_feature(enable = "neon,fp16")]
+pub fn vmulh_lane_f16(a: f16, b: float16x4_t, const LANE: i32) -> f16;
+
+/// Floating-point multiply
+/// [Arm's documentation](https://developer.arm.com/architectures/instruction-sets/intrinsics/vmulh_laneq_f16)
+// Nightly-only: `stdarch_neon_f16`
+#[target_feature(enable = "neon,fp16")]
+pub fn vmulh_laneq_f16(a: f16, b: float16x8_t, const LANE: i32) -> f16;
+```
+
+Source: [`generated.rs`](https://github.com/rust-lang/rust/blob/1.100.1/library/stdarch/crates/core_arch/src/aarch64/neon/generated.rs#L13453).

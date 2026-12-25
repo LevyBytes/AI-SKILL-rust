@@ -1,0 +1,6 @@
+{"schema_version": 1, "owner": "references/compiler-development/high-level-compiler-architecture/gpu-offload-internals", "topics": [
+  {"topic": "`std::offload`: goals and compilation design", "file": "how-offload-works.md", "summary": "Open when asking how host and device code are compiled in several passes on top of LLVM's offload project.", "keywords": []},
+  {"topic": "Installation of `std::offload`: rustup component or build from source", "file": "installation.md", "summary": "Open when configuring `rustc` or LLVM with offload enabled and running its tests.", "keywords": []},
+  {"topic": "Usage of `std::offload`: compiling and launching a kernel", "file": "usage.md", "summary": "Open when building a sample GPU program with matching clang, rustc and linker passes.", "keywords": []},
+  {"topic": "Contributing to `std::offload`: iterating on LLVM IR", "file": "contributing.md", "summary": "Open when editing the generated host and device modules by hand before changing `rustc`.", "keywords": []}
+]}

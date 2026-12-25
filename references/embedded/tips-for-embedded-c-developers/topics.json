@@ -1,0 +1,12 @@
+{"schema_version": 1, "owner": "references/embedded/tips-for-embedded-c-developers", "topics": [
+  {"topic": "Tips for embedded C developers: Preprocessor and Compile-Time Code Selection", "file": "compile-time-code-selection.md", "summary": "Open when `#ifdef` blocks should become Cargo features and `cfg`.", "keywords": []},
+  {"topic": "Compile-Time Sizes and Computation with `const fn`", "file": "compile-time-sizes-and-computation.md", "summary": "Open when an array size depends on a feature or a calculation.", "keywords": []},
+  {"topic": "Preprocessor: Macros", "file": "macros-in-place-of-the-preprocessor.md", "summary": "Open when a `#define` macro needs a Rust counterpart that works on syntax and not on text.", "keywords": []},
+  {"topic": "Build System: `build.rs` and cross-compiling", "file": "build-system.md", "summary": "Open when a Makefile step such as generating a linker script must move to Cargo.", "keywords": []},
+  {"topic": "Iterators vs Array Access", "file": "iterators-vs-array-access.md", "summary": "Open when an index loop over a buffer costs bounds checks.", "keywords": []},
+  {"topic": "Tips for embedded C developers: References vs Pointers", "file": "references-compared-with-pointers.md", "summary": "Open when asking when raw pointers are needed at all and when references do.", "keywords": []},
+  {"topic": "Volatile Access with `read_volatile` and `write_volatile`", "file": "volatile-access.md", "summary": "Open when a C variable marked `volatile` signals between an interrupt and the main loop.", "keywords": []},
+  {"topic": "Packed and Aligned Types: packing a struct with `repr(packed)`", "file": "packing-a-struct-with-repr-packed.md", "summary": "Open when a memory layout allows no padding between fields, although some are then unaligned.", "keywords": []},
+  {"topic": "Aligning a type with `repr(align)`", "file": "aligning-a-type-with-repr-align.md", "summary": "Open when a buffer must start at a boundary such as a multiple of 4096 bytes.", "keywords": []},
+  {"topic": "Other Resources for C programmers", "file": "other-resources.md", "summary": "Open when wanting further reading on pointers, C interoperability and embedded questions.", "keywords": []}
+]}

@@ -1,0 +1,11 @@
+{"schema_version": 1, "owner": "references/compiler-development/building-and-debugging-rustc/profiling-the-compiler", "topics": [
+  {"topic": "Profiling the compiler: which tool to use", "file": "choosing-a-profiling-tool.md", "summary": "Open when deciding between a perf run, `-Z self-profile`, a native profiler and `cargo build --timings`.", "keywords": []},
+  {"topic": "Optimizing rustc's bootstrap times with `cargo-llvm-lines`", "file": "llvm-lines-and-bootstrap-times.md", "summary": "Open when building the compiler takes too long and generic functions that emit much LLVM IR should be found.", "keywords": []},
+  {"topic": "Profiling with perf: initial steps, `perf record` and NLL data", "file": "recording-with-perf.md", "summary": "Open when sampling a `rustc` run on Linux, from the `bootstrap.toml` settings to the command line.", "keywords": []},
+  {"topic": "Gathering a perf profile from a `perf.rust-lang.org` test", "file": "perf-profile-of-a-benchmark.md", "summary": "Open when a benchmark on the performance site regressed and should be profiled by hand on Linux.", "keywords": []},
+  {"topic": "Analyzing a perf profile with `perf focus`: time spent in a function", "file": "perf-focus-time-of-a-function.md", "summary": "Open when asking what percentage of samples lies in one function, or in another called from it.", "keywords": []},
+  {"topic": "`perf focus`: where a function spends its time, and relative percentages", "file": "perf-focus-callee-tree.md", "summary": "Open when exploring a hot spot with `--tree-callees` and `--relative`.", "keywords": []},
+  {"topic": "Profiling on Windows: introducing WPR and WPA, and recording", "file": "windows-recording-with-wpr.md", "summary": "Open when capturing CPU and memory use of a `rustc` bootstrap into an ETL file.", "keywords": []},
+  {"topic": "Profiling on Windows: analysis in WPA", "file": "windows-analysis-with-wpa.md", "summary": "Open when reading a recorded ETL file with the prepared rustc profile and its other tabs.", "keywords": []},
+  {"topic": "Profiling with rustc-perf: `./x perf`", "file": "rustc-perf-with-x-perf.md", "summary": "Open when comparing two local compilers or profiling a benchmark with the suite built into bootstrap.", "keywords": []}
+]}

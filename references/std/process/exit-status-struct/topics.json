@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/std/process/exit-status-struct", "topics": [
+  {"topic": "`std::process::ExitStatus` struct and its default value", "file": "exit-status-struct.md", "summary": "Open when a value from `status` or `wait` must be stored, printed or compared; it differs from the `ExitCode` that `main` returns.", "keywords": ["ExitStatus", "exit_ok", "success", "code", "Default"]},
+  {"topic": "`ExitStatus`: `success` and `exit_ok`", "file": "success-and-exit-ok.md", "summary": "Open when code must act on whether a command failed, as a `bool` or as an error for `?`.", "keywords": ["success", "exit_ok"]},
+  {"topic": "`ExitStatus`: `code`", "file": "code.md", "summary": "Open when the number a command exited with is needed, or `None` appears on Unix after a signal.", "keywords": []}
+]}

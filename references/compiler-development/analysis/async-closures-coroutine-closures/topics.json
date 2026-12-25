@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/compiler-development/analysis/async-closures-coroutine-closures", "topics": [
+  {"topic": "Coroutine-closures: representation in HIR and `rustc_middle::ty`", "file": "representation-in-hir-and-ty.md", "summary": "Open when reading or changing `ClosureKind::CoroutineClosure`, `TyKind::CoroutineClosure` or `CoroutineClosureArgsParts`.", "keywords": []},
+  {"topic": "Trait hierarchy: `AsyncFn*`, and when async closures implement `Fn*`", "file": "async-fn-traits-and-regular-fn-traits.md", "summary": "Open when an async closure is rejected where a regular callable is expected, or lending from the closure matters.", "keywords": []},
+  {"topic": "Async closures: the by-move body, borrow checking and instance resolution", "file": "by-move-body-and-instance-resolution.md", "summary": "Open when `AsyncFnOnce::call_once` needs its synthesized MIR body, or a call resolves to `ConstructCoroutineInClosureShim`.", "keywords": []},
+  {"topic": "Async closures: closure signature inference", "file": "closure-signature-inference.md", "summary": "Open when argument or output types of an async closure are deduced from `AsyncFn*` or `Fn*` bounds.", "keywords": []},
+  {"topic": "Async closures: upvar analysis", "file": "upvar-analysis.md", "summary": "Open when deciding which captures the child coroutine moves and which it borrows from its parent closure.", "keywords": []}
+]}

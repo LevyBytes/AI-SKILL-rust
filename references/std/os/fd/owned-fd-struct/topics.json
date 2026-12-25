@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/std/os/fd/owned-fd-struct", "topics": [
+  {"topic": "`std::os::fd::OwnedFd` struct and `try_clone`", "file": "owned-fd-struct.md", "summary": "Open when code owns a Unix descriptor that must close on drop, or needs a second one for the same open file.", "keywords": ["OwnedFd", "try_clone"]},
+  {"topic": "`OwnedFd`: conversions from Unix sockets and `ChildStdin`, and into `Stdio`", "file": "conversions-with-unix-sockets.md", "summary": "Open when taking the descriptor out of a `UnixStream`, `UnixListener` or `UnixDatagram`, or giving a descriptor to a child process as a standard stream.", "keywords": ["From<ChildStdin>", "Stdio"]},
+  {"topic": "`OwnedFd`: conversions with `ChildStdin`, `ChildStdout` and `ChildStderr`", "file": "conversions-with-child-pipes.md", "summary": "Open when a child's output pipe must become a plain descriptor, or a descriptor must become one of the pipe types.", "keywords": ["ChildStdin", "ChildStdout", "ChildStderr"]},
+  {"topic": "`OwnedFd`: conversions with `File`, `TcpStream`, `TcpListener` and `UdpSocket`", "file": "conversions-with-files-and-ip-sockets.md", "summary": "Open when taking the descriptor out of a file or network socket, or turning a descriptor into a `File`.", "keywords": ["From<UdpSocket>", "File"]},
+  {"topic": "`OwnedFd`: `from_raw_fd`", "file": "from-raw-fd.md", "summary": "Open when a raw descriptor number must become an owned one and the safety conditions matter.", "keywords": []},
+  {"topic": "Traits implemented by `OwnedFd`", "file": "implemented-traits.md", "summary": "Open when asking which types convert to and from an owned descriptor, such as `PidFd` or the pipe types.", "keywords": []}
+]}

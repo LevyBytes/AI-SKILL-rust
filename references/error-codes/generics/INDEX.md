@@ -1,0 +1,29 @@
+# Error codes: generics, inference and `impl Trait`
+
+- Open when the compiler reports E0282 for a value such as `Vec::new()` whose element type nothing else fixes. [E0282: A type that nothing determines](e0282.md).
+- Open when the compiler reports E0283 for a result such as `collect()` that could be `Vec<char>` or `String`. [E0283: Several types that implement the needed trait](e0283.md).
+- Open when the compiler reports E0284: the compiler is unable to unambiguously infer the return type of a function or method which is generic on return type, such as the `collect` method. [E0284](e0284.md).
+- Open when the compiler reports E0121: the type placeholder `_` was used within a type on an item's signature. [E0121](e0121.md).
+- Open when the compiler reports E0107: an incorrect number of generic arguments was provided. [E0107](e0107.md).
+- Open when the compiler reports E0109: you tried to provide a generic argument to a type which doesn't need it. [E0109](e0109.md).
+- Open when the compiler reports E0747: generic arguments were not provided in the same order as the corresponding generic parameters are declared, or a type was provided. [E0747](e0747.md).
+- Open when the compiler reports E0214: a generic type was described using parentheses rather than angle brackets. [E0214](e0214.md).
+- Open when the compiler reports E0091: an unnecessary type parameter was given in a type alias. [E0091](e0091.md).
+- Open when the compiler reports E0392: a type or lifetime parameter has been declared but is not actually used. [E0392](e0392.md).
+- Open when the compiler reports E0403: some type parameters have the same name. [E0403](e0403.md).
+- Open when the compiler reports E0401: inner items do not inherit the generic parameters from the items they are embedded in. [E0401](e0401.md).
+- Open when the inner item of E0401 needs the outer bounds repeated, or when it can become a private method of the `impl`. [E0401: bounds and private helper methods](e0401-bounds-and-private-helper-methods.md).
+- Open when the compiler reports E0212: cannot use the associated type of a trait with uninferred generic parameters. [E0212](e0212.md).
+- Open when the compiler reports E0128: a type parameter with default value is using forward declared identifier. [E0128](e0128.md).
+- Open when the compiler reports E0393: a type parameter which references `Self` in its default value was not specified. [E0393](e0393.md).
+- Open when the compiler reports E0735: type parameter defaults cannot use `Self` on structs, enums, or unions. [E0735](e0735.md).
+- Open when the compiler reports E0770: the type of a const parameter references other generic parameters. [E0770](e0770.md).
+- Open when the compiler reports E0741: a non-structural-match type was used as the type of a const generic parameter. [E0741](e0741.md).
+- Open when the compiler reports E0562: `impl Trait` is only allowed as a function return and argument type. [E0562](e0562.md).
+- Open when the compiler reports E0666: `impl Trait` types cannot appear nested in the generic arguments of other `impl Trait` types. [E0666](e0666.md).
+- Open when the compiler reports E0643: there is a mismatch between generic parameters and impl Trait parameters in a trait declaration versus its impl. [E0643](e0643.md).
+- Open when the compiler reports E0720: an `impl Trait` type expands to a recursive type. [E0720](e0720.md).
+- Open when the compiler reports E0792: a type alias impl trait can only have its hidden type assigned when used fully generically (and within their defining scope). [E0792](e0792.md).
+- Open when the compiler reports E0799: something other than a type or const parameter has been used when one was expected. [E0799](e0799.md).
+- Open when the compiler reports E0800: a type or const parameter of the given name is not in scope. [E0800](e0800.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

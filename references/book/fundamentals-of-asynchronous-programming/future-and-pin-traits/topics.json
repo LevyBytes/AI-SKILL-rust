@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/book/fundamentals-of-asynchronous-programming/future-and-pin-traits", "topics": [
+  {"topic": "A Closer Look at the Traits for Async: The `Future` Trait and `Poll`", "file": "the-future-trait-and-poll.md", "summary": "Open when asking what `.await` calls and what `Ready` and `Pending` mean.", "keywords": []},
+  {"topic": "How a runtime polls pending futures", "file": "how-a-runtime-polls-pending-futures.md", "summary": "Open when asking who calls `poll` again and what happens between two calls.", "keywords": []},
+  {"topic": "The `Pin` Type and the `Unpin` Trait: the `Unpin` error from awaiting a vector of futures", "file": "the-unpin-error-from-awaiting-a-vector.md", "summary": "Open when `join_all` on boxed futures fails with E0277, cannot be unpinned.", "keywords": []},
+  {"topic": "`Pin` and why `JoinAll` needs it", "file": "pin-and-why-join-all-needs-it.md", "summary": "Open when the type `Pin<&mut Self>` in a signature needs explaining.", "keywords": []},
+  {"topic": "Self-referential futures and unsafe moves", "file": "self-referential-futures-and-unsafe-moves.md", "summary": "Open when asking why moving a future after its first poll could leave a pointer to old memory.", "keywords": []},
+  {"topic": "`Unpin`, and pinning futures with `pin!`", "file": "unpin-and-pinning-futures-with-pin.md", "summary": "Open when asking which types may move freely, or storing pinned futures in a vector as `Pin<&mut dyn Future>`.", "keywords": []}
+]}

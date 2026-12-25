@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/compiler-development/contributing-to-rust/fuzzing", "topics": [
+  {"topic": "Fuzzing: guidelines for reporting bugs", "file": "guidelines-for-reporting.md", "summary": "Open when a fuzzer found an ICE and the report should be minimal, new and marked as found by a fuzzer.", "keywords": []},
+  {"topic": "Building a corpus, effective fuzzing and existing projects", "file": "corpus-flags-and-existing-projects.md", "summary": "Open when setting up a fuzzer for `rustc` and choosing its seeds, `-Z` flags and build options.", "keywords": []},
+  {"topic": "Minimization and extra credit after filing an ICE", "file": "minimization-and-extra-credit.md", "summary": "Open when a reported crash should be bisected, reduced, labelled or added as a crash test.", "keywords": []}
+]}

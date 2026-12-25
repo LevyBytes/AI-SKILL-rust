@@ -1,0 +1,14 @@
+{"schema_version": 1, "owner": "references/language/lexical-structure/literals", "topics": [
+  {"topic": "Literals: examples of characters, strings and escapes", "file": "character-and-string-forms.md", "summary": "Open when comparing all quoted forms and their escapes in one table.", "keywords": []},
+  {"topic": "Literals: numbers, number literals and suffixes", "file": "number-forms-and-suffixes.md", "summary": "Open when a literal carries a type suffix such as `u8` or `f64`, or when a macro receives an unknown one.", "keywords": []},
+  {"topic": "Character and string literals: character literals, string literals and character escapes", "file": "character-and-string-literals.md", "summary": "Open when writing `'x'` or `\"text\"` with line breaks, `\\u{...}` or other escapes.", "keywords": []},
+  {"topic": "Raw string literals", "file": "raw-string-literals.md", "summary": "Open when text contains many backslashes or quotes and `r#\"...\"#` avoids escaping them.", "keywords": []},
+  {"topic": "Byte and byte string literals: byte literals, byte string literals", "file": "byte-and-byte-string-literals.md", "summary": "Open when writing `b'x'` or `b\"...\"` and non-ASCII characters or line endings are in question.", "keywords": []},
+  {"topic": "Raw byte string literals", "file": "raw-byte-string-literals.md", "summary": "Open when `br#\"...\"#` should hold ASCII data without escapes.", "keywords": []},
+  {"topic": "C string and raw C string literals: `c\"...\"`", "file": "c-string-literals.md", "summary": "Open when writing `c\"...\"` for a foreign function and the implicit NUL byte or the encoding matters.", "keywords": []},
+  {"topic": "Raw C string literals, with examples for C string and raw C string literals", "file": "raw-c-string-literals.md", "summary": "Open when `cr#\"...\"#` should pass backslashes or quotes to a foreign function.", "keywords": []},
+  {"topic": "Integer literals", "file": "integer-literals.md", "summary": "Open when writing decimal, hexadecimal, octal or binary numbers with `_` separators.", "keywords": []},
+  {"topic": "Invalid integer literals", "file": "invalid-integer-literals.md", "summary": "Open when the compiler rejects a number such as `0b0102`, `0x80.0` or `0b` outright.", "keywords": []},
+  {"topic": "Tuple index", "file": "tuple-index.md", "summary": "Open when a macro builds `t.0`, or a field number with a suffix or leading zero is refused.", "keywords": []},
+  {"topic": "Floating-point literals", "file": "floating-point-literals.md", "summary": "Open when writing `2.`, `0.1f32` or `12E+99_f64`, or when a number that ends in a period should take a suffix.", "keywords": []}
+]}

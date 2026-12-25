@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/compiler/linker-plugin-based-lto", "topics": [
+  {"topic": "Linker-plugin-based LTO: enabling it and specifying the linker plugin", "file": "enabling-it-and-choosing-the-plugin.md", "summary": "Open when starting with `-C linker-plugin-lto`, using LLD, or passing the path of `LLVMgold.so` for another linker.", "keywords": []},
+  {"topic": "Rust `staticlib` as dependency in C/C++ program", "file": "rust-staticlib-as-dependency-in-c-cpp-program.md", "summary": "Open when a C or C++ program links a Rust static library and Clang drives the final link with `-flto`.", "keywords": []},
+  {"topic": "C/C++ code as a dependency in Rust", "file": "c-cpp-code-as-a-dependency-in-rust.md", "summary": "Open when `rustc` or Cargo drives the link and the C objects were built by `clang` with `-flto=thin`.", "keywords": []},
+  {"topic": "Fortran code as a dependency in Rust", "file": "fortran-code-as-a-dependency-in-rust.md", "summary": "Open when code built with `flang` should be optimized together with a Rust program.", "keywords": []},
+  {"topic": "Usage with clang-cl and `x86_64-pc-windows-msvc`", "file": "clang-cl-and-x86-64-pc-windows-msvc.md", "summary": "Open when cross-language optimization is needed on Windows through `lld-link` and Cargo's `cc` crate.", "keywords": []},
+  {"topic": "Toolchain Compatibility: matching Clang and `rustc` LLVM versions", "file": "toolchain-compatibility.md", "summary": "Open when the linker plugin cannot read the bitcode, or when choosing the Clang release for a Rust release.", "keywords": []}
+]}

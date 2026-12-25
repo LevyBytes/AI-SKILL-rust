@@ -1,0 +1,10 @@
+{"schema_version": 1, "owner": "references/alloc/vec/vec-struct/adding-elements", "topics": [
+  {"topic": "`Vec`: appending one element with `push` and `push_mut`", "file": "push-and-push-mut.md", "summary": "Open when a value goes to the end of a vector, and code may need a reference to it afterwards.", "keywords": ["push", "push_mut"]},
+  {"topic": "`Vec`: inserting at an index with `insert` and `insert_mut`", "file": "insert-and-insert-mut.md", "summary": "Open when a value goes in front of existing elements, which shift to the right.", "keywords": ["insert", "insert_mut"]},
+  {"topic": "`Vec`: `push_within_capacity`", "file": "push-within-capacity.md", "summary": "Open when an append must never allocate and should hand the value back when no spare capacity is left.", "keywords": []},
+  {"topic": "`Vec`: `append`", "file": "append.md", "summary": "Open when all elements of another vector move to the end of this one.", "keywords": []},
+  {"topic": "`Vec`: setting the length with `resize` and `resize_with`", "file": "resize-and-resize-with.md", "summary": "Open when a vector must have an exact number of elements, with new slots filled by a value or a closure.", "keywords": ["resize", "resize_with"]},
+  {"topic": "`Vec`: appending many elements with `extend_from_slice` and `Extend`", "file": "extend-from-slice-and-extend.md", "summary": "Open when the contents of a slice, or of an iterator over references, are copied onto the end of a vector.", "keywords": ["extend_from_slice", "Extend<&'a T>"]},
+  {"topic": "`Vec`: `extend_from_within`", "file": "extend-from-within.md", "summary": "Open when a range of a vector is cloned onto its own end.", "keywords": []},
+  {"topic": "`Vec`: `splice`", "file": "splice.md", "summary": "Open when a range of a vector is replaced by the items of an iterator, however many there are.", "keywords": []}
+]}

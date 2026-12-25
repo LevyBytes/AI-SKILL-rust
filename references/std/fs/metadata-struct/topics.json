@@ -1,0 +1,12 @@
+{"schema_version": 1, "owner": "references/std/fs/metadata-struct", "topics": [
+  {"topic": "`std::fs::Metadata` struct", "file": "metadata-struct.md", "summary": "Open when asking which functions return metadata and what it holds.", "keywords": []},
+  {"topic": "`Metadata`: `file_type`", "file": "file-type.md", "summary": "Open when several type tests or a Unix extension such as `is_fifo` need the `FileType` value.", "keywords": []},
+  {"topic": "`Metadata`: `is_dir`", "file": "is-dir.md", "summary": "Open when code must act only when a path is a directory.", "keywords": []},
+  {"topic": "`Metadata`: `is_file`", "file": "is-file.md", "summary": "Open when code must act only when a path is a regular file, or special files should still be readable.", "keywords": []},
+  {"topic": "`Metadata`: `is_symlink`", "file": "is-symlink.md", "summary": "Open when a symbolic link must be detected, for example with metadata from `symlink_metadata`.", "keywords": []},
+  {"topic": "`Metadata`: `len`", "file": "len.md", "summary": "Open when reading a file's size in bytes, for example to report progress or reserve a buffer.", "keywords": []},
+  {"topic": "`Metadata`: `permissions`", "file": "permissions.md", "summary": "Open when checking whether a file is read-only, or changing its permissions from the current ones.", "keywords": []},
+  {"topic": "`Metadata`: `modified`", "file": "modified.md", "summary": "Open when comparing when files last changed, for example to rebuild what is out of date.", "keywords": []},
+  {"topic": "`Metadata`: `accessed`", "file": "accessed.md", "summary": "Open when asking when a file was last read, which not all platforms keep up to date.", "keywords": []},
+  {"topic": "`Metadata`: `created`", "file": "created.md", "summary": "Open when asking when a file was created, which some platforms and filesystems cannot say.", "keywords": []}
+]}

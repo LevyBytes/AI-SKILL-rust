@@ -1,0 +1,5 @@
+{"schema_version": 1, "owner": "references/alloc/collections/btree-set/entry-enum", "topics": [
+  {"topic": "`std::collections::btree_set::Entry` enum", "file": "entry-enum.md", "summary": "Open when reading the declaration and main documentation of `Entry`, a view into a single entry in a set, which may either be vacant or occupied.", "keywords": []},
+  {"topic": "`std::collections::btree_set::Entry`: adding the element with `insert` and `or_insert`", "file": "insert-and-or-insert.md", "summary": "Open when a set should contain the looked-up value, and an `OccupiedEntry` for it may be needed next.", "keywords": ["insert", "or_insert"]},
+  {"topic": "`std::collections::btree_set::Entry`: `get`", "file": "get.md", "summary": "Open when the value of an entry is read, whether or not the set holds it.", "keywords": []}
+]}

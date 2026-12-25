@@ -1,0 +1,27 @@
+# Structs, enums, unions, `impl` blocks and complex types
+
+- Open when Clippy reports `clippy::redundant_field_names`, which flags `Foo { x: x }` in struct literals, where `Foo { x }` would do. [`clippy::redundant_field_names` (style)](redundant-field-names-lint.md).
+- Open when Clippy reports `clippy::needless_update`, which flags `..base` in a struct literal that already sets every field. [`clippy::needless_update` (complexity)](needless-update-lint.md).
+- Open when Clippy reports `clippy::field_reassign_with_default`, which flags fields that are assigned right after the struct was created with `Default::default()`. [`clippy::field_reassign_with_default` (style)](field-reassign-with-default-lint.md).
+- Open when Clippy reports `clippy::inconsistent_struct_constructor`, which flags struct literals that list the fields in another order than the definition. [`clippy::inconsistent_struct_constructor` (pedantic)](inconsistent-struct-constructor-lint.md).
+- Open when Clippy reports `clippy::unnecessary_struct_initialization`, which flags a struct built as a copy of another one, with `S { ..a }` or field by field. [`clippy::unnecessary_struct_initialization` (nursery)](unnecessary-struct-initialization-lint.md).
+- Open when Clippy reports `clippy::init_numbered_fields`, which flags tuple structs built with field syntax, such as `TupleStruct { 0: 1, 1: 23 }`. [`clippy::init_numbered_fields` (style)](init-numbered-fields-lint.md).
+- Open when Clippy reports `clippy::default_constructed_unit_structs`, which flags a unit struct built with `default()`, where its name alone would do. [`clippy::default_constructed_unit_structs` (complexity)](default-constructed-unit-structs-lint.md).
+- Open when Clippy reports `clippy::struct_excessive_bools`, which flags structs with too many `bool` fields. [`clippy::struct_excessive_bools` (pedantic)](struct-excessive-bools-lint.md).
+- Open when Clippy reports `clippy::partial_pub_fields`, which flags structs where some fields are public and others are not. [`clippy::partial_pub_fields` (restriction)](partial-pub-fields-lint.md).
+- Open when Clippy reports `clippy::pub_underscore_fields`, which flags struct fields that are `pub` although their name starts with `_`. [`clippy::pub_underscore_fields` (pedantic)](pub-underscore-fields-lint.md).
+- Open when Clippy reports `clippy::field_scoped_visibility_modifiers`, which flags scoped visibility modifiers, like `pub(crate)`, on fields. [`clippy::field_scoped_visibility_modifiers` (restriction)](field-scoped-visibility-modifiers-lint.md).
+- Open when Clippy reports `clippy::large_enum_variant`, which flags enums with one variant that is much larger than the others. [`clippy::large_enum_variant` (perf)](large-enum-variant-lint.md).
+- Open when Clippy reports `clippy::enum_clike_unportable_variant`, which flags enums with `repr(isize)` or `repr(usize)` that have a value which does not fit into an `i32`. [`clippy::enum_clike_unportable_variant` (correctness)](enum-clike-unportable-variant-lint.md).
+- Open when Clippy reports `clippy::empty_enums`, which flags an `enum` without variants, which cannot be instantiated. [`clippy::empty_enums` (nursery)](empty-enums-lint.md).
+- Open when Clippy reports `clippy::empty_enum_variants_with_brackets`, which flags enum variants without fields that are declared with empty brackets. [`clippy::empty_enum_variants_with_brackets` (restriction)](empty-enum-variants-with-brackets-lint.md).
+- Open when Clippy reports `clippy::empty_structs_with_brackets`, which flags structs without fields that are declared with empty brackets. [`clippy::empty_structs_with_brackets` (restriction)](empty-structs-with-brackets-lint.md).
+- Open when Clippy reports `clippy::manual_non_exhaustive`, which flags a private field or hidden variant that only keeps a type open, where `#[non_exhaustive]` would do. [`clippy::manual_non_exhaustive` (style)](manual-non-exhaustive-lint.md).
+- Open when Clippy reports `clippy::exhaustive_enums`, which flags exported enums that are not marked `#[non_exhaustive]`. [`clippy::exhaustive_enums` (restriction)](exhaustive-enums-lint.md).
+- Open when Clippy reports `clippy::exhaustive_structs`, which flags exported structs that are not marked `#[non_exhaustive]`. [`clippy::exhaustive_structs` (restriction)](exhaustive-structs-lint.md).
+- Open when Clippy reports `clippy::trailing_empty_array`, which flags a struct that ends in a zero-sized array and has no `repr` attribute. [`clippy::trailing_empty_array` (nursery)](trailing-empty-array-lint.md).
+- Open when Clippy reports `clippy::default_union_representation`, which flags a `union` declared without `#[repr(C)]`. [`clippy::default_union_representation` (restriction)](default-union-representation-lint.md).
+- Open when Clippy reports `clippy::use_self`, which flags the name of a type repeated inside its own `impl`, where `Self` would do. [`clippy::use_self` (nursery)](use-self-lint.md).
+- Open when Clippy reports `clippy::multiple_inherent_impl`, which flags a struct whose own methods are split over several `impl` blocks. [`clippy::multiple_inherent_impl` (restriction)](multiple-inherent-impl-lint.md).
+- Open when Clippy reports `clippy::type_complexity`, which flags types in structs, parameters and `let` declarations that are too complex to read, where a type alias would help. [`clippy::type_complexity` (complexity)](type-complexity-lint.md).
+- Open when filtering these pages by name or keyword. [Topic catalog](topics.json).

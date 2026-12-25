@@ -1,0 +1,8 @@
+{"schema_version": 1, "owner": "references/compiler-crates/test-harness/stats/stats-trait", "topics": [
+  {"topic": "`test::stats::Stats` trait", "file": "stats-trait.md", "summary": "Open when reading the declaration and main documentation of `Stats`: trait that provides simple descriptive statistics on a univariate set of numeric samples.", "keywords": []},
+  {"topic": "`Stats`: `sum`, `mean` and `median`", "file": "sum-mean-and-median.md", "summary": "Open when summarizing measurements by their total, average or middle value.", "keywords": ["sum", "mean", "median"]},
+  {"topic": "`Stats`: `min` and `max`", "file": "min-and-max.md", "summary": "Open when finding the smallest or largest measurement.", "keywords": ["min", "max"]},
+  {"topic": "`Stats`: `var`, `std_dev` and `std_dev_pct`", "file": "var-std-dev-and-std-dev-pct.md", "summary": "Open when measuring how widely samples spread around their average.", "keywords": ["var", "std_dev", "std_dev_pct"]},
+  {"topic": "`Stats`: `median_abs_dev` and `median_abs_dev_pct`", "file": "median-abs-dev-and-median-abs-dev-pct.md", "summary": "Open when a robust estimate of variability is preferred over the standard deviation.", "keywords": ["median_abs_dev", "median_abs_dev_pct"]},
+  {"topic": "`Stats`: `percentile`, `quartiles` and `iqr`", "file": "percentile-quartiles-and-iqr.md", "summary": "Open when asking below which value a share of the samples falls, or how wide the middle half is.", "keywords": ["percentile", "quartiles", "iqr"]}
+]}
