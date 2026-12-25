@@ -34,5 +34,11 @@
 - Open when programming a microcontroller with `no_std`: peripherals, HALs, interrupts, static guarantees or C interoperability. [The Embedded Rust Book](embedded/INDEX.md).
 - Open when building, testing, debugging or contributing to `rustc` itself: queries, HIR, MIR, the trait solver, borrow checker or bootstrap. [Rust Compiler Development Guide](compiler-development/INDEX.md).
 
+## Run scripts on a project
+
+- Open when a script can do a chore on a Rust project: check rounds, exact edits, looking into a dependency, or testing a test. [Project scripts](project-scripts/INDEX.md).
+
+## Look across areas
+
 - Open when checking which upstream files, commits and licenses the pages come from. [Source provenance](source-provenance.md).
 - Open when choosing an area by its trigger summary. [Topic catalog](topics.json).
