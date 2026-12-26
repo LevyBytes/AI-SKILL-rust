@@ -32,7 +32,8 @@ applied: 3 edits in 3 files
 - `old` must occur exactly `count` times, and once when there is no `count`. Add surrounding lines until the text is unique instead of raising the count without looking.
 - Edits apply in the order of the list. A later edit sees the result of an earlier one in the same file.
 - A file keeps its line endings, its byte order mark and any bytes that are not UTF-8. Write `old` and `new` with `\n` even for a file with Windows line endings.
-- A file outside the root folder is refused.
+- A file outside the root folder is refused, and so is a read-only file.
+- The line numbers in the report are those of the finished files.
 
 ## When an edit does not fit
 
@@ -46,6 +47,10 @@ edit 2, src/main.rs: old text found 4 times instead of 3, on lines 8, 21, 33, 40
 no file was changed: 2 of 3 edits do not fit
 ```
 
-Correct the list and run it again; nothing has to be undone first. Status 2 means that the list itself cannot be used, for example because it is not valid JSON.
+Correct the list and run it again; nothing has to be undone first. Status 2 means that the list itself cannot be used, for example because it is not valid JSON, or that a file could not be written; no file is changed then either.
+
+## When something interrupts the writing
+
+Each old file moves aside and is compared before the new one takes its name, so work that another program saves at the last moment is not overwritten. When a file cannot be written, the files before it get their old text back. Status 3 means that this failed for a file, for example because someone changed it in between. The message names the file and the one beside it, ending in `.before`, that holds the old text. If the script itself is killed while it writes, look for such files too.
 
 The edits are plain text, not Rust syntax. Run [`rust_check.py`](check-rounds.md) afterwards to see whether the code still compiles and is formatted.

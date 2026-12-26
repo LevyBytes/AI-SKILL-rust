@@ -20,7 +20,7 @@ without the fix: failed (plan::tests::skips_holidays)
 thread 'plan::tests::skips_holidays' panicked at src/plan.rs:88:9:
 assertion `left == right` failed
 with the fix:    passed (1 test)
-logs: /home/me/kaizen_planner/target/revert-check/20261225-114500
+logs: /home/me/kaizen_planner/target/revert-check/20261225-114500-4312
 RESULT: the test guards the fix
 ```
 
@@ -30,7 +30,7 @@ RESULT: the test guards the fix
 | --- | --- |
 | 0 | The test failed without the fix and passed with it. |
 | 1 | The test passed without the fix, or failed with it. It does not guard the fix. |
-| 2 | No answer: the edits do not fit, the code without the fix does not compile, no test matched, or cargo used an old build. |
+| 2 | No answer: the edits do not fit, the code without the fix does not compile, no test matched, or cargo did not compile a changed `.rs` file. |
 
 Code that does not compile proves nothing about the test, so write `new` as the code that stood there before the fix, not as a deletion that breaks the build. Read the failure the script prints, too: the test should fail because of the missing fix and not for another reason.
 
@@ -38,9 +38,9 @@ The options for packages, features, targets, `--lib`, `--test`, `--timeout` and 
 
 ## Your files are safe
 
-- A copy of each file is kept under `revert-check` in the target folder until the file is back in place.
-- If the script is cut off, for example by a crash or a closed terminal, `python <skill>/scripts/revert_check.py --restore` puts the files back. Add the same `--wsl` option if the run used one.
-- A second run on the same project is refused while one is running.
-- If you change one of the files during a run, the script keeps your change, says so, and names the copy.
+- Copies of the files lie in the folder `.revert-check` of the workspace until the files are back in place. `cargo clean` does not touch it, Git ignores it, and it is gone when the check ends.
+- If the script is cut off, for example by a crash or a closed terminal, `python <skill>/scripts/revert_check.py --restore` puts the files back. It needs no cargo, so it also works when the code without the fix has a broken `Cargo.toml`. Add the same `--project` and `--wsl` options as for the check.
+- One check at a time holds a workspace, from before the fix is taken out until both tests have ended. Another check and `--restore` are refused until then.
+- If you change one of the files during a run, the script leaves your change alone and keeps the text from before the check in `.revert-check/kept-...`. Delete that folder when you no longer need it.
 
 Do not build or edit the project while the script runs: until it prints `put back`, the code is without the fix.

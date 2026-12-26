@@ -25,6 +25,11 @@ class SavedArguments(unittest.TestCase):
         self.assertEqual((a.steps, a.features, a.package, a.locked, a.program), (["build", "test"], ["window"], ["app"], True, []))
         a = self.read(["fmt", "-p", "x", "clippy"], saved)
         self.assertEqual((a.steps, a.features, a.locked), (["fmt", "clippy"], [], True))
+        saved = {"always": ["--locked", "--", "--test-threads=1"], "default": ["build"], "one": ["test", "--", "--ignored"]}
+        a = self.read([], saved)
+        self.assertEqual((a.steps, a.locked, a.program), (["build"], True, ["--test-threads=1"]))
+        a = self.read(["--set", "one", "--", "name"], saved)
+        self.assertEqual((a.steps, a.program), (["test"], ["--test-threads=1", "--ignored", "name"]))
         for argv, saved in (([], {}), (["--set", "one"], {"one": ["-p", "app"]}), ([], {"default": ["--locked"]})):
             self.assertEqual(self.read(argv, saved).steps, ["fmt", "clippy", "test"])
 
@@ -75,6 +80,9 @@ class Rounds(Folder):
         status, out, _ = self.check("test", "--filter", "adds")
         self.assertEqual(status, 1)
         self.assertIn("add -- --ignored", out)
+        status, out, _ = self.check("test", "--", "nosuch")
+        self.assertEqual(status, 1, out)
+        self.assertIn("no test matched", out)
         self.assertEqual(self.check("test", "--filter", "adds", "--", "--ignored")[0], 0)
 
     def test_a_test_program_without_totals(self):
@@ -89,6 +97,10 @@ class Rounds(Folder):
         self.crate(FAILING)
         self.put("tests/outside.rs", "#[test]\nfn works() {\n    assert_eq!(demo::add(2, 2), 4);\n}\n")
         self.assertIn("1 passed, 1 failed", self.check("test")[1])
+        self.put("tests/outside.rs", 'mod tests {\n    #[test]\n    fn adds() {\n        panic!("from outside");\n    }\n}\n')
+        out = self.check("test")[1]
+        self.assertRegex(out, r"test tests::adds in unittests src.lib\.rs .*\n(.*\n)+?.*left: 3")
+        self.assertRegex(out, r"test tests::adds in tests.outside\.rs .*\n(.*\n)+?from outside")
 
     def test_denied_warnings(self):
         self.crate("fn unused() {}\n")
@@ -146,10 +158,6 @@ class Rounds(Folder):
         self.put("here/Cargo.toml", package("demo", more='\n[dependencies]\nneighbor = { path = "../neighbor" }\n'))
         self.put("here/src/lib.rs", GOOD)
         self.assertEqual(self.check("fmt", "--project", "here")[0], 0)
-
-    def test_every_form_of_a_difference_names_the_file(self):
-        for line in ("Diff in /x/a b.rs:12:", "Diff in /x/a b.rs at line 12:", "Diff in \\\\?\\/x/a b.rs:12:"):
-            self.assertEqual(rust_check.DIFFERENCE.match(line)[1], "/x/a b.rs")
 
     def test_no_project_and_a_bad_manifest(self):
         status, out, _ = self.check()

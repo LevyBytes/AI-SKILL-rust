@@ -12,7 +12,7 @@ Steps: fmt (checks the format and changes nothing), check, clippy, build, test, 
 
 Every step runs even when an earlier one failed, and passes only when cargo itself ended with 0. The whole output goes
 to a log; the screen gets one line for each step, the errors, warnings and failed tests, and the result in the last
-line. A test filter that matches no test is a failure.
+line. A run in which the filters leave no test is a failure.
 
 A project keeps its own arguments in Cargo.toml, under [workspace.metadata.rust-check] or [package.metadata.rust-check]:
 "always" is added to every run, "default" is used when no step and no set is named, and any other name is a set. When no
@@ -24,18 +24,17 @@ from __future__ import annotations
 
 import argparse
 import os
-import re
 import shutil
 import sys
 import time
 from pathlib import Path
 
+sys.dont_write_bytecode = True  # no __pycache__ in the skill's folder
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cargo_runs as cargo  # noqa: E402
 
 STEPS = ("fmt", "check", "clippy", "build", "test", "doc")
 DEFAULT = ["fmt", "clippy", "test"]
-DIFFERENCE = re.compile(r"Diff in (?:\\\\\?\\)?(.+?)(?::\d+| at line \d+):$")
 KEPT_LOGS = 20
 PACKAGES_AT_ONCE = 40  # cargo fmt hands every file name to rustfmt in one command, which Windows limits in length
 
@@ -60,15 +59,16 @@ def arguments(argv, saved):
     """The parsed command line, with the project's saved arguments in front of it."""
     argv, program = cargo.split(argv)
     a = parser().parse_intermixed_args(argv)
-    chosen = [*listed(saved, "always")]
+    chosen = [listed(saved, "always")]
     if a.set:
         if a.set not in saved or a.set == "always":
             names = ", ".join(sorted(set(saved) - {"always"})) or "none"
             raise cargo.Refusal(f"Cargo.toml saves no set named {a.set}; it has: {names}")
-        chosen += listed(saved, a.set)
+        chosen.append(listed(saved, a.set))
     elif not a.steps:
-        chosen += listed(saved, "default")
-    first, first_program = cargo.split(chosen)
+        chosen.append(listed(saved, "default"))
+    parts = [cargo.split(part) for part in chosen]  # each list can have a -- of its own
+    first, first_program = ([x for part in parts for x in part[i]] for i in (0, 1))
     if any(x.split("=")[0] in ("--set", "--project", "--wsl", "--wsl-user") for x in first):
         raise cargo.Refusal("the arguments saved in Cargo.toml cannot hold --set, --project or --wsl")
     a = parser().parse_intermixed_args([*first, *argv])
@@ -106,13 +106,11 @@ def fmt_step(a, project, about, log):
         part = log.with_name(f"{log.stem}-{i // PACKAGES_AT_ONCE + 1}.log") if len(names) > PACKAGES_AT_ONCE else log
         packages = [x for n in names[i:i + PACKAGES_AT_ONCE] for x in ("-p", n)]
         runs.append(cargo.run_cargo(["fmt", "--check", *packages], project, part, a.toolchain, a.timeout))
-        for line in runs[-1].lines:
-            if found := DIFFERENCE.match(line):
-                files.append(os.path.relpath(found[1], project) if os.path.isabs(found[1]) else found[1])
+        files += [os.path.relpath(name, project) if os.path.isabs(name) else name for name in runs[-1].unformatted]
     files = list(dict.fromkeys(files))
     bad = [r for r in runs if not r.ok]
     text = f"{len(files)} file{'s' * (len(files) != 1)} to format: {', '.join(files[:a.show])}" if files else ""
-    return not bad, sum(r.seconds for r in runs), text, [e for r in bad for e in cargo.cargo_errors(r)], stopped(bad)
+    return not bad, sum(r.seconds for r in runs), text, [e for r in bad for e in r.errors], stopped(bad)
 
 
 def stopped(runs):
@@ -143,11 +141,11 @@ def test_step(a, project, log):
     for i in range(a.repeat):
         part = log if a.repeat == 1 else log.with_name(f"{log.stem}-{i + 1}.log")
         run = cargo.run_cargo(command, project, part, a.toolchain, a.timeout)
-        tests = cargo.read_tests(run)
+        tests = run.tests
         runs.append(run)
-        for name, text in tests.failures.items():
-            times, first = failures.get(name, (0, text))
-            failures[name] = (times + 1, first)
+        for key, text in tests.failures.items():
+            times, first = failures.get(key, (0, text))
+            failures[key] = (times + 1, first)
         if i == 0 or tests.failed:
             totals = tests
         if not run.built:
@@ -156,7 +154,7 @@ def test_step(a, project, log):
 
 
 def report_tests(a, runs, totals, failures):
-    chosen = a.filter or ((a.lib or a.test) and totals.programs)
+    chosen = a.filter or totals.filtered or ((a.lib or a.test) and totals.programs)
     empty = all(r.ok for r in runs) and chosen and not totals.passed + totals.failed
     notes = counts(runs[0])
     if runs[0].built and a.repeat == 1:
@@ -166,10 +164,11 @@ def report_tests(a, runs, totals, failures):
         notes = ["the matching tests are ignored; add -- --ignored to run them" if totals.ignored else "no test matched"]
     if a.repeat > 1:
         notes.append(f"{sum(not r.ok for r in runs)} of {len(runs)} runs failed")
-    messages = []
-    for name, (times, text) in failures.items():
+    messages, names = [], [name for _, name in failures]
+    for (program, name), (times, text) in failures.items():
+        where = f" in {program}" if names.count(name) > 1 else ""
         often = f" (failed in {times} of {len(runs)} runs)" if a.repeat > 1 else ""
-        messages.append(f"test {name}{often}\n{cargo.clip(text)}")
+        messages.append(f"test {name}{where}{often}\n{text}")
     return all(r.ok for r in runs) and not empty, notes, messages
 
 
@@ -189,15 +188,15 @@ def run_step(step, a, project, about, log, printed):
         found = sorted(runs[0].diagnostics, key=lambda d: d["level"])
         messages = [cargo.clip(d["text"]) for d in found if d["text"] not in printed] + messages
         printed.update(d["text"] for d in found)
-        messages += [cargo.clip(e) for e in dict.fromkeys(e for r in runs if not r.ok for e in cargo.cargo_errors(r))]
+        messages += [cargo.clip(e) for e in dict.fromkeys(e for r in runs if not r.ok for e in r.errors)]
         if a.deny_warnings and runs[0].count("warning"):
             good = False
             notes.append("warnings are denied")
-        if any("Blocking waiting for file lock" in line for r in runs for line in r.lines):
+        if any(r.waited for r in runs):
             notes.append("waited for another cargo run")
     if late:
         notes.append(f"stopped after {a.timeout:g} s")
-        messages += ["\n".join(["the last output before the stop:", *cargo.last_lines(r.lines)])
+        messages += ["\n".join(["the last output before the stop:", *cargo.last_lines(r.last)])
                      for r in runs if r.code is None]
     print(f"{step:7} {'passed' if good else 'FAILED'} {seconds:7.1f} s  {'; '.join(notes)}".rstrip(), flush=True)
     return good, messages

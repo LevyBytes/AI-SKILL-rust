@@ -12,6 +12,7 @@ import shutil
 import signal
 import subprocess
 import time
+from collections import deque
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -21,13 +22,20 @@ QUIET = {"CARGO_TERM_COLOR": "never", "CARGO_TERM_PROGRESS_WHEN": "never", "CARG
 ANSI = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
 SUMMARY = re.compile(r"aborting due to|\d+ warnings? emitted")
 RESULT = re.compile(r"test result: \w+\. (\d+) passed; (\d+) failed; (\d+) ignored; \d+ measured; (\d+) filtered out")
+FAILURE = re.compile(r"---- (.+) stdout ----$")
+PROGRAM = re.compile(r"\s+(?:Running (.+)|(Doc-tests .+))$")
+KNOWN = re.compile(r"error: (?:could not compile|(?:doc)?test failed|\d+ targets? failed|test run failed)")
+DIFFERENCE = re.compile(r"Diff in (?:\\\\\?\\)?(.+?)(?::\d+| at line \d+):$")
 HEADING = re.compile(r"\s+(?:Running|Doc-tests|Compiling|Checking|Documenting|Finished|Blocking) ")
 OWN_SUMMARY = re.compile(r"warning: (?:`[^`]+` \([^)]*\) generated \d|build failed, waiting)")
 DETAIL = re.compile(r"\s*(?:-->|:::|\||=|\d+ +\|)")  # the lines that belong to a warning of cargo's own
 MAX_LINES = 40
+MAX_ERRORS = 50
+LONGEST = 16_000_000  # bytes of a line that are read at once
+WIDEST = 2000  # characters of a line that are kept outside the log
 
-# Runs in bash inside WSL: turns the arguments that marked() made into Linux paths, then starts the script.
-WSL_START = ('args=(); for a in "$@"; do case "$a" in win:*) a=$(wslpath -u "${a#win:}") || exit 2 ;; esac; '
+# Runs in bash inside WSL. Each argument says what it is, "p:" a Windows path to translate or "t:" any other text.
+WSL_START = ('args=(); for a in "$@"; do case "$a" in p:*) a=$(wslpath -u "${a#p:}") || exit 2 ;; *) a="${a#t:}" ;; esac; '
              'args+=("$a"); done; '
              'export RUST_SCRIPTS_IN_WSL=1 PATH="$PATH:$HOME/.cargo/bin"; exec python3 -B "${args[@]}" 2>&1')
 
@@ -36,24 +44,23 @@ class Refusal(ValueError):
     """The request cannot be carried out; the message says why."""
 
 
-@dataclass
-class Run:
-    """One finished cargo command."""
-    code: int | None  # None when the time limit stopped it
-    seconds: float
-    log: Path
-    diagnostics: list[dict] = field(default_factory=list)  # level and text, each distinct message once
-    artifacts: list[dict] = field(default_factory=list)
-    built: bool | None = None  # cargo's own word on the build; None when it never said
-    lines: list[str] = field(default_factory=list)  # everything that is not a JSON message
-    log_lines: list[str] = field(default_factory=list)  # the same, with each message as the compiler words it
+class Excerpt:
+    """The first and the last lines of a text that can be very long. A failed test says why at its end."""
 
-    @property
-    def ok(self):
-        return self.code == 0
+    def __init__(self, limit=MAX_LINES):
+        self.first, self.room, self.last, self.count = [], limit // 3, deque(maxlen=limit - limit // 3), 0
 
-    def count(self, level):
-        return sum(d["level"] == level for d in self.diagnostics)
+    def add(self, line):
+        self.count += 1
+        if len(self.first) < self.room:
+            self.first.append(line)
+        else:
+            self.last.append(line)
+
+    def __str__(self):
+        left_out = self.count - len(self.first) - len(self.last)
+        middle = [f"... {left_out} lines left out; the log has them"] if left_out else []
+        return "\n".join([*self.first, *middle, *self.last]).strip("\n")
 
 
 @dataclass
@@ -62,8 +69,31 @@ class Tests:
     passed: int = 0
     failed: int = 0
     ignored: int = 0
-    failures: dict[str, str] = field(default_factory=dict)  # name: what the test printed
+    filtered: int = 0
+    failures: dict[tuple[str, str], Excerpt] = field(default_factory=dict)  # program and test name: what the test printed
     programs: int = 0  # how many programs reported totals; one with a main function of its own may not
+
+
+@dataclass
+class Run:
+    """One finished cargo command, without the output, which can be very long and stands in the log."""
+    code: int | None  # None when the time limit stopped it
+    seconds: float
+    diagnostics: list[dict] = field(default_factory=list)  # level and text, each distinct message once
+    artifacts: list[dict] = field(default_factory=list)
+    built: bool | None = None  # cargo's own word on the build; None when it never said
+    errors: list[str] = field(default_factory=list)  # errors that cargo words itself
+    tests: Tests = field(default_factory=Tests)
+    unformatted: dict[str, None] = field(default_factory=dict)  # files that cargo fmt would change
+    waited: bool = False  # for another cargo command
+    last: deque[str] = field(default_factory=lambda: deque(maxlen=60))  # the last lines of the output
+
+    @property
+    def ok(self):
+        return self.code == 0
+
+    def count(self, level):
+        return sum(d["level"] == level for d in self.diagnostics)
 
 
 def cargo_program(toolchain=None):
@@ -128,7 +158,8 @@ def stop(process):
 
 def run_cargo(arguments, project, log, toolchain=None, timeout=None):
     """Run one cargo command in the project's folder. The output goes to a file, not a pipe: a program that a test
-    leaves running can hold a pipe open, and cargo's end would never be seen."""
+    leaves running can hold a pipe open, and cargo's end would never be seen. Then the output is read line by line, because
+    it can be larger than the memory."""
     log.parent.mkdir(parents=True, exist_ok=True)
     raw = log.with_suffix(".raw")
     command = [*cargo_program(toolchain), *arguments]
@@ -144,10 +175,19 @@ def run_cargo(arguments, project, log, toolchain=None, timeout=None):
         except BaseException:
             stop(process)
             raise
-    run = read_output(raw.read_bytes().decode("utf-8", "replace"), Run(code, time.monotonic() - began, log))
-    head = f"$ cargo {' '.join(arguments)}\n(in {project})\n\n"
-    end = "stopped at the time limit" if code is None else f"exit code {code}"
-    log.write_text(head + "\n".join(run.log_lines) + f"\n\n{end} after {run.seconds:.1f} s\n", encoding="utf-8")
+    run = Run(code, time.monotonic() - began)
+    reader = Reader(run)
+    with open(raw, "rb") as output, open(log, "w", encoding="utf-8", errors="replace") as out:
+        out.write(f"$ cargo {' '.join(arguments)}\n(in {project})\n\n")
+        left = os.fstat(output.fileno()).st_size  # a program left running can go on writing
+        while left > 0 and (line := output.readline(min(left, LONGEST))):
+            left -= len(line)
+            text = reader.read(line.decode("utf-8", "replace"))
+            if text is not None:
+                out.write(text + "\n")
+        end = "stopped at the time limit" if code is None else f"exit code {code}"
+        out.write(f"\n{end} after {run.seconds:.1f} s\n")
+    reader.finish()
     try:
         raw.unlink()
     except OSError:
@@ -155,101 +195,121 @@ def run_cargo(arguments, project, log, toolchain=None, timeout=None):
     return run
 
 
-def read_output(text, run):
-    """Separate cargo's JSON messages from the rest, and find the warnings that cargo words itself."""
-    seen, building, own = set(), True, []
-    for line in text.split("\n"):
-        line = ANSI.sub("", line.rstrip("\r"))
-        if building and line.startswith('{"reason":'):
+class Reader:
+    """Reads the output of a cargo command line by line and keeps in the run what a report needs."""
+
+    def __init__(self, run):
+        self.run, self.building, self.seen = run, True, set()
+        self.warnings, self.warning = [], None  # cargo's own warnings, and the one whose lines come now
+        self.errors, self.error = deque(maxlen=MAX_ERRORS), None
+        self.program, self.failure, self.listing = "", None, False
+        self.passing = False  # in the part that --show-output adds for tests that passed
+
+    def read(self, line):
+        """Take in one line and return it as the log shows it: a JSON message in the compiler's own words, or not at all."""
+        line = ANSI.sub("", line.rstrip("\r\n"))
+        if self.building and line.startswith('{"reason":'):
             try:
                 message = json.loads(line)
             except ValueError:
                 message = {}
-            kind = message.get("reason")
-            if kind == "compiler-message":
-                add_diagnostic(run, message["message"], seen)
-                run.log_lines.append((message["message"].get("rendered") or message["message"]["message"]).rstrip())
-            elif kind == "compiler-artifact":
-                run.artifacts.append(message)
-            elif kind == "build-finished":
-                run.built = message["success"]
-                building = False
-            if kind:
-                continue
-        run.lines.append(line)
-        run.log_lines.append(line)
-        if building and line.startswith("warning: ") and not OWN_SUMMARY.match(line):
-            own.append([line])
-            inside = True
-        elif own and inside and DETAIL.match(line):
-            own[-1].append(line)
+            if message.get("reason"):
+                return self.read_message(message)
+        kept = line[:WIDEST]
+        if self.building:
+            self.read_warning(kept)
+            if found := DIFFERENCE.match(kept):
+                self.run.unformatted[found[1]] = None
+        if not self.failure:
+            self.read_error(kept)
+        self.read_tests(kept)
+        self.run.waited |= kept.lstrip().startswith("Blocking waiting for file lock")
+        self.run.last.append(kept)
+        return line
+
+    def read_message(self, message):
+        kind = message["reason"]
+        if kind == "compiler-message":
+            self.add_diagnostic(message["message"])
+            return (message["message"].get("rendered") or message["message"]["message"]).rstrip()
+        if kind == "compiler-artifact":
+            self.run.artifacts.append(message)
+        elif kind == "build-finished":
+            self.run.built = message["success"]
+            self.building = False
+        return None
+
+    def add_diagnostic(self, message):
+        text = (message.get("rendered") or message["message"]).strip()
+        level = "error" if message["level"].startswith("error") else message["level"]
+        if level in ("error", "warning") and not SUMMARY.match(message["message"]) and text not in self.seen:
+            self.seen.add(text)
+            self.run.diagnostics.append({"level": level, "text": text})
+
+    def read_warning(self, line):
+        """A warning that cargo words itself, such as an unused key in Cargo.toml."""
+        if line.startswith("warning: ") and not OWN_SUMMARY.match(line):
+            self.warning = [line]
+            self.warnings.append(self.warning)
+        elif self.warning and DETAIL.match(line):
+            self.warning.append(line)
         else:
-            inside = False
-    for block in own:
-        add_diagnostic(run, {"level": "warning", "message": block[0], "rendered": "\n".join(block)}, seen)
-    return run
+            self.warning = None
 
-
-def add_diagnostic(run, message, seen):
-    text = (message.get("rendered") or message["message"]).strip()
-    level = "error" if message["level"].startswith("error") else message["level"]
-    if level in ("error", "warning") and not SUMMARY.match(message["message"]) and text not in seen:
-        seen.add(text)
-        run.diagnostics.append({"level": level, "text": text})
-
-
-def cargo_errors(run):
-    """The errors that cargo words itself, such as a bad manifest, a failed build script or a crashed test program."""
-    found, block = [], None
-    for i, line in enumerate(run.lines):
+    def read_error(self, line):
+        """An error that cargo words itself, such as a bad manifest, a failed build script or a crashed test program."""
         if line.startswith("error"):
-            block = [line]
-            found.append(block)
-        elif block is not None:
-            if line.startswith(("warning", "test ", "running ", "note: test exited")) or HEADING.match(line):
-                block = None
-            else:
-                block.append(line)
-                if line == "Caused by:" and block.count(line) == 1:  # a crash says why just before cargo's own message
-                    block[:0] = last_lines(run.lines[:i - 2])
-    texts = ["\n".join(b).strip() for b in found]
-    known = re.compile(r"error: (?:could not compile|(?:doc)?test failed|\d+ targets? failed|test run failed)")
-    return [t for t in texts if "Caused by:" in t or not known.match(t)]
+            self.error = {"known": bool(KNOWN.match(line)), "text": Excerpt(), "before": list(self.run.last), "caused": False}
+            self.errors.append(self.error)
+        elif line.startswith(("warning", "test ", "running ", "note: test exited")) or HEADING.match(line):
+            self.error = None
+        if self.error:
+            self.error["text"].add(line)
+            self.error["caused"] |= line == "Caused by:"
 
-
-def last_lines(lines, count=6):
-    return [x for x in lines[-60:] if x.strip() and not HEADING.match(x)][-count:]
-
-
-def read_tests(run):
-    """Totals over every test program of the run, and the output of each failed test."""
-    tests, name, listing = Tests(), None, False
-    for line in run.lines:
-        result = RESULT.match(line)
-        block = re.match(r"---- (.+) stdout ----$", line)
-        if result:
+    def read_tests(self, line):
+        tests = self.run.tests
+        if result := RESULT.match(line):
             tests.passed += int(result[1])
             tests.failed += int(result[2])
             tests.ignored += int(result[3])
+            tests.filtered += int(result[4])
             tests.programs += 1
-            name, listing = None, False
-        elif block:
-            name, listing = block[1], False
-            tests.failures[name] = ""
-        elif line == "failures:":
-            name, listing = None, True
-        elif listing and re.match(r"    \S", line):
-            tests.failures.setdefault(line.strip(), "")
-        elif name:
-            tests.failures[name] += line + "\n"
-    return tests
+            self.failure, self.listing, self.passing = None, False, False
+        elif line in ("successes:", "failures:"):
+            self.failure, self.passing = None, line == "successes:"
+            self.listing = not self.passing
+        elif self.passing:
+            pass
+        elif block := FAILURE.match(line):
+            self.failure, self.listing = Excerpt(), False
+            tests.failures[self.program, block[1]] = self.failure
+        elif self.failure:
+            self.failure.add(line)
+        elif program := PROGRAM.match(line):
+            self.program, self.listing = program[1] or program[2], False
+        elif self.listing and re.match(r"    \S", line):
+            tests.failures.setdefault((self.program, line.strip()), Excerpt())
+
+    def finish(self):
+        for lines in self.warnings:
+            self.add_diagnostic({"level": "warning", "message": lines[0], "rendered": "\n".join(lines)})
+        for error in self.errors:
+            if error["caused"]:  # a crash says why just before cargo's own message
+                self.run.errors.append("\n".join([*last_lines(error["before"]), str(error["text"])]))
+            elif not error["known"]:
+                self.run.errors.append(str(error["text"]))
+
+
+def last_lines(lines, count=6):
+    return [x for x in lines if x.strip() and not HEADING.match(x)][-count:]
 
 
 def clip(text, limit=MAX_LINES):
-    lines = text.strip("\n").split("\n")
-    if len(lines) <= limit:
-        return "\n".join(lines)
-    return "\n".join(lines[:limit]) + f"\n... {len(lines) - limit} more lines in the log"
+    short = Excerpt(limit)
+    for line in str(text).strip("\n").split("\n"):
+        short.add(line)
+    return str(short)
 
 
 def add_options(parser):
@@ -320,21 +380,21 @@ def run_in_wsl(script, a, argv, paths=()):
 
 
 def marked(path):
-    return "win:" + str(Path(path).resolve()).replace("\\", "/")
+    return "p:" + str(Path(path).resolve()).replace("\\", "/")
 
 
 def wsl_arguments(argv, project, paths=()):
-    """The arguments for the run inside WSL: paths marked for translation, the options for Windows left out."""
+    """The arguments for the run inside WSL, each marked as a path or as text; the options for Windows are left out."""
     (options, program), kept = split(argv), []
     rest = iter(options)
     for x in rest:
         name, given, value = x.partition("=")
         if name in ("--wsl", "--wsl-user", "--project", "--log-dir"):
             value = value if given else next(rest)
-            kept += [name, marked(value)] if name == "--log-dir" else []
+            kept += ["t:" + name, marked(value)] if name == "--log-dir" else []
         else:
-            kept.append(marked(x) if x in paths else x)
-    return [*kept, "--project", marked(project), *(["--", *program] if program else [])]
+            kept.append(marked(x) if x in paths else "t:" + x)
+    return [*kept, "t:--project", marked(project), *("t:" + x for x in (["--", *program] if program else []))]
 
 
 def wait_for_clock(base):

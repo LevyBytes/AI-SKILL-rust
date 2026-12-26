@@ -21,18 +21,30 @@ import fnmatch
 import os
 import re
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 
+sys.dont_write_bytecode = True  # no __pycache__ in the skill's folder
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cargo_runs as cargo  # noqa: E402
 
-WORDS = r"(?:default |const |async |safe |unsafe |extern(?: \"[^\"]*\")? )*"
-KINDS = r"(?:fn|struct|enum|union|trait|type|const|static|mod|macro) \w+"
-PUBLIC = re.compile(rf"\s*pub {WORDS}{KINDS}|\s*macro_rules! \w+")
-ANY = re.compile(rf"\s*(?:pub(?:\([^)]*\))? )?{WORDS}{KINDS}|\s*macro_rules! \w+")
-OWNER = re.compile(r"(?:unsafe )?impl\b|(?:pub(?:\([^)]*\))? )?(?:unsafe )?trait \w+")
+WORDS = r'(?:default |const |async |safe |unsafe |extern(?: "[^"]*")? )*'
+NAMED = r"(?P<kind>fn|struct|enum|union|trait|type|const|static|mod|macro)[ \t]+\w+"
+START = r"(?:^|(?<=[;{}\]]))[ \t]*"  # an item starts a line, or follows another item or an attribute
+ITEM = rf"(?P<macro>macro_rules![ \t]*\w+)|(?P<pub>pub(?:\([^)]*\))?[ \t]+)?{WORDS}(?:{NAMED}|(?P<impl>impl)\b)"
+TOKEN = re.compile(rf"[{{}}]|{START}(?P<item>{ITEM})", re.M)
+NOISE = re.compile(r"""//[^\n]*|/\*|\b(?:b|c)?r(?P<hashes>#*)"|"|'(?:[^'\\\n]|\\(?:u\{[^}\n]*\}|x..|[^\n]))'""")
+STRING = re.compile(r'[^"\\]*(?:\\.[^"\\]*)*"?', re.S)
 SKIPPED = {".git", "node_modules"}
 MAX_WIDTH = 220
+
+
+@dataclass
+class Scope:
+    """What an open brace belongs to."""
+    kind: str
+    heading: str
+    public: bool
 
 
 def packages(project, toolchain=None):
@@ -73,52 +85,128 @@ def needed_by(about, package):
     return ", ".join(users[:6]) + (f" and {len(users) - 6} more" if len(users) > 6 else "") or "the workspace"
 
 
-def source_files(folder, pattern, target):
-    """Name and lines of each text file of a crate. Folders with build results are left out."""
-    for here, folders, names in os.walk(folder):
+def source_files(folder, pattern, target, left_out):
+    """Name and text of each text file of a crate. Folders with build results are left out, and so are links to files outside
+    the crate, whose text is not the crate's; their names go to left_out."""
+    def refuse(error):
+        raise error
+    inside = folder.resolve()
+    for here, folders, names in os.walk(folder, onerror=refuse):
         here = Path(here)
+        left_out += [f"{(here / f).relative_to(folder).as_posix()}/" for f in sorted(folders)
+                     if (here / f).is_symlink() and not (here / f).resolve().is_relative_to(inside)]
         folders[:] = sorted(f for f in folders if f not in SKIPPED and here / f != target
                             and not (here / f / "CACHEDIR.TAG").is_file())
         for name in sorted(names):
-            path = (here / name).relative_to(folder).as_posix()
-            if name.endswith((".rs", ".toml", ".md")) and (not pattern or fnmatch.fnmatch(path, pattern)):
-                yield path, (here / name).read_text(encoding="utf-8", errors="replace").split("\n")
+            file = here / name
+            path = file.relative_to(folder).as_posix()
+            if not name.endswith((".rs", ".toml", ".md")) or (pattern and not fnmatch.fnmatch(path, pattern)):
+                continue
+            if not file.resolve().is_relative_to(inside):
+                left_out.append(path)
+            elif file.is_file():
+                yield path, file.read_text(encoding="utf-8", errors="replace")
 
 
 def search(files, pattern):
-    for name, lines in files:
-        for number, line in enumerate(lines, 1):
+    for name, text in files:
+        for number, line in enumerate(text.split("\n"), 1):
             if pattern.search(line):
                 yield f"{name}:{number}: {line.strip()}"
 
 
+def spaces(text):
+    return re.sub(r"[^\n]", " ", text)
+
+
+def without_noise(text):
+    """The text twice, each as long as before: with spaces for comments, and with spaces for comments, strings and characters,
+    so that a brace or a word in one of them is not taken for code."""
+    plain, code, at = [], [], 0
+    while found := NOISE.search(text, at):
+        start, end = found.span()
+        if found[0] == "/*":
+            depth = 1
+            while depth and (mark := re.compile(r"/\*|\*/").search(text, end)):  # comments can hold comments
+                depth += 1 if mark[0] == "/*" else -1
+                end = mark.end()
+            end = len(text) if depth else end
+        elif found["hashes"] is not None:
+            close = text.find('"' + found["hashes"], end)
+            end = len(text) if close < 0 else close + 1 + len(found["hashes"])
+        elif found[0] == '"':
+            end = STRING.match(text, end).end()
+        piece = text[start:end]
+        comment = piece.startswith(("//", "/*"))
+        quoted = piece.startswith('"') and len(piece) > 1
+        plain += [text[at:start], spaces(piece) if comment else piece]
+        code += [text[at:start], f'"{spaces(piece[1:-1])}"' if quoted else spaces(piece)]
+        at = end
+    return "".join([*plain, text[at:]]), "".join([*code, text[at:]])
+
+
+def end_of_heading(code, at):
+    """Where an item's body or its end stands: the first { or ; that no other bracket encloses."""
+    depth = 0
+    for mark in re.compile(r"[()\[\]{};]").finditer(code, at):
+        if mark[0] in "([":
+            depth += 1
+        elif mark[0] in ")]":
+            depth -= 1
+        elif depth <= 0:
+            return mark.start()
+        elif mark[0] == "{":
+            depth += 1
+        elif mark[0] == "}":
+            depth -= 1
+    return len(code)
+
+
 def items(files, pattern, private):
     """Item headings as the source writes them, joined to one line, under the impl or trait that holds them."""
-    kind = ANY if private else PUBLIC
-    for name, lines in files:
-        owner = ""
+    for name, text in files:
         if not name.endswith(".rs"):
             continue
-        for i, line in enumerate(lines):
-            if line[:1].isalpha() and not line.startswith("where"):
-                owner = heading(lines, i) if OWNER.match(line) else ""
-            if kind.match(line):
-                text = heading(lines, i)
-                if pattern is None or pattern.search(text):
-                    held = f"   [{owner}]" if owner and line[:1].isspace() else ""
-                    yield f"{name}:{i + 1}: {text}{held}"
+        plain, code = without_noise(text)
+        scopes, at, line, counted = [], 0, 1, 0
+        while found := TOKEN.search(code, at):
+            at = found.end()
+            if found[0] == "{":
+                scopes.append(None)  # a macro call or a block; what it holds counts as if the brace were not there
+                continue
+            if found[0] == "}":
+                if scopes:
+                    scopes.pop()
+                continue
+            start = found.start("item")
+            kind = found["kind"] or ("impl" if found["impl"] else "macro_rules")
+            end = at if kind == "macro_rules" else end_of_heading(code, at)
+            heading = tidy(plain[start:end])
+            named = [s for s in scopes if s]
+            holder = named[-1] if named and named[-1].kind in ("impl", "trait") else None
+            public = is_public(found, kind, code, holder) and all(s.kind in ("impl", "trait", "mod") for s in named)
+            if kind != "impl" and (private or public) and (pattern is None or pattern.search(heading)):
+                line += code.count("\n", counted, start)
+                counted = start
+                yield f"{name}:{line}: {heading}" + (f"   [{holder.heading}]" if holder else "")
+            at = end_of_heading(code, end) if kind == "macro_rules" else end
+            if code[at:at + 1] == "{":
+                scopes.append(Scope(kind, heading, public))
+            at += 1
 
 
-def heading(lines, at):
-    """An item's text up to its body or its end, on one line."""
-    parts = []
-    for line in lines[at:at + 14]:
-        code = re.split(r"(?:^|\s)//", line, maxsplit=1)[0].strip()  # the // of a link in a text has no space before it
-        end = re.search(r"\{\s*$|\{[^}]*\}?\s*$|;\s*$", code)
-        parts.append(code[:end.start()].strip() if end else code)
-        if end or re.search(r"(?:struct|macro_rules!) ", parts[0]) and code.endswith(")"):
-            break
-    return re.sub(r"\s+", " ", " ".join(p for p in parts if p)).replace("( ", "(").replace(", )", ")")
+def is_public(found, kind, code, holder):
+    if kind == "macro_rules":  # public only with #[macro_export] among the attributes in front of it
+        start = found.start("item")
+        return "macro_export" in code[max(code.rfind(mark, 0, start) for mark in ";{}") + 1:start]
+    if holder and holder.kind == "trait" and not found["pub"]:
+        return holder.public
+    return (found["pub"] or "").strip() == "pub"
+
+
+def tidy(text):
+    text = re.sub(r"\s+", " ", text).strip().rstrip(" ,=")
+    return text.replace("( ", "(").replace(", )", ")").replace(" )", ")")
 
 
 def main():
@@ -133,7 +221,7 @@ def main():
     p.add_argument("--limit", type=int, default=80, metavar="N", help="lines to print; default 80")
     p.add_argument("--project", type=Path, default=Path("."), metavar="DIR", help="the project's folder; default: this one")
     p.add_argument("--toolchain", metavar="NAME", help="the rustup toolchain, such as nightly")
-    a = p.parse_args()
+    a = p.parse_intermixed_args()  # so that the pattern can also follow --items
     try:
         if not a.project.is_dir():
             raise cargo.Refusal(f"{a.project} is not a folder")
@@ -147,8 +235,11 @@ def main():
             print(f"other versions in the project: {', '.join(o['version'] for o in others)}")
         if not pattern and not a.items:
             return 0
-        files = source_files(folder, a.file, Path(about["target_directory"]))
+        left_out = []
+        files = source_files(folder, a.file, Path(about["target_directory"]), left_out)
         found = list(items(files, pattern, a.private) if a.items else search(files, pattern))
+        if left_out:
+            print(f"left out, because they are links that lead out of the crate: {', '.join(left_out)}")
     except re.error as error:
         print(f"crate_source cannot run: the pattern is not a regular expression: {error}", file=sys.stderr)
         return 2

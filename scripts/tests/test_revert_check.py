@@ -1,15 +1,16 @@
 """Does a test guard a fix? The files must come back byte for byte in every case."""
 import json
-import os
+import shutil
+import subprocess
 import sys
-import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from support import GOOD, TEST, Folder, needs_cargo, package  # noqa: E402
+from support import GOOD, SCRIPTS, TEST, Folder, needs_cargo, package  # noqa: E402
 
-import apply_edits as edits  # noqa: E402
+import project_hold as holds  # noqa: E402
 import revert_check  # noqa: E402
 
 
@@ -29,7 +30,7 @@ class Verdicts(Folder):
         self.put("undo.json", json.dumps(wanted))
         status, out = self.run_script("revert_check.py", "undo.json", *(arguments or ("--filter", "adds")))
         self.assertEqual(self.lib.read_bytes(), self.before, out)
-        self.assertFalse(revert_check.saved_folder(self.folder / "target").exists(), out)
+        self.assertFalse((self.folder / holds.FOLDER).exists(), out)
         return status, out
 
     def test_a_guarded_fix(self):
@@ -77,6 +78,73 @@ class Verdicts(Folder):
         status, out = self.verdict(undo("one", "two", "notes.rs"))
         self.assertEqual(status, 2, out)
         self.assertIn("used an old build", out)
+        self.put("inner/Cargo.toml", package("inner", more="\n[workspace]\n"))
+        self.put("inner/src/lib.rs", "one\n")
+        status, out = self.verdict([*undo(), *undo("one", "two", "inner/src/lib.rs")])
+        self.assertEqual(status, 2, out)
+
+    def test_every_changed_package_must_be_compiled(self):
+        self.put("Cargo.toml", package("demo", more='\n[workspace]\nmembers = ["inner"]\n'))
+        self.put("inner/Cargo.toml", package("inner"))
+        self.put("inner/src/lib.rs", "//! one\n")
+        status, out = self.verdict([*undo(), *undo("one", "two", "inner/src/lib.rs")], "-p", "demo", "--filter", "adds")
+        self.assertEqual(status, 2, out)
+        self.assertRegex(out, r"instead of the changed file .*inner.src.lib\.rs")
+
+    def test_the_project_is_held_until_the_second_test_has_ended(self):
+        self.put("undo.json", json.dumps(undo()))
+        seen, real = [], revert_check.test
+
+        def test(*arguments):
+            with self.assertRaisesRegex(holds.Busy, "is running"):
+                holds.Hold(self.folder)
+            seen.append(self.lib.read_bytes() == self.before)
+            return real(*arguments)
+        with mock.patch.object(revert_check, "test", test), mock.patch("builtins.print"):
+            status = revert_check.check([str(self.folder / "undo.json"), "--filter", "adds", "--project", str(self.folder)])
+        self.assertEqual((status, seen), (0, [False, True]))
+        holds.Hold(self.folder).release()
+
+    def test_cargo_clean_in_the_middle_loses_nothing(self):
+        self.put("undo.json", json.dumps(undo()))
+
+        def test(*_):
+            shutil.rmtree(self.folder / "target")
+            raise KeyboardInterrupt
+        with mock.patch.object(revert_check, "test", test), mock.patch("builtins.print"), self.assertRaises(KeyboardInterrupt):
+            revert_check.check([str(self.folder / "undo.json"), "--filter", "adds", "--project", str(self.folder)])
+        self.assertEqual(self.lib.read_bytes(), self.before)
+        self.assertFalse((self.folder / holds.FOLDER).exists())
+
+    def test_a_check_from_a_member_holds_the_whole_workspace(self):
+        self.put("ws/Cargo.toml", '[workspace]\nmembers = ["one"]\nresolver = "2"\n')
+        self.put("ws/one/Cargo.toml", package("one"))
+        self.put("ws/one/src/lib.rs", GOOD + TEST)
+        self.put("undo.json", json.dumps(undo()))
+        hold = holds.Hold(self.folder / "ws")
+        status, out = self.run_script("revert_check.py", "undo.json", "--filter", "adds", "--project", "ws/one")
+        self.assertEqual(status, 2, out)
+        self.assertIn("is running", out)
+        hold.release()
+        status, out = self.run_script("revert_check.py", "--filter", "adds", "undo.json", "--project", "ws/one")
+        self.assertEqual(status, 0, out)
+        self.assertIn("put back: one/src/lib.rs", out)
+
+    def test_a_broken_manifest_points_to_restore(self):
+        hold = holds.Hold(self.folder)
+        hold.save(self.folder, [])
+        hold.handle.close()
+        self.put("Cargo.toml", "[package\n")
+        self.put("undo.json", json.dumps(undo()))
+        self.assertIn("--restore puts its files back", self.run_script("revert_check.py", "undo.json", "--filter", "adds")[1])
+
+    def test_the_scripts_leave_no_bytecode(self):
+        copy = self.folder / "scripts"
+        shutil.copytree(SCRIPTS, copy, ignore=shutil.ignore_patterns("__pycache__", "tests"))
+        for name in ("revert_check.py", "rust_check.py", "crate_source.py"):
+            subprocess.run([sys.executable, str(copy / name), "--help"], capture_output=True, check=True,
+                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        self.assertFalse((copy / "__pycache__").exists())
 
     def test_a_crash_counts_as_a_failure(self):
         self.crate(GOOD.replace("a + b", "if a == 1 { a + b } else { 0 }") + TEST)
@@ -84,41 +152,6 @@ class Verdicts(Folder):
         status, out = self.verdict(undo("if a == 1 { a + b } else { 0 }", "std::process::abort()"))
         self.assertEqual(status, 0, out)
         self.assertIn("stopped without a result", out)
-
-
-class Restore(Folder):
-    def start(self):
-        path = self.put("a.rs", "fixed\n")
-        changes, _ = edits.plan([{"file": "a.rs", "old": "fixed", "new": "undone"}], self.folder)
-        folder = revert_check.saved_folder(self.folder / "target")
-        revert_check.save(folder, changes)
-        edits.write(changes)
-        return path, folder, changes
-
-    def test_a_cut_off_run_is_put_back(self):
-        path, folder, changes = self.start()
-        with self.assertRaises(revert_check.cargo.Refusal):
-            revert_check.save(folder, changes)
-        self.assertEqual(revert_check.restore(folder), [])
-        self.assertEqual(path.read_bytes(), b"fixed\n")
-        self.assertFalse(folder.exists())
-
-    def test_a_file_someone_changed_is_left_alone(self):
-        path, folder, _ = self.start()
-        path.write_bytes(b"new work\n")
-        self.assertIn("was changed during the check", revert_check.restore(folder)[0])
-        self.assertEqual(path.read_bytes(), b"new work\n")
-        self.assertEqual((folder / "0.fixed").read_bytes(), b"fixed\n")
-
-    def test_a_slow_clock_is_waited_for(self):
-        path, folder, _ = self.start()
-        late = time.time() - 0.3
-        os.utime(path, (late, late))
-        self.assertIsNone(revert_check.make_newer([path], folder))
-        self.assertGreater(path.stat().st_mtime_ns, (folder / "clock").stat().st_mtime_ns)
-        self.assertEqual(path.read_bytes(), b"undone\n")
-        os.utime(path, (late - 500, late - 500))
-        self.assertIn("behind", revert_check.make_newer([path], folder))
 
 
 if __name__ == "__main__":

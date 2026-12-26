@@ -58,7 +58,7 @@ Every named step runs even when an earlier one failed. `--fail-fast` stops at th
 | Features, target and profile | `build --release --features window --target x86_64-pc-windows-msvc` |
 | Any other cargo option | `test --cargo-arg=--profile=ci` |
 
-A filter that matches no test fails the step, because cargo itself would report success for zero tests. A test program with a `main` function of its own may print no totals; then its exit code decides.
+A filter that leaves no test to run fails the step, also one after `--`, because cargo itself would report success for zero tests. A test program with a `main` function of its own may print no totals; then its exit code decides.
 
 ## Save a project's own arguments
 
@@ -71,7 +71,7 @@ default = ["fmt", "clippy", "test", "--deny-warnings"]
 window = ["build", "--release", "-p", "planner-app", "--features", "window"]
 ```
 
-`always` is added to every run. `default` is used when you name no step and no set. Any other name is a set: `rust_check.py --set window`. Arguments that name no step get `fmt`, `clippy` and `test`. A single package can use `[package.metadata.rust-check]`. Add this table only when the project's owner agrees to it.
+`always` is added to every run. `default` is used when you name no step and no set. Any other name is a set: `rust_check.py --set window`. Arguments that name no step get `fmt`, `clippy` and `test`. Each list can end with `--` and arguments for the test programs. A single package can use `[package.metadata.rust-check]`. Add this table only when the project's owner agrees to it.
 
 ## Check on Linux from Windows
 

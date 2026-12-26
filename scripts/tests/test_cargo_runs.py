@@ -1,7 +1,11 @@
 """Reading cargo's output, and the arguments for a run inside WSL. No cargo needed."""
 import json
 import os
+import shutil
+import subprocess
 import sys
+import time
+import tracemalloc
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -18,7 +22,15 @@ def message(level, text, rendered=None):
 
 
 def read(*lines, code=101):
-    return cargo.read_output("\n".join(lines), cargo.Run(code, 1.0, Path("x.log")))
+    run = cargo.Run(code, 1.0)
+    reader = cargo.Reader(run)
+    run.shown = [reader.read(line) for line in lines]
+    reader.finish()
+    return run
+
+
+def summary(passed=0, failed=0, ignored=0, filtered=0):
+    return f"test result: ok. {passed} passed; {failed} failed; {ignored} ignored; 0 measured; {filtered} filtered out"
 
 
 FINISHED = '{"reason":"build-finished","success":true}'
@@ -35,35 +47,54 @@ class Output(unittest.TestCase):
     def test_lines_after_the_build_belong_to_the_programs(self):
         run = read(FINISHED, message("error", "printed by a test"), "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out")
         self.assertEqual(run.count("error"), 0)
-        self.assertEqual(cargo.read_tests(run).passed, 1)
-
-    def test_a_separator_inside_a_message_does_not_split_it(self):
-        self.assertEqual(read(message("error", "a\u2028b"), FINISHED).diagnostics[0]["text"], "a\u2028b")
+        self.assertEqual(run.tests.passed, 1)
 
     def test_totals_and_failures_over_several_programs(self):
         run = read(FINISHED, "running 2 tests", "test a::fails ... FAILED", "test a::works ... ok", "", "failures:", "",
                    "---- a::fails stdout ----", "said this", "    indented", "", "", "failures:", "    a::fails", "",
                    "test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s", "",
                    "     Running tests/b.rs", "test result: ok. 4 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out")
-        tests = cargo.read_tests(run)
-        self.assertEqual((tests.passed, tests.failed, tests.ignored), (5, 1, 2))
-        self.assertEqual({k: v.strip() for k, v in tests.failures.items()}, {"a::fails": "said this\n    indented"})
+        tests = run.tests
+        self.assertEqual((tests.passed, tests.failed, tests.ignored, tests.filtered, tests.programs), (5, 1, 2, 3, 2))
+        self.assertEqual({k: str(v) for k, v in tests.failures.items()}, {("", "a::fails"): "said this\n    indented"})
+
+    def test_the_same_name_in_two_programs(self):
+        def failing(program, text):
+            return [f"     Running {program}", "running 1 test", "", "failures:", "", "---- adds stdout ----", text, "error: said by a test",
+                    "", "failures:", "    adds", "", summary(failed=1)]
+        run = read(FINISHED, *failing("unittests src/lib.rs (a.exe)", "one"), *failing("tests/b.rs (b.exe)", "two"),
+                   "   Doc-tests demo", "failures:", "    src/lib.rs - f (line 3)")
+        self.assertEqual({k: str(v).split("\n")[0] for k, v in run.tests.failures.items()}, {
+            ("unittests src/lib.rs (a.exe)", "adds"): "one", ("tests/b.rs (b.exe)", "adds"): "two",
+            ("Doc-tests demo", "src/lib.rs - f (line 3)"): ""})
+        self.assertEqual(run.errors, [])
+
+    def test_the_output_of_passed_tests_is_no_failure(self):
+        run = read(FINISHED, "successes:", "", "---- good stdout ----", "fine", "", "", "successes:", "    good", "",
+                   "failures:", "", "---- bad stdout ----", "broken", "", "", "failures:", "    bad", "", summary(1, 1),
+                   "failures:", "    other", summary(0, 1))
+        self.assertEqual({name: str(text) for (_, name), text in run.tests.failures.items()}, {"bad": "broken", "other": ""})
+
+    def test_a_long_text_keeps_its_start_and_its_end(self):
+        lines = [str(n) for n in range(1000)]
+        short = cargo.clip("\n".join(lines), 12).split("\n")
+        self.assertEqual(short, [*lines[:4], "... 988 lines left out; the log has them", *lines[-8:]])
+        self.assertEqual(cargo.clip("\n".join(lines[:12]), 12), "\n".join(lines[:12]))
 
     def test_cargo_errors_leave_out_what_the_compiler_said_already(self):
         run = read("error: could not compile `a` (lib) due to 1 previous error", "", "error: failed to run custom build command for `b`", "",
                    "Caused by:", "  exit code: 1", "warning: build failed, waiting")
-        errors = cargo.cargo_errors(run)
-        self.assertEqual(len(errors), 1)
-        self.assertIn("exit code: 1", errors[0])
+        self.assertEqual(len(run.errors), 1)
+        self.assertIn("exit code: 1", run.errors[0])
 
     def test_a_crash_shows_what_came_before_it(self):
         run = read(FINISHED, "running 1 test", "thread 'x' has overflowed its stack", "error: test failed, to rerun pass `--lib`", "",
                    "Caused by:", "  process didn't exit successfully")
-        self.assertIn("has overflowed its stack", cargo.cargo_errors(run)[0])
+        self.assertIn("has overflowed its stack", run.errors[0])
 
     def test_a_chain_of_causes_is_shown_once(self):
         run = read("error: failed to get `a`", "", "Caused by:", "  failed to load", "", "Caused by:", "  no such file")
-        self.assertEqual(cargo.cargo_errors(run),
+        self.assertEqual(run.errors,
                          ["error: failed to get `a`\n\nCaused by:\n  failed to load\n\nCaused by:\n  no such file"])
 
     def test_cargo_words_warnings_of_its_own(self):
@@ -76,22 +107,67 @@ class Output(unittest.TestCase):
             "warning: unused dependency\n --> Cargo.toml:8:1\n  |\n8 | b = \"1\"", "warning: a@0.1.0: said by build.rs"])
 
     def test_colors_are_removed(self):
-        self.assertEqual(read("\x1b[1m\x1b[31merror\x1b[0m: x").lines, ["error: x"])
+        self.assertEqual(read("\x1b[1m\x1b[31merror\x1b[0m: x").shown, ["error: x"])
+
+    def test_every_form_of_a_difference_names_the_file(self):
+        for line in ("Diff in /x/a b.rs:12:", "Diff in /x/a b.rs at line 12:", "Diff in \\\\?\\/x/a b.rs:12:"):
+            self.assertEqual(list(read(line, line).unformatted), ["/x/a b.rs"])
 
 
-class Wsl(unittest.TestCase):
+class Programs(support.Folder):
+    """run_cargo with a Python program in the place of cargo."""
+
+    def run_program(self, code):
+        with mock.patch.object(cargo, "cargo_program", return_value=[sys.executable, "-c", code]):
+            return cargo.run_cargo([], self.folder, self.folder / "logs/x.log")
+
+    def test_a_separator_inside_a_message_does_not_split_it(self):
+        line = message("error", "a\u2028b")
+        run = self.run_program(f"import sys; sys.stdout.buffer.write({(line + chr(10) + FINISHED).encode()!r})")
+        self.assertEqual((run.diagnostics[0]["text"], run.built), ("a\u2028b", True))
+
+    def test_a_very_long_output_is_not_held_in_memory(self):
+        code = f"print({FINISHED!r})\nfor i in range(300): print(('x' * 99 + chr(10)) * 1000, end='')\nprint({summary(passed=7)!r})"
+        tracemalloc.start()
+        self.addCleanup(tracemalloc.stop)
+        run = self.run_program(code)
+        self.assertLess(tracemalloc.get_traced_memory()[1], 5_000_000)
+        self.assertEqual(run.tests.passed, 7)
+        with open(self.folder / "logs/x.log", encoding="utf-8") as log:
+            self.assertEqual(sum(line == "x" * 99 + "\n" for line in log), 300_000)
+
+    def test_a_program_that_goes_on_printing_does_not_hold_the_result(self):
+        endless = ("import time\nend = time.monotonic() + 8\nwhile time.monotonic() < end:\n"
+                   "    print('x\\n' * 3000, flush=True); time.sleep(0.004)")
+        began = time.monotonic()
+        self.run_program(f"import subprocess, sys, time; subprocess.Popen([sys.executable, '-c', {endless!r}], stdout=sys.stdout, "
+                         f"creationflags={cargo.HIDDEN}); time.sleep(0.5)")
+        self.assertIn("x\n", (self.folder / "logs/x.log").read_text("utf-8"))
+        self.assertLess(time.monotonic() - began, 6)
+
+
+class Wsl(support.Folder):
     def test_paths_are_marked_and_windows_options_left_out(self):
         argv = ["test", "--wsl", "Ubuntu", "--wsl-user=me", "--project", "old", "undo.json", "-p", "core", "--", "--wsl"]
         got = cargo.wsl_arguments(argv, Path("here"), ["undo.json"])
         here = str(Path("here").resolve()).replace("\\", "/")
         undo = str(Path("undo.json").resolve()).replace("\\", "/")
-        self.assertEqual(got, ["test", f"win:{undo}", "-p", "core", "--project", f"win:{here}", "--", "--wsl"])
+        self.assertEqual(got, ["t:test", f"p:{undo}", "t:-p", "t:core", "t:--project", f"p:{here}", "t:--", "t:--wsl"])
+
+    @unittest.skipUnless(shutil.which("bash") and os.name != "nt", "needs bash and its own way of starting programs")
+    def test_every_argument_arrives_as_it_was_given(self):
+        given = ["p:foo", "t:foo", "win:foo", "", "a b", "$HOME", "*", "line\nbreak", "\\", "'\""]
+        script = self.put("show_arguments.py", "import json, sys; print(json.dumps(sys.argv[1:]))")
+        start = 'wslpath() { echo "/translated$2"; }; ' + cargo.WSL_START
+        marked = [f"t:{script}", *cargo.wsl_arguments(["x", "--", *given], Path("/here"))]
+        done = subprocess.run(["bash", "-c", start, "start", *marked], capture_output=True, text=True)
+        self.assertEqual(json.loads(done.stdout), ["x", "--project", "/translated/here", "--", *given], done.stderr)
 
     def test_a_log_folder_is_a_path_and_a_filter_is_not(self):
         logs = str(Path("logs").resolve()).replace("\\", "/")
         for given in (["--log-dir", logs], [f"--log-dir={logs}"]):
             got = cargo.wsl_arguments([*given, "--filter", "None"], Path("here"))
-            self.assertEqual(got[:4], ["--log-dir", f"win:{logs}", "--filter", "None"])
+            self.assertEqual(got[:4], ["t:--log-dir", f"p:{logs}", "t:--filter", "t:None"])
 
     @unittest.skipUnless(os.name == "nt", "--wsl is for Windows")
     def test_a_run_that_wsl_cannot_start_is_no_result(self):

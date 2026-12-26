@@ -31,7 +31,14 @@ src/agent.rs:123: pub fn config_builder() -> ConfigBuilder<AgentScope>   [impl A
 src/config.rs:247: pub fn new_agent(&self) -> Agent   [impl Config]
 ```
 
-The search covers `.rs`, `.toml` and `.md` files. Open the file at the line it names for the whole code. The list is read from the text, so items that a macro makes and names passed on with `pub use` are missing from it, and a public item in a private module is in it.
+The search covers `.rs`, `.toml` and `.md` files. Open the file at the line it names for the whole code. Links that lead out of the crate's folder are not followed; the script names them.
+
+The list of public items is read from the text:
+
+- The functions, types and constants of a public trait are in it. Those of an `impl` for a trait are not; look at the trait.
+- A `macro_rules!` macro is in it when it has `#[macro_export]`.
+- Items that a macro makes and names passed on with `pub use` are missing.
+- A public item in a private module is in it, although other crates cannot reach it there.
 
 ## Several versions in one project
 

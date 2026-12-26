@@ -4,12 +4,14 @@ The scripts need Python 3.10 or newer and use only its standard library. All of 
 
 | Script | Programs it starts | Files it writes |
 | --- | --- | --- |
-| `rust_check.py` | `cargo`, and through it the project's build scripts, procedural macros and tests. `taskkill` on Windows, when `--timeout` ends a run. With `--wsl`, `wsl.exe`, which starts the script again in Linux. | cargo's own target folder, and logs in its `rust-check` folder or in `--log-dir`. It keeps the last 20 runs in `rust-check`. |
-| `apply_edits.py` | None. | The files that the edits name, inside `--root`. |
+| `rust_check.py` | `cargo`, and through it the project's build scripts, procedural macros and tests. `taskkill` on Windows, when `--timeout` ends a run. With `--wsl`, `wsl.exe`, which starts the script again in Linux. | cargo's own target folder, `Cargo.lock` as with any cargo command, and logs in the target folder's `rust-check` folder or in `--log-dir`. It keeps the last 20 runs in `rust-check`. |
+| `apply_edits.py` | None. | The files that the edits name, inside `--root`, and temporary files beside them while it works. |
 | `crate_source.py` | `cargo metadata --frozen` and `cargo -vV`, which only read. | None. |
-| `revert_check.py` | The same as `rust_check.py`. | The files that the edits name, for the length of one test run. Copies and logs in the `revert-check` folder of the target folder. |
+| `revert_check.py` | The same as `rust_check.py`. | The files that the edits name, for the length of one test run. Copies of them in the folder `.revert-check` of the workspace. The target folder and `Cargo.lock` like `rust_check.py`, with its logs in `revert-check`. |
 
-`cargo_runs.py` holds the code that the other scripts share. It has no command line.
+`cargo_runs.py` and `project_hold.py` hold code that the other scripts use. They have no command line.
+
+cargo creates `Cargo.lock` when it is missing and updates it when `Cargo.toml` asks for something else. With `--locked` it fails instead.
 
 ## Network
 
