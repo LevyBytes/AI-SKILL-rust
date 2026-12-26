@@ -1,0 +1,47 @@
+"""Throwaway crates and script runs for the tests. The crates have no dependencies, so cargo needs no network."""
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+SCRIPTS = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(SCRIPTS))
+
+needs_cargo = unittest.skipUnless(shutil.which("cargo"), "cargo is not on PATH")
+PACKAGE = '[package]\nname = "{name}"\nversion = "{version}"\nedition = "2021"\n'
+GOOD = "pub fn add(a: i32, b: i32) -> i32 {\n    a + b\n}\n"
+TEST = ("\n#[cfg(test)]\nmod tests {\n    use super::*;\n\n    #[test]\n    fn adds() {\n"
+        "        assert_eq!(add(1, 2), 3);\n    }\n}\n")
+
+
+def package(name, version="0.1.0", more=""):
+    return PACKAGE.format(name=name, version=version) + more
+
+
+class Folder(unittest.TestCase):
+    """A test with a folder of its own, removed afterwards."""
+
+    def setUp(self):
+        self.folder = Path(tempfile.mkdtemp(prefix="rust-scripts-")).resolve()
+        self.addCleanup(shutil.rmtree, self.folder, ignore_errors=True)
+
+    def put(self, name, text):
+        path = self.folder / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(text if isinstance(text, bytes) else text.encode())
+        return path
+
+    def crate(self, lib=GOOD + TEST, more=""):
+        self.put("Cargo.toml", package("demo", more=more))
+        self.put("src/lib.rs", lib)
+
+    def run_script(self, name, *arguments, stdin=None, env=None):
+        """Exit status and output of a script, run as a user runs it, from the test's folder."""
+        clean = {k: v for k, v in os.environ.items() if k not in ("CARGO_TARGET_DIR", "RUSTFLAGS", "CARGO_BUILD_TARGET")}
+        command = [sys.executable, "-B", str(SCRIPTS / name), *map(str, arguments)]
+        done = subprocess.run(command, cwd=self.folder, input=stdin, capture_output=True, env={**clean, **(env or {})},
+                              creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0), timeout=300)
+        return done.returncode, (done.stdout + done.stderr).decode("utf-8", "replace").replace("\r\n", "\n")

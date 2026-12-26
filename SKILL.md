@@ -1,15 +1,23 @@
 ---
 name: rust
-description: "Use when writing, reviewing, debugging or learning Rust 1.100: ownership, borrowing, lifetimes, traits, generics, closures, async, macros, modules or `unsafe`; std, core and alloc APIs, `no_std` and SIMD intrinsics; exact language and layout rules; Cargo manifests, dependencies, features, workspaces, build scripts and commands; `rustc` options, lints, target triples and compiler errors such as E0382, E0277 or E0499; Clippy lints, rustfmt style, rustdoc and doctests; editions and migration; nightly features and `-Z` flags; FFI, embedded microcontrollers, procedural macros, release history, or work on the compiler itself. Not for documentation of third-party crates on docs.rs."
+description: "Use when writing, reviewing, debugging or learning Rust 1.100: ownership, borrowing, lifetimes, traits, generics, closures, async, macros, modules or `unsafe`; std, core and alloc APIs, `no_std` and SIMD intrinsics; exact language and layout rules; Cargo manifests, dependencies, features, workspaces, build scripts and commands; `rustc` options, lints, target triples and compiler errors such as E0382, E0277 or E0499; Clippy lints, rustfmt style, rustdoc and doctests; editions and migration; nightly features and `-Z` flags; FFI, embedded microcontrollers, procedural macros, release history, or work on the compiler itself; or when running a project's format, Clippy and test checks, making exact edits in several files, or reading a dependency's source. Not for documentation of third-party crates on docs.rs."
 license: Apache-2.0
 metadata:
   skill-type: "collection"
-  last-updated: "2026-12-23"
+  last-updated: "2026-12-25"
 ---
 
 # Context Router
 
-Pages copy the official documentation of Rust 1.100.1 word for word. In a `rust` example, lines starting with `# ` are setup that the published docs hide, and labels such as `compile_fail` or `no_run` say how upstream tests it. Folder and file names follow item names, so a search for `hash-map` or `e0382` in file names, or for a method name in file names or `topics.json` files, leads straight to a page.
+Pages copy the official documentation of Rust 1.100.1 word for word, except those about the skill's own scripts. In a `rust` example, lines starting with `# ` are setup that the published docs hide, and labels such as `compile_fail` or `no_run` say how upstream tests it. Folder and file names follow item names, so a search for `hash-map` or `e0382` in file names, or for a method name in file names or `topics.json` files, leads straight to a page.
+
+**Run scripts on a project**
+
+- Open when checking a project's format, lints, build, tests or documentation, on Windows, Linux or in WSL, or when finding a test that fails now and then. [Check rounds with `rust_check.py`](references/project-scripts/check-rounds.md).
+- Open when one change touches several places or files and each old text is known exactly. [Exact edits in several files with `apply_edits.py`](references/project-scripts/exact-text-edits.md).
+- Open when the answer is in a dependency's code: a signature, an edge case or a feature, in the version the project uses. [A dependency's source with `crate_source.py`](references/project-scripts/dependency-source.md).
+- Open when a fix has a test and it is not shown yet that the test fails without the fix. [Show that a test guards a fix with `revert_check.py`](references/project-scripts/test-that-guards-a-fix.md).
+- Open when judging a script before running it: its requirements, the programs it starts, the files it writes, its network use and its tests. [What the project scripts need, start and write](references/project-scripts/what-the-scripts-need-and-touch.md).
 
 **Learn and write Rust**
 

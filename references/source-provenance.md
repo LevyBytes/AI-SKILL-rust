@@ -1,6 +1,6 @@
 # Source provenance
 
-This skill copies the official documentation of Rust 1.100.1 and arranges it for coding agents. It is not a product of the Rust project, and the Rust project does not endorse it.
+This skill copies the official documentation of Rust 1.100.1 and arranges it for coding agents. The files in `scripts/` and the pages in [`project-scripts`](project-scripts/INDEX.md) are the skill's own. It is not a product of the Rust project, and the Rust project does not endorse it.
 
 - Release: Rust 1.100.1, commit [`20ddd01716a87c0fcf06ae4752d85a4abc15bcdf`](https://github.com/rust-lang/rust/tree/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf).
 - Archive: `rustc-1.100.1-src.tar.xz` from `static.rust-lang.org`, checked against its published SHA-256.

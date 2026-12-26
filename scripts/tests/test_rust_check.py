@@ -1,0 +1,173 @@
+"""Check rounds on real crates: the last line and the exit status must tell the truth."""
+import sys
+import time
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from support import GOOD, TEST, Folder, needs_cargo, package  # noqa: E402
+
+import cargo_runs as cargo  # noqa: E402
+import rust_check  # noqa: E402
+
+FAILING = GOOD + TEST.replace("3);", '4, "sums");')
+
+
+class SavedArguments(unittest.TestCase):
+    def read(self, argv, saved):
+        return rust_check.arguments(argv, saved)
+
+    def test_always_default_and_sets(self):
+        saved = {"always": ["--locked"], "default": ["test", "--", "--ignored"], "window": ["build", "--features", "window"]}
+        a = self.read([], saved)
+        self.assertEqual((a.steps, a.locked, a.program), (["test"], True, ["--ignored"]))
+        a = self.read(["--set", "window", "test", "-p", "app"], saved)
+        self.assertEqual((a.steps, a.features, a.package, a.locked, a.program), (["build", "test"], ["window"], ["app"], True, []))
+        a = self.read(["fmt", "-p", "x", "clippy"], saved)
+        self.assertEqual((a.steps, a.features, a.locked), (["fmt", "clippy"], [], True))
+        saved = {"always": ["--locked", "--", "--test-threads=1"], "default": ["build"], "one": ["test", "--", "--ignored"]}
+        a = self.read([], saved)
+        self.assertEqual((a.steps, a.locked, a.program), (["build"], True, ["--test-threads=1"]))
+        a = self.read(["--set", "one", "--", "name"], saved)
+        self.assertEqual((a.steps, a.program), (["test"], ["--test-threads=1", "--ignored", "name"]))
+        for argv, saved in (([], {}), (["--set", "one"], {"one": ["-p", "app"]}), ([], {"default": ["--locked"]})):
+            self.assertEqual(self.read(argv, saved).steps, ["fmt", "clippy", "test"])
+
+    def test_refused(self):
+        for argv, saved, said in ((["--set", "x"], {"y": []}, "it has: y"), (["--set", "always"], {"always": []}, "no set named"),
+                                  ([], {"default": "fmt"}, "list of strings"), (["lint"], {}, "unknown step lint"),
+                                  ([], {"always": ["--project=x"]}, "cannot hold"), (["test", "--repeat", "0"], {}, "at least 1")):
+            with self.assertRaises(cargo.Refusal) as caught:
+                self.read(argv, saved)
+            self.assertIn(said, str(caught.exception))
+
+
+@needs_cargo
+class Rounds(Folder):
+    def check(self, *arguments):
+        status, out = self.run_script("rust_check.py", *arguments)
+        return status, out, out.strip().split("\n")[-1]
+
+    def test_a_clean_project_passes(self):
+        self.crate()
+        status, out, last = self.check("--offline")
+        self.assertEqual((status, last), (0, "RESULT: passed (fmt, clippy, test)"), out)
+        self.assertIn("1 passed, 0 failed, 0 ignored", out)
+
+    def test_every_step_runs_and_each_problem_is_shown_once(self):
+        self.crate("pub fn add(a: i32, b: i32) -> i32 { a + b }\npub fn f() { let unused = 1; }\n" + TEST.replace("3);", '4, "sums");'))
+        before = (self.folder / "src/lib.rs").read_bytes()
+        status, out, last = self.check()
+        self.assertEqual((status, last), (1, "RESULT: FAILED (fmt, test)"), out)
+        self.assertRegex(out, r"fmt +FAILED .*1 file to format: src.lib\.rs")
+        self.assertEqual(out.count("unused variable"), 1)
+        self.assertIn("test tests::adds\n", out)
+        self.assertIn("left: 3", out)
+        self.assertEqual((self.folder / "src/lib.rs").read_bytes(), before)
+        logs = Path(next(line for line in out.split("\n") if line.startswith("logs: "))[6:])
+        self.assertIn("exit code 101", (logs / "3-test.log").read_text("utf-8"))
+
+    def test_a_compile_error_fails_the_test_step(self):
+        self.crate('pub fn n() -> u32 {\n    "x"\n}\n')
+        status, out, last = self.check("test")
+        self.assertEqual((status, last), (1, "RESULT: FAILED (test)"))
+        self.assertIn("error[E0308]", out)
+        self.assertNotIn("0 passed", out)
+
+    def test_a_filter_that_matches_nothing_fails(self):
+        self.crate(GOOD + TEST.replace("#[test]", "#[test]\n    #[ignore]"))
+        self.assertIn("no test matched", self.check("test", "--filter", "nosuch")[1])
+        status, out, _ = self.check("test", "--filter", "adds")
+        self.assertEqual(status, 1)
+        self.assertIn("add -- --ignored", out)
+        status, out, _ = self.check("test", "--", "nosuch")
+        self.assertEqual(status, 1, out)
+        self.assertIn("no test matched", out)
+        self.assertEqual(self.check("test", "--filter", "adds", "--", "--ignored")[0], 0)
+
+    def test_a_test_program_without_totals(self):
+        self.crate(more='\n[[test]]\nname = "own"\nharness = false\n')
+        self.put("tests/own.rs", "fn main() {}\n")
+        status, out, _ = self.check("test", "--test", "own")
+        self.assertEqual(status, 0, out)
+        self.assertIn("gave no totals", out)
+        self.assertEqual(self.check("test", "--test", "own", "--filter", "nosuch")[0], 1)
+
+    def test_totals_cover_every_test_program(self):
+        self.crate(FAILING)
+        self.put("tests/outside.rs", "#[test]\nfn works() {\n    assert_eq!(demo::add(2, 2), 4);\n}\n")
+        self.assertIn("1 passed, 1 failed", self.check("test")[1])
+        self.put("tests/outside.rs", 'mod tests {\n    #[test]\n    fn adds() {\n        panic!("from outside");\n    }\n}\n')
+        out = self.check("test")[1]
+        self.assertRegex(out, r"test tests::adds in unittests src.lib\.rs .*\n(.*\n)+?.*left: 3")
+        self.assertRegex(out, r"test tests::adds in tests.outside\.rs .*\n(.*\n)+?from outside")
+
+    def test_denied_warnings(self):
+        self.crate("fn unused() {}\n")
+        self.assertEqual(self.check("check")[0], 0)
+        status, out, _ = self.check("check", "--deny-warnings")
+        self.assertEqual(status, 1)
+        self.assertIn("1 warning; warnings are denied", out)
+        self.crate(more="\n[profile.release]\nnonsense = 1\n")
+        self.assertIn("unused manifest key", self.check("check")[1])
+        self.assertEqual(self.check("check", "--deny-warnings")[0], 1)
+
+    def test_repeats_count_the_failed_runs(self):
+        body = ('let n = std::fs::read_to_string("count").map_or(0, |t| t.len());\n        '
+                'std::fs::write("count", "x".repeat(n + 1)).unwrap();\n        assert!(n % 2 == 0, "odd run");')
+        self.crate(GOOD + TEST.replace("assert_eq!(add(1, 2), 3);", body))
+        status, out, _ = self.check("test", "--lib", "--repeat", "4")
+        self.assertEqual(status, 1)
+        self.assertIn("2 of 4 runs failed", out)
+        self.assertIn("test tests::adds (failed in 2 of 4 runs)", out)
+
+    def test_a_run_that_cannot_start_is_not_repeated(self):
+        self.crate()
+        self.assertIn("1 of 1 runs failed", self.check("test", "--test", "nosuch", "--repeat", "3")[1])
+
+    def test_the_time_limit_ends_the_test_program(self):
+        beat = ('for i in 0..1200 {\n            std::fs::write("beat", i.to_string()).unwrap();\n'
+                '            std::thread::sleep(std::time::Duration::from_millis(100));\n        }')
+        self.crate(GOOD + TEST.replace("assert_eq!(add(1, 2), 3);", beat))
+        self.check("test", "--cargo-arg=--no-run")
+        status, out, _ = self.check("test", "--timeout", "4")
+        self.assertEqual(status, 1)
+        self.assertIn("stopped after 4 s", out)
+        last = (self.folder / "beat").read_bytes()
+        time.sleep(1)
+        self.assertEqual((self.folder / "beat").read_bytes(), last)
+
+    def test_a_program_left_running_does_not_hold_the_check(self):
+        python = sys.executable.replace("\\", "/")
+        body = f'std::process::Command::new("{python}").args(["-c", "import time; time.sleep(40)"]).spawn().unwrap();'
+        self.crate(GOOD + TEST.replace("assert_eq!(add(1, 2), 3);", body))
+        status, out, _ = self.check("test", "--lib", "--timeout", "30")
+        self.assertEqual(status, 0, out)
+
+    def test_saved_arguments_and_the_built_program(self):
+        self.crate(more='\n[features]\nwindow = []\n\n[package.metadata.rust-check]\nwindow = ["build", "--features", "window"]\n')
+        self.put("src/main.rs", '#[cfg(not(feature = "window"))]\ncompile_error!("needs window");\n\nfn main() {}\n')
+        self.assertEqual(self.check("build")[0], 1)
+        status, out, last = self.check("--set", "window")
+        self.assertEqual((status, last), (0, "RESULT: passed (build)"), out)
+        self.assertRegex(out, r"demo(\.exe)? \(\d+\.\d MB\)")
+
+    def test_formatting_stays_inside_the_workspace(self):
+        self.put("neighbor/Cargo.toml", package("neighbor"))
+        self.put("neighbor/src/lib.rs", "pub fn  ugly( ){}\n")
+        self.put("here/Cargo.toml", package("demo", more='\n[dependencies]\nneighbor = { path = "../neighbor" }\n'))
+        self.put("here/src/lib.rs", GOOD)
+        self.assertEqual(self.check("fmt", "--project", "here")[0], 0)
+
+    def test_no_project_and_a_bad_manifest(self):
+        status, out, _ = self.check()
+        self.assertEqual(status, 2)
+        self.assertIn("could not find `Cargo.toml`", out)
+        self.put("Cargo.toml", "[package\n")
+        self.assertEqual(self.check()[0], 2)
+        self.put("Cargo.toml", "[workspace]\nmembers = []\n")
+        self.assertIn("has no packages", self.check("fmt")[1])
+
+
+if __name__ == "__main__":
+    unittest.main()
