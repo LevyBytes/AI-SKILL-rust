@@ -34,22 +34,20 @@ Output for one target triple lies one folder deeper, such as `wasm32-unknown-unk
 
 `--part all` covers all of these but `tmp`, because Cargo only makes that folder and the project's own tests fill it. Name it to include it: `--part all,tmp`.
 
-When the last part of a build folder is gone and only Cargo's small note files are left, the script deletes them and the folder too.
+The folder of a profile stays, with nothing but [Cargo's empty lock files](build-output-deletion.md#while-cargo-is-busy), and so does the build folder with Cargo's small note files. The next build uses them again.
 
 ## What stays
 
 - **Anything beside the parts** in a build folder: databases, reports, downloaded models, `criterion` results.
-- **In a profile folder, everything but Cargo's own output:** the folders `build`, `deps`, `examples`, `incremental` and `.fingerprint`, and the finished files. A finished file has a `.d` file of the same name beside it or is a second name of a file in one of those folders. So a program's own data beside it stays, and so do installers in `release/bundle` and libraries that a build script copied there.
-- **Files that look like someone's work** where Cargo never puts any: a `.git` folder, sources, notes, databases, documents and images in `deps`, `examples`, `incremental` or `.fingerprint`. In `build` they go, because build scripts write such files there.
+- **In a profile folder, everything but Cargo's own output:** the folders `build`, `deps`, `examples`, `incremental` and `.fingerprint`, and the finished files. A finished file has a `.d` file of the same name beside it or is a second name of a file in one of those folders. So a program's own data beside it stays, and so do installers in `release/bundle` and libraries that a build script copied there. A `.d` file without its finished file stays too.
+- **Files with a name of their own in Cargo's folders.** Cargo and the compiler give almost every name there a mark, such as `planner-0123456789abcdef.rlib`. A file or folder without such a mark, and without a `.d` file of the same name in `deps` or `examples`, was put there by someone else. Inside a folder that Cargo named, everything goes: build scripts write files with any name there.
 - **Folders with a usual name but without the usual content.** A `doc` folder counts only with the files that rustdoc writes, `package` only with a `.crate` file, and so on. In a project that builds into its own folder, `tmp` is never a part.
-
-A profile folder in which something stays keeps its lock files, so the script finds it again.
 
 A later version of Cargo may add a folder that the script does not know. It then stays and is reported; nothing is lost by that.
 
 ## Links
 
-- A link or a junction is deleted as a link. What it leads to is not touched, and the search does not go through it.
+- A link or a junction is deleted as a link. What it leads to is not touched, and the search does not go through it. When a folder is replaced by a link while the script runs, nothing behind that link is deleted.
 - **Hard links** are several names of one file. When a build linked one of your files into its output, deleting that name leaves your file as it is. The script never changes a file's attributes when the file has a name outside the part.
 
 ## What it cannot see

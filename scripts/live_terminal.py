@@ -200,7 +200,7 @@ class Screen:
     def status(self, text):
         """Show what is going on now in the place of the progress line, at most ten times a second."""
         if self.live and time.monotonic() - self.drawn >= 0.1:
-            width = shutil.get_terminal_size().columns - 1
+            width, text = shutil.get_terminal_size().columns - 1, printable(text)
             self.below = text if len(text) <= width else text[:width - 3] + "..."
             self.drawn = time.monotonic()
             self.put("\r\x1b[K" + self.below)

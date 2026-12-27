@@ -26,7 +26,7 @@ DELETING 31.4 GB in 1 folder for good, without the recycle bin. Press any key to
 ```
 
 1. **The review** shows each part again as it is now, with what stays and what is skipped.
-2. **Each item** is named just before it is deleted, files first and then the empty folders. The names above the line are what is gone, except where `NOT DELETED` and a reason follow.
+2. **Each item** is named just before it is deleted, files first and then the empty folders. The names above the line are what is gone, except where `NOT DELETED` and a reason follow. The folder of a profile, such as `target/debug`, stays with Cargo's lock files, which are empty.
 3. **The progress line** stays at the bottom. It shows how much is done and left, and roughly how long that takes.
 4. **The end** says how much was deleted, how much space the disk had before and has now, and what is still there and why.
 
@@ -34,7 +34,7 @@ DELETING 31.4 GB in 1 folder for good, without the recycle bin. Press any key to
 
 ## Stop it
 
-Press any key, or Ctrl+C. The script looks for a key before every single item, during the review too, so it stops at once and in between two files, never in the middle of one. Shift, Ctrl and Alt alone do not count.
+Press any key, or Ctrl+C. The script looks for a key before every single item, and all the time while it reads folders, so it stops at once and in between two files, never in the middle of one. Shift, Ctrl and Alt alone do not count.
 
 After a stop, only what stands above the progress line is gone. The build folder still works: Cargo's own records are deleted first, so at the next build it sees what is missing and compiles that again. Give the same command again to finish.
 
@@ -44,11 +44,13 @@ Where no key press can arrive, the script refuses to delete anything: with redir
 
 During the deletion the script holds the same locks as Cargo. A build that you start meanwhile prints `Blocking waiting for file lock` and goes on when the part is done. A part that a build is using is skipped, and so is one from which a program is running.
 
+That is also why the lock files stay. A waiting build has them open. Without them in the folder, the next build would not notice the waiting one, and both would write to the same files. The [list](old-build-output.md) leaves out a profile that holds nothing else.
+
 ## Results
 
 | Exit status | Meaning |
 | --- | --- |
-| 0 | Everything you named is gone, apart from files that Cargo did not make. |
+| 0 | Everything you named is gone, apart from files that Cargo did not make and the lock files of a profile. |
 | 1 | Something you named is still there. The end of the output says what and why. |
 | 2 | Nothing was deleted: a wrong name, an unreadable list, or no way to stop it with a key. |
 | 3 | You stopped it. |
@@ -61,6 +63,7 @@ During the deletion the script holds the same locks as Cargo. A build that you s
 | `a program is running from it` | End that program and run the command again. |
 | `NOT DELETED:` with the system's own reason, such as `Access is denied` | Another program has the file open, such as a debugger, a virus scanner, or a terminal that stands in that folder. Close it and run the command again. |
 | `it is read-only, and the same file has another name outside this folder` | A build linked one of your own files into its output. Deleting this name would mean changing your file, so the script leaves it. |
+| `a link has taken the place of this folder` | Someone or something put a link there while the script ran, and following it could delete files elsewhere. Find out what it was, then run the command again. |
 | `it lies on a Windows drive` or `it lies in WSL` | Windows and WSL do not see each other's locks. Run the script on the side where the project is built. |
 | `cannot be read` | Your account may not read the folder. Something else made it, such as a container or another user. |
 

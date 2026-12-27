@@ -18,7 +18,7 @@ python <skill>/scripts/clean_builds.py
 /home/me/kaizen_planner/target
   * debug                                   31.4 GB    14,625 files  2 days ago
       stays, not made by Cargo: notes.db (4.0 MB)
-      incremental                           14.0 GB     1,902 files
+      incremental                           14.0 GB     1,902 files  2 days ago
     release                                  6.1 GB       840 files  12 days ago  programs: planner, planner-cli
     doc                                    402.0 MB     2,310 files  30 days ago
 
@@ -44,7 +44,7 @@ When the folder holds a `Cargo.toml`, the script also asks cargo where the proje
 python <skill>/scripts/clean_builds.py list ~/projects ~/experiments --exclude ~/projects/kaizen_planner
 ```
 
-This finds every build folder below the given ones, whatever its name is, also those that an old setting or a finished task left behind. The largest comes first. With hundreds of thousands of files this can take a minute, and the bottom line shows how far it is. Links are not followed, and `.git` and `node_modules` are not searched. `--exclude` leaves out a folder and can be given several times.
+This finds every build folder below the given ones, whatever its name is, also those that an old setting or a finished task left behind. The largest comes first. With hundreds of thousands of files this can take a minute, and the bottom line shows how far it is. Links are not followed, and `.git` and `node_modules` are not searched. `--exclude` leaves out a folder with everything below it, and can be given several times.
 
 Builds that [`rust_check.py --wsl`](check-rounds.md) made on Linux lie in WSL. List them there: `python3 <skill>/scripts/clean_builds.py list ~/.cache/rust-scripts`.
 
@@ -83,7 +83,7 @@ python <skill>/scripts/clean_builds.py list ~/projects --part debug,release --sa
 ```
 
 - To keep a folder, remove its line or put `#` in front of it.
-- A part written to in the last 24 hours starts with `#`, because someone may still be working with it. A part that is in use does too, with the reason.
+- A part written to in the last 24 hours starts with `#`, because someone may still be working with it. A part that is in use does too, with the reason. An `incremental` folder is judged by itself: old caches are offered even when the rest of the profile is new.
 - `--save` never writes over a file that is there, so your changes to a list are safe.
 
 Then [delete what the list names](build-output-deletion.md). To need this less often, see [keep build folders small](small-build-folders.md).

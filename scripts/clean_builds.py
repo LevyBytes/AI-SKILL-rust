@@ -13,13 +13,17 @@ revert-check. "all" stands for every part but tmp, which a project's own tests f
 
 Listing changes nothing. Deleting takes only parts you name, one by one or in a saved list; a search never deletes. It names
 each file just before it deletes it, keeps a progress line below, and stops at once when you press any key. Where nobody
-can press a key it refuses. What Cargo did not make stays, and so does a part that Cargo or a running program uses.
+can press a key it refuses. What Cargo did not make stays, and so does a part that Cargo or a running program uses. An emptied
+profile folder stays with Cargo's lock files, because a build may be waiting for them.
 
 Exit status 0 means done, 1 that something you named is still there, 2 that nothing was done, 3 that you stopped it.
 """
 from __future__ import annotations
 
 import argparse
+import contextlib
+import errno
+import functools
 import os
 import shlex
 import shutil
@@ -36,11 +40,15 @@ import cargo_runs as cargo  # noqa: E402
 from build_output import shown  # noqa: E402
 from live_terminal import Progress, Screen, ScreenGone, Stop, size_text  # noqa: E402
 
+if output.WINDOWS:
+    import msvcrt
+
 DAY = 86400
 PROFILES = {"dev": "debug", "test": "debug", "bench": "release"}  # profiles that Cargo keeps under another name
 READERS = min(4, os.cpu_count() or 1)
 FEW = 3  # so many folders fit in a command; more go into a list
 TRIES = 10  # for a file that a virus scanner or an indexer has open for a moment
+SWAPPED = "a link has taken the place of this folder or of one above it"
 
 
 class Refusal(ValueError):
@@ -126,35 +134,33 @@ def read_all(parts, screen, stop=None):
     """What each part holds, read by several threads at once, because the disk answers faster that way."""
     running, seen, halted = output.running_programs(), [0], []
 
-    def visit(_):
+    def step():
         seen[0] += 1
         if halted:
             raise Stopped
 
-    def read(part):
-        return output.Reader(visit, running).read(part)
-
-    with ThreadPoolExecutor(READERS) as pool:
-        tasks = [pool.submit(read, part) for part in parts]
-        try:
-            left = set(tasks)
-            while left:
-                left = wait(left, timeout=0.1).not_done
-                done = len(tasks) - len(left)
-                screen.status(f"reading: {done} of {plural(len(tasks), 'part')}, {plural(seen[0], 'folder')}")
-                if stop and stop():
-                    raise Stopped
-        except BaseException:
-            halted.append(True)
-            for task in tasks:
-                task.cancel()
-            raise
-        finally:
-            screen.clear()
+    pool = ThreadPoolExecutor(READERS)
+    try:
+        tasks = [pool.submit(output.Reader(step, running).read, part) for part in parts]
+        left = set(tasks)
+        while left:
+            left = wait(left, timeout=0.1).not_done
+            done = len(tasks) - len(left)
+            screen.status(f"reading: {done} of {plural(len(tasks), 'part')}, {plural(seen[0], 'name')}")
+            if stop and stop():
+                raise Stopped
+    except BaseException:
+        halted.append(True)
+        raise
+    finally:
+        pool.shutdown(wait=False, cancel_futures=True)  # after a stop nobody waits for a disk that does not answer
+        screen.clear()
     contents = [task.result() for task in tasks]
     for part, content in zip(parts, contents):  # one after the other: parts of one build folder share their locks
-        reason = output.out_of_sight(part.path) or output.in_use(part)
-        content.problems[:0] = [reason] if reason else []
+        if reason := output.out_of_sight(part.path) or output.in_use(part):
+            for c in (content, content.inner):
+                if c:
+                    c.problems.insert(0, reason)
     return contents
 
 
@@ -172,40 +178,39 @@ class Build:
 
     def __init__(self, path):
         self.path = path
-        self.parts, self.others = output.look_into(path)
+        parts, self.others = output.look_into(path)
+        self.parts = [p for p in parts if not (p.is_profile and output.is_empty(p.path))]  # not what a deletion has emptied
         self.whole = [p for p in self.parts if p.kind != "incremental"]
         self.contents = {}
 
     def rows(self, names):
-        """The parts, the largest first, each incremental folder below its profile: part, size, files, content, chosen."""
+        """The parts, the largest first, each incremental folder below its profile: part, content, chosen."""
         for part in sorted(self.whole, key=lambda p: -self.contents[p.path].size):
             content, chosen = self.contents[part.path], is_chosen(part, names)
-            yield part, content.size, len(content.files), content, chosen
+            yield part, content, chosen
             for inner in self.parts:
-                if inner.kind == "incremental" and inner.guards == [part.path] and content.incremental_files:
-                    yield inner, content.incremental, content.incremental_files, content, not chosen and is_chosen(inner, names)
+                if inner.kind == "incremental" and inner.guards == [part.path] and content.inner and content.inner.files:
+                    yield inner, content.inner, not chosen and is_chosen(inner, names)
 
 
 def show_builds(builds, names, say):
-    """Print every build folder. Returns the chosen parts: part, size, content."""
+    """Print every build folder. Returns the chosen parts, each with its content."""
     chosen, places = [], {b.path for b in builds}
     for build in builds:
         say()
         say(shown(build.path))
-        for part, size, files, content, wanted in build.rows(names):
+        for part, content, wanted in build.rows(names):
             inner = part.kind == "incremental"
             mark = " " if not wanted else "!" if content.problems else "*"
             name = "  incremental" if inner else part.name
-            row = f"  {mark} {name:36} {size_text(size):>10} {files:>9,} files"
-            if not inner:
-                row += f"  {age(content.newest)}"
-                if content.programs and part.kind != "debug":
-                    row += f"  programs: {listed(content.programs)}"
-                if part.kind == "tmp":
-                    row += "  filled by the project's tests"
+            row = f"  {mark} {name:36} {size_text(content.size):>10} {len(content.files):>9,} files  {age(content.newest)}"
+            if content.programs and part.kind != "debug":
+                row += f"  programs: {listed(content.programs)}"
+            if part.kind == "tmp":
+                row += "  filled by the project's tests"
             say(row)
             if wanted:
-                chosen.append((part, size, content))
+                chosen.append((part, content))
             if not inner:
                 if content.kept:
                     say(f"      stays, not made by Cargo: {sized(content.kept, part.path)}")
@@ -261,8 +266,8 @@ def list_builds(a):
 
 
 def next_step(a, names, chosen, say):
-    ready = [(part, size, content) for part, size, content in chosen if not content.problems]
-    total = sum(size for _, size, _ in ready)
+    ready = [(part, content) for part, content in chosen if not content.problems]
+    total = sum(content.size for _, content in ready)
     say(f"* chosen by --part {','.join(names)}: {plural(len(ready), 'folder')}, {size_text(total)} would come back")
     say("Nothing was deleted.")
     script = f"{'python' if output.WINDOWS else 'python3'} {quoted(Path(__file__).resolve())} delete"
@@ -274,7 +279,7 @@ def next_step(a, names, chosen, say):
         say(command)
     elif 0 < len(ready) <= FEW:
         say("\nTo delete them, run this in a terminal yourself:")
-        say(" ".join([script, *(quoted(shown(part.path)) for part, _, _ in ready)]))
+        say(" ".join([script, *(quoted(shown(part.path)) for part, _ in ready)]))
     elif ready:
         say("\nTo delete them, add --save FILE, take out of that file what you want to keep, and give it to delete --from.")
 
@@ -287,8 +292,8 @@ def saved_list(chosen, command):
     lines = [f"# Rust build output, listed on {time.strftime('%Y-%m-%d at %H:%M')}. One folder in each line.",
              "# To keep a folder, take its line out or put # in front of it. Lines with # are not read.",
              "# To delete the others, run this in a terminal; any key stops it:", f"# {command}"]
-    for part, size, content in sorted(chosen, key=lambda c: -c[1]):
-        path, note, off = shown(part.path), f"# {size_text(size)}, last written {age(content.newest)}", False
+    for part, content in sorted(chosen, key=lambda c: -c[1].size):
+        path, note, off = shown(part.path), f"# {size_text(content.size)}, last written {age(content.newest)}", False
         if content.programs and part.kind != "debug":
             note += f", with finished programs: {listed(content.programs)}"
         if content.problems:
@@ -361,65 +366,108 @@ def review(parts, contents, screen):
     return ready, left
 
 
-def remove_file(path, elsewhere):
-    """Delete one name. Returns the reason when it stays.
-
-    Windows deletes no read-only file. The mark belongs to the file and not to the name, so when the file has another name
-    outside the part, taking the mark away would change that other file; then this name stays."""
-    for attempt in range(TRIES):
-        try:
-            os.unlink(path)
-            return None
-        except FileNotFoundError:
-            return None
-        except PermissionError as error:
-            reason = error.strerror
-        except OSError as error:
-            return error.strerror
-        try:
-            if not output.WINDOWS:
-                if not loosen(os.path.dirname(path)):
-                    return reason
-            elif os.lstat(path).st_file_attributes & stat.FILE_ATTRIBUTE_READONLY:
-                if elsewhere:
-                    return "it is read-only, and the same file has another name outside this folder"
-                os.chmod(path, stat.S_IWRITE)
-            else:
-                time.sleep(0.1)
-        except OSError as error:
-            return error.strerror
-    return reason
+def open_folder(path):
+    """Open a folder in a way that a link put in its place, or in that of a folder above it, cannot lead the deletion elsewhere."""
+    if not output.WINDOWS:  # from the top down without following a link; names are then deleted in the open folder itself
+        way, last = getattr(os, "O_PATH", os.O_RDONLY) | os.O_DIRECTORY | os.O_NOFOLLOW, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+        names = [n for n in path.split(os.sep) if n]
+        here = os.open(os.sep, way if names else last)
+        for i, name in enumerate(names, 1):
+            above = here
+            try:
+                here = os.open(name, way if i < len(names) else last, dir_fd=above)
+            except OSError as error:
+                if error.errno in (errno.ELOOP, errno.ENOTDIR):
+                    raise OSError(error.errno, SWAPPED) from None
+                raise
+            finally:
+                os.close(above)
+        return here
+    # Others may read and write in it, but as long as it is open, nobody can rename or replace it or a folder above it.
+    opened = msvcrt.open_osfhandle(windows_open()(path, 0x1, 0x3, None, 3, 0x02200000, None), os.O_RDONLY)
+    if output.extended(path) != path:
+        os.close(opened)
+        raise OSError(errno.ENOTDIR, SWAPPED)
+    return opened
 
 
-def loosen(path):
-    """Linux and macOS ask for the right to write in the folder, not in the file. Returns whether that was missing."""
-    mode = os.stat(path).st_mode
-    if mode & 0o300 == 0o300:
-        return False
-    os.chmod(path, mode | 0o700)
-    return True
+@functools.cache
+def windows_open():
+    """CreateFileW, which can open a folder. An error comes as an OSError."""
+    import ctypes
+    from ctypes import wintypes
+
+    def check(handle, *_):
+        if handle == wintypes.HANDLE(-1).value:
+            raise ctypes.WinError(ctypes.get_last_error())
+        return handle
+    call = ctypes.WinDLL("kernel32", use_last_error=True).CreateFileW
+    call.argtypes = (wintypes.LPCWSTR, *[wintypes.DWORD] * 2, ctypes.c_void_p, *[wintypes.DWORD] * 2, wintypes.HANDLE)
+    call.restype, call.errcheck = wintypes.HANDLE, check
+    return call
 
 
-def remove_folder(path):
-    for attempt in range(TRIES):
-        try:
-            os.rmdir(path)
-            return None
-        except FileNotFoundError:
-            return None
-        except OSError as error:
-            reason = error.strerror
-        try:
-            if not output.WINDOWS:
-                if not loosen(os.path.dirname(path)):
-                    return reason
-            elif os.lstat(path).st_file_attributes & stat.FILE_ATTRIBUTE_READONLY:
-                os.chmod(path, stat.S_IWRITE)
-            else:
-                time.sleep(0.1)  # a file that was just deleted can keep its place until a scanner lets go of it
-        except OSError as error:
-            return error.strerror
-    return reason
+class Folder:
+    """An open folder, in which one name after the other is deleted."""
+
+    def __init__(self, path):
+        self.path, self.mode = path, None
+        self.handle = open_folder(path)
+
+    def close(self):
+        if self.mode is not None:
+            with contextlib.suppress(OSError):
+                os.fchmod(self.handle, self.mode)
+        os.close(self.handle)
+
+    def loosen(self):
+        """Linux and macOS ask for the right to write in the folder, not in the file. Returns whether that was missing and is
+        there now. It goes again when the folder is closed."""
+        mode = stat.S_IMODE(os.fstat(self.handle).st_mode)
+        if mode & 0o300 == 0o300:
+            return False
+        os.fchmod(self.handle, mode | 0o700)
+        self.mode = mode
+        return True
+
+    def remove(self, name, folder, elsewhere):
+        """Delete one name. Returns the reason when it stays.
+
+        Windows deletes no read-only file. The mark belongs to the file and not to the name, so when the file has another name
+        outside the part, taking the mark away would change that other file; then this name stays."""
+        path, act, read_only = os.path.join(self.path, name), os.rmdir if folder else os.unlink, False
+        for attempt in range(TRIES):
+            try:
+                if output.WINDOWS:
+                    act(path)
+                else:
+                    act(name, dir_fd=self.handle)
+                return None
+            except FileNotFoundError:
+                return None
+            except OSError as error:
+                reason = error.strerror
+                if not isinstance(error, PermissionError) and not (folder and output.WINDOWS):
+                    break
+            try:
+                if not output.WINDOWS:
+                    if not self.loosen():
+                        break
+                elif os.lstat(path).st_file_attributes & stat.FILE_ATTRIBUTE_READONLY:
+                    if elsewhere:
+                        reason = "it is read-only, and the same file has another name outside this folder"
+                        break
+                    os.chmod(path, stat.S_IWRITE)
+                    read_only = True
+                else:
+                    time.sleep(0.1)  # a file that was just deleted can keep its place until a scanner lets go of it
+            except OSError as error:
+                reason = error.strerror
+                break
+        if read_only:
+            with contextlib.suppress(OSError):
+                os.chmod(path, stat.S_IREAD)
+        return reason
 
 
 class Deletion:
@@ -429,66 +477,70 @@ class Deletion:
         self.ready, self.screen, self.stop = ready, screen, stop
         self.files = self.folders = self.size = 0
         self.failed = []  # path, reason
-        self.staying = []  # the paths of these, and of what Cargo did not make
+        self.staying = set()  # the paths of these and of what Cargo did not make, and the folders they lie in
         self.unfinished = []  # parts that were not finished when someone stopped
-        self.progress = Progress(sum(self.items(p, c) for p, c in ready), sum(c.size for _, c in ready), len(ready))
+        self.folder = None  # the open one
+        self.read = 0
+        self.progress = Progress(sum(self.items(c) for _, c in ready), sum(c.size for _, c in ready), len(ready))
 
     @staticmethod
-    def items(part, content):
-        """How many names there are to delete, with the lock files and the folder of a profile."""
-        locks = 1 + len(content.locks) if part.is_profile else 0
-        return len(content.files) + len(content.folders) + locks
+    def items(content):
+        """How many names there are to delete."""
+        return len(content.files) + len(content.folders)
 
     def run(self, left):
         for number, (part, content) in enumerate(self.ready, 1):
             self.progress.part = number
             done = self.progress.files_done
             try:
-                items = self.empty(part, content)
-                self.progress.files_done = done + items  # also when something in the part stayed
-                if not self.stays_in(part.path):
-                    self.tidy(part)
+                self.progress.files_done = done + self.empty(part, content)  # also when something in the part stayed
             except Stopped:
-                self.unfinished = [p.path for p, _ in self.ready[number - 1:] if os.path.lexists(p.path)]
+                self.unfinished = [p.path for p, _ in self.ready[number - 1:]]
                 return
             except (output.InUse, OSError) as error:
                 left[part.path] = str(error)
-                self.progress.files -= self.items(part, content)
+                self.progress.files -= self.items(content)
                 self.progress.size -= content.size
+            finally:
+                self.leave()
 
     def empty(self, part, seen):
-        """Delete what Cargo made in one part. Reads it again first, because the review can be some minutes old."""
+        """Delete what Cargo made in one part. Reads it again first, because the review can be some minutes old.
+
+        A profile folder and its lock files stay. A build that waits now has a lock file open: were it deleted, that build
+        would go on with a lock that the next build does not see, and both would write here at the same time."""
         with output.Hold(part):
-            content = output.Reader(running=output.running_programs()).read(part)
+            content = output.Reader(self.look_up, output.running_programs()).read(part)
             if content.problems:
                 raise output.InUse(content.problems[0])
-            self.progress.files += self.items(part, content) - self.items(part, seen)
+            self.progress.files += self.items(content) - self.items(seen)
             self.progress.size += content.size - seen.size
-            self.staying += [path for path, _ in content.kept]
+            for path, _ in content.kept:
+                self.stay(path)
             for path, size, elsewhere in content.files:
-                self.item(path, lambda p=path, e=elsewhere: remove_file(p, e), size)
+                self.item(path, size, elsewhere=elsewhere)
             for path in reversed(content.folders):
-                if not self.stays_in(path):
-                    self.item(path, lambda p=path: remove_folder(p), folder=True)
-        if part.is_profile and not self.stays_in(part.path):
-            for name in output.LOCKS:  # after the locks are free, because Windows keeps an open file
-                path = os.path.join(part.path, name)
-                if os.path.exists(path):
-                    self.item(path, lambda p=path: remove_file(p, False))
-            self.item(part.path, lambda: remove_folder(part.path), folder=True)
-        return self.items(part, content)
+                if path not in self.staying:
+                    self.item(path, folder=True)
+        return self.items(content)
 
-    def item(self, path, remove, size=0, folder=False):
+    def look_up(self):
+        """Look for a key while a part is read again, at every 64th name, because asking takes as long as reading one."""
+        self.read += 1
+        if self.read % 64 == 1 and self.stop():
+            raise Stopped
+
+    def item(self, path, size=0, elsewhere=False, folder=False):
         """Name one item and delete it, unless someone wants to stop."""
         if self.stop():
             raise Stopped
         self.screen.line(shown(path) + (os.sep if folder else ""))
-        reason = remove()
+        reason = self.remove(path, folder, elsewhere)
         self.progress.files_done += 1
         self.progress.size_done += size
         if reason:
             self.failed.append((path, reason))
-            self.staying.append(path)
+            self.stay(path)
             self.screen.line(f"  NOT DELETED: {reason}", "red")
         elif folder:
             self.folders += 1
@@ -496,25 +548,29 @@ class Deletion:
             self.files += 1
             self.size += size
 
-    def stays_in(self, folder):
-        """Whether something in the folder stays, or the folder itself."""
-        return any(path == folder or path.startswith(folder + os.sep) for path in self.staying)
+    def remove(self, path, folder, elsewhere):
+        """Delete one name in its folder, which stays open for the next one. Returns the reason when it stays."""
+        above, name = os.path.split(path)
+        try:
+            if not self.folder or self.folder.path != above:
+                self.leave()
+                self.folder = Folder(above)
+            return self.folder.remove(name, folder, elsewhere)
+        except FileNotFoundError:
+            return None
+        except OSError as error:
+            return error.strerror
 
-    def tidy(self, part):
-        """A build folder, or the folder of a target triple in it, that holds only Cargo's own notes now goes too."""
-        here = os.path.dirname(part.path if part.kind != "incremental" else part.guards[0])
-        while len(here) >= len(part.build):
-            try:
-                rest = output.entries(here)
-            except OSError:
-                return
-            if os.path.ismount(here) or any(e.name not in output.NOTES or not e.is_file(follow_symlinks=False) for e in rest):
-                return
-            self.progress.files += len(rest) + 1
-            for e in rest:
-                self.item(e.path, lambda p=e.path: remove_file(p, False))
-            self.item(here, lambda p=here: remove_folder(p), folder=True)
-            here = os.path.dirname(here)
+    def leave(self):
+        if self.folder:
+            self.folder.close()
+        self.folder = None
+
+    def stay(self, path):
+        """Note that something stays, and so do the folders above it."""
+        while path not in self.staying and path != os.path.dirname(path):
+            self.staying.add(path)
+            path = os.path.dirname(path)
 
 
 def drives(paths):
@@ -561,7 +617,7 @@ def delete_parts(a):
             work.run(left)
         finally:
             screen.finish()
-    return report(work, left, before, time.monotonic() - began, stop, screen)
+        return report(work, left, before, time.monotonic() - began, stop, screen)  # still without an end by Ctrl+C in the middle
 
 
 def report(work, left, before, seconds, stop, screen):
@@ -586,6 +642,8 @@ def report(work, left, before, seconds, stop, screen):
             screen.line(f"  {shown(path)}{': ' * bool(reason)}{reason}")
         if len(items) > 20:
             screen.line(f"  and {len(items) - 20} more")
+    if any(p.is_profile for p, _ in work.ready):
+        screen.line("The profile folders stay with Cargo's empty lock files, because a build may be waiting for them.")
     return 3 if stopped else 1 if left or work.failed else 0
 
 
@@ -604,8 +662,8 @@ def main(argv=None):
     except ScreenGone:
         os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())  # so that Python does not complain at its end
         return 3
-    except KeyboardInterrupt:
-        print("\nstopped; nothing was deleted", file=sys.stderr)
+    except KeyboardInterrupt:  # Stop takes it from the first item to the end of the report
+        print("\nstopped" if a.command == "delete" else "\nstopped; nothing was deleted", file=sys.stderr)
         return 3
 
 

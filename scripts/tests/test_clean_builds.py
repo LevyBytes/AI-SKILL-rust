@@ -7,6 +7,7 @@ import shutil
 import stat
 import subprocess
 import sys
+import threading
 import time
 import unittest
 from pathlib import Path
@@ -23,22 +24,22 @@ from live_terminal import Progress, printable, size_text
 
 WINDOWS = os.name == "nt"
 HIDDEN = getattr(subprocess, "CREATE_NO_WINDOW", 0)
-SLOW = ("import sys, time; sys.dont_write_bytecode = True; sys.path.insert(0, {scripts!r}); import clean_builds as c; real = c.remove_file\n"
+SLOW = ("import sys, time; sys.dont_write_bytecode = True; sys.path.insert(0, {scripts!r}); import clean_builds as c; real = c.Folder.remove\n"
         "def slow(*a):\n    time.sleep({pause}); return real(*a)\n"
-        "c.remove_file = slow; sys.exit(c.main(sys.argv[1:]))")
+        "c.Folder.remove = slow; sys.exit(c.main(sys.argv[1:]))")
 
 
 class After:
     """Stands in for Stop: nobody presses a key until the script has asked some number of times."""
 
     def __init__(self, asks=None):
-        self.asks, self.why = asks, None
+        self.asks, self.why, self.over = asks, None, False
 
     def __enter__(self):
         return self
 
     def __exit__(self, *_):
-        pass
+        self.over = True
 
     def __call__(self):
         if self.asks is not None:
@@ -61,6 +62,21 @@ class Case(Builds):
             except clean_builds.Refusal as error:
                 return 2, str(error)
         return code, shown.getvalue()
+
+    def left(self, name="target/debug"):
+        """What is in a profile folder beside Cargo's lock files, which always stay."""
+        return sorted(set(os.listdir(self.folder / name)) - set(output.LOCKS))
+
+    def swap(self, folder, target):
+        """Put a link in the place of a folder. Returns where the folder went."""
+        away = self.folder / f"away-{folder.name}"
+        folder.rename(away)
+        if WINDOWS:
+            import _winapi
+            _winapi.CreateJunction(str(target), str(folder))
+        else:
+            folder.symlink_to(target)
+        return away
 
     def named(self, text):
         """The items a deletion named, below the line that says it starts."""
@@ -110,6 +126,14 @@ class Listing(Case):
         shutil.rmtree(self.folder / "target/debug/incremental/planner-1a2b")
         self.assertNotIn("incremental", self.list("."))
 
+    def test_an_old_cache_in_a_profile_that_is_in_use(self):
+        self.make()
+        self.age(self.folder / "target/debug/incremental", 3)
+        text = self.list("list", ".", "--part", "incremental", "--save", "builds.txt")
+        self.assertRegex(text, r"\*   incremental .* 3 days ago")
+        saved = (self.folder / "builds.txt").read_text("utf-8").splitlines()
+        self.assertIn(str(self.folder / "target/debug/incremental"), saved, "the rest of the profile is new, but this folder is not")
+
     def test_a_part_that_is_nowhere(self):
         self.make()
         self.assertIn("no part is named relaese; there are: debug, doc, incremental, tmp", self.list(".", "--part", "relaese"))
@@ -133,6 +157,16 @@ class Listing(Case):
         self.assertNotIn("left out/target", saved.replace(os.sep, "/"))
         self.assertIn("exists already", self.list("list", ".", "--save", "builds.txt", code=2))
         self.assertEqual((self.folder / "builds.txt").read_text("utf-8"), saved)
+
+    def test_a_saved_list_starts_with_the_largest(self):
+        self.make("a/target")
+        self.make("b/target", more=())
+        self.put("a/target/debug/build/planner/0123456789abcdef/out/big.bin", "x" * 9000)
+        self.age(self.folder, 3)
+        self.list("list", ".", "--part", "debug,doc", "--save", "builds.txt")
+        saved = (self.folder / "builds.txt").read_text("utf-8").splitlines()
+        self.assertEqual([line for line in saved if line and not line.startswith("#")],
+                         [str(self.folder / name) for name in ("a/target/debug", "b/target/debug", "a/target/doc")])
 
     @needs_cargo
     def test_a_list_that_cannot_be_saved(self):
@@ -166,7 +200,7 @@ class Listing(Case):
         self.assertRegex(text, r"\* debug ")
         self.assertRegex(text, r"cannot go now: cannot be read: .*release/build")
         code, text = self.delete(self.folder / "target/debug")
-        self.assertEqual((code, (self.folder / "target/debug").exists()), (0, False), text)
+        self.assertEqual((code, self.left()), (0, []), text)
 
     def test_a_build_folder_outside_the_project(self):
         self.crate()
@@ -179,6 +213,7 @@ class Listing(Case):
         self.make("elsewhere/shared")
         self.put("project/.cargo/config.toml", "[build]\ntarget-dir = '../elsewhere/shared'\n")
         self.assertIn(str(Path("elsewhere/shared")), self.list("list", "project"))
+        self.assertIn("no Rust build output", self.list("list", "project", "--exclude", "elsewhere"))
 
     def test_a_reader_that_ends_early(self):
         for i in range(40):
@@ -200,12 +235,15 @@ class Listing(Case):
 class Deleting(Case):
     def test_the_names_shown_are_what_is_gone(self):
         self.make(profiles=("debug", "release"))
-        before = self.files()
+        before, locks = self.files(), [os.stat(self.folder / "target/debug" / name).st_ino for name in output.LOCKS]
         code, text = self.delete(self.folder / "target/debug")
         self.assertEqual(code, 0, text)
         gone = sorted(set(before) - set(self.files()))
         self.assertEqual(sorted(self.named(text)), gone)
-        self.assertEqual(gone, sorted(n for n in before if n.split("/")[:2] == ["target", "debug"]))
+        self.assertEqual(gone, sorted(n for n in before if n.startswith("target/debug/") and os.path.basename(n) not in output.LOCKS))
+        self.assertEqual([os.stat(self.folder / "target/debug" / name).st_ino for name in output.LOCKS], locks,
+                         "a build that waits has these files open, and the next build must meet the same ones")
+        self.assertIn("The profile folders stay", text)
         self.assertEqual({k: v for k, v in before.items() if k not in gone and v}, {k: v for k, v in self.files().items() if v})
         self.assertIn("7 KB came back", text)
 
@@ -223,7 +261,7 @@ class Deleting(Case):
         self.put("target/debug/deps/data/results.sqlite", "mine")
         code, text = self.delete(self.folder / "target/debug")
         self.assertEqual(code, 0, text)
-        self.assertIn("stays, not made by Cargo: deps/data/results.sqlite (1 KB)", text)
+        self.assertIn("stays, not made by Cargo: deps/data (1 KB)", text)
         self.assertEqual(sorted(k for k in self.files() if k.startswith("target/debug/")), [
             "target/debug/.cargo-lock", "target/debug/deps", "target/debug/deps/data", "target/debug/deps/data/results.sqlite"])
 
@@ -231,9 +269,8 @@ class Deleting(Case):
         self.make(more=())
         for asks in range(1, 60):
             code, text = self.delete(self.folder / "target/debug", stop=asks)
-            there = (self.folder / "target/debug").exists()
-            self.assertEqual((code, "Not finished:" in text), (3, True) if there else (0, False), text)
-            if not (self.folder / "target").exists():
+            self.assertEqual((code, "Not finished:" in text or "Nothing was deleted" in text), (3, True) if self.left() else (0, False), text)
+            if not self.left():
                 return
             self.make(more=())
         self.fail("it never finished")
@@ -253,14 +290,148 @@ class Deleting(Case):
             self.delete(self.folder / "target/debug")
         self.assertEqual(self.files(), before)
 
-    def test_the_build_folder_goes_with_its_last_part(self):
+    def test_an_emptied_profile_is_not_listed_again(self):
         self.make(profiles=("debug", "wasm32-unknown-unknown/debug"), more=())
-        code, text = self.delete(self.folder / "target/wasm32-unknown-unknown/debug")
-        self.assertEqual((code, sorted(os.listdir(self.folder / "target"))), (0, [".rustc_info.json", "CACHEDIR.TAG", "debug"]), text)
+        triple = self.folder / "target/wasm32-unknown-unknown/debug"
+        self.assertEqual(self.delete(triple)[0], 0)
+        text = self.list(".", "--part", "all")
+        self.assertNotIn("wasm32", text)
+        self.assertIn("1 build folder in", text)
+        self.assertEqual(self.delete(self.folder / "target/debug")[0], 0)
+        self.assertIn("no Rust build output in", self.list("."))
+        code, text = self.delete(self.folder / "target/debug", triple)
+        self.assertEqual((code, text.count("already empty:")), (0, 2), text)
+
+    def test_a_key_during_the_second_reading(self):
+        self.make()
+        for i in range(500):
+            self.put(f"target/debug/incremental/planner-1a2b/s-1/{i}.o", "x")
         before = self.files()
-        code, text = self.delete(self.folder / "target/debug")
-        self.assertEqual((code, os.listdir(self.folder)), (0, []), text)
-        self.assertEqual(sorted(self.named(text)), sorted(before))
+        part = output.find_part(output.extended(self.folder / "target/debug"))
+        work = clean_builds.Deletion([(part, output.Reader().read(part))], clean_builds.Screen(io.StringIO()), After(3))
+        work.run({})
+        self.assertEqual((self.files(), work.unfinished), (before, [part.path]))
+
+    def test_a_stop_does_not_wait_for_a_disk_that_does_not_answer(self):
+        self.make()
+        part, answer = output.find_part(output.extended(self.folder / "target/debug")), threading.Event()
+        self.addCleanup(answer.set)
+        began = time.monotonic()
+        with mock.patch.object(output.Reader, "read", lambda *_: answer.wait(20)), self.assertRaises(clean_builds.Stopped):
+            clean_builds.read_all([part], clean_builds.Screen(io.StringIO()), After(0))
+        self.assertLess(time.monotonic() - began, 5)
+
+    def test_after_a_stop_the_readers_end_at_the_next_name(self):
+        self.make()
+        part, ended = output.find_part(output.extended(self.folder / "target/debug")), threading.Event()
+
+        def read(reader, _):
+            end = time.monotonic() + 20
+            while time.monotonic() < end:
+                time.sleep(0.01)
+                try:
+                    reader.step()
+                except clean_builds.Stopped:
+                    ended.set()
+                    raise
+        with mock.patch.object(output.Reader, "read", read), self.assertRaises(clean_builds.Stopped):
+            clean_builds.read_all([part], clean_builds.Screen(io.StringIO()), After(0))
+        self.assertTrue(ended.wait(5))
+
+    @unittest.skipUnless(os.path.isdir("/proc/self/fd"), "Linux")
+    def test_no_folder_stays_open(self):
+        for stop in (None, 6):
+            self.make()
+            before = len(os.listdir("/proc/self/fd"))
+            self.delete(self.folder / "target/debug", self.folder / "target/doc", stop=stop)
+            self.assertEqual(len(os.listdir("/proc/self/fd")), before)
+
+    def test_control_c_cannot_cut_the_report_off(self):
+        self.make()
+        real, seen = clean_builds.report, []
+
+        def report(work, left, before, seconds, stop, screen):
+            seen.append(stop.over)
+            return real(work, left, before, seconds, stop, screen)
+        with mock.patch.object(clean_builds, "report", report):
+            self.assertEqual(self.delete(self.folder / "target/debug")[0], 0)
+        self.assertEqual(seen, [False])
+        for command, claim in (("list", True), ("delete", False)):
+            errors = io.TextIOWrapper(io.BytesIO())
+            with mock.patch.object(clean_builds, f"{command}_{'parts' if command == 'delete' else 'builds'}", side_effect=KeyboardInterrupt), \
+                    contextlib.redirect_stdout(io.TextIOWrapper(io.BytesIO())), contextlib.redirect_stderr(errors):
+                self.assertEqual(clean_builds.main([command]), 3)
+                errors.flush()
+            self.assertEqual(b"nothing was deleted" in errors.buffer.getvalue(), claim)
+
+    def test_a_folder_that_is_swapped_for_a_link(self):
+        """Between the reading and the deletion, one of the folders on the way to a file becomes a link to someone's files."""
+        unit = "target/debug/build/planner/0123456789abcdef"
+        for swapped, below in ((f"{unit}/out", ""), ("target/debug/build", "planner/0123456789abcdef/out/")):
+            with self.subTest(swapped):
+                self.make()
+                mine, real, times = self.put(f"mine/{below}planner.exe", "mine"), output.Reader.read, []
+
+                def read(reader, part):
+                    content = real(reader, part)
+                    times.append(part)
+                    if len(times) == 2:
+                        self.swap(self.folder / swapped, self.folder / "mine")
+                    return content
+                with mock.patch.object(output.Reader, "read", read):
+                    code, text = self.delete(self.folder / "target/debug")
+                self.assertEqual((code, mine.read_text()), (1, "mine"), text)
+                self.assertIn("NOT DELETED: a link has taken the place of this folder or of one above it", text)
+                os.rmdir(self.folder / swapped) if WINDOWS else os.unlink(self.folder / swapped)
+                shutil.rmtree(self.folder / "target")
+                shutil.rmtree(self.folder / "mine")
+                shutil.rmtree(self.folder / f"away-{Path(swapped).name}")
+
+    def test_a_folder_that_is_swapped_while_it_is_open(self):
+        self.put("open/a.txt", "a")
+        mine = self.put("mine/a.txt", "mine")
+        folder = clean_builds.Folder(output.extended(self.folder / "open"))
+        try:
+            if WINDOWS:
+                with self.assertRaises(PermissionError):
+                    self.swap(self.folder / "open", self.folder / "mine")
+                away = self.folder / "open"
+            else:
+                away = self.swap(self.folder / "open", self.folder / "mine")
+            self.assertIsNone(folder.remove("a.txt", False, False))
+        finally:
+            folder.close()
+        self.assertEqual((os.listdir(away), mine.read_text()), ([], "mine"))
+        with self.assertRaises(FileNotFoundError):
+            clean_builds.Folder(output.extended(self.folder / "nowhere"))
+
+    @unittest.skipIf(WINDOWS, "Windows has no such access rights")
+    def test_the_access_rights_of_folders_that_stay(self):
+        self.make(old=True)
+        self.put("target/debug/deps/notes.txt", "mine")
+        for name in ("target", "target/debug/deps"):
+            (self.folder / name).chmod(0o555)
+            self.addCleanup((self.folder / name).chmod, 0o755)
+        code, text = self.delete(self.folder / "target/doc", self.folder / "target/debug")
+        self.assertEqual((code, self.left(), os.listdir(self.folder / "target/debug/deps")), (0, ["deps"], ["notes.txt"]), text)
+        self.assertFalse((self.folder / "target/doc").exists())
+        self.assertEqual([(self.folder / n).stat().st_mode & 0o777 for n in ("target", "target/debug/deps")], [0o555, 0o555])
+
+    @unittest.skipUnless(WINDOWS, "elsewhere the mark on a file does not matter")
+    def test_a_read_only_file_that_stays_is_read_only_again(self):
+        self.make()
+        stays = self.put("target/debug/build/planner/0123456789abcdef/out/stays.txt", "x")
+        stays.chmod(0o444)
+        self.addCleanup(stays.chmod, 0o666)
+        real = os.unlink
+
+        def unlink(path, **options):
+            if str(path).endswith("stays.txt"):
+                raise PermissionError(13, "in use")
+            real(path, **options)
+        with mock.patch.object(clean_builds.os, "unlink", unlink):
+            code, text = self.delete(self.folder / "target/debug")
+        self.assertEqual((code, stays.stat().st_mode & 0o222), (1, 0), text)
 
     def test_only_the_incremental_folder(self):
         self.make()
@@ -306,7 +477,7 @@ class Deleting(Case):
         code, text = self.delete("--from", listing)
         self.assertEqual(code, 0, text)
         self.assertEqual(text.count("already gone:"), 1)
-        self.assertFalse((self.folder / "a/target/debug").exists())
+        self.assertEqual(self.left("a/target/debug"), [])
         self.assertTrue((self.folder / "a/target/release/planner.d").exists())
         self.assertTrue((self.folder / "b/target/debug/planner.d").exists())
 
@@ -314,27 +485,27 @@ class Deleting(Case):
         for encoding in ("utf-16", "utf-8-sig", "utf-8"):
             self.make()
             code, text = self.delete("--from", self.put("builds.txt", f"# \xe4\r\n{self.folder / 'target/debug'}\r\n".encode(encoding)))
-            self.assertEqual((code, (self.folder / "target/debug").exists()), (0, False), text)
+            self.assertEqual((code, self.left()), (0, []), text)
         self.make()
         code, text = self.delete("--from", self.put("builds.txt", str(self.folder / "target/debug").encode("utf-16-le")))
-        self.assertEqual((code, (self.folder / "target/debug").exists()), (2, True), text)
+        self.assertEqual((code, bool(self.left())), (2, True), text)
         self.assertIn("UTF-8", text)
 
     def test_the_emptied_folder_itself_cannot_go(self):
         """A terminal that stands in the folder keeps it on Windows. The same command must work again afterwards."""
         self.make("a/target")
         self.make("b/target")
-        part, real = self.folder / "a/target/debug", os.rmdir
+        part, real = self.folder / "a/target/doc", os.rmdir
 
         def rmdir(path, **options):
-            if output.shown(str(path)) == str(part):
+            if os.path.basename(path) == "doc":
                 raise OSError(5, "in use")
             real(path, **options)
         with mock.patch.object(clean_builds.os, "rmdir", rmdir):
             code, text = self.delete(part)
         self.assertEqual((code, list(part.iterdir())), (1, []), text)
-        code, text = self.delete(part, self.folder / "b/target/debug")
-        self.assertEqual((code, (self.folder / "b/target/debug").exists()), (0, False), text)
+        code, text = self.delete(part, self.folder / "b/target/doc")
+        self.assertEqual((code, (self.folder / "b/target/doc").exists()), (0, False), text)
         self.assertIn(f"already empty: {part}", text)
         self.assertNotIn("not made by Cargo", self.list("a"))
 
@@ -359,7 +530,7 @@ class Deleting(Case):
             code, text = self.delete(self.folder / "a/target/debug", self.folder / "b/target/debug")
         self.assertEqual(code, 1, text)
         self.assertIn("SKIPPED: Cargo is working in it", text)
-        self.assertFalse((self.folder / "a/target/debug").exists())
+        self.assertEqual(self.left("a/target/debug"), [])
         self.assertTrue((self.folder / "b/target/debug/planner.d").exists())
 
     def test_a_part_and_its_incremental_folder_are_one(self):
@@ -390,19 +561,17 @@ class Deleting(Case):
         paths = [output.extended(self.folder / name / "target/debug") for name in ("a", "b", "c", "d")]
         parts = [output.find_part(path) for path in paths]
         work = clean_builds.Deletion([(p, output.Reader().read(p)) for p in parts], clean_builds.Screen(io.StringIO()), After())
-        real_hold, real_unlink, left = output.Hold.__enter__, os.unlink, {}
+        real_hold, real_remove, left = output.Hold.__enter__, clean_builds.Folder.remove, {}
 
         def hold(this):
             if this.paths[0].startswith(paths[2]):
                 raise output.InUse("Cargo is working in it")
             return real_hold(this)
 
-        def unlink(path, **options):
-            if str(path).startswith(paths[3]) and str(path).endswith("query-cache.bin"):
-                raise OSError(5, "Input/output error")
-            real_unlink(path, **options)
+        def remove(this, name, *more):
+            return "Input/output error" if this.path.startswith(paths[3]) and name == "query-cache.bin" else real_remove(this, name, *more)
 
-        with mock.patch.object(output.Hold, "__enter__", hold), mock.patch.object(clean_builds.os, "unlink", unlink):
+        with mock.patch.object(output.Hold, "__enter__", hold), mock.patch.object(clean_builds.Folder, "remove", remove):
             work.run(left)
         self.assertEqual(list(left), [paths[2]])
         self.assertEqual(len(work.failed), 1)
@@ -441,7 +610,7 @@ class Deleting(Case):
         (out / "made").chmod(0o555)
         self.addCleanup(lambda: (out / "made").exists() and (out / "made").chmod(0o755))
         code, text = self.delete(self.folder / "target/debug")
-        self.assertEqual((code, (self.folder / "target/debug").exists()), (0, False), text)
+        self.assertEqual((code, self.left()), (0, []), text)
 
     def test_a_source_file_with_a_second_name_in_the_build_folder(self):
         self.make()
@@ -485,12 +654,12 @@ class Deleting(Case):
             file.write("x")
         self.assertGreater(len(deep), 330)
         code, text = self.delete(self.folder / "target/debug")
-        self.assertEqual((code, (self.folder / "target/debug").exists()), (0, False), text)
+        self.assertEqual((code, self.left()), (0, []), text)
         self.assertIn("Grüße, 世界 (1).txt", text)
 
     def test_more_than_two_gigabytes(self):
         self.make()
-        with open(self.folder / "target/debug/incremental/big.bin", "wb") as file:
+        with open(self.folder / "target/debug/incremental/planner-1a2b/s-1/big.bin", "wb") as file:
             if WINDOWS:
                 import msvcrt
                 import ctypes
@@ -524,7 +693,7 @@ class Terminals(Case):
     def start(self, *arguments, pause=0.002, env=None):
         self.make("target")
         for i in range(self.FILES):
-            self.put(f"target/debug/incremental/planner-1a2b/part-{i:04}.bin", "x")
+            self.put(f"target/debug/incremental/planner-1a2b/s-1/part-{i:04}.bin", "x")
         command = [sys.executable, "-X", "utf8", "-B", "-c", SLOW.format(scripts=str(SCRIPTS), pause=pause), "delete",
                    str(self.folder / "target/debug"), *arguments]
         terminal = Terminal(command, self.folder, env)
@@ -574,7 +743,7 @@ class Terminals(Case):
     @unittest.skipIf(WINDOWS, "a Windows console shows only its screen, which the next test looks at")
     def test_each_write_ends_with_the_progress_line(self):
         terminal = self.start(pause=0.0005)
-        items = 1 + sum(1 for _ in (self.folder / "target/debug").rglob("*"))
+        items = sum(p.name not in output.LOCKS for p in (self.folder / "target/debug").rglob("*"))
         self.assertEqual(terminal.wait(), 0)
         writes = terminal.output.decode().split("DELETING")[1].split("\r\x1b[K")[2:]
         names, shares = [], []
@@ -636,6 +805,7 @@ class Terminals(Case):
                     while not terminal.ended():
                         after = termios.tcgetattr(terminal.master)[3]
                         time.sleep(0.002)
+                    after = termios.tcgetattr(terminal.master)[3]  # Linux still knows them when the program has ended
                     self.assertEqual(after, terminal.settings[3])
                 shutil.rmtree(self.folder / "target", ignore_errors=True)
 
@@ -712,16 +882,35 @@ class WithCargo(Case):
         self.assertEqual(building.returncode, 0, rest)
 
     @needs_cargo
+    def test_a_build_that_waits_for_the_deletion_and_the_next_one(self):
+        self.crate()
+        self.cargo("build")
+        self.put("src/lib.rs", "pub fn changed() {}\n")
+        lock, real, waiting = self.folder / "target/debug/.cargo-lock", clean_builds.Folder.remove, []
+        before = lock.stat().st_ino
+
+        def remove(*arguments):
+            if not waiting:
+                waiting.append(self.start_cargo("build"))
+                self.assertIn(b"waiting for file lock", waiting[0].stdout.readline())
+            return real(*arguments)
+        with mock.patch.object(clean_builds.Folder, "remove", remove):
+            code, text = self.delete(self.folder / "target/debug")
+        self.assertEqual(code, 0, text)
+        said = waiting[0].communicate(timeout=60)[0].decode("utf-8", "replace")
+        self.assertEqual((waiting[0].returncode, lock.stat().st_ino), (0, before), said)
+        self.assertNotIn("Compiling", self.cargo("build"))
+
+    @needs_cargo
     def test_a_whole_profile(self):
         self.crate()
         self.cargo("build")
         self.cargo("build", "--release")
         code, text = self.delete(self.folder / "target/debug")
-        self.assertEqual(code, 0, text)
-        self.assertFalse((self.folder / "target/debug").exists())
+        self.assertEqual((code, self.left()), (0, []), text)
         self.assertNotIn("Compiling", self.cargo("build", "--release"))
-        self.assertEqual(self.delete(self.folder / "target/release")[0], 0)
-        self.assertFalse((self.folder / "target").exists())
+        self.assertEqual((self.delete(self.folder / "target/release")[0], self.left("target/release")), (0, []))
+        self.assertIn("Compiling", self.cargo("build"))
 
 
 class Words(unittest.TestCase):
@@ -735,6 +924,24 @@ class Words(unittest.TestCase):
         with mock.patch.object(live_terminal, "is_terminal", return_value=True), mock.patch.object(live_terminal.sys, "stdin"), \
                 mock.patch.object(live_terminal.os, "tcgetpgrp", side_effect=OSError(25, "Inappropriate ioctl")):
             self.assertFalse(live_terminal.Stop.possible())
+
+    def test_names_in_the_status_line(self):
+        shown = io.StringIO()
+        screen = clean_builds.Screen(shown)
+        screen.live = True
+        screen.status("searching  /home/me/a\x1b[2Jb")
+        self.assertEqual(shown.getvalue(), "\r\x1b[Ksearching  /home/me/a\\x1b[2Jb")
+
+    @unittest.skipUnless(os.path.isdir("/proc/self/fd"), "Linux")
+    def test_the_terminals_of_these_tests_are_closed(self):
+        before = len(os.listdir("/proc/self/fd"))
+        for command in (["true"], ["sleep", "30"]):
+            terminal = Terminal(command, "/")
+            time.sleep(0.1)
+            terminal.close()
+            terminal.close()
+            self.assertFalse(terminal.reader.is_alive())
+        self.assertEqual(len(os.listdir("/proc/self/fd")), before)
 
     def test_sizes(self):
         for size, text in ((0, "0 KB"), (1, "1 KB"), (1 << 20, "1.0 MB"), (3 << 30, "3.0 GB"), (1234 << 30, "1,234.0 GB")):

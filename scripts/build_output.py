@@ -28,9 +28,11 @@ NAMED = {"doc": r"\.lock|settings\.html|search-index\.js", "package": r".+\.crat
          "rust-check": r"\d{8}-\d{6}(-\d+)?", "revert-check": r"\d{8}-\d{6}(-\d+)?"}
 FLYCHECK = re.compile(r"flycheck\d+")  # rust-analyzer's output of the checks it runs
 SUFFIXES = (".dll.lib", ".dll.exp", ".dll.a", ".exe", ".pdb", ".dll", ".lib", ".exp", ".rlib", ".rmeta", ".so", ".dylib", ".dSYM",
-            ".dwp", ".wasm", ".d", ".a")
-WORK = (".rs", ".toml", ".md", ".py", ".sh", ".ps1", ".sql", ".sqlite", ".sqlite3", ".db", ".csv", ".patch", ".diff", ".pdf", ".docx",
-        ".xlsx", ".png", ".jpg", ".zip")  # what Cargo never makes itself; only a build script does, in its folder below build
+            ".dwp", ".wasm", ".js", ".efi", ".d", ".a")
+# The names that Cargo and the compiler give. Whatever has another name in one of their folders, someone else put there.
+HASH = re.compile(r"[0-9a-f]{16}")
+MADE = re.compile(r".*-[0-9a-f]{16}(?![0-9A-Za-z]).*|.+\.rcgu\..+|(?:rustc|rmeta)[0-9A-Za-z]{6}", re.S)
+SESSION = re.compile(r"s-.+", re.S)  # what lies in incremental/<crate>
 NEVER_SEARCHED = {".git", "node_modules"}
 LINK_TAGS = {getattr(stat, "IO_REPARSE_TAG_SYMLINK", None), getattr(stat, "IO_REPARSE_TAG_MOUNT_POINT", None)} - {None}
 
@@ -53,13 +55,12 @@ class Content:
     files: list[tuple[str, int, bool]] = field(default_factory=list)  # path, bytes that come back, named elsewhere too
     folders: list[str] = field(default_factory=list)  # each after the folder that holds it
     size: int = 0  # bytes that come back
-    incremental: int = 0  # of these, in the incremental folder
-    incremental_files: int = 0
     newest: float = 0.0  # the last write
     locks: list[str] = field(default_factory=list)  # the names of Cargo's lock files
     programs: list[str] = field(default_factory=list)  # finished programs
     kept: list[tuple[str, int]] = field(default_factory=list)  # what Cargo did not make, with its size
     problems: list[str] = field(default_factory=list)  # why nothing here can be deleted
+    inner: Content | None = None  # the same about the incremental folder of a profile, as far as it can go by itself
 
 
 class InUse(Exception):
@@ -114,8 +115,9 @@ def names_in(folder):
 
 
 def is_empty(folder):
+    """Whether nothing is in a folder, or only the lock files that a deletion leaves."""
     try:
-        return not os.listdir(folder)
+        return set(os.listdir(folder)) <= set(LOCKS)
     except OSError:
         return False
 
@@ -192,6 +194,8 @@ def look_into(build):
 def search(folder, excluded=(), visit=lambda path: None, unread=None):
     """Every build folder in a folder, also one inside another, without following links."""
     skipped, stack = {os.path.normcase(p) for p in excluded}, [folder]
+    if any(os.path.normcase(folder).startswith(os.path.join(p, "")) for p in skipped):
+        return  # it lies in a folder that is left out
     while stack:
         here = stack.pop()
         if os.path.normcase(here) in skipped:
@@ -231,23 +235,43 @@ def stem(name):
     return name[:len(name) - len(end)].replace("-", "_")
 
 
+def with_record(names, library=""):
+    """Those of the names that come from one build by the look of it: a finished file, and the .d file of the same name that
+    Cargo writes beside it. A .d file alone can be anyone's. `library` is what a library can have before its name."""
+    same = {}
+    for name in names:
+        same.setdefault(stem(name).removeprefix(library), []).append(name)
+    return {name for group in same.values() if len(group) > 1 and any(n.endswith(".d") for n in group) for name in group}
+
+
 class Reader:
     """Reads what a part holds. Files with several names count once, and only when all of their names are in the part."""
 
-    def __init__(self, visit=lambda path: None, running=()):
-        self.visit, self.running = visit, running
+    def __init__(self, step=lambda: None, running=()):
+        """`step` is called for every name, and can end the reading with an exception."""
+        self.step, self.running = step, running
 
     def read(self, part):
         self.content, self.links = Content(), Counter()
-        self.found = []  # path, size, identity, number of names
+        self.found = []  # path, size, identity, number of names, last write
+        inner = os.path.join(part.path, "incremental") + os.sep
         try:
             if part.is_profile:
                 self.read_profile(part.path)
+            elif part.kind == "incremental":
+                self.read_output(part.path)
             else:
-                self.walk(part.path, anything=part.kind != "incremental")
+                self.walk(part.path)
         except OSError as error:
-            self.content.problems.append(f"cannot be read: {shown(error.filename or part.path)}")
-        self.add_up(part)
+            problem = f"cannot be read: {shown(error.filename or part.path)}"
+            self.content.problems.append(problem)
+            if self.content.inner and (error.filename or "").startswith(inner[:-1]):
+                self.content.inner.problems.append(problem)
+        self.add_up(self.content, self.found)
+        if self.content.inner:
+            self.add_up(self.content.inner, [f for f in self.found if f[0].startswith(inner)])
+        # Cargo's records go first. When the rest stays because someone stopped, Cargo sees that it has to build again.
+        self.content.files.sort(key=lambda f: not {".fingerprint", "fingerprint"} & set(f[0][len(part.path):].split(os.sep)))
         return self.content
 
     def read_profile(self, folder):
@@ -255,78 +279,89 @@ class Reader:
         build. Whatever else lies here, such as a program's own data or an installer, is not Cargo's."""
         doubtful = []
         for e in entries(folder):
+            self.step()
             if e.name in LOCKS:
                 self.content.locks.append(e.name)
             elif e.name in OUTPUT and is_folder(e):
-                before = len(self.found)
-                self.walk(e.path, anything=e.name == "build")
                 if e.name == "incremental":
-                    self.content.incremental_files = len(self.found) - before
+                    self.content.inner = Content()
+                self.read_output(e.path)
             else:
                 doubtful.append(e)
-        crates = {stem(e.name) for e in doubtful if e.name.endswith(".d")}
+        finished = with_record([e.name for e in doubtful if not is_folder(e) or e.name.endswith(".dSYM")])
         for e in doubtful:
-            folder_like = is_folder(e)
-            info = None if folder_like or is_link(e) else os.stat(e.path)
-            if stem(e.name) in crates and (not folder_like or e.name.endswith(".dSYM")) or info and self.links[identity(info)]:
-                if folder_like:
-                    self.walk(e.path)
-                else:
-                    self.take(e, info)
-                    if info and (e.name.endswith(".exe") if WINDOWS else stem(e.name) == e.name.replace("-", "_")
-                                 and info.st_mode & 0o111):
-                        self.content.programs.append(e.name)
+            info = None if is_folder(e) or is_link(e) else os.stat(e.path)
+            if e.name in finished or info and self.links[identity(info)]:
+                self.take(e)
+                if info and (e.name.endswith(".exe") if WINDOWS else stem(e.name) == e.name.replace("-", "_") and info.st_mode & 0o111):
+                    self.content.programs.append(e.name)
             else:
-                self.content.kept.append((e.path, size_of(e.path)))
+                self.keep(e)
 
-    def walk(self, folder, anything=True):
-        """Take in a folder. Where not anything can come from a build, files that look like someone's work stay."""
+    def read_output(self, folder):
+        """One of the folders that Cargo makes in a profile folder. What goes are the names that Cargo and the compiler give."""
+        kind, found = os.path.basename(folder), entries(folder)
+        self.content.folders.append(folder)
+        finished = with_record([e.name for e in found if not is_folder(e)], "lib") if kind in ("deps", "examples") else ()
+        deeper = {"build": HASH, "incremental": SESSION}.get(kind)  # build/<package>/<hash>, incremental/<crate>/<session>
+        for e in found:
+            self.step()
+            if MADE.fullmatch(e.name) or e.name in finished:
+                self.take(e)
+            elif deeper and is_folder(e):
+                self.content.folders.append(e.path)
+                for x in entries(e.path):
+                    self.step()
+                    self.take(x) if deeper.fullmatch(x.name) else self.keep(x)
+            else:
+                self.keep(e)
+
+    def walk(self, folder):
+        """Take in a folder with everything in it."""
         stack = [folder]
         while stack:
             here = stack.pop()
-            self.visit(here)
             self.content.folders.append(here)
             for e in entries(here):
-                if not anything and (e.name == ".git" or e.name.lower().endswith(WORK)):
-                    self.content.kept.append((e.path, size_of(e.path)))
-                elif is_link(e):
-                    self.take(e, None)
-                elif e.is_dir(follow_symlinks=False):
+                self.step()
+                if is_folder(e):
                     stack.append(e.path)
                 else:
-                    self.take(e, os.stat(e.path))
+                    self.take(e)
 
-    def take(self, entry, info):
-        """Take in one file, or a link, which goes without the thing it leads to."""
-        if info is None:
-            self.found.append((entry.path, 0, None, 1))
-            return
-        self.links[identity(info)] += 1
-        self.found.append((entry.path, info.st_size, identity(info), info.st_nlink))
-        self.content.newest = max(self.content.newest, info.st_mtime)
-        if identity(info) in self.running:
-            self.content.problems.append(f"a program is running from it: {shown(entry.path)}")
+    def keep(self, entry):
+        self.content.kept.append((entry.path, size_of(entry.path, self.step)))
 
-    def add_up(self, part):
-        c, left = self.content, Counter(self.links)
-        inner = os.path.join(part.path, "incremental") + os.sep
-        for path, size, key, names in self.found:
+    def take(self, entry):
+        """Take in one name: a file, a folder with everything in it, or a link, which goes without the thing it leads to."""
+        if is_folder(entry):
+            self.walk(entry.path)
+        elif is_link(entry):
+            self.found.append((entry.path, 0, None, 1, 0.0))
+        else:
+            info = os.stat(entry.path)
+            self.links[identity(info)] += 1
+            self.found.append((entry.path, info.st_size, identity(info), info.st_nlink, info.st_mtime))
+
+    def add_up(self, content, found):
+        links = Counter(key for _, _, key, _, _ in found)
+        left = Counter(links)
+        for path, size, key, names, written in found:
             left[key] -= 1
-            elsewhere = key is not None and names > self.links[key]
+            elsewhere = key is not None and names > links[key]
             comes_back = 0 if elsewhere or left[key] > 0 else size
-            c.files.append((path, comes_back, elsewhere))
-            c.size += comes_back
-            if part.is_profile and path.startswith(inner):
-                c.incremental += comes_back
-        # Cargo's records go first. When the rest stays because someone stopped, Cargo sees that it has to build again.
-        c.files.sort(key=lambda f: not {".fingerprint", "fingerprint"} & set(f[0][len(part.path):].split(os.sep)))
+            content.files.append((path, comes_back, elsewhere))
+            content.size += comes_back
+            content.newest = max(content.newest, written)
+            if key in self.running:
+                content.problems.append(f"a program is running from it: {shown(path)}")
 
 
 def identity(info):
     return info.st_dev, info.st_ino
 
 
-def size_of(path):
+def size_of(path, step=lambda: None):
     """The size of a file, or of everything in a folder, as far as it can be read."""
     if not is_real_folder(path):
         try:
@@ -337,6 +372,7 @@ def size_of(path):
     while stack:
         try:
             for e in entries(stack.pop()):
+                step()
                 if is_folder(e):
                     stack.append(e.path)
                 else:

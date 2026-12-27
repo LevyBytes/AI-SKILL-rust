@@ -104,9 +104,15 @@ class Terminal:
         if WINDOWS:
             self.process.kill()
             self.process.wait()
-        elif not self.ended():
+            return
+        if not self.ended():
             os.kill(self.pid, 9)
             os.waitpid(self.pid, 0)
+            self.code = -9
+        self.reader.join(2)  # it ends when nobody has the other side of the terminal open any more
+        if self.master is not None:
+            os.close(self.master)
+            self.master = None
 
 
 def replay(text):

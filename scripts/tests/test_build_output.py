@@ -77,6 +77,9 @@ class Finding(Case):
         for name in ("a/target", "b/target", ".git/target", "node_modules/x/target"):
             self.make(name)
         self.assertEqual(self.found(excluded=[output.extended(self.folder / "b")]), ["a/target"])
+        self.make("b2/target")
+        for place, expected in (("b", []), ("b/target", []), ("b2", ["b2/target"])):  # as when cargo names a folder below
+            self.assertEqual(self.found(self.folder / place, excluded=[output.extended(self.folder / "b")]), expected, place)
 
     def test_links_are_not_followed(self):
         self.make("far/target")
@@ -151,12 +154,13 @@ class Reading(Case):
                 for extra in ("planner.pdb", "libplanner.rlib", "libplanner.d", "planner-tool.d", "planner_tool.pdb"):
                     self.put(f"{name}/debug/{extra}", "x")
                 kept = {"data.sqlite": "x" * 10, "bundle/setup.msi": "x" * 20, "planner.log": "x", "other.dll": "x", "deps.txt": "x",
-                        "planner-tool/settings.json": "x"}
+                        "planner-tool/settings.json": "x", "notes.d": "x", "letters.d": "x", "letters.txt": "x"}
                 for path, text in kept.items():
                     self.put(f"{name}/debug/{path}", text)
                 content = self.read(build)
                 self.assertEqual(self.names([p for p, _ in content.kept], build / "debug"),
-                                 ["bundle", "data.sqlite", "deps.txt", "other.dll", "planner-tool", "planner.log"])
+                                 ["bundle", "data.sqlite", "deps.txt", "letters.d", "letters.txt", "notes.d", "other.dll", "planner-tool",
+                                  "planner.log"])
                 self.assertEqual(dict((os.path.basename(p), s) for p, s in content.kept)["bundle"], 20)
                 going = self.names([p for p, _, _ in content.files], build / "debug")
                 self.assertIn("planner_tool.pdb", going)
@@ -174,7 +178,33 @@ class Reading(Case):
         content = self.read(build)
         expected = 5000 + 2000 + 1 + 1 + 1 + len("planner: src/main.rs")
         self.assertEqual(content.size, expected)
-        self.assertEqual((content.incremental, content.incremental_files), (2000, 1))
+        self.assertEqual((content.inner.size, len(content.inner.files)), (2000, 1))
+
+    def test_the_incremental_folder_has_its_own_age_and_problems(self):
+        build = self.make()
+        self.age(build / "debug/incremental", 3)
+        content = self.read(build)
+        self.assertGreater(content.newest - content.inner.newest, 2 * 86400)
+        for name, inner in ((build / "debug" / ("planner.exe" if WINDOWS else "planner"), 0), (build / "debug/incremental/planner-1a2b/s-1/query-cache.bin", 1)):
+            content = output.Reader(running={output.identity(os.stat(name))}).read(self.parts(build)["debug"])
+            self.assertEqual((bool(content.problems), len(content.inner.problems)), (True, inner), name)
+
+    def test_the_reading_can_end_at_every_name(self):
+        build = self.make()
+        for i in range(300):
+            self.put(f"target/debug/incremental/planner-1a2b/s-1/{i}.o", "x")
+        read = []
+
+        def step():
+            read.append(None)
+            if len(read) == 200:
+                raise KeyboardInterrupt
+        with self.assertRaises(KeyboardInterrupt):
+            output.Reader(step).read(self.parts(build)["debug"])
+        self.assertEqual(len(read), 200)
+        self.put("target/debug/bundle/setup.msi", "mine")
+        output.Reader(step).read(self.parts(build)["debug"])
+        self.assertEqual(len(read) - 200, sum(1 for _ in (build / "debug").rglob("*")), "once for each name")
 
     @unittest.skipIf(WINDOWS, "making a link to a file needs special rights on Windows")
     def test_a_link_to_a_file_has_no_size(self):
@@ -207,17 +237,37 @@ class Reading(Case):
         for i, path in enumerate(folders):
             self.assertFalse([p for p in folders[:i] if p.startswith(path + os.sep)])
 
-    def test_someones_work_where_cargo_puts_none(self):
-        build = self.make(old=True)
-        self.put("target/debug/build/planner-1/out/made.rs", "x")
-        self.assertEqual(self.read(build).kept, [])
-        for name in ("deps/results.SQLITE", "deps/mine.rs", "examples/repository/.git/HEAD", "incremental/notes.md"):
-            self.put(f"target/debug/{name}", "x")
-        content = self.read(build)
-        self.assertEqual(self.names([p for p, _ in content.kept], build / "debug"),
-                         ["deps/mine.rs", "deps/results.SQLITE", "examples/repository/.git", "incremental/notes.md"])
-        self.assertFalse([p for p, _, _ in content.files if p.endswith(("mine.rs", "SQLITE", "HEAD", "notes.md"))])
-        self.assertEqual(self.names([p for p, _ in self.read(build, "debug/incremental").kept], build), ["debug/incremental/notes.md"])
+    def test_every_name_that_cargo_and_the_compiler_give(self):
+        mark = "0123456789abcdef"
+        made = [f"deps/{n}" for n in (f"planner-{mark}.exe", f"planner-{mark}", f"libserde-{mark}.rlib", f"serde-{mark}.d", "planner.exe",
+                                      "planner.pdb", "planner.dll.lib", "libplanner.rlib", "planner.0abc.1def.rcgu.o", "rustcAb12Cd/symbols.o",
+                                      f"planner-{mark}.dSYM/Contents/Info.plist")]
+        made += ["examples/week-plan.exe", "examples/week-plan.d", "examples/week_plan.pdb", f"examples/week_plan-{mark}.exe",
+                 f"build/serde-{mark}/out/made.rs", f".fingerprint/serde-{mark}/lib-serde", "incremental/planner-1a2b/s-x-1.lock"]
+        for old in (False, True):
+            with self.subTest(old=old):
+                build = self.make("old" if old else "new", old=old)
+                self.put(f"{build.name}/debug/deps/planner.d", "x")
+                for name in made:
+                    self.put(f"{build.name}/debug/{name}", "x")
+                content = self.read(build)
+                self.assertEqual(content.kept, [])
+                self.assertLess({f"{n}" for n in made}, set(self.names([p for p, _, _ in content.files], build / "debug")))
+
+    def test_someones_files_in_the_folders_that_cargo_makes(self):
+        for old in (False, True):
+            with self.subTest(old=old):
+                build = self.make("old" if old else "new", old=old)
+                mine = ["deps/results.SQLITE", "deps/mine.rs", "deps/notes.txt", "deps/notes.d", "deps/planner.txt", "deps/data", "examples/repository",
+                        "examples/week.exe", "incremental/notes.md", "incremental/planner-1a2b/notes.md", "build/notes/plan.md", "build/plan.md",
+                        "build/planner/plan.md", ".fingerprint/plan.md"]
+                for name in mine:
+                    self.put(f"{build.name}/debug/{name}" + ("/x.txt" if name in ("deps/data", "examples/repository") else ""), "x")
+                content = self.read(build)
+                self.assertEqual(self.names([p for p, _ in content.kept], build / "debug"), sorted(mine))
+                self.assertFalse([p for p, _, _ in content.files if any(p.endswith(m.replace("/", os.sep)) for m in mine)])
+                self.assertEqual(self.names([p for p, _ in self.read(build, "debug/incremental").kept], build),
+                                 ["debug/incremental/notes.md", "debug/incremental/planner-1a2b/notes.md"])
 
     def test_a_running_program(self):
         build = self.make()
