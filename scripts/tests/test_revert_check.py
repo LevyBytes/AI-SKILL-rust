@@ -147,7 +147,7 @@ class Verdicts(Folder):
 
     def test_a_broken_manifest_points_to_restore(self):
         hold = holds.Hold(self.folder)
-        hold.save(self.folder, [])
+        hold.write({"0": "src/lib.rs"})
         hold.handle.close()
         self.put("Cargo.toml", "[package\n")
         self.put("undo.json", json.dumps(undo()))

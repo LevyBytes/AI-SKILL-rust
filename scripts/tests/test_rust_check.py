@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from support import GOOD, TEST, Folder, needs_cargo, package  # noqa: E402
 
 import cargo_runs as cargo  # noqa: E402
+import apply_edits as edits  # noqa: E402
 import project_hold as holds  # noqa: E402
 import rust_check  # noqa: E402
 
@@ -99,31 +100,56 @@ class Rounds(Folder):
         self.put("tests/own.rs", 'fn main() {\n    assert_eq!(std::env::args().nth(1).as_deref(), Some("requested"));\n}\n')
         status, out, _ = self.check("test", "--", "requested")
         self.assertEqual(status, 0, "a program without totals may know the name:\n" + out)
+        self.put("src/lib.rs", GOOD + TEST)
+        status, out, _ = self.check("test", "--", "requested")
+        self.assertEqual(status, 0, "also when the name leaves out the tests of another program:\n" + out)
 
     def test_a_revert_check_before_the_round(self):
         self.crate()
         self.put("inner/x.rs", "")
+        manifest = (self.folder / "Cargo.toml").read_text()
         hold = holds.Hold(self.folder)
-        hold.save(self.folder, [])
-        for where in (".", "inner"):
-            status, out, _ = self.check("fmt", "--project", where)
-            self.assertEqual(status, 2, out)
-            self.assertIn("revert_check.py --restore --project", out)
+        self.assertEqual(self.check("fmt")[0], 0, "no file is changed yet")
+        hold.save(edits.plan([{"file": "Cargo.toml", "old": "[package]", "new": "[package"}], self.folder)[0])
+        for text in (manifest, manifest.replace("[package]", "[package")):  # also when cargo cannot load the project without the fix
+            self.put("Cargo.toml", text)
+            for where in (".", "inner"):
+                status, out, _ = self.check("fmt", "--project", where)
+                self.assertEqual(status, 2, out)
+                self.assertIn("revert_check.py --restore --project", out)
+        hold.put_back()
+        self.assertEqual(self.check("fmt")[0], 0, "the files are back")
         hold.release()
-        self.assertEqual(self.check("fmt")[0], 0)
+
+    def test_a_record_above_the_workspace_is_not_about_it(self):
+        self.put("Cargo.toml", "[package\n")
+        self.crate_in("project")
+        hold = holds.Hold(self.folder)
+        hold.write({"0": "x.rs"})
+        self.addCleanup(hold.handle.close)
+        status, out, _ = self.check("fmt", "--project", "project")
+        self.assertEqual(status, 0, out)
+        (self.folder / holds.FOLDER).chmod(0)
+        self.addCleanup((self.folder / holds.FOLDER).chmod, 0o700)
+        status, out, _ = self.check("fmt", "--project", "project")
+        self.assertEqual(status, 0, out)
+
+    def crate_in(self, name):
+        self.put(f"{name}/Cargo.toml", package("demo", more="\n[workspace]\n"))
+        self.put(f"{name}/src/lib.rs", GOOD)
 
     def test_a_revert_check_during_the_round(self):
         self.crate()
-        for stays in (False, True):  # also when it has ended before the step has
+        for stays in (False, True):  # also when it has ended before the step has, however quickly
             seen, real = [], rust_check.run_step
 
             def run_step(*arguments):
                 seen.append(arguments[0])
                 hold = holds.Hold(self.folder)
-                hold.save(self.folder, [])
+                hold.save(edits.plan([{"file": "src/lib.rs", "old": "a + b", "new": "a - b"}], self.folder)[0])
                 self.addCleanup(hold.handle.close)
-                time.sleep(1)
                 if not stays:
+                    hold.put_back()
                     hold.release()
                 return real(*arguments)
             with mock.patch.object(rust_check, "run_step", run_step), mock.patch("builtins.print") as printed:

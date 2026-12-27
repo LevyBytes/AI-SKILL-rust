@@ -41,6 +41,6 @@ The options for packages, features, targets, `--lib`, `--test`, `--timeout` and 
 - Copies of the files lie in the folder `.revert-check` of the workspace until the files are back in place. `cargo clean` does not touch it, Git ignores it, and it is gone when the check ends.
 - If the script is cut off, for example by a crash or a closed terminal, `python <skill>/scripts/revert_check.py --restore` puts the files back. It needs no cargo, so it also works when the code without the fix has a broken `Cargo.toml`. Add the same `--project` and `--wsl` options as for the check.
 - One check at a time holds a workspace, from before the fix is taken out until both tests have ended. Another check and `--restore` are refused until then, also from the other side of Windows and WSL.
-- If you change one of the files during a run, the script leaves your change alone and keeps the text from before the check in `.revert-check/kept-...`. Delete that folder when you no longer need it.
+- If you change one of the files during a run, the script leaves your change alone and keeps the text from before the check in `.revert-check/kept-...`. Delete `.revert-check` when you no longer need that text.
 
-Do not build or edit the project while the script runs: until it prints `put back`, the code is without the fix. `rust_check.py` gives no result for a project while a revert check has it.
+Do not build or edit the project while the script runs: until it prints `put back`, the code is without the fix. `rust_check.py` gives no result when a fix was out of the code while it ran.

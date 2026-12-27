@@ -47,6 +47,10 @@ class Output(unittest.TestCase):
                    "---- src/lib.rs - f (line 1) stdout ----", "Couldn't run the test: program not found", "", "failures:",
                    "    src/lib.rs - f (line 1)", "", summary(failed=1))
         self.assertEqual(run.unstarted, ["Couldn't run the test: program not found"])
+        run = read(FINISHED, "   Doc-tests demo", "", "running 1 test", "test src/lib.rs - f (line 1) ... FAILED", "", "failures:", "",
+                   "---- src/lib.rs - f (line 1) stdout ----", "Test executable failed (exit status: 101).", "", "stderr:",
+                   "Couldn't run the test: x", "", "", "", "failures:", "    src/lib.rs - f (line 1)", "", summary(failed=1))
+        self.assertEqual(run.unstarted, [], "rustdoc writes a line of its own above what the doctest printed")
         crash = "  process didn't exit successfully: `demo.exe` (exit code: 0xc0000409, STATUS_STACK_BUFFER_OVERRUN)"
         run = read(FINISHED, "     Running tests/a.rs", "running 1 test", "error: test failed, to rerun pass `--lib`", "", "Caused by:", crash)
         self.assertEqual(run.unstarted, [])

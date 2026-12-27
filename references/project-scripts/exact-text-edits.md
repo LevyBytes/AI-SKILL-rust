@@ -53,4 +53,6 @@ Correct the list and run it again; nothing has to be undone first. Status 2 mean
 
 Each old file moves aside and is compared before the new one takes its name, so work that another program saves at the last moment is not overwritten. When a file cannot be written, the files before it get their old text back. Status 3 means that this failed for a file, for example because someone changed it in between. The message names the file and the one beside it, ending in `.before`, that holds the old text. If the script itself is killed while it writes, look for such files too.
 
+Some drives have no way to give a file a name without the risk of overwriting another file, such as the shared folders of some virtual machines. There the script says so and changes nothing.
+
 The edits are plain text, not Rust syntax. Run [`rust_check.py`](check-rounds.md) afterwards to see whether the code still compiles and is formatted.

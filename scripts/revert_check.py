@@ -116,10 +116,10 @@ def restore(project):
     root = holds.find(project)
     hold = holds.Hold(root) if root else None
     try:
-        if not hold or not hold.record or not hold.record["files"]:
+        if not hold or not hold.record["files"]:
             print("there is nothing to put back")
             return 0
-        started = (root / hold.record["project"]).resolve()
+        started = hold.project.resolve()
         if project not in (root, started):
             raise cargo.Refusal(f"the check that was cut off was started for {started}; add --project {started}")
         return 0 if put_back(hold, tempfile.gettempdir()) else 2
@@ -143,12 +143,11 @@ def check(argv):
     except cargo.Refusal as error:
         hint = "\nAn earlier check may have been cut off here; --restore puts its files back." if holds.find(project) else ""
         raise cargo.Refusal(f"{error}{hint}") from None
-    root = Path(about["workspace_root"]).resolve()
-    hold = holds.Hold(root if project.is_relative_to(root) else project)
+    hold = holds.Hold(holds.held_by(about, project), project)
     try:
-        if hold.record and hold.record["files"]:
-            started = (hold.root / hold.record["project"]).resolve()
-            raise cargo.Refusal(f"an earlier check was cut off; put its files back first, with --restore --project {started}")
+        if hold.record["files"]:
+            raise cargo.Refusal("an earlier check was cut off; put its files back first, with --restore --project "
+                                f"{hold.project.resolve()}")
         return compare(a, project, program, about, hold)
     finally:
         hold.release()
@@ -165,7 +164,7 @@ def compare(a, project, program, about, hold):
     logs = cargo.target_folder(about) / "revert-check" / f"{time.strftime('%Y%m%d-%H%M%S')}-{os.getpid()}"
     logs.mkdir(parents=True)
     try:
-        hold.save(project, changes)
+        hold.save(changes)
         edits.write(changes)
         late = make_newer([c.path for c in changes], logs)
         if late:

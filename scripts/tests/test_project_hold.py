@@ -5,6 +5,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import unittest
 from pathlib import Path
@@ -32,6 +33,9 @@ class Holding(support.Folder):
         self.root = self.folder / "project"
         self.path = self.put("project/src/a.rs", "fixed\n")
         self.inner = self.root / holds.FOLDER
+        short = mock.patch.object(holds, "SHOWN", 0)
+        short.start()
+        self.addCleanup(short.stop)
 
     def undo(self, *names):
         """Hold the project and take the fix out, as a check does."""
@@ -39,7 +43,7 @@ class Holding(support.Folder):
         self.addCleanup(hold.handle.close)
         wanted = [{"file": n, "old": "fixed", "new": "undone"} for n in names or ["src/a.rs"]]
         hold.changes = edits.plan(wanted, self.root)[0]
-        hold.save(self.root, hold.changes)
+        hold.save(hold.changes)
         edits.write(hold.changes)
         return hold
 
@@ -120,8 +124,10 @@ class Holding(support.Folder):
         self.assertEqual(kept.read_bytes(), b"fixed\n")
         self.assertIn(str(kept), problems[0])
         self.assertEqual((self.inner / ".gitignore").read_text(), "*\n")
+        self.assertEqual(sorted(p.name for p in self.inner.iterdir()), [".gitignore", kept.relative_to(self.inner).parts[0], "lock"],
+                         "the folder stays, and its lock with it; a record would keep another system out")
         again = holds.Hold(self.root)
-        self.assertIsNone(again.record)
+        self.assertEqual(again.record["files"], {})
         again.release()
         self.assertTrue(kept.exists())
 
@@ -141,10 +147,25 @@ class Holding(support.Folder):
         self.assertEqual((self.restore()[0], self.path.read_bytes()), (0, b"fixed\n"))
 
     def test_a_missing_file_comes_back(self):
+        if os.name != "nt":
+            self.addCleanup(os.umask, os.umask(0o022))
+            self.path.chmod(0o700)
+        mode = self.path.stat().st_mode
         hold = self.undo()
         self.path.unlink()
         self.assertEqual(hold.put_back(), ([self.path], []))
-        self.assertEqual(self.path.read_bytes(), b"fixed\n")
+        self.assertEqual((self.path.read_bytes(), self.path.stat().st_mode), (b"fixed\n", mode))
+        hold.release()
+
+    @unittest.skipIf(os.name == "nt", "Windows has no such access rights")
+    def test_the_copies_of_a_private_file_are_private(self):
+        self.addCleanup(os.umask, os.umask(0))
+        self.path.chmod(0o600)
+        hold = self.undo()
+        self.path.write_bytes(b"new work\n")
+        hold.put_back()
+        copies = [p for p in self.inner.rglob("*") if p.is_file() and p.read_bytes() in (b"fixed\n", b"undone\n")]
+        self.assertEqual({p.name: p.stat().st_mode & 0o077 for p in copies}, {"0.fixed": 0, "0.undone": 0, "a.rs": 0})
         hold.release()
 
     def test_a_record_cannot_reach_outside_the_project(self):
@@ -191,7 +212,8 @@ class Holding(support.Folder):
         self.assertEqual(hold.put_back(), ([self.path], []))
         hold.release()
         self.assertEqual((self.path.read_bytes(), outside.read_bytes()), (b"fixed\n", b"mine\n"))
-        self.inner.mkdir(exist_ok=True)
+        shutil.rmtree(self.inner)
+        self.inner.mkdir()
         gone = self.folder / "gone.txt"
         for name in ("lock", holds.RECORD):
             os.symlink(gone, self.inner / name)
@@ -220,20 +242,163 @@ class Holding(support.Folder):
 
     def test_two_systems_at_the_same_time(self):
         """Windows and WSL do not see each other's locks, so both can get this far. Only one may go on."""
-        with mock.patch.object(holds, "lock"):
-            first, second, third = (holds.Hold(self.root) for _ in range(3))
-        changes = edits.plan([{"file": "src/a.rs", "old": "fixed", "new": "undone"}], self.root)[0]
-        first.save(self.root, changes)
-        edits.write(changes)
-        with mock.patch.object(holds, "this_system", return_value="WSL Other on there"), self.assertRaisesRegex(holds.Busy, "just started"):
-            second.save(self.root, changes)
-        second.release()
-        third.release()  # one whose edits did not fit never saves anything
-        self.assertTrue((self.inner / "lock").exists())
-        self.assertEqual(first.put_back(), ([self.path], []))
-        first.release()
-        self.assertEqual(self.path.read_bytes(), b"fixed\n")
+        first, real = [], holds.Hold.read
+
+        def read(hold):
+            record = real(hold)  # the other system's check gets the project right after this one has looked
+            if not first:
+                first.append(None)
+                first[0] = holds.Hold(self.root)
+            return record
+        with mock.patch.object(holds, "lock"), mock.patch.object(holds.Hold, "read", read), self.assertRaisesRegex(holds.Busy, "just started"):
+            holds.Hold(self.root)
+        hold = first[0]
+        hold.save(edits.plan([{"file": "src/a.rs", "old": "fixed", "new": "undone"}], self.root)[0])
+        self.assertTrue(self.has_its_lock(hold))
+        self.assertEqual(hold.put_back(), ([self.path], []))
+        hold.release()
         self.assertEqual([p.name for p in self.root.iterdir()], ["src"])
+
+    @unittest.skipIf(os.name == "nt", "Windows renames no folder while a file in it is open")
+    def test_a_folder_that_is_replaced_while_a_check_starts(self):
+        """The check before it, on another system, takes the folder away, and a third check makes a new one."""
+        real = holds.Hold.read
+
+        def read(hold):
+            self.inner.rename(self.root / "aside")
+            self.inner.mkdir()
+            (self.inner / "lock").write_bytes(b"")
+            return real(hold)
+        with mock.patch.object(holds.Hold, "read", read), self.assertRaisesRegex(holds.Busy, "keeps changing"):
+            holds.Hold(self.root)
+        self.assertEqual([p.name for p in self.inner.iterdir()], ["lock"], "a record without its lock would let others in")
+
+    @unittest.skipIf(os.name == "nt", "Windows renames no folder while a file in it is open")
+    def test_a_lock_that_belongs_to_no_folder_any_more_is_tried_again(self):
+        real, moved = holds.lock, []
+
+        def lock(handle):
+            if not moved:
+                moved.append(self.inner.rename(self.root / "aside"))
+            real(handle)
+        with mock.patch.object(holds, "lock", lock):
+            hold = holds.Hold(self.root)
+        self.assertTrue(self.has_its_lock(hold))
+        hold.release()
+
+    def test_the_end_of_a_check_leaves_the_next_one_alone(self):
+        hold = self.undo()
+        hold.put_back()
+        record = json.dumps({**hold.record, "files": {"0": "src/a.rs"}})
+        (self.inner / holds.RECORD).write_text(record)  # the next check has the lock by now, and has changed files
+        hold.release()
+        self.assertEqual((self.inner / holds.RECORD).read_text(), record)
+        self.assertTrue((self.inner / "0.fixed").exists())
+
+    def has_its_lock(self, hold):
+        return os.path.samestat(os.fstat(hold.handle.fileno()), os.stat(self.inner / "lock"))
+
+    def test_another_system_that_comes_while_a_check_ends(self):
+        """At whatever moment it gets the project, its lock and its record must stay: without them a third check would come in."""
+        for kept in (False, True):
+            for moment in range(40):
+                mine = self.undo()
+                if kept:
+                    self.path.write_bytes(b"new work\n")
+                mine.put_back()
+                here, others = [], []
+
+                def comes(*_):
+                    here.append(None)
+                    if len(here) == moment + 1:
+                        with mock.patch.object(holds, "lock"), mock.patch.object(holds, "this_system", return_value="WSL Other on there"):
+                            try:
+                                others.append(holds.Hold(self.root))
+                                others[0].write({"0": "src/a.rs"})
+                            except (holds.Busy, FileNotFoundError):
+                                pass
+                rename, unlink, rmdir = (mock.patch.object(os, name, self.before(getattr(os, name), comes)) for name in ("rename", "unlink", "rmdir"))
+                with rename, unlink, rmdir:
+                    mine.release()
+                for other in others:
+                    if other.record and other.record["files"]:
+                        self.assertTrue((self.inner / "lock").exists() and self.has_its_lock(other), (kept, moment))
+                        self.assertEqual(json.loads((self.inner / holds.RECORD).read_text()), other.record)
+                    other.handle.close()
+                shutil.rmtree(self.inner, ignore_errors=True)
+                self.path.write_bytes(b"fixed\n")
+                if len(here) <= moment:
+                    break
+            else:
+                self.fail("the check never ended")
+
+    @staticmethod
+    def before(real, step):
+        def call(*arguments, **options):
+            step()
+            return real(*arguments, **options)
+        return call
+
+    @unittest.skipUnless(os.name == "nt", "elsewhere a folder can be renamed while someone has a file in it open")
+    def test_someone_who_looks_into_the_folder_when_a_check_ends(self):
+        hold = self.undo()
+        hold.put_back()
+        with open(self.inner / holds.RECORD, "rb"):
+            hold.release()
+        self.assertTrue(self.inner.exists())
+        self.assertIn("nothing to put back", self.restore()[1])
+        self.assertEqual([p.name for p in self.root.iterdir()], ["src"])
+
+    @unittest.skipUnless(os.name == "nt", "elsewhere an open file can be deleted")
+    def test_someone_who_reads_a_copy_for_a_moment_when_a_check_ends(self):
+        """A virus scanner opens a file right after the folder was moved."""
+        hold, real, opened = self.undo(), os.rename, []
+        hold.put_back()
+
+        def rename(source, target):
+            real(source, target)
+            if holds.FOLDER in str(target) and not opened:
+                opened.append(open(Path(target) / "0.fixed", "rb"))
+                threading.Timer(0.3, opened[0].close).start()
+        with mock.patch.object(os, "rename", rename):
+            hold.release()
+        self.assertTrue(opened)
+        self.assertEqual([p.name for p in self.root.iterdir()], ["src"])
+
+    def test_a_fix_is_out_only_while_files_are_changed(self):
+        self.assertFalse(holds.without_fix(self.root))
+        hold = holds.Hold(self.root)
+        self.assertFalse(holds.without_fix(self.root), "nothing is changed yet")
+        hold.save(edits.plan([{"file": "src/a.rs", "old": "fixed", "new": "undone"}], self.root)[0])
+        self.assertTrue(holds.without_fix(self.root))
+        hold.put_back()
+        self.assertFalse(holds.without_fix(self.root))
+        (self.inner / holds.RECORD).write_text("[")
+        self.assertTrue(holds.without_fix(self.root), "nobody can say what this record meant")
+        (self.inner / holds.RECORD).unlink()
+        hold.release()
+
+    def test_a_record_that_changes_while_it_is_read(self):
+        self.cut_off()
+        real, tried = Path.read_bytes, []
+
+        def read_bytes(path):
+            if path.name == holds.RECORD and not tried:
+                tried.append(None)
+                raise PermissionError(13, "Permission denied")
+            return real(path)
+        with mock.patch.dict(os.environ, {"WSL_DISTRO_NAME": "Other"}), mock.patch.object(Path, "read_bytes", read_bytes), \
+                self.assertRaisesRegex(holds.Busy, "was started on"):
+            holds.Hold(self.root)
+        self.assertEqual(tried, [None])
+
+        def gone(path):
+            path.unlink(missing_ok=True)
+            return real(path)
+        with mock.patch.object(Path, "read_bytes", gone):
+            hold = holds.Hold(self.root)
+        self.assertEqual(hold.record["files"], {})
+        hold.release()
 
     def test_another_system_is_named(self):
         self.cut_off()
