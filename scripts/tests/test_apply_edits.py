@@ -184,13 +184,13 @@ class Apply(Folder):
         real = edits.give_name
 
         def give_name(file, path):
-            if not path.exists():
-                path.write_bytes(b"new file\n")
+            if path == a and not a.exists():
+                a.write_bytes(b"new file\n")
             real(file, path)
         with mock.patch.object(edits, "give_name", give_name), self.assertRaises(edits.Unfinished) as caught:
             edits.write(changes)
         self.assertEqual(a.read_bytes(), b"new file\n")
-        kept = next(p for p in self.folder.iterdir() if p.name.endswith(".tmp" + edits.OLD))
+        kept = next(p for p in self.folder.iterdir() if p.name.endswith(edits.NEW + edits.OLD))
         self.assertEqual(kept.read_bytes(), b"one\n")
         self.assertIn(str(kept), str(caught.exception))
 
@@ -208,7 +208,7 @@ class Apply(Folder):
 
         def exchange(path, expected, new):
             real(path, expected, new)
-            if path.name == "a.rs" and new.endswith(".tmp"):
+            if path.name == "a.rs" and expected == b"one\n":
                 raise KeyboardInterrupt
         with mock.patch.object(edits, "exchange", exchange), self.assertRaises(KeyboardInterrupt):
             edits.write(changes)
@@ -235,6 +235,22 @@ class Apply(Folder):
         self.addCleanup(timer.join)
         edits.write(changes)
         self.assertEqual(a.read_bytes(), b"1\n")
+
+    def test_wsl_waits_too_for_a_file_that_a_windows_program_has_open(self):
+        for name, distribution, tries in (("nt", None, 3), ("posix", "Ubuntu", 3), ("posix", None, 1)):
+            asked = []
+
+            def action():
+                asked.append(None)
+                if len(asked) < 3:
+                    raise PermissionError(13, "Permission denied")
+            given = {k: v for k, v in os.environ.items() if k != "WSL_DISTRO_NAME"} | ({"WSL_DISTRO_NAME": distribution} if distribution else {})
+            with mock.patch.object(edits.os, "name", name), mock.patch.dict(os.environ, given, clear=True), mock.patch.object(edits.time, "sleep"):
+                try:
+                    edits.patiently(action)
+                except PermissionError:
+                    pass
+            self.assertEqual(len(asked), tries, (name, distribution))
 
     @unittest.skipUnless(ROOT, "only root can give files away")
     def test_the_owner_stays(self):
@@ -266,12 +282,39 @@ class Apply(Folder):
         self.assertEqual([(self.folder / n).read_bytes() for n in ("a.rs", "b.rs")], [b"planned\n", b"new work\n"])
 
     @unittest.skipIf(os.name == "nt", "Windows renames without hard links")
-    def test_without_hard_links_half_a_file_does_not_stay(self):
+    def test_without_hard_links_the_name_gets_a_finished_file(self):
         self.put("a.rs", "planned\n")
+        opened, real = [], open
         with mock.patch.object(edits.os, "link", side_effect=PermissionError("not supported")), \
-                mock.patch.object(edits, "keep_access", side_effect=OSError("disk full")), self.assertRaisesRegex(OSError, "disk full"):
+                mock.patch("builtins.open", lambda name, *more, **options: opened.append(Path(name).name) or real(name, *more, **options)):
             edits.give_name(self.folder / "a.rs", self.folder / "b.rs")
-        self.assertEqual(self.names(), ["a.rs"])
+        self.assertNotIn("b.rs", opened, "a file that is written under its name can overwrite what someone saves at that moment")
+        self.assertEqual((self.names(), (self.folder / "b.rs").read_bytes()), (["b.rs"], b"planned\n"))
+
+    @unittest.skipIf(os.name == "nt", "Windows renames without hard links")
+    def test_where_no_safe_rename_exists_no_file_moves(self):
+        changes, moved, real = self.two_changes(), [], os.rename
+        with mock.patch.object(edits.os, "link", side_effect=PermissionError(1, "Operation not permitted")), \
+                mock.patch.object(edits, "rename_new", return_value=False), \
+                mock.patch.object(edits.os, "rename", lambda *names: moved.append(names) or real(*names)), \
+                self.assertRaisesRegex(OSError, "Operation not permitted; .* without the risk of overwriting"):
+            edits.write(changes)
+        self.assertEqual((moved, self.names(), (self.folder / "a.rs").read_bytes()), ([], ["a.rs", "b.rs"], b"one\n"))
+
+    @unittest.skipIf(os.name == "nt", "Windows has no such access rights")
+    def test_a_private_file_is_never_readable_for_others(self):
+        self.addCleanup(os.umask, os.umask(0))
+        (changes, a), seen, real = (self.two_changes(), self.folder / "a.rs"), [], edits.keep_access
+        a.chmod(0o600)
+
+        def keep_access(path, new):
+            seen.append((os.stat(new).st_mode & 0o777, os.stat(new).st_size > 0))
+            real(path, new)
+        with mock.patch.object(edits, "keep_access", keep_access):
+            edits.write(changes)
+            edits.create(self.folder / "c.rs", b"three\n", a)
+        self.assertEqual(seen, [(0o600, True)] * 3)
+        self.assertEqual([(self.folder / n).stat().st_mode & 0o777 for n in ("a.rs", "b.rs", "c.rs")], [0o600, 0o666, 0o600])
 
     def test_a_new_file_never_replaces_one(self):
         path = self.folder / "a.rs"

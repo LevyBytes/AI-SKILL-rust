@@ -5,8 +5,9 @@ does not touch it, --restore finds it without cargo, and Git ignores it. It is t
 was cut off, or while it holds the copy of a file that someone changed during a check.
 
   lock       locked by the running check; the system frees it when that check ends, in whatever way
-  run.json   the system the check runs on, the folder it was started for, and the files that wait to be put back. Only one
-             check can create it, which also keeps Windows and WSL apart: they do not see each other's locks
+  run.json   the system the check runs on, the folder it was started for, and the files that are without the fix now. A check
+             has it from its first moment to its last, and only one can create it. That also keeps Windows and WSL apart,
+             which do not see each other's locks
   0.fixed    the first file's bytes before the check; 0.undone, its bytes without the fix
   kept-...   texts from before a check, for files that someone changed during it
 """
@@ -18,13 +19,15 @@ import os
 import platform
 import re
 import time
+import uuid
 from pathlib import Path
 
 import apply_edits as edits
 
 FOLDER = ".revert-check"
 RECORD = "run.json"
-MADE_HERE = re.compile(r"(?:run\.json|\.gitignore|\d+\.(?:fixed|undone))(?:\.\w+\.tmp)?")
+MADE_HERE = re.compile(r"(?:lock|run\.json|\.gitignore|\d+\.(?:fixed|undone))(?:\.\w+\.tmp)?")
+SHOWN = 1.0  # seconds that the record names the changed files at least; rust_check.py looks for them every 0.2 s
 
 
 class Busy(ValueError):
@@ -53,56 +56,86 @@ def lock(handle):
 
 
 def find(project):
-    """The folder that holds the record for a project: the project's own, or that of a folder above it."""
-    return next((f for f in (project, *project.parents) if (f / FOLDER / RECORD).is_file()), None)
+    """The nearest folder with a record: the project's own, or one above it. Needs no cargo, so it can meet the record of a
+    check that has nothing to do with this project."""
+    return next((f for f in (project, *project.parents) if os.path.isfile(f / FOLDER / RECORD)), None)
+
+
+def held_by(about, project):
+    """The folder that a check of this project holds: the workspace's, or the project's own when it lies outside of that.
+    `about` is what cargo metadata says."""
+    root = Path(about["workspace_root"]).resolve()
+    return root if project.is_relative_to(root) else project
+
+
+def without_fix(root):
+    """Whether files of the folder are without their fix now: a check has changed them, or was cut off before they were back."""
+    try:
+        return bool(json.loads(edits.patiently((root / FOLDER / RECORD).read_bytes))["files"])
+    except (FileNotFoundError, NotADirectoryError):
+        return False
+    except (PermissionError, ValueError, KeyError, TypeError):
+        return True  # there is a record, and it does not say that the files are back
 
 
 class Hold:
     """The sole right to change a project's files, from taking it to release()."""
 
-    def __init__(self, root):
-        self.root, self.folder = root, root / FOLDER
+    def __init__(self, root, project=None):
+        self.root, self.folder, self.project = root, root / FOLDER, project or root
+        self.since = None  # when this check wrote down which files it changes
         self.handle = self.take()
         try:
             self.record = self.read()
+            if self.record and self.record["files"]:  # an earlier check was cut off; all of its record stays
+                self.project = root / self.record["project"]
+            else:
+                self.write({})
         except BaseException:
             self.handle.close()
             raise
 
     def take(self):
         for attempt in range(20):
-            self.folder.mkdir(exist_ok=True)
-            if self.folder.resolve() != self.folder or any((self.folder / name).is_symlink() for name in ("lock", RECORD)):
-                raise Busy(f"{self.folder}, or the file lock or {RECORD} in it, is a link; they must be the project's own")
             try:
+                self.folder.mkdir(exist_ok=True)
+                if self.folder.resolve() != self.folder or any((self.folder / name).is_symlink() for name in ("lock", RECORD)):
+                    raise Busy(f"{self.folder}, or the file lock or {RECORD} in it, is a link; they must be the project's own")
                 handle = open(self.folder / "lock", "ab")
-            except (FileNotFoundError, PermissionError):  # the check before this one is just removing it
+            except (FileNotFoundError, FileExistsError, PermissionError):  # the check before this one is just removing it
                 if attempt == 19:
                     raise
                 time.sleep(0.05)
                 continue
             try:
                 lock(handle)
-                if os.path.samestat(os.fstat(handle.fileno()), os.stat(self.folder / "lock")):
+                if self.is_here(handle):
                     return handle
             except BlockingIOError:
                 handle.close()
                 raise Busy(f"another revert check of {self.root} is running") from None
-            except FileNotFoundError:
-                pass
             except BaseException:
                 handle.close()
                 raise
             handle.close()  # it was the lock of a check that has ended
         raise Busy(f"{self.folder} keeps changing; try again")
 
+    def is_here(self, handle):
+        """Whether an open lock is still the one in the folder."""
+        try:
+            return os.path.samestat(os.fstat(handle.fileno()), os.stat(self.folder / "lock"))
+        except FileNotFoundError:
+            return False
+
     def read(self):
         """The record of an earlier check that was cut off, or None."""
         path = self.folder / RECORD
-        if not path.exists():
+        try:
+            text = edits.patiently(path.read_bytes)
+        except FileNotFoundError:
             return None
         try:
-            record = json.loads(path.read_text(encoding="utf-8"))
+            record = json.loads(text)
             texts = [record["system"], record["project"], *record["files"].keys(), *record["files"].values()]
             if not all(isinstance(t, str) for t in texts) or not all(k.isdigit() for k in record["files"]):
                 raise ValueError("wrong types")
@@ -113,9 +146,9 @@ class Hold:
                        f"use --restore there (with --wsl for a WSL system). The copies of the files are in {self.folder}")
         return record
 
-    def write(self, project, files):
+    def write(self, files):
         """Save the record in one step, so that it is never half there."""
-        record = {"system": this_system(), "project": Path(os.path.relpath(project, self.root)).as_posix(), "files": files}
+        record = {"system": this_system(), "project": Path(os.path.relpath(self.project, self.root)).as_posix(), "files": files}
         path, data = self.folder / RECORD, json.dumps(record).encode()
         if self.record:
             new = edits.beside(path, data)
@@ -128,27 +161,28 @@ class Hold:
                 edits.create(path, data)
             except FileExistsError:
                 raise Busy(f"a check on another system has just started in {self.root}; try again when it has ended") from None
+            if not self.is_here(self.handle):  # the check before this one, on another system, has just removed the folder
+                edits.remove(path)
+                raise Busy(f"{self.folder} keeps changing; try again")
         self.record = record
 
-    def save(self, project, changes):
-        """Keep a copy of every file before it changes. The record comes first, because it says whose folder this is."""
-        self.write(project, {})
+    def save(self, changes):
+        """Keep a copy of every file, and then write down which files change."""
         self.put(".gitignore", b"*\n")
         for i, c in enumerate(changes):
-            self.put(f"{i}.fixed", c.before)
+            self.put(f"{i}.fixed", c.before, c.path)
             self.put(f"{i}.undone", c.after)
-        self.write(project, {str(i): c.path.relative_to(self.root).as_posix() for i, c in enumerate(changes)})
+        self.write({str(i): c.path.relative_to(self.root).as_posix() for i, c in enumerate(changes)})
+        self.since = time.monotonic()
 
-    def put(self, name, data):
+    def put(self, name, data, like=None):
         """Write a file of this folder. What has its name goes first, so a link there is never followed."""
         edits.remove(self.folder / name)
-        edits.create(self.folder / name, data)
+        edits.create(self.folder / name, data, like)
 
     def put_back(self):
         """Give every file in the record its text from before the check. A file that someone changed in the meantime keeps the
         change, and the text from before the check is kept too. Returns the files that are as they were, and what is not right."""
-        if not self.record:
-            return [], []
         good, problems, waiting = [], [], {}
         kept = self.folder / f"kept-{time.strftime('%Y%m%d-%H%M%S')}-{os.getpid()}"
         for name in self.record["files"].values():
@@ -162,7 +196,7 @@ class Hold:
                 now = path.read_bytes() if path.exists() else None
                 if now is None:
                     try:
-                        edits.create(path, fixed)
+                        edits.create(path, fixed, self.folder / f"{i}.fixed")
                         now = fixed
                     except FileExistsError:  # someone has just saved it again
                         now = path.read_bytes()
@@ -171,14 +205,16 @@ class Hold:
                 elif now != fixed:
                     copy = kept / name
                     copy.parent.mkdir(parents=True, exist_ok=True)
-                    copy.write_bytes(fixed)
+                    edits.create(copy, fixed, self.folder / f"{i}.fixed")
                     problems.append(f"{path} was changed during the check and stays as it is; its text from before is in {copy}")
                     continue
                 good.append(path)
             except OSError as error:
                 waiting[i] = name
                 problems.append(f"{path} could not be put back ({error}); try again with --restore, or copy {self.folder / f'{i}.fixed'}")
-        self.write(self.root / self.record["project"], waiting)
+        if self.since is not None:
+            time.sleep(max(0.0, self.since + SHOWN - time.monotonic()))  # or a round of checks that runs now could miss it
+        self.write(waiting)
         return good, problems
 
     def copy(self, name):
@@ -190,22 +226,38 @@ class Hold:
     def release(self):
         """Remove what is no longer needed and let the next check in. Files that still wait to be put back keep everything."""
         try:
-            if not (self.record and self.record["files"]):
+            if not self.record["files"]:
                 self.clear()
         finally:
             self.handle.close()
 
     def clear(self):
-        names = {p.name for p in self.folder.iterdir()}
-        if not self.record and RECORD in names:
-            return  # a check on another system has the project by now
-        done = {n for n in names if MADE_HERE.fullmatch(n)}
-        for name in done - ({".gitignore"} if names - done - {"lock"} else set()):
-            edits.remove(self.folder / name)  # while the lock is held: afterwards it could belong to the next check
-        if os.name == "nt":
-            self.handle.close()  # Windows deletes no open file; when the next check has the lock open already, it stays
-        try:
-            (self.folder / "lock").unlink()
-            self.folder.rmdir()  # fails when the folder holds anything else
-        except OSError:
-            pass
+        """The record keeps every other check out until this one is done. So it goes last, or together with the lock."""
+        names = [p.name for p in self.folder.iterdir()]
+        if all(MADE_HERE.fullmatch(n) for n in names):
+            aside = self.root / f"{FOLDER}-{uuid.uuid4().hex[:12]}"
+            try:
+                self.move(aside)
+            except OSError:  # Windows, and WSL on a Windows drive, move no folder while a file in it is open
+                self.handle.close()
+                try:
+                    edits.patiently(self.move, aside)
+                except OSError:
+                    return  # the next check has it open already, and removes it when it ends
+            for name in sorted(names, reverse=True):  # .gitignore last
+                edits.remove(aside / name)
+            try:
+                aside.rmdir()
+            except OSError:
+                pass
+            return
+        for name in names:  # a text that is kept needs the folder, and then the lock stays too
+            if MADE_HERE.fullmatch(name) and name not in ("lock", RECORD, ".gitignore"):
+                edits.remove(self.folder / name)
+        edits.remove(self.folder / RECORD)
+
+    def move(self, aside):
+        """Take the folder with the lock and the record away in one step."""
+        if without_fix(self.root):
+            raise OSError("the next check has the project already")
+        os.rename(self.folder, aside)

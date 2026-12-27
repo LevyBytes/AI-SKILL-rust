@@ -31,7 +31,7 @@ logs: /home/me/kaizen_planner/target/rust-check/20261225-114500-4312
 RESULT: FAILED (test)
 ```
 
-The exit status is 0 when every step passed, 1 when a step failed, and 2 when there is no result. That is so when the checks could not run, and also when a [revert check](test-that-guards-a-fix.md) had the project at the same time: it takes a fix out for a while, so the round would be about other code. Run the round again when the revert check has ended.
+The exit status is 0 when every step passed, 1 when a step failed, and 2 when there is no result. That is so when the checks could not run, and also when a [revert check](test-that-guards-a-fix.md) had taken a fix out of the code at the same time, so that the round would be about other code. Run the round again when the revert check has ended.
 
 ## Steps
 
@@ -58,7 +58,7 @@ Every named step runs even when an earlier one failed. `--fail-fast` stops at th
 | Features, target and profile | `build --release --features window --target x86_64-pc-windows-msvc` |
 | Any other cargo option | `test --cargo-arg=--profile=ci` |
 
-A filter that leaves no test to run fails the step, also one after `--`, because cargo itself would report success for zero tests. A test program with a `main` function of its own may print no totals; then its exit code decides.
+A filter that leaves no test to run fails the step, also one after `--`, because cargo itself would report success for zero tests. A test program with a `main` function of its own may print no totals; then its exit code decides, also about a name after `--` that no other program knows.
 
 ## Save a project's own arguments
 

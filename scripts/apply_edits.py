@@ -20,13 +20,14 @@ could not be put back; the message names it and the file that holds its text bef
 from __future__ import annotations
 
 import argparse
+import ctypes
 import difflib
+import errno
 import json
 import os
 import re
 import shutil
 import sys
-import tempfile
 import time
 import uuid
 from bisect import bisect_left, bisect_right
@@ -35,6 +36,7 @@ from pathlib import Path
 
 
 OLD = ".before"  # the ending of a file that has moved aside
+NEW = ".new"  # the ending of a new text that waits for its name
 
 
 class Refusal(ValueError):
@@ -199,11 +201,9 @@ def write(changes):
     ready = []
     try:
         for c in changes:
-            handle, name = tempfile.mkstemp(dir=c.path.parent, prefix=c.path.name + ".", suffix=".tmp")
-            ready.append(name)
-            with os.fdopen(handle, "wb") as out:
-                out.write(c.after)
-            keep_access(c.path, name)
+            ready.append(str(beside(c.path, c.after, c.path)))
+            give_name(ready[-1], ready[-1] + NEW)  # a file system that cannot do this must say so before any file has moved
+            ready[-1] += NEW
         for c, name in zip(changes, ready):
             exchange(c.path, c.before, name)
     except BaseException as error:
@@ -261,39 +261,46 @@ def give_name(file, path):
         os.link(file, path)  # refuses it too, which rename does not do here
     except FileExistsError:
         raise
-    except OSError:  # a file system without hard links
-        copy_as_new(file, path)
-    os.unlink(file)
+    except OSError as error:  # such as a file system without hard links
+        if not rename_new(file, path):
+            raise OSError(error.errno, f"{error.strerror}; this file system cannot rename a file without the risk of overwriting another "
+                                       "one", str(path)) from None
+    else:
+        os.unlink(file)
 
 
-def copy_as_new(file, path):
-    """Copy a file to a name that does not exist yet. The system refuses to create a file that is there, at any moment."""
-    data = Path(file).read_bytes()
-    new = open(path, "xb")
-    try:
-        with new:
-            new.write(data)
-        keep_access(Path(file), path)
-    except BaseException:
-        os.unlink(path)  # it may be half a file, and the whole one is still there
-        raise
+def rename_new(file, path):
+    """Rename a file in one step that fails when the new name exists. Linux can do that on most drives without hard links too.
+    Returns False where the system or the file system has no such step."""
+    call = getattr(ctypes.CDLL(None, use_errno=True), "renameat2", None)
+    if not call:
+        return False
+    if call(-100, os.fsencode(file), -100, os.fsencode(path), 1) == 0:  # both names as they stand; 1 means: replace no file
+        return True
+    code = ctypes.get_errno()
+    if code in (errno.EINVAL, errno.ENOSYS):
+        return False
+    raise OSError(code, os.strerror(code), str(path))
 
 
-def beside(path, data):
-    """Write a new file with a name of its own beside `path`. Returns it."""
+def beside(path, data, like=None):
+    """Write a new file with a name of its own beside `path`. Only this account can read it, until it gets the access rights
+    of the file `like`. Returns it."""
     new = path.with_name(f"{path.name}.{uuid.uuid4().hex[:12]}.tmp")
     try:
-        with open(new, "xb") as out:
+        with open(new, "xb", opener=lambda name, flags: os.open(name, flags, 0o600)) as out:
             out.write(data)
+        if like:
+            keep_access(like, new)
     except BaseException:
         remove(new)
         raise
     return new
 
 
-def create(path, data):
+def create(path, data, like=None):
     """Write a file that is not there: whole or not at all, and never over one that appears in the meantime."""
-    new = beside(path, data)
+    new = beside(path, data, like)
     try:
         give_name(new, path)
     finally:
@@ -312,8 +319,9 @@ def change_back(change, old):
 
 
 def patiently(action, *names):
-    """Do something with a file that another program, such as a virus scanner, can hold for a moment on Windows."""
-    for wait in (0.05, 0.2, 0.5) if os.name == "nt" else ():
+    """Do something with a file that another program, such as a virus scanner, can hold for a moment on Windows. WSL meets the
+    same on a Windows drive."""
+    for wait in (0.05, 0.2, 0.5) if os.name == "nt" or os.environ.get("WSL_DISTRO_NAME") else ():
         try:
             return action(*names)
         except PermissionError:
