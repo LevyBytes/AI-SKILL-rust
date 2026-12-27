@@ -2,7 +2,7 @@
 
 ![Rust 1.100 agent skill: Language + Library, Cargo + Clippy, Errors + Unsafe](.github/readme-banner.svg)
 
-Gives Claude Code, Codex and other coding agents the official Rust 1.100.1 documentation as 13,870 reference pages in 19 areas: The Rust Programming Language, Rust by Example, the Reference, the Rustonomicon, the complete std, core and alloc API with vendor intrinsics, Cargo, rustc options, lints and targets, error codes, Clippy, rustdoc, editions, style, nightly features, release notes, embedded Rust and the compiler development guide. The text and code are copied word for word from the release's source, so an agent checks a signature, rule or flag against the exact version. Four scripts do the chores that come back in every project: check rounds with the result taken from cargo itself, exact edits, a look into a dependency's source, and proof that a test guards a fix.
+Gives Claude Code, Codex and other coding agents the official Rust 1.100.1 documentation as 13,870 reference pages in 19 areas: The Rust Programming Language, Rust by Example, the Reference, the Rustonomicon, the complete std, core and alloc API with vendor intrinsics, Cargo, rustc options, lints and targets, error codes, Clippy, rustdoc, editions, style, nightly features, release notes, embedded Rust and the compiler development guide. The text and code are copied word for word from the release's source, so an agent checks a signature, rule or flag against the exact version. Five scripts do the chores that come back in every project: check rounds with the result taken from cargo itself, exact edits, a look into a dependency's source, proof that a test guards a fix, and clearing old build output that fills the disk.
 
 ## Install
 
@@ -322,9 +322,9 @@ Ask your agent about Rust as usual; it loads the skill when a task matches. You 
 
 [Rust Compiler Development Guide](references/compiler-development/README.md) covers building, testing, debugging and contributing to `rustc`, bootstrapping, queries, the AST, HIR, THIR and MIR, type checking, trait solving, borrow checking, code generation and debug information. 741 pages.
 
-### Project scripts: checks, edits, dependency source and test proof
+### Project scripts: checks, edits, dependency source, test proof and cleanup
 
-[Project scripts](references/project-scripts/README.md) holds four Python scripts: `rust_check.py` runs a project's checks and prints one short result; `apply_edits.py` replaces exact text in several files or in none; `crate_source.py` opens a dependency in the version the project uses; `revert_check.py` shows that a test fails without its fix.
+[Project scripts](references/project-scripts/README.md) holds five Python scripts: `rust_check.py` runs a project's checks and prints one short result; `apply_edits.py` replaces exact text in several files or in none; `crate_source.py` opens a dependency in the version the project uses; `revert_check.py` shows that a test fails without its fix; `clean_builds.py` lists what builds left on the disk and deletes the parts you choose, with every file named and any key to stop it.
 
 ## Version limits
 
@@ -332,7 +332,7 @@ The pages describe Rust 1.100.1 (November 2026). Each API entry keeps its "Stabl
 
 ## When agents load this skill
 
-Use when writing, reviewing, debugging or learning Rust 1.100: ownership, borrowing, lifetimes, traits, generics, closures, async, macros, modules or `unsafe`; std, core and alloc APIs, `no_std` and SIMD intrinsics; exact language and layout rules; Cargo manifests, dependencies, features, workspaces, build scripts and commands; `rustc` options, lints, target triples and compiler errors such as E0382, E0277 or E0499; Clippy lints, rustfmt style, rustdoc and doctests; editions and migration; nightly features and `-Z` flags; FFI, embedded microcontrollers, procedural macros, release history, or work on the compiler itself; or when running a project's format, Clippy and test checks, making exact edits in several files, or reading a dependency's source. Not for documentation of third-party crates on docs.rs.
+Use when writing, reviewing, debugging or learning Rust 1.100: ownership, borrowing, lifetimes, traits, generics, closures, async, macros, modules or `unsafe`; std, core and alloc APIs, `no_std` and SIMD intrinsics; exact language and layout rules; Cargo manifests, dependencies, features, workspaces, build scripts and commands; `rustc` options, lints, target triples and compiler errors such as E0382, E0277 or E0499; Clippy lints, rustfmt style, rustdoc and doctests; editions and migration; nightly features and `-Z` flags; FFI, embedded microcontrollers, procedural macros, release history, or work on the compiler itself; or when running a project's format, Clippy and test checks, making exact edits in several files, reading a dependency's source, or clearing old build output that fills the disk. Not for documentation of third-party crates on docs.rs.
 
 ## The work behind the references
 

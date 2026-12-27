@@ -36,7 +36,7 @@
 
 ## Run scripts on a project
 
-- Open when a script can do a chore on a Rust project: check rounds, exact edits, looking into a dependency, or testing a test. [Project scripts](project-scripts/INDEX.md).
+- Open when a script can do a chore on a Rust project: check rounds, exact edits, looking into a dependency, testing a test, or clearing old build output. [Project scripts](project-scripts/INDEX.md).
 
 ## Look across areas
 

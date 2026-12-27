@@ -79,4 +79,4 @@ window = ["build", "--release", "-p", "planner-app", "--features", "window"]
 python <skill>/scripts/rust_check.py --wsl Ubuntu-24.04
 ```
 
-The same check runs in that WSL distribution, which needs Rust and Python. It uses a build folder of its own under `~/.cache/rust-scripts`, since Windows and Linux builds in one folder would undo each other. `--wsl-user` names the Linux user. WSL's clock can run ahead of the Windows clock, which makes cargo take a file you just saved for an old one, so the script waits that moment out before it returns.
+The same check runs in that WSL distribution, which needs Rust and Python. It uses a build folder of its own under `~/.cache/rust-scripts`, since Windows and Linux builds in one folder would undo each other. [`clean_builds.py`](old-build-output.md) finds and clears these too, when you run it inside WSL. `--wsl-user` names the Linux user. WSL's clock can run ahead of the Windows clock, which makes cargo take a file you just saved for an old one, so the script waits that moment out before it returns.
