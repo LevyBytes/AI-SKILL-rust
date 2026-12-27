@@ -110,6 +110,28 @@ class Items(Folder):
             self.assertEqual({len(part) for part in crate_source.without_noise(text)}, {len(text)})
             self.listed(text)
 
+    def test_braces_in_generic_arguments(self):
+        code = ("pub struct Buffer<const N: usize = { 1 + 2 }>;\nimpl Thing<{ N + 1 }> {\n    pub fn held() {}\n}\n"
+                "pub fn give<const M: usize>() -> Pair<{ M }, { M + 1 }>\nwhere\n    Check<{ M > 1 }>: Yes,\n{\n    pub struct Local;\n}\n"
+                "pub fn call(f: impl Fn(u8) -> Vec<Vec<u8>>) -> bool {\n    1 < 2\n}\npub const FEW: bool = 1 < 2;\n"
+                "pub const SIZE: usize = { 3 };\npub static BITS: [u8; 1 << 2] = [0; 1 << 2];\npub type Same<T>= Pair<{ 1 }, T>;\n"
+                "pub fn act() -> Act<fn(u8) -> u8, { 3 }> {}\npub static MORE: u8 = if 2 > 1 { 2 } else { 1 };\n"
+                "impl<T: Into<u8>> From<T> for Thing<{ 2 }> {\n    pub fn last() {}\n}\npub fn end() {}\n")
+        self.assertEqual(self.listed(code), [
+            "pub struct Buffer<const N: usize = { 1 + 2 }>", "pub fn held()   [impl Thing<{ N + 1 }>]",
+            "pub fn give<const M: usize>() -> Pair<{ M }, { M + 1 }> where Check<{ M > 1 }>: Yes",
+            "pub fn call(f: impl Fn(u8) -> Vec<Vec<u8>>) -> bool", "pub const FEW: bool = 1 < 2", "pub const SIZE: usize",
+            "pub static BITS: [u8; 1 << 2] = [0; 1 << 2]", "pub type Same<T>= Pair<{ 1 }, T>",
+            "pub fn act() -> Act<fn(u8) -> u8, { 3 }>", "pub static MORE: u8 = if 2 > 1",
+            "pub fn last()   [impl<T: Into<u8>> From<T> for Thing<{ 2 }>]", "pub fn end()"])
+
+    def test_words_of_an_item_on_lines_of_their_own(self):
+        code = ("pub\nfn visible() {}\npub(crate)\nfn near() {}\npub // why\nconst\n\tunsafe  fn both() {}\n"
+                'pub unsafe extern\n"C"\nfn raw() {}\npub struct\nLate;\n#[macro_export]\nmacro_rules!\nout { () => {} }\npub /* a */ mod\ninner {}\n')
+        self.assertEqual(self.places(code), [
+            "src/lib.rs:1: pub fn visible()", "src/lib.rs:5: pub const unsafe fn both()", 'src/lib.rs:8: pub unsafe extern "C" fn raw()',
+            "src/lib.rs:11: pub struct Late", "src/lib.rs:14: macro_rules! out", "src/lib.rs:16: pub mod inner"])
+
     def test_only_build_folders_are_left_out(self):
         for name in ("src/target/apple.rs", "target/debug/build/out.rs", "deep/build/out.rs", ".git/x.rs"):
             self.put(name, "\n")
@@ -199,6 +221,9 @@ class Versions(Folder):
         self.assertEqual(status, 2)
         self.assertIn("it uses the-dep", out)
         self.assertIn("not a regular expression", self.source("the-dep", "(")[1])
+
+    def test_the_usage_says_that_the_project_must_be_trusted(self):
+        self.assertRegex(" ".join(self.run_script("crate_source.py", "--help")[1].split()), "only on a project that you would build")
 
     def test_no_lock_file_is_written(self):
         (self.folder / "app/Cargo.lock").unlink()

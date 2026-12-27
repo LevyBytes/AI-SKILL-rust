@@ -253,6 +253,46 @@ class Apply(Folder):
                 edits.give_name(self.folder / "a.rs", self.folder / "b.rs")
         self.assertEqual(self.names(), ["a.rs", "b.rs"])
 
+    @unittest.skipIf(os.name == "nt", "Windows renames without hard links")
+    def test_without_hard_links_a_file_that_appears_late_stays(self):
+        self.put("a.rs", "planned\n")
+
+        def link(file, path):
+            self.put("b.rs", "new work\n")
+            raise PermissionError("not supported")
+        with mock.patch.object(edits.os, "link", link), mock.patch.object(edits.os.path, "lexists", return_value=False):
+            with self.assertRaises(FileExistsError):
+                edits.give_name(self.folder / "a.rs", self.folder / "b.rs")
+        self.assertEqual([(self.folder / n).read_bytes() for n in ("a.rs", "b.rs")], [b"planned\n", b"new work\n"])
+
+    @unittest.skipIf(os.name == "nt", "Windows renames without hard links")
+    def test_without_hard_links_half_a_file_does_not_stay(self):
+        self.put("a.rs", "planned\n")
+        with mock.patch.object(edits.os, "link", side_effect=PermissionError("not supported")), \
+                mock.patch.object(edits, "keep_access", side_effect=OSError("disk full")), self.assertRaisesRegex(OSError, "disk full"):
+            edits.give_name(self.folder / "a.rs", self.folder / "b.rs")
+        self.assertEqual(self.names(), ["a.rs"])
+
+    def test_a_new_file_never_replaces_one(self):
+        path = self.folder / "a.rs"
+        edits.create(path, b"one\n")
+        with self.assertRaises(FileExistsError):
+            edits.create(path, b"two\n")
+        self.assertEqual((path.read_bytes(), self.names()), (b"one\n", ["a.rs"]))
+        with self.assertRaises(FileNotFoundError):
+            edits.create(self.folder / "gone/b.rs", b"")
+
+    def test_places_with_either_line_ending(self):
+        for text, old, found in (("a\r\nb\r\na\nb", "a\nb", ["a\r\nb", "a\nb"]), ("x\r\ny", "\ny", ["\r\ny"]), ("x\r\ny", "x\n", ["x\r\n"]),
+                                 ("x\r\ny", "x", ["x"]), ("aaaa", "aa", ["aa", "aa"]), ("a\rb\r\nc", "b\r\nc", ["b\r\nc"]), ("\r\n\r\n", "\n", ["\r\n"] * 2),
+                                 ("a", "ab", [])):
+            self.assertEqual([text[start:end] for start, end in edits.places(text, old)], found, (text, old))
+
+    def test_a_long_repetition_is_searched_in_little_time(self):
+        began = time.monotonic()
+        self.assertEqual(edits.places("same\r\n" * 60000, "same\n" * 30000 + "other\n"), [])
+        self.assertLess(time.monotonic() - began, 3)
+
     @unittest.skipIf(ROOT, "root can write every file")
     def test_a_read_only_file_is_refused(self):
         a = self.put("a.rs", "one\n")

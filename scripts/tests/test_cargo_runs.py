@@ -37,6 +37,27 @@ FINISHED = '{"reason":"build-finished","success":true}'
 
 
 class Output(unittest.TestCase):
+    def test_a_program_that_could_not_start(self):
+        missing = "  could not execute process `no-such-runner 'demo.exe'` (never executed)"
+        run = read(FINISHED, "     Running unittests src/lib.rs (demo.exe)", "error: test failed, to rerun pass `--lib`", "", "Caused by:", missing,
+                   "", "Caused by:", "  program not found")
+        self.assertEqual(run.unstarted, [missing.strip()])
+        self.assertIn("program not found", run.errors[0])
+        run = read(FINISHED, "   Doc-tests demo", "", "running 1 test", "test src/lib.rs - f (line 1) ... FAILED", "", "failures:", "",
+                   "---- src/lib.rs - f (line 1) stdout ----", "Couldn't run the test: program not found", "", "failures:",
+                   "    src/lib.rs - f (line 1)", "", summary(failed=1))
+        self.assertEqual(run.unstarted, ["Couldn't run the test: program not found"])
+        crash = "  process didn't exit successfully: `demo.exe` (exit code: 0xc0000409, STATUS_STACK_BUFFER_OVERRUN)"
+        run = read(FINISHED, "     Running tests/a.rs", "running 1 test", "error: test failed, to rerun pass `--lib`", "", "Caused by:", crash)
+        self.assertEqual(run.unstarted, [])
+        run = read(FINISHED, "     Running tests/a.rs", "running 1 test", "test a ... FAILED", "failures:", "---- a stdout ----", "Caused by:", missing,
+                   "---- b stdout ----", "Couldn't run the test: x", "failures:", "    a", "    b", summary(failed=2))
+        self.assertEqual(run.unstarted, [], "a test can print such lines too")
+
+    def test_how_many_programs_started(self):
+        run = read(FINISHED, "     Running tests/a.rs", summary(passed=1), "     Running tests/own.rs", "   Doc-tests demo", summary(), code=0)
+        self.assertEqual((run.tests.started, run.tests.programs), (3, 2))
+
     def test_each_message_counts_once_and_summaries_do_not(self):
         run = read(message("warning", "unused", "warning: unused\n --> a.rs"), message("warning", "unused", "warning: unused\n --> a.rs"),
                    message("error", "mismatched types"), message("error", "aborting due to 1 previous error"),

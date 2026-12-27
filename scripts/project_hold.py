@@ -5,7 +5,8 @@ does not touch it, --restore finds it without cargo, and Git ignores it. It is t
 was cut off, or while it holds the copy of a file that someone changed during a check.
 
   lock       locked by the running check; the system frees it when that check ends, in whatever way
-  run.json   the system the check runs on, the folder it was started for, and the files that wait to be put back
+  run.json   the system the check runs on, the folder it was started for, and the files that wait to be put back. Only one
+             check can create it, which also keeps Windows and WSL apart: they do not see each other's locks
   0.fixed    the first file's bytes before the check; 0.undone, its bytes without the fix
   kept-...   texts from before a check, for files that someone changed during it
 """
@@ -23,7 +24,7 @@ import apply_edits as edits
 
 FOLDER = ".revert-check"
 RECORD = "run.json"
-MADE_HERE = re.compile(r"run\.json|run\.new|\.gitignore|\d+\.(?:fixed|undone)")
+MADE_HERE = re.compile(r"(?:run\.json|\.gitignore|\d+\.(?:fixed|undone))(?:\.\w+\.tmp)?")
 
 
 class Busy(ValueError):
@@ -71,8 +72,8 @@ class Hold:
     def take(self):
         for attempt in range(20):
             self.folder.mkdir(exist_ok=True)
-            if self.folder.resolve() != self.folder:
-                raise Busy(f"{self.folder} is a link; it must be a folder of the project")
+            if self.folder.resolve() != self.folder or any((self.folder / name).is_symlink() for name in ("lock", RECORD)):
+                raise Busy(f"{self.folder}, or the file lock or {RECORD} in it, is a link; they must be the project's own")
             try:
                 handle = open(self.folder / "lock", "ab")
             except (FileNotFoundError, PermissionError):  # the check before this one is just removing it
@@ -114,19 +115,34 @@ class Hold:
 
     def write(self, project, files):
         """Save the record in one step, so that it is never half there."""
-        self.record = {"system": this_system(), "project": Path(os.path.relpath(project, self.root)).as_posix(), "files": files}
-        new = self.folder / "run.new"
-        new.write_text(json.dumps(self.record), encoding="utf-8")
-        os.replace(new, self.folder / RECORD)
+        record = {"system": this_system(), "project": Path(os.path.relpath(project, self.root)).as_posix(), "files": files}
+        path, data = self.folder / RECORD, json.dumps(record).encode()
+        if self.record:
+            new = edits.beside(path, data)
+            try:
+                edits.patiently(os.replace, new, path)
+            finally:
+                edits.remove(new)
+        else:
+            try:
+                edits.create(path, data)
+            except FileExistsError:
+                raise Busy(f"a check on another system has just started in {self.root}; try again when it has ended") from None
+        self.record = record
 
     def save(self, project, changes):
-        """Keep a copy of every file before it changes."""
-        (self.folder / ".gitignore").write_text("*\n", encoding="utf-8")
+        """Keep a copy of every file before it changes. The record comes first, because it says whose folder this is."""
         self.write(project, {})
+        self.put(".gitignore", b"*\n")
         for i, c in enumerate(changes):
-            (self.folder / f"{i}.fixed").write_bytes(c.before)
-            (self.folder / f"{i}.undone").write_bytes(c.after)
+            self.put(f"{i}.fixed", c.before)
+            self.put(f"{i}.undone", c.after)
         self.write(project, {str(i): c.path.relative_to(self.root).as_posix() for i, c in enumerate(changes)})
+
+    def put(self, name, data):
+        """Write a file of this folder. What has its name goes first, so a link there is never followed."""
+        edits.remove(self.folder / name)
+        edits.create(self.folder / name, data)
 
     def put_back(self):
         """Give every file in the record its text from before the check. A file that someone changed in the meantime keeps the
@@ -145,8 +161,12 @@ class Hold:
                 fixed, undone = (self.copy(f"{i}.{kind}") for kind in ("fixed", "undone"))
                 now = path.read_bytes() if path.exists() else None
                 if now is None:
-                    path.write_bytes(fixed)
-                elif now == undone != fixed:
+                    try:
+                        edits.create(path, fixed)
+                        now = fixed
+                    except FileExistsError:  # someone has just saved it again
+                        now = path.read_bytes()
+                if now == undone != fixed:
                     edits.write([edits.Change(path, undone, fixed.decode("utf-8", "surrogateescape"))])
                 elif now != fixed:
                     copy = kept / name
@@ -177,6 +197,8 @@ class Hold:
 
     def clear(self):
         names = {p.name for p in self.folder.iterdir()}
+        if not self.record and RECORD in names:
+            return  # a check on another system has the project by now
         done = {n for n in names if MADE_HERE.fullmatch(n)}
         for name in done - ({".gitignore"} if names - done - {"lock"} else set()):
             edits.remove(self.folder / name)  # while the lock is held: afterwards it could belong to the next check

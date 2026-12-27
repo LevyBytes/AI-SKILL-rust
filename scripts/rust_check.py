@@ -18,7 +18,8 @@ A project keeps its own arguments in Cargo.toml, under [workspace.metadata.rust-
 "always" is added to every run, "default" is used when no step and no set is named, and any other name is a set. When no
 step comes out of all this, the steps are fmt, clippy and test.
 
-Exit status 0 means every step passed, 1 that a step failed, 2 that the checks could not run.
+Exit status 0 means every step passed, 1 that a step failed, 2 that there is no result: the checks could not run, or a
+revert check (revert_check.py) took a fix out of the code at the same time.
 """
 from __future__ import annotations
 
@@ -26,16 +27,19 @@ import argparse
 import os
 import shutil
 import sys
+import threading
 import time
 from pathlib import Path
 
 sys.dont_write_bytecode = True  # no __pycache__ in the skill's folder
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cargo_runs as cargo  # noqa: E402
+import project_hold as holds  # noqa: E402
 
 STEPS = ("fmt", "check", "clippy", "build", "test", "doc")
 DEFAULT = ["fmt", "clippy", "test"]
 KEPT_LOGS = 20
+WITH_VALUE = ("--test-threads", "--skip", "--logfile", "--color", "--format", "--shuffle-seed", "-Z")  # of the test programs
 PACKAGES_AT_ONCE = 40  # cargo fmt hands every file name to rustfmt in one command, which Windows limits in length
 
 
@@ -153,8 +157,21 @@ def test_step(a, project, log):
     return runs, totals, failures
 
 
+def names_among(program):
+    """The test names among the arguments for the test programs, which are neither an option nor the value of one."""
+    names, rest = [], iter(program)
+    for x in rest:
+        if x in WITH_VALUE:
+            next(rest, None)
+        elif not x.startswith("-"):
+            names.append(x)
+    return names
+
+
 def report_tests(a, runs, totals, failures):
-    chosen = a.filter or totals.filtered or ((a.lib or a.test) and totals.programs)
+    silent = totals.started > totals.programs  # a program without totals may have run what the names mean
+    named = a.lib or a.test or names_among(a.program) and not silent
+    chosen = a.filter or totals.filtered or (named and totals.programs)
     empty = all(r.ok for r in runs) and chosen and not totals.passed + totals.failed
     notes = counts(runs[0])
     if runs[0].built and a.repeat == 1:
@@ -212,6 +229,24 @@ def log_folder(a, about):
     return folder
 
 
+class Watch(threading.Thread):
+    """Looks out for a revert check of the project while the steps run. It takes a fix out for a while, so a result from that
+    time would be about other code. Looking leaves nothing in the project, and any number of rounds can run side by side."""
+
+    def __init__(self, project):
+        super().__init__(daemon=True)
+        self.project, self.held, self.over = project, None, threading.Event()
+
+    def look(self):
+        """The folder that a revert check holds or held since the start, or None."""
+        self.held = self.held or holds.find(self.project)
+        return self.held
+
+    def run(self):
+        while not self.look() and not self.over.wait(0.2):  # a revert check runs cargo twice, which takes longer
+            pass
+
+
 def check(argv):
     early = parser().parse_intermixed_args(cargo.split(argv)[0])
     project = early.project.resolve()
@@ -219,6 +254,10 @@ def check(argv):
         raise cargo.Refusal(f"{project} is not a folder")
     if early.wsl:
         return cargo.run_in_wsl(__file__, early, argv)
+    watch = Watch(project)
+    if folder := watch.look():
+        raise cargo.Refusal(f"a revert check of {folder} is running or was cut off, so a fix can be missing from the code. Wait until "
+                            f"it has ended. When none is running, revert_check.py --restore --project {folder} puts the files back")
     about = cargo.metadata(project, "--no-deps", toolchain=early.toolchain)
     if not about["packages"]:
         raise cargo.Refusal("the workspace has no packages")
@@ -227,8 +266,13 @@ def check(argv):
     count = len(a.package or about["packages"])
     print(f"checking {cargo.shown(project)}, {count} package{'s' * (count != 1)}", flush=True)
     failed, below, printed = [], [], set()
+    watch.start()
     for number, step in enumerate(a.steps, 1):
         good, messages = run_step(step, a, project, about, logs / f"{number}-{step}.log", printed)
+        if folder := watch.look():
+            print(f"\nlogs: {cargo.shown(logs)}\nRESULT: none, because a revert check of {folder} took a fix out of the code while the steps "
+                  "ran; wait until it has ended and run them again")
+            return 2
         if messages:
             left = len(messages) - a.show
             shown = messages[:a.show] + ([f"... {left} more in the log"] if left > 0 else [])
@@ -237,6 +281,7 @@ def check(argv):
             failed.append(step)
             if a.fail_fast:
                 break
+    watch.over.set()
     for text in below:
         print(text)
     print(f"\nlogs: {cargo.shown(logs)}")

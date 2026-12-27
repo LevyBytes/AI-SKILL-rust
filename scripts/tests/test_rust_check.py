@@ -3,11 +3,13 @@ import sys
 import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from support import GOOD, TEST, Folder, needs_cargo, package  # noqa: E402
 
 import cargo_runs as cargo  # noqa: E402
+import project_hold as holds  # noqa: E402
 import rust_check  # noqa: E402
 
 FAILING = GOOD + TEST.replace("3);", '4, "sums");')
@@ -84,6 +86,55 @@ class Rounds(Folder):
         self.assertEqual(status, 1, out)
         self.assertIn("no test matched", out)
         self.assertEqual(self.check("test", "--filter", "adds", "--", "--ignored")[0], 0)
+
+    def test_a_name_after_the_dashes_in_a_project_without_tests(self):
+        self.crate(GOOD)
+        for given in (["requested", "--exact"], ["--test-threads", "2", "requested"], ["--color=never", "requested"]):
+            status, out, last = self.check("test", "--", *given)
+            self.assertEqual((status, last), (1, "RESULT: FAILED (test)"), out)
+            self.assertIn("no test matched", out)
+        for given in (["--test-threads", "2"], ["--skip", "slow"], ["--nocapture"]):
+            self.assertEqual(self.check("test", "--", *given)[0], 0, given)
+        self.crate(GOOD, more='\n[[test]]\nname = "own"\nharness = false\n')
+        self.put("tests/own.rs", 'fn main() {\n    assert_eq!(std::env::args().nth(1).as_deref(), Some("requested"));\n}\n')
+        status, out, _ = self.check("test", "--", "requested")
+        self.assertEqual(status, 0, "a program without totals may know the name:\n" + out)
+
+    def test_a_revert_check_before_the_round(self):
+        self.crate()
+        self.put("inner/x.rs", "")
+        hold = holds.Hold(self.folder)
+        hold.save(self.folder, [])
+        for where in (".", "inner"):
+            status, out, _ = self.check("fmt", "--project", where)
+            self.assertEqual(status, 2, out)
+            self.assertIn("revert_check.py --restore --project", out)
+        hold.release()
+        self.assertEqual(self.check("fmt")[0], 0)
+
+    def test_a_revert_check_during_the_round(self):
+        self.crate()
+        for stays in (False, True):  # also when it has ended before the step has
+            seen, real = [], rust_check.run_step
+
+            def run_step(*arguments):
+                seen.append(arguments[0])
+                hold = holds.Hold(self.folder)
+                hold.save(self.folder, [])
+                self.addCleanup(hold.handle.close)
+                time.sleep(1)
+                if not stays:
+                    hold.release()
+                return real(*arguments)
+            with mock.patch.object(rust_check, "run_step", run_step), mock.patch("builtins.print") as printed:
+                status = rust_check.check(["fmt", "clippy", "--project", str(self.folder)])
+            self.assertEqual((status, seen), (2, ["fmt"]))
+            self.assertIn("RESULT: none", printed.call_args[0][0])
+
+    def test_a_round_leaves_nothing_in_the_project(self):
+        self.crate()
+        self.check("test")
+        self.assertEqual(sorted(p.name for p in self.folder.iterdir()), ["Cargo.lock", "Cargo.toml", "src", "target"])
 
     def test_a_test_program_without_totals(self):
         self.crate(more='\n[[test]]\nname = "own"\nharness = false\n')

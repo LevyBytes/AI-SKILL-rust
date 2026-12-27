@@ -82,6 +82,8 @@ def test(a, project, log, changes, program):
         raise cargo.Refusal(f"the test did not end within {a.timeout:g} s; see {cargo.shown(log)}")
     if run.built is not True:
         raise cargo.Refusal(f"the code does not compile, so the test never ran:\n{cargo.clip(detail)}")
+    if run.unstarted:
+        raise cargo.Refusal(f"a test program could not be started, so its tests never ran:\n{cargo.clip(detail or run.unstarted[0])}")
     if run.ok and not tests.passed and (a.filter or tests.programs):
         raise cargo.Refusal("the test is ignored; add -- --ignored" if tests.ignored else "no test matched")
     if old := not_rebuilt(run, changes):

@@ -10,6 +10,7 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from support import GOOD, SCRIPTS, TEST, Folder, needs_cargo, package  # noqa: E402
 
+import cargo_runs as cargo  # noqa: E402
 import project_hold as holds  # noqa: E402
 import revert_check  # noqa: E402
 
@@ -71,6 +72,20 @@ class Verdicts(Folder):
         status, out = self.verdict(undo(), "--test", "own")
         self.assertEqual(status, 0, out)
         self.assertIn("with the fix:    passed\n", out)
+
+    def test_a_runner_that_cannot_start_is_no_answer(self):
+        host = cargo.host(self.folder)
+        good = f"[target.{host}]\nrunner = {json.dumps([sys.executable, '-c', 'import subprocess, sys; sys.exit(subprocess.call(sys.argv[1:]))'])}\n"
+        self.put(".cargo/config.toml", good)
+        status, out = self.verdict(undo())
+        self.assertEqual(status, 0, out)
+        bad = undo(json.dumps(sys.executable), '"no-such-runner"', ".cargo/config.toml")
+        for more in (["--lib", "--filter", "adds"], ["--filter", "add"]):
+            status, out = self.verdict(bad, *more)
+            self.assertEqual(status, 2, out)
+            self.assertIn("could not be started", out)
+            self.assertIn("no-such-runner", out)
+        self.assertEqual((self.folder / ".cargo/config.toml").read_text(), good)
 
     def test_a_file_outside_the_tested_package_is_no_answer(self):
         self.put("notes.rs", "one\n")

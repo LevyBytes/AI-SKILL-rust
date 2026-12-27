@@ -10,7 +10,9 @@ Usage:
   python crate_source.py my_crate --items --private       a crate of the workspace, with its private items
 
 Cargo itself names the version and the folder, so registry, Git, path and vendored crates all work. The script downloads
-nothing and changes nothing: a crate that is not on this computer yet needs `cargo fetch` first.
+nothing and changes nothing: a crate that is not on this computer yet needs `cargo fetch` first. Cargo reads the project's
+configuration for this and can start a program that it names, such as a rustc wrapper. So use the script only on a project
+that you would build.
 
 Exit status 0 means something was found, 1 that nothing matched, 2 that the crate cannot be named or read.
 """
@@ -28,10 +30,11 @@ sys.dont_write_bytecode = True  # no __pycache__ in the skill's folder
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cargo_runs as cargo  # noqa: E402
 
-WORDS = r'(?:default |const |async |safe |unsafe |extern(?: "[^"]*")? )*'
-NAMED = r"(?P<kind>fn|struct|enum|union|trait|type|const|static|mod|macro)[ \t]+\w+"
+# The words of an item can stand on lines of their own, also because a comment between them has become spaces.
+WORDS = r'(?:(?:default|const|async|safe|unsafe|extern(?:\s*"[^"]*")?)\s+)*'
+NAMED = r"(?P<kind>fn|struct|enum|union|trait|type|const|static|mod|macro)\s+\w+"
 START = r"(?:^|(?<=[;{}\]]))[ \t]*"  # an item starts a line, or follows another item or an attribute
-ITEM = rf"(?P<macro>macro_rules![ \t]*\w+)|(?P<pub>pub(?:\([^)]*\))?[ \t]+)?{WORDS}(?:{NAMED}|(?P<impl>impl)\b)"
+ITEM = rf"(?P<macro>macro_rules!\s*\w+)|(?P<pub>pub(?:\s*\([^)]*\))?\s+)?{WORDS}(?:{NAMED}|(?P<impl>impl)\b)"
 TOKEN = re.compile(rf"[{{}}]|{START}(?P<item>{ITEM})", re.M)
 NOISE = re.compile(r"""//[^\n]*|/\*|\b(?:b|c)?r(?P<hashes>#*)"|"|'(?:[^'\\\n]|\\(?:u\{[^}\n]*\}|x..|[^\n]))'""")
 STRING = re.compile(r'[^"\\]*(?:\\.[^"\\]*)*"?', re.S)
@@ -146,19 +149,25 @@ def without_noise(text):
 
 
 def end_of_heading(code, at):
-    """Where an item's body or its end stands: the first { or ; that no other bracket encloses."""
-    depth = 0
-    for mark in re.compile(r"[()\[\]{};]").finditer(code, at):
+    """Where an item's body or its end stands: the first { or ; that no other bracket encloses. Between < and > a brace holds
+    the value of a const argument, as in Buffer<{ N + 1 }>. A < can also compare or shift, but only in the value of a const or
+    static, which ends with a ; in any case."""
+    depth = angles = 0
+    for mark in re.compile(r"->|[()\[\]{};<>]").finditer(code, at):
         if mark[0] in "([":
             depth += 1
         elif mark[0] in ")]":
             depth -= 1
-        elif depth <= 0:
-            return mark.start()
-        elif mark[0] == "{":
+        elif depth > 0:
+            depth += {"{": 1, "}": -1}.get(mark[0], 0)
+        elif mark[0] == "<":
+            angles += 1
+        elif mark[0] == ">":
+            angles -= angles > 0
+        elif mark[0] == "{" and angles:
             depth += 1
-        elif mark[0] == "}":
-            depth -= 1
+        elif mark[0] != "->":
+            return mark.start()
     return len(code)
 
 

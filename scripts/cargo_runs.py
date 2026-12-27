@@ -24,6 +24,8 @@ SUMMARY = re.compile(r"aborting due to|\d+ warnings? emitted")
 RESULT = re.compile(r"test result: \w+\. (\d+) passed; (\d+) failed; (\d+) ignored; \d+ measured; (\d+) filtered out")
 FAILURE = re.compile(r"---- (.+) stdout ----$")
 PROGRAM = re.compile(r"\s+(?:Running (.+)|(Doc-tests .+))$")
+UNSTARTED = re.compile(r"\s+could not execute process `")  # cargo's words when the system could not start a program at all
+UNSTARTED_DOCTEST = "Couldn't run the test:"  # and rustdoc's
 KNOWN = re.compile(r"error: (?:could not compile|(?:doc)?test failed|\d+ targets? failed|test run failed)")
 DIFFERENCE = re.compile(r"Diff in (?:\\\\\?\\)?(.+?)(?::\d+| at line \d+):$")
 HEADING = re.compile(r"\s+(?:Running|Doc-tests|Compiling|Checking|Documenting|Finished|Blocking) ")
@@ -71,7 +73,8 @@ class Tests:
     ignored: int = 0
     filtered: int = 0
     failures: dict[tuple[str, str], Excerpt] = field(default_factory=dict)  # program and test name: what the test printed
-    programs: int = 0  # how many programs reported totals; one with a main function of its own may not
+    started: int = 0  # how many test programs cargo named
+    programs: int = 0  # how many of them reported totals; one with a main function of its own may not
 
 
 @dataclass
@@ -84,6 +87,7 @@ class Run:
     built: bool | None = None  # cargo's own word on the build; None when it never said
     errors: list[str] = field(default_factory=list)  # errors that cargo words itself
     tests: Tests = field(default_factory=Tests)
+    unstarted: list[str] = field(default_factory=list)  # why a test program, or the runner for it, could not be started
     unformatted: dict[str, None] = field(default_factory=dict)  # files that cargo fmt would change
     waited: bool = False  # for another cargo command
     last: deque[str] = field(default_factory=lambda: deque(maxlen=60))  # the last lines of the output
@@ -265,6 +269,8 @@ class Reader:
             self.error = None
         if self.error:
             self.error["text"].add(line)
+            if self.error["caused"] and not self.building and UNSTARTED.match(line):
+                self.run.unstarted.append(line.strip())
             self.error["caused"] |= line == "Caused by:"
 
     def read_tests(self, line):
@@ -285,9 +291,12 @@ class Reader:
             self.failure, self.listing = Excerpt(), False
             tests.failures[self.program, block[1]] = self.failure
         elif self.failure:
+            if self.program.startswith("Doc-tests ") and not self.failure.count and line.startswith(UNSTARTED_DOCTEST):
+                self.run.unstarted.append(line)
             self.failure.add(line)
         elif program := PROGRAM.match(line):
             self.program, self.listing = program[1] or program[2], False
+            tests.started += 1
         elif self.listing and re.match(r"    \S", line):
             tests.failures.setdefault((self.program, line.strip()), Excerpt())
 

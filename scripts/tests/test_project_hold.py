@@ -177,6 +177,64 @@ class Holding(support.Folder):
         with self.assertRaisesRegex(holds.Busy, "is a link"):
             holds.Hold(self.root)
 
+    def test_links_in_the_folder_are_not_followed(self):
+        outside = self.put("outside.txt", "mine\n")
+        self.inner.mkdir()
+        names = [".gitignore", "0.fixed", "0.undone", "run.new"]
+        try:
+            for name in names:
+                os.symlink(outside, self.inner / name)
+        except OSError:
+            self.skipTest("this account cannot make links")
+        hold = self.undo()
+        self.assertEqual(((self.inner / "0.fixed").read_bytes(), (self.inner / ".gitignore").read_bytes()), (b"fixed\n", b"*\n"))
+        self.assertEqual(hold.put_back(), ([self.path], []))
+        hold.release()
+        self.assertEqual((self.path.read_bytes(), outside.read_bytes()), (b"fixed\n", b"mine\n"))
+        self.inner.mkdir(exist_ok=True)
+        gone = self.folder / "gone.txt"
+        for name in ("lock", holds.RECORD):
+            os.symlink(gone, self.inner / name)
+            with self.assertRaisesRegex(holds.Busy, "is a link"):
+                holds.Hold(self.root)
+            (self.inner / name).unlink()
+        self.assertFalse(gone.exists())
+
+    def test_a_file_that_comes_back_at_the_last_moment_is_kept(self):
+        hold = self.undo()
+        self.path.unlink()
+        real = edits.give_name
+
+        def give_name(file, path):
+            if path == self.path:
+                path.write_bytes(b"new work\n")
+            real(file, path)
+        with mock.patch.object(edits, "give_name", give_name):
+            good, problems = hold.put_back()
+        hold.release()
+        self.assertEqual((self.path.read_bytes(), good), (b"new work\n", []))
+        kept = next(self.inner.glob("kept-*/src/a.rs"))
+        self.assertEqual(kept.read_bytes(), b"fixed\n")
+        self.assertIn(str(kept), problems[0])
+        self.assertEqual([p.name for p in self.path.parent.iterdir()], ["a.rs"])
+
+    def test_two_systems_at_the_same_time(self):
+        """Windows and WSL do not see each other's locks, so both can get this far. Only one may go on."""
+        with mock.patch.object(holds, "lock"):
+            first, second, third = (holds.Hold(self.root) for _ in range(3))
+        changes = edits.plan([{"file": "src/a.rs", "old": "fixed", "new": "undone"}], self.root)[0]
+        first.save(self.root, changes)
+        edits.write(changes)
+        with mock.patch.object(holds, "this_system", return_value="WSL Other on there"), self.assertRaisesRegex(holds.Busy, "just started"):
+            second.save(self.root, changes)
+        second.release()
+        third.release()  # one whose edits did not fit never saves anything
+        self.assertTrue((self.inner / "lock").exists())
+        self.assertEqual(first.put_back(), ([self.path], []))
+        first.release()
+        self.assertEqual(self.path.read_bytes(), b"fixed\n")
+        self.assertEqual([p.name for p in self.root.iterdir()], ["src"])
+
     def test_another_system_is_named(self):
         self.cut_off()
         with mock.patch.object(holds, "this_system", return_value="WSL Other on there"), self.assertRaises(holds.Busy) as caught:

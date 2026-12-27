@@ -30,7 +30,7 @@ RESULT: the test guards the fix
 | --- | --- |
 | 0 | The test failed without the fix and passed with it. |
 | 1 | The test passed without the fix, or failed with it. It does not guard the fix. |
-| 2 | No answer: the edits do not fit, the code without the fix does not compile, no test matched, or cargo did not compile a changed `.rs` file. |
+| 2 | No answer: the edits do not fit, the code without the fix does not compile, no test matched, a test program or its runner could not be started, or cargo did not compile a changed `.rs` file. |
 
 Code that does not compile proves nothing about the test, so write `new` as the code that stood there before the fix, not as a deletion that breaks the build. Read the failure the script prints, too: the test should fail because of the missing fix and not for another reason.
 
@@ -40,7 +40,7 @@ The options for packages, features, targets, `--lib`, `--test`, `--timeout` and 
 
 - Copies of the files lie in the folder `.revert-check` of the workspace until the files are back in place. `cargo clean` does not touch it, Git ignores it, and it is gone when the check ends.
 - If the script is cut off, for example by a crash or a closed terminal, `python <skill>/scripts/revert_check.py --restore` puts the files back. It needs no cargo, so it also works when the code without the fix has a broken `Cargo.toml`. Add the same `--project` and `--wsl` options as for the check.
-- One check at a time holds a workspace, from before the fix is taken out until both tests have ended. Another check and `--restore` are refused until then.
+- One check at a time holds a workspace, from before the fix is taken out until both tests have ended. Another check and `--restore` are refused until then, also from the other side of Windows and WSL.
 - If you change one of the files during a run, the script leaves your change alone and keeps the text from before the check in `.revert-check/kept-...`. Delete that folder when you no longer need it.
 
-Do not build or edit the project while the script runs: until it prints `put back`, the code is without the fix.
+Do not build or edit the project while the script runs: until it prints `put back`, the code is without the fix. `rust_check.py` gives no result for a project while a revert check has it.

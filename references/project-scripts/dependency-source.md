@@ -52,4 +52,6 @@ python <skill>/scripts/crate_source.py windows-sys@0.61.2 --items --file "*Threa
 
 The exit status is 0 when something was found, 1 when nothing matched, and 2 when the crate cannot be named or read. The script never downloads anything and never writes `Cargo.lock`. When a crate is not on the computer yet, or the project has no `Cargo.lock`, it says so; `cargo fetch` in the project gets both.
 
+Use it only on a project that you would build. Cargo reads the project's configuration to answer, and that can name a program that cargo then starts, such as a [`rustc-wrapper`](../cargo/cargo-reference/configuration/compiler-settings/build-rustc-wrapper-and-rustdoc.md).
+
 For the standard library, use the [`std`](../std/INDEX.md), [`core`](../core/INDEX.md) and [`alloc`](../alloc/INDEX.md) pages of this skill.

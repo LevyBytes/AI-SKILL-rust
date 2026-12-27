@@ -4,7 +4,7 @@ description: "Use when writing, reviewing, debugging or learning Rust 1.100: own
 license: Apache-2.0
 metadata:
   skill-type: "collection"
-  last-updated: "2026-12-25"
+  last-updated: "2026-12-27"
 ---
 
 # Context Router

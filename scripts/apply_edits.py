@@ -28,7 +28,8 @@ import shutil
 import sys
 import tempfile
 import time
-from bisect import bisect_right
+import uuid
+from bisect import bisect_left, bisect_right
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -123,8 +124,15 @@ def plain(text):
 
 
 def places(text, old):
-    """Start and end of each place where the old text stands, with either form of line ending."""
-    return [m.span() for m in re.finditer("\r?\n".join(map(re.escape, plain(old).split("\n"))), text)]
+    """Start and end of each place where the old text stands, with either form of line ending. It is looked for in the text
+    with plain newlines, where a search takes little time whatever repeats in it; then each place is moved past the carriage
+    returns before it."""
+    old, flat, found, at = plain(old), plain(text), [], 0
+    while (at := flat.find(old, at)) >= 0:
+        found.append((at, at + len(old)))
+        at += len(old)
+    returns = [m.start() - i for i, m in enumerate(re.finditer("\r\n", text))] if found else []
+    return [(start + bisect_left(returns, start), end + bisect_left(returns, end)) for start, end in found]
 
 
 def replace(change, found, new):
@@ -254,11 +262,42 @@ def give_name(file, path):
     except FileExistsError:
         raise
     except OSError:  # a file system without hard links
-        if os.path.lexists(path):
-            raise FileExistsError(f"{path} exists") from None
-        os.rename(file, path)
-    else:
-        os.unlink(file)
+        copy_as_new(file, path)
+    os.unlink(file)
+
+
+def copy_as_new(file, path):
+    """Copy a file to a name that does not exist yet. The system refuses to create a file that is there, at any moment."""
+    data = Path(file).read_bytes()
+    new = open(path, "xb")
+    try:
+        with new:
+            new.write(data)
+        keep_access(Path(file), path)
+    except BaseException:
+        os.unlink(path)  # it may be half a file, and the whole one is still there
+        raise
+
+
+def beside(path, data):
+    """Write a new file with a name of its own beside `path`. Returns it."""
+    new = path.with_name(f"{path.name}.{uuid.uuid4().hex[:12]}.tmp")
+    try:
+        with open(new, "xb") as out:
+            out.write(data)
+    except BaseException:
+        remove(new)
+        raise
+    return new
+
+
+def create(path, data):
+    """Write a file that is not there: whole or not at all, and never over one that appears in the meantime."""
+    new = beside(path, data)
+    try:
+        give_name(new, path)
+    finally:
+        remove(new)
 
 
 def change_back(change, old):

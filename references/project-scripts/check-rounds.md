@@ -31,7 +31,7 @@ logs: /home/me/kaizen_planner/target/rust-check/20261225-114500-4312
 RESULT: FAILED (test)
 ```
 
-The exit status is 0 when every step passed, 1 when a step failed, and 2 when the checks could not run.
+The exit status is 0 when every step passed, 1 when a step failed, and 2 when there is no result. That is so when the checks could not run, and also when a [revert check](test-that-guards-a-fix.md) had the project at the same time: it takes a fix out for a while, so the round would be about other code. Run the round again when the revert check has ended.
 
 ## Steps
 
