@@ -1,10 +1,10 @@
 ---
 name: rust
 description: "Use when writing, reviewing, debugging or learning Rust 1.100: ownership, borrowing, lifetimes, traits, generics, closures, async, macros, modules or `unsafe`; std, core and alloc APIs, `no_std` and SIMD intrinsics; exact language and layout rules; Cargo manifests, dependencies, features, workspaces, build scripts and commands; `rustc` options, lints, target triples and compiler errors such as E0382, E0277 or E0499; Clippy lints, rustfmt style, rustdoc and doctests; editions and migration; nightly features and `-Z` flags; FFI, embedded microcontrollers, procedural macros, release history, or work on the compiler itself; or when running a project's format, Clippy and test checks, making exact edits in several files, reading a dependency's source, or clearing old build output that fills the disk. Not for documentation of third-party crates on docs.rs."
-license: Apache-2.0
+license: MIT OR Apache-2.0
 metadata:
   skill-type: "collection"
-  last-updated: "2026-12-27"
+  last-updated: "2026-12-28"
 ---
 
 # Context Router

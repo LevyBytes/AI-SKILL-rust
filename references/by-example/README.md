@@ -1,40 +1,44 @@
 # Rust by Example: runnable programs by topic
 
-Part of the [Rust 1.100 agent skill](../../README.md), this subskill gives Claude Code, Codex and other coding agents 203 reference pages. It covers short programs for formatting, custom types, conversions, control flow, functions and closures, modules, generics, traits, macros, error handling, std types, threads, files and testing. Its catalog is [INDEX.md](INDEX.md); it installs with the parent skill, as described in [Install](../../README.md#install).
+![Rust 1.100 agent skill: Language + Library, Cargo + Clippy, Errors + Unsafe](../../.github/readme-banner.svg)
 
-## What's inside
+This subskill of the [Rust 1.100 agent skill](../../README.md) is structured as 203 reference pages for AI coding agents. Scripts will be added as they are developed or contributed.
 
-| Starting point | Used when |
-| --- | --- |
-| [Error handling](error-handling/INDEX.md) | Wanting short programs that use `panic`, `Option`, `Result`, `?`, combinators, custom errors or iterators of results. 22 pages. |
-| [Flow of Control](flow-of-control/INDEX.md) | Wanting short programs with `if`, loops, `match`, destructuring, `if let`, `let-else` or `while let`. 19 pages. |
-| [Scoping rules: ownership, borrowing and lifetimes](scoping-rules/INDEX.md) | Wanting short programs that move, borrow or partially move values, or that annotate lifetimes. 19 pages. |
-| [Std library types](std-library-types/INDEX.md) | Wanting short programs with `Box`, `Vec`, `String`, `Option`, `Result`, `HashMap`, `HashSet`, `Rc` or `Arc`. 15 pages. |
-| [Std misc: threads, files, processes and arguments](std-misc/INDEX.md) | Wanting short programs that start threads, read files, run child processes, parse arguments or call C. 15 pages. |
-| [Functions, methods and closures](functions/INDEX.md) | Wanting short programs with functions, methods, closures as arguments and results, or higher-order functions. 12 pages. |
-| [Generics](generics/INDEX.md) | Wanting short programs with type parameters, bounds, `where`, newtypes, associated types or phantom types. 12 pages. |
-| [Traits](traits/INDEX.md) | Wanting short programs that define, derive, overload or combine traits, or return them with `dyn` and `impl`. 11 pages. |
-| [Unsafe Operations and inline assembly](unsafe-operations/INDEX.md) | Wanting short programs with raw pointers, unsafe calls or the `asm!` macro. 11 pages. |
-| [Testing](testing/INDEX.md) | Wanting short examples of unit, documentation and integration tests and of dev-dependencies. 9 pages. |
-| [Hello World: printing and formatting](hello-world/INDEX.md) | Wanting short programs that print text, implement `Debug` or `Display`, or use format specifiers. 7 pages. |
-| [`macro_rules!`](macro-rules/INDEX.md) | Wanting short macros with designators, overloads, repetition, a small language or a variable number of arguments. 7 pages. |
+## Scope
 
-## When agents load this subskill
+This subskill covers short programs for formatting, custom types, conversions, control flow, functions and closures, modules, generics, traits, macros, error handling, std types, threads, files and testing.
 
-Open when a short runnable program shows the answer faster than prose: formatting, matching, conversions, error handling or macros.
+[INDEX.md](INDEX.md) is the full catalog.
 
-## The work behind the references
+## Skill Contents
 
-The pages copy the official text and code of Rust 1.100.1, one subject to a file.
-
-[Source provenance](../source-provenance.md) lists the upstream files and every kind of change.
+| Area | Pages | Covers |
+| --- | ---: | --- |
+| [Hello World](hello-world/INDEX.md) | 7 | Printing, `Debug`, `Display` and format specifiers |
+| [Primitives](primitives/INDEX.md), [custom types](custom-types/INDEX.md), [types](types/INDEX.md), [conversion](conversion/INDEX.md) | 18 | Literals, operators, tuples, arrays, slices, structs, enums, constants, casts, inference, `From`, `Into`, `TryFrom` and `FromStr` |
+| [Variable bindings](variable-bindings/INDEX.md), [expressions](expressions.md) | 6 | `let`, `mut`, shadowing, freezing and the value of a block |
+| [Flow of control](flow-of-control/INDEX.md) | 19 | `if`, loops, `match`, destructuring, `if let`, `let-else` and `while let` |
+| [Functions](functions/INDEX.md) | 12 | Functions, methods, closures as arguments and results, and higher-order functions |
+| [Modules](modules/INDEX.md), [library crates](building-and-linking-a-library-crate.md), [Cargo](cargo/INDEX.md) | 10 | `mod`, `pub`, `use`, module files, linking a library crate, dependencies, tests and build scripts |
+| [Attributes](attributes/INDEX.md) | 4 | Lints, crate types and conditional compilation |
+| [Generics](generics/INDEX.md), [traits](traits/INDEX.md) | 23 | Type parameters, bounds, `where`, newtypes, associated and phantom types, and defining, deriving, combining and returning traits |
+| [Scoping rules](scoping-rules/INDEX.md) | 19 | Moves, partial moves, borrowing and lifetime annotations |
+| [`macro_rules!`](macro-rules/INDEX.md) | 7 | Designators, overloads, repetition, a small language and a variable number of arguments |
+| [Error handling](error-handling/INDEX.md) | 22 | `panic`, `Option`, `Result`, `?`, combinators, custom errors and iterators of results |
+| [Standard library types](std-library-types/INDEX.md), [threads, files and processes](std-misc/INDEX.md) | 30 | `Box`, `Vec`, `String`, `HashMap`, `HashSet`, `Rc` and `Arc`; starting threads, reading files, running child processes, arguments and calls to C |
+| [Testing](testing/INDEX.md), [documentation](meta/INDEX.md) | 13 | Unit, documentation and integration tests, dev-dependencies, `rustdoc` and the Playground |
+| [Unsafe operations](unsafe-operations/INDEX.md) | 11 | Raw pointers, unsafe calls and `asm!` |
+| [Raw identifiers](raw-identifiers.md), [chapter list](rust-by-example.md) | 2 | Names that became keywords in a later edition, and the list of chapters |
 
 ## Contributing
 
-Pull requests need an approved issue first, as [CONTRIBUTING](../../.github/CONTRIBUTING.md) explains.
+Contributions follow the parent skill's process, as described in [CONTRIBUTING](../../.github/CONTRIBUTING.md).
 
-## Sources and license
+## Sources and License
 
-Skill reference documentation is interpreted content for use in open source projects. Check against [official documentation sources](https://doc.rust-lang.org/1.100.1/rust-by-example/) when dealing with defects or issues that may come up from interpreting this skill's references.
+The reference pages copy the text and code of the [official documentation](https://doc.rust-lang.org/1.100.1/rust-by-example/) and arrange it by subject, as [source provenance](../source-provenance.md) records. Report errors by opening an issue.
 
-Licensed under **Apache-2.0**; see [LICENSE](../../LICENSE). Part of the [Agent Kaizen](https://github.com/LevyBytes/agent-kaizen) skill library.
+Rust 1.100 Agent Skill is dual-licensed under [MIT](../../LICENSE-MIT) or [Apache-2.0](../../LICENSE-APACHE), at your option.
+Copyright (c) 2026 David Levy (LevyBytes) and the Rust 1.100 Agent Skill contributors. Required notices are in [NOTICE](../../NOTICE).
+
+This skill is part of my [Agent Kaizen](https://github.com/LevyBytes/agent-kaizen) skill library, which supports my [SAVMI](https://github.com/LevyBytes/agent-kaizen/blob/HEAD/docs/KAIZEN_SYSTEM.md) framework.

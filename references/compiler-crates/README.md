@@ -1,30 +1,31 @@
 # proc_macro and test: crates shipped with the compiler
 
-Part of the [Rust 1.100 agent skill](../../README.md), this subskill gives Claude Code, Codex and other coding agents 97 reference pages. It covers the token types procedural macros work with and the unstable benchmark and test harness crate. Its catalog is [INDEX.md](INDEX.md); it installs with the parent skill, as described in [Install](../../README.md#install).
+![Rust 1.100 agent skill: Language + Library, Cargo + Clippy, Errors + Unsafe](../../.github/readme-banner.svg)
 
-## What's inside
+This subskill of the [Rust 1.100 agent skill](../../README.md) is structured as 97 reference pages for AI coding agents. Scripts will be added as they are developed or contributed.
 
-| Starting point | Used when |
-| --- | --- |
-| [`proc_macro` crate](proc-macro/INDEX.md) | A procedural macro reads or builds tokens: `TokenStream`, `Group`, `Ident`, `Punct`, `Literal` or `Span`. 56 pages. |
-| [`test` crate](test-harness/INDEX.md) | Writing nightly benchmarks with `Bencher` or driving the built-in test harness from code. 41 pages. |
+## Scope
 
-## When agents load this subskill
+This subskill covers the token types procedural macros work with and the unstable benchmark and test harness crate.
 
-Open when a procedural macro handles `TokenStream`, `Span` or `Literal`, or when nightly benchmarks use `Bencher`.
+[INDEX.md](INDEX.md) is the full catalog.
 
-## The work behind the references
+## Skill Contents
 
-The pages copy the official text and code of Rust 1.100.1, one subject to a file.
-
-[Source provenance](../source-provenance.md) lists the upstream files and every kind of change.
+| Area | Pages | Covers |
+| --- | ---: | --- |
+| [`proc_macro`](proc-macro/INDEX.md) | 56 | The tokens procedural macros read and build: `TokenStream`, `Group`, `Ident`, `Punct`, `Literal` and `Span` |
+| [`test`](test-harness/INDEX.md) | 41 | Nightly benchmarks with `Bencher`, and running the built-in test harness from code |
 
 ## Contributing
 
-Pull requests need an approved issue first, as [CONTRIBUTING](../../.github/CONTRIBUTING.md) explains.
+Contributions follow the parent skill's process, as described in [CONTRIBUTING](../../.github/CONTRIBUTING.md).
 
-## Sources and license
+## Sources and License
 
-Skill reference documentation is interpreted content for use in open source projects. Check against [official documentation sources](https://doc.rust-lang.org/1.100.1/proc_macro/) when dealing with defects or issues that may come up from interpreting this skill's references.
+The reference pages copy the text and code of the [official documentation](https://doc.rust-lang.org/1.100.1/proc_macro/) and arrange it by subject, as [source provenance](../source-provenance.md) records. Report errors by opening an issue.
 
-Licensed under **Apache-2.0**; see [LICENSE](../../LICENSE). Part of the [Agent Kaizen](https://github.com/LevyBytes/agent-kaizen) skill library.
+Rust 1.100 Agent Skill is dual-licensed under [MIT](../../LICENSE-MIT) or [Apache-2.0](../../LICENSE-APACHE), at your option.
+Copyright (c) 2026 David Levy (LevyBytes) and the Rust 1.100 Agent Skill contributors. Required notices are in [NOTICE](../../NOTICE).
+
+This skill is part of my [Agent Kaizen](https://github.com/LevyBytes/agent-kaizen) skill library, which supports my [SAVMI](https://github.com/LevyBytes/agent-kaizen/blob/HEAD/docs/KAIZEN_SYSTEM.md) framework.

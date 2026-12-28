@@ -1,4 +1,8 @@
-Copyright 2026 LevyBytes - David Levy
+Rust 1.100 Agent Skill
+Copyright (c) 2026 David Levy (LevyBytes) and the Rust 1.100 Agent Skill contributors
+
+Rust 1.100 Agent Skill is licensed under the MIT License (LICENSE-MIT) or the Apache License, Version 2.0
+(LICENSE-APACHE), at your option. Third-party material keeps its own license, listed below.
 
 This product includes documentation copied from the Rust project (https://github.com/rust-lang/rust),
 release 1.100.1, commit 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf, Copyright (c) The Rust Project Contributors, and from
@@ -14,8 +18,8 @@ The pages under references/embedded/ and the images under assets/embedded/ are c
 The Embedded Rust Book (https://github.com/rust-embedded/book) by the Rust Embedded Resources team and
 contributors. Its prose is licensed under the Creative Commons Attribution-ShareAlike 4.0 International
 license (https://creativecommons.org/licenses/by-sa/4.0/), and those adapted pages and images are
-distributed under the same license. It covers only those reference files; the Apache License does not apply
-to them. The book's code samples are licensed under the Apache License, Version 2.0 or the MIT license.
+distributed under the same license. It covers only those reference files; the MIT and Apache licenses do not
+apply to them. The book's code samples are licensed under the Apache License, Version 2.0 or the MIT license.
 
 Rust and Cargo are trademarks of the Rust Foundation. This product is not affiliated with, or endorsed
 by, the Rust project or the Rust Foundation.

@@ -1,40 +1,50 @@
 # The Rust Programming Language: ownership, traits, async and projects
 
-Part of the [Rust 1.100 agent skill](../../README.md), this subskill gives Claude Code, Codex and other coding agents 543 reference pages. It covers ownership and borrowing, structs, enums and patterns, modules, collections, error handling, generics, traits and lifetimes, tests, closures and iterators, smart pointers, concurrency, async, macros, and the guessing game, `minigrep` and web server projects. Its catalog is [INDEX.md](INDEX.md); it installs with the parent skill, as described in [Install](../../README.md#install).
+![Rust 1.100 agent skill: Language + Library, Cargo + Clippy, Errors + Unsafe](../../.github/readme-banner.svg)
 
-## What's inside
+This subskill of the [Rust 1.100 agent skill](../../README.md) is structured as 543 reference pages for AI coding agents. Scripts will be added as they are developed or contributed.
 
-| Starting point | Used when |
-| --- | --- |
-| [Advanced Features](advanced-features/INDEX.md) | Needing unsafe Rust, associated types, supertraits, the never type, unsized types, function pointers or macros. 44 pages. |
-| [Fundamentals of Asynchronous Programming: Async, Await, Futures, and Streams](fundamentals-of-asynchronous-programming/INDEX.md) | Writing `async` code: awaiting futures, spawning tasks, passing messages, streams, or `Pin` errors. 34 pages. |
-| [Smart Pointers](smart-pointers/INDEX.md) | Choosing or using `Box<T>`, `Rc<T>`, `RefCell<T>` or `Weak<T>`, or implementing `Deref` and `Drop`. 33 pages. |
-| [Generic Types, Traits, and Lifetimes](generic-types-traits-and-lifetimes/INDEX.md) | Writing code for many types, stating what a type must be able to do, or fixing lifetime errors. 32 pages. |
-| [Final Project: Building a Multithreaded Web Server](web-server-project/INDEX.md) | Writing an HTTP server on `TcpListener`, a thread pool of workers, and its clean shutdown. 31 pages. |
-| [Common Programming Concepts](common-programming-concepts/INDEX.md) | Looking up Rust's variables, basic types, functions, comments, `if` or loops. 30 pages. |
-| [Writing Automated Tests](writing-automated-tests/INDEX.md) | Writing tests, reading `cargo test` output, choosing which tests run, or deciding where they live. 29 pages. |
-| [An I/O Project: Building a Command Line Program](an-i-o-project-building-a-command-line/INDEX.md) | Building `minigrep`: arguments, files, error handling, tests, environment variables and standard error. 28 pages. |
-| [Understanding Ownership](understanding-ownership/INDEX.md) | Learning why values move, when memory is freed, and how references and slices borrow. 25 pages. |
-| [Common Collections](common-collections/INDEX.md) | Storing a changing number of values in a vector, a string or a hash map. 25 pages. |
-| [Patterns and Matching](patterns-and-matching/INDEX.md) | Writing or reading a pattern in `match`, `let`, `if let`, loops or parameters, or the compiler calls one refutable. 25 pages. |
-| [Appendix](appendix/INDEX.md) | Looking up keywords, operators, derivable traits, development tools, editions or Rust's release process. 23 pages. |
+## Scope
 
-## When agents load this subskill
+This subskill covers ownership and borrowing, structs, enums and patterns, modules, collections, error handling, generics, traits and lifetimes, tests, closures and iterators, smart pointers, concurrency, async, macros, and the guessing game, `minigrep` and web server projects.
 
-Open when learning a Rust concept from its explanation: ownership, traits, lifetimes, closures, async, modules, testing or the book's projects.
+[INDEX.md](INDEX.md) is the full catalog.
 
-## The work behind the references
+## Skill Contents
 
-The pages copy the official text and code of Rust 1.100.1, one subject to a file.
-
-[Source provenance](../source-provenance.md) lists the upstream files and every kind of change.
+| Area | Pages | Covers |
+| --- | ---: | --- |
+| [Getting Started](getting-started/INDEX.md), [introduction](introduction/INDEX.md), [foreword](foreword.md), [editions and formats of the Book](the-rust-programming-language.md) | 18 | Installing Rust, a first program with `rustc`, a first Cargo project, and who the Book is for |
+| [Programming a Guessing Game](programming-a-guessing-game/INDEX.md) | 18 | A small complete program: input, the `rand` crate, comparison and loops |
+| [Common Programming Concepts](common-programming-concepts/INDEX.md) | 30 | Variables, basic types, functions, comments, `if` and loops |
+| [Understanding Ownership](understanding-ownership/INDEX.md) | 25 | Moves, freeing memory, references, borrowing and slices |
+| [Structs](structs/INDEX.md), [Enums and Pattern Matching](enums-and-pattern-matching/INDEX.md) | 34 | Defining, printing and adding methods to structs; enum variants, `Option`, `match`, `if let` and `let...else` |
+| [Packages, Crates, and Modules](packages-crates-and-modules/INDEX.md) | 21 | Splitting code into crates, modules and files, with paths and visibility |
+| [Common Collections](common-collections/INDEX.md) | 25 | Vectors, strings and hash maps |
+| [Error Handling](error-handling/INDEX.md) | 16 | `panic!`, `Result`, the `?` operator and types that validate their input |
+| [Generic Types, Traits, and Lifetimes](generic-types-traits-and-lifetimes/INDEX.md) | 32 | Code for many types, trait bounds and lifetime annotations |
+| [Writing Automated Tests](writing-automated-tests/INDEX.md) | 29 | Writing tests, choosing which ones run, unit and integration tests |
+| [Building a Command Line Program](an-i-o-project-building-a-command-line/INDEX.md) | 28 | The `minigrep` project: arguments, files, errors, tests, environment variables and standard error |
+| [Closures and Iterators](functional-language-features-iterators/INDEX.md) | 19 | Closures, the `Fn` traits, iterator chains and their speed |
+| [More about Cargo and Crates.io](more-about-cargo-and-crates-io/INDEX.md) | 18 | Release profiles, documenting and publishing a crate, workspaces |
+| [Smart Pointers](smart-pointers/INDEX.md) | 33 | `Box<T>`, `Rc<T>`, `RefCell<T>`, `Weak<T>`, `Deref` and `Drop` |
+| [Fearless Concurrency](fearless-concurrency/INDEX.md) | 18 | Threads, message passing, `Mutex<T>` and `Arc<T>` |
+| [Asynchronous Programming](fundamentals-of-asynchronous-programming/INDEX.md) | 34 | `async` and `await`, futures, tasks, message passing, streams and `Pin` |
+| [Object-Oriented Features](object-oriented-programming-features/INDEX.md) | 22 | `dyn Trait` objects, polymorphism and the state pattern |
+| [Patterns and Matching](patterns-and-matching/INDEX.md) | 25 | Where patterns are used, refutability and pattern syntax |
+| [Advanced Features](advanced-features/INDEX.md) | 44 | Unsafe Rust, associated types, supertraits, the never type, unsized types, function pointers and macros |
+| [Building a Multithreaded Web Server](web-server-project/INDEX.md) | 31 | An HTTP server on `TcpListener`, a pool of worker threads and a clean shutdown |
+| [Appendix](appendix/INDEX.md) | 23 | Keywords, operators, derivable traits, development tools, editions and the release process |
 
 ## Contributing
 
-Pull requests need an approved issue first, as [CONTRIBUTING](../../.github/CONTRIBUTING.md) explains.
+Contributions follow the parent skill's process, as described in [CONTRIBUTING](../../.github/CONTRIBUTING.md).
 
-## Sources and license
+## Sources and License
 
-Skill reference documentation is interpreted content for use in open source projects. Check against [official documentation sources](https://doc.rust-lang.org/1.100.1/book/) when dealing with defects or issues that may come up from interpreting this skill's references.
+The reference pages copy the text and code of the [official documentation](https://doc.rust-lang.org/1.100.1/book/) and arrange it by subject, as [source provenance](../source-provenance.md) records. Report errors by opening an issue.
 
-Licensed under **Apache-2.0**; see [LICENSE](../../LICENSE). Part of the [Agent Kaizen](https://github.com/LevyBytes/agent-kaizen) skill library.
+Rust 1.100 Agent Skill is dual-licensed under [MIT](../../LICENSE-MIT) or [Apache-2.0](../../LICENSE-APACHE), at your option.
+Copyright (c) 2026 David Levy (LevyBytes) and the Rust 1.100 Agent Skill contributors. Required notices are in [NOTICE](../../NOTICE).
+
+This skill is part of my [Agent Kaizen](https://github.com/LevyBytes/agent-kaizen) skill library, which supports my [SAVMI](https://github.com/LevyBytes/agent-kaizen/blob/HEAD/docs/KAIZEN_SYSTEM.md) framework.

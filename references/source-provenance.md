@@ -4,7 +4,7 @@ This skill copies the official documentation of Rust 1.100.1 and arranges it for
 
 - Release: Rust 1.100.1, commit [`20ddd01716a87c0fcf06ae4752d85a4abc15bcdf`](https://github.com/rust-lang/rust/tree/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf).
 - Archive: `rustc-1.100.1-src.tar.xz` from `static.rust-lang.org`, checked against its published SHA-256.
-- License: Apache-2.0 or MIT at the user's option, used here under Apache-2.0, except the prose of The Embedded Rust Book, which is [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). See `NOTICE` and `LICENSE`.
+- License: Apache-2.0 or MIT at the user's option, used here under Apache-2.0, except the prose of The Embedded Rust Book, which is [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). See `NOTICE` and `LICENSE-APACHE`.
 
 ## Books kept in their own repositories
 

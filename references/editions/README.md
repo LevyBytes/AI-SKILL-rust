@@ -1,32 +1,34 @@
 # The Edition Guide: 2015 to 2024 and migration
 
-Part of the [Rust 1.100 agent skill](../../README.md), this subskill gives Claude Code, Codex and other coding agents 86 reference pages. It covers what each edition changed in the language, standard library, Cargo and rustfmt, and how to migrate a crate. Its catalog is [INDEX.md](INDEX.md); it installs with the parent skill, as described in [Install](../../README.md#install).
+![Rust 1.100 agent skill: Language + Library, Cargo + Clippy, Errors + Unsafe](../../.github/readme-banner.svg)
 
-## What's inside
+This subskill of the [Rust 1.100 agent skill](../../README.md) is structured as 86 reference pages for AI coding agents. Scripts will be added as they are developed or contributed.
 
-| Starting point | Used when |
-| --- | --- |
-| [What are editions, and moving a project to a new one](what-are-editions/INDEX.md) | Choosing the `edition` of a package, or upgrading it with `cargo fix --edition`, also in workspaces, macros and builds without Cargo. 10 pages. |
-| [Rust 2018](rust-2018/INDEX.md) | Moving code from 2015 to the 2018 edition, or when an old `extern crate`, `mod.rs`, `::` path, or a name such as `async` or `dyn` causes an error. 12 pages. |
-| [Rust 2021](rust-2021/INDEX.md) | Moving code to the 2021 edition: `TryFrom` in the prelude, `resolver = "2"`, `array.into_iter()`, disjoint closure captures, `panic!` formats or reserved prefixes. 16 pages. |
-| [Rust 2024](rust-2024/INDEX.md) | Moving code to the 2024 edition: `impl Trait` captures, temporaries in `if let`, `unsafe extern`, `static mut` references, the `gen` keyword, doctests or formatting. 46 pages. |
+## Scope
 
-## When agents load this subskill
+This subskill covers what each edition changed in the language, standard library, Cargo and rustfmt, and how to migrate a crate.
 
-Open when choosing an edition or migrating a crate to 2018, 2021 or 2024.
+[INDEX.md](INDEX.md) is the full catalog.
 
-## The work behind the references
+## Skill Contents
 
-The pages copy the official text and code of Rust 1.100.1, one subject to a file.
-
-[Source provenance](../source-provenance.md) lists the upstream files and every kind of change.
+| Area | Pages | Covers |
+| --- | ---: | --- |
+| [About editions](what-are-editions/INDEX.md), [introduction](about-the-edition-guide.md) | 11 | Choosing a package's `edition`, upgrading with `cargo fix --edition`, workspaces, macros and builds without Cargo |
+| [Rust 2015](rust-2015-default-edition.md) | 1 | The default edition |
+| [Rust 2018](rust-2018/INDEX.md) | 12 | Module paths, `extern crate`, `mod.rs`, and the names `async` and `dyn` |
+| [Rust 2021](rust-2021/INDEX.md) | 16 | `TryFrom` in the prelude, `resolver = "2"`, `array.into_iter()`, closure captures, `panic!` formats and reserved prefixes |
+| [Rust 2024](rust-2024/INDEX.md) | 46 | `impl Trait` captures, temporaries in `if let`, `unsafe extern`, references to `static mut`, the `gen` keyword, doctests and formatting |
 
 ## Contributing
 
-Pull requests need an approved issue first, as [CONTRIBUTING](../../.github/CONTRIBUTING.md) explains.
+Contributions follow the parent skill's process, as described in [CONTRIBUTING](../../.github/CONTRIBUTING.md).
 
-## Sources and license
+## Sources and License
 
-Skill reference documentation is interpreted content for use in open source projects. Check against [official documentation sources](https://doc.rust-lang.org/1.100.1/edition-guide/) when dealing with defects or issues that may come up from interpreting this skill's references.
+The reference pages copy the text and code of the [official documentation](https://doc.rust-lang.org/1.100.1/edition-guide/) and arrange it by subject, as [source provenance](../source-provenance.md) records. Report errors by opening an issue.
 
-Licensed under **Apache-2.0**; see [LICENSE](../../LICENSE). Part of the [Agent Kaizen](https://github.com/LevyBytes/agent-kaizen) skill library.
+Rust 1.100 Agent Skill is dual-licensed under [MIT](../../LICENSE-MIT) or [Apache-2.0](../../LICENSE-APACHE), at your option.
+Copyright (c) 2026 David Levy (LevyBytes) and the Rust 1.100 Agent Skill contributors. Required notices are in [NOTICE](../../NOTICE).
+
+This skill is part of my [Agent Kaizen](https://github.com/LevyBytes/agent-kaizen) skill library, which supports my [SAVMI](https://github.com/LevyBytes/agent-kaizen/blob/HEAD/docs/KAIZEN_SYSTEM.md) framework.

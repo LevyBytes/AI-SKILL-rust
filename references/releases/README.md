@@ -1,40 +1,44 @@
 # Release notes: Rust 0.1 to 1.100.1
 
-Part of the [Rust 1.100 agent skill](../../README.md), this subskill gives Claude Code, Codex and other coding agents 306 reference pages. It covers language, compiler, library, Cargo and compatibility changes of every release, by year. Its catalog is [INDEX.md](INDEX.md); it installs with the parent skill, as described in [Install](../../README.md#install).
+![Rust 1.100 agent skill: Language + Library, Cargo + Clippy, Errors + Unsafe](../../.github/readme-banner.svg)
 
-## What's inside
+This subskill of the [Rust 1.100 agent skill](../../README.md) is structured as 306 reference pages for AI coding agents. Scripts will be added as they are developed or contributed.
 
-| Starting point | Used when |
-| --- | --- |
-| [Rust releases of 2016](rust-in-2016/INDEX.md) | The change shipped in 2016, in Rust 1.6.0 to 1.14.0. 37 pages. |
-| [Rust releases of 2025](rust-in-2025/INDEX.md) | The change shipped in 2025, in Rust 1.84.0 to 1.92.0. 27 pages. |
-| [Rust releases of 2017](rust-in-2017/INDEX.md) | The change shipped in 2017, in Rust 1.15.0 to 1.22.1. 25 pages. |
-| [Rust releases of 2026](rust-in-2026/INDEX.md) | The change shipped in 2026, in Rust 1.93.0 to 1.100.1. 24 pages. |
-| [Rust releases of 2023](rust-in-2023/INDEX.md) | The change shipped in 2023, in Rust 1.66.1 to 1.75.0. 24 pages. |
-| [Rust releases of 2018](rust-in-2018/INDEX.md) | The change shipped in 2018, in Rust 1.23.0 to 1.31.1. 24 pages. |
-| [Rust releases of 2024](rust-in-2024/INDEX.md) | The change shipped in 2024, in Rust 1.76.0 to 1.83.0. 23 pages. |
-| [Rust releases of 2021](rust-in-2021/INDEX.md) | The change shipped in 2021, in Rust 1.50.0 to 1.57.0. 22 pages. |
-| [Rust releases of 2020](rust-in-2020/INDEX.md) | The change shipped in 2020, in Rust 1.41.0 to 1.49.0. 22 pages. |
-| [Rust releases of 2015](rust-in-2015/INDEX.md) | The change shipped in 2015, in Rust 1.0.0 to 1.5.0. 21 pages. |
-| [Rust releases of 2022](rust-in-2022/INDEX.md) | The change shipped in 2022, in Rust 1.58.0 to 1.66.0. 20 pages. |
-| [Rust releases of 2019](rust-in-2019/INDEX.md) | The change shipped in 2019, in Rust 1.32.0 to 1.40.0. 17 pages. |
+## Scope
 
-## When agents load this subskill
+This subskill covers language, compiler, library, Cargo and compatibility changes of every release, by year.
 
-Open when finding the version that stabilized, changed or removed something, from 0.1 to 1.100.1.
+[INDEX.md](INDEX.md) is the full catalog.
 
-## The work behind the references
+## Skill Contents
 
-The pages copy the official text and code of Rust 1.100.1, one subject to a file.
-
-[Source provenance](../source-provenance.md) lists the upstream files and every kind of change.
+| Year | Pages | Releases |
+| --- | ---: | --- |
+| [2026](rust-in-2026/INDEX.md) | 24 | Rust 1.93.0 to 1.100.1 |
+| [2025](rust-in-2025/INDEX.md) | 27 | Rust 1.84.0 to 1.92.0 |
+| [2024](rust-in-2024/INDEX.md) | 23 | Rust 1.76.0 to 1.83.0 |
+| [2023](rust-in-2023/INDEX.md) | 24 | Rust 1.66.1 to 1.75.0 |
+| [2022](rust-in-2022/INDEX.md) | 20 | Rust 1.58.0 to 1.66.0 |
+| [2021](rust-in-2021/INDEX.md) | 22 | Rust 1.50.0 to 1.57.0 |
+| [2020](rust-in-2020/INDEX.md) | 22 | Rust 1.41.0 to 1.49.0 |
+| [2019](rust-in-2019/INDEX.md) | 17 | Rust 1.32.0 to 1.40.0 |
+| [2018](rust-in-2018/INDEX.md) | 24 | Rust 1.23.0 to 1.31.1 |
+| [2017](rust-in-2017/INDEX.md) | 25 | Rust 1.15.0 to 1.22.1 |
+| [2016](rust-in-2016/INDEX.md) | 37 | Rust 1.6.0 to 1.14.0 |
+| [2015](rust-in-2015/INDEX.md) | 21 | Rust 1.0.0 to 1.5.0 |
+| [2014](rust-in-2014/INDEX.md) | 9 | Rust 0.9 to 0.12.0 |
+| [2013](rust-in-2013/INDEX.md) | 6 | Rust 0.6 to 0.8 |
+| [2012](rust-in-2012/INDEX.md) | 5 | Rust 0.1 to 0.5 |
 
 ## Contributing
 
-Pull requests need an approved issue first, as [CONTRIBUTING](../../.github/CONTRIBUTING.md) explains.
+Contributions follow the parent skill's process, as described in [CONTRIBUTING](../../.github/CONTRIBUTING.md).
 
-## Sources and license
+## Sources and License
 
-Skill reference documentation is interpreted content for use in open source projects. Check against [official documentation sources](https://doc.rust-lang.org/1.100.1/releases.html) when dealing with defects or issues that may come up from interpreting this skill's references.
+The reference pages copy the text and code of the [official documentation](https://doc.rust-lang.org/1.100.1/releases.html) and arrange it by subject, as [source provenance](../source-provenance.md) records. Report errors by opening an issue.
 
-Licensed under **Apache-2.0**; see [LICENSE](../../LICENSE). Part of the [Agent Kaizen](https://github.com/LevyBytes/agent-kaizen) skill library.
+Rust 1.100 Agent Skill is dual-licensed under [MIT](../../LICENSE-MIT) or [Apache-2.0](../../LICENSE-APACHE), at your option.
+Copyright (c) 2026 David Levy (LevyBytes) and the Rust 1.100 Agent Skill contributors. Required notices are in [NOTICE](../../NOTICE).
+
+This skill is part of my [Agent Kaizen](https://github.com/LevyBytes/agent-kaizen) skill library, which supports my [SAVMI](https://github.com/LevyBytes/agent-kaizen/blob/HEAD/docs/KAIZEN_SYSTEM.md) framework.

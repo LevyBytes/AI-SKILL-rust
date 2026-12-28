@@ -1,33 +1,35 @@
 # Clippy: every lint, configuration and writing new lints
 
-Part of the [Rust 1.100 agent skill](../../README.md), this subskill gives Claude Code, Codex and other coding agents 992 reference pages. It covers every Clippy lint with its group, its reasons and its example, lint groups, `clippy.toml` options, continuous integration and how Clippy lints are written. Its catalog is [INDEX.md](INDEX.md); it installs with the parent skill, as described in [Install](../../README.md#install).
+![Rust 1.100 agent skill: Language + Library, Cargo + Clippy, Errors + Unsafe](../../.github/readme-banner.svg)
 
-## What's inside
+This subskill of the [Rust 1.100 agent skill](../../README.md) is structured as 992 reference pages for AI coding agents. Scripts will be added as they are developed or contributed.
 
-| Starting point | Used when |
-| --- | --- |
-| [Running Clippy](usage/INDEX.md) | Running `cargo clippy` or `clippy-driver`, setting lint levels, failing on warnings or applying fixes. 6 pages. |
-| [Configuring Clippy](configuration/INDEX.md) | Changing how Clippy behaves for a project: `clippy.toml`, lint levels in `Cargo.toml`, the MSRV or one lint's options. 32 pages. |
-| [Every Clippy lint](lint-list/INDEX.md) | Clippy prints a lint name and its meaning, default level, example, fix or options are needed. 837 pages. |
-| [Clippy in continuous integration](continuous-integration/INDEX.md) | Running Clippy on GitHub Actions, GitLab CI or Travis CI. 4 pages. |
-| [Developing Clippy](development/INDEX.md) | Changing Clippy itself: writing, testing and emitting a lint, inspecting types and macros, or maintaining the project. 108 pages. |
+## Scope
 
-## When agents load this subskill
+This subskill covers every Clippy lint with its group, its reasons and its example, lint groups, `clippy.toml` options, continuous integration and how Clippy lints are written.
 
-Open when running or configuring Clippy, or when writing a Clippy lint.
+[INDEX.md](INDEX.md) is the full catalog.
 
-## The work behind the references
+## Skill Contents
 
-The pages copy the official text and code of Rust 1.100.1, one subject to a file.
-
-[Source provenance](../source-provenance.md) lists the upstream files and every kind of change.
+| Area | Pages | Covers |
+| --- | ---: | --- |
+| [Running Clippy](usage/INDEX.md), [installation](installation.md) | 7 | `cargo clippy`, `clippy-driver`, lint levels, failing on warnings and applying fixes |
+| [Configuring Clippy](configuration/INDEX.md), [attributes for crate authors](attributes-for-crate-authors.md) | 33 | `clippy.toml`, lint levels in `Cargo.toml`, the minimum supported Rust version, the options of single lints and `#[clippy::...]` attributes |
+| [Every Clippy lint](lint-list/INDEX.md) | 837 | Each lint's meaning, group, default level, example, fix and options |
+| [Lint categories](lint-categories-and-default-levels.md), [groups on by default](lint-groups-on-by-default.md), [opt-in groups](opt-in-and-deprecated-lint-groups.md) | 3 | `clippy::all`, `pedantic`, `restriction`, `nursery` and `cargo`, and the level each group starts at |
+| [Continuous integration](continuous-integration/INDEX.md) | 4 | GitHub Actions, GitLab CI and Travis CI |
+| [Developing Clippy](development/INDEX.md) | 108 | Writing, testing and emitting a lint, inspecting types and macros, and maintaining the project |
 
 ## Contributing
 
-Pull requests need an approved issue first, as [CONTRIBUTING](../../.github/CONTRIBUTING.md) explains.
+Contributions follow the parent skill's process, as described in [CONTRIBUTING](../../.github/CONTRIBUTING.md).
 
-## Sources and license
+## Sources and License
 
-Skill reference documentation is interpreted content for use in open source projects. Check against [official documentation sources](https://doc.rust-lang.org/1.100.1/clippy/) when dealing with defects or issues that may come up from interpreting this skill's references.
+The reference pages copy the text and code of the [official documentation](https://doc.rust-lang.org/1.100.1/clippy/) and arrange it by subject, as [source provenance](../source-provenance.md) records. Report errors by opening an issue.
 
-Licensed under **Apache-2.0**; see [LICENSE](../../LICENSE). Part of the [Agent Kaizen](https://github.com/LevyBytes/agent-kaizen) skill library.
+Rust 1.100 Agent Skill is dual-licensed under [MIT](../../LICENSE-MIT) or [Apache-2.0](../../LICENSE-APACHE), at your option.
+Copyright (c) 2026 David Levy (LevyBytes) and the Rust 1.100 Agent Skill contributors. Required notices are in [NOTICE](../../NOTICE).
+
+This skill is part of my [Agent Kaizen](https://github.com/LevyBytes/agent-kaizen) skill library, which supports my [SAVMI](https://github.com/LevyBytes/agent-kaizen/blob/HEAD/docs/KAIZEN_SYSTEM.md) framework.

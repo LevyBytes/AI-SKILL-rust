@@ -1,40 +1,41 @@
 # Error codes: cause, example and fix for each E code
 
-Part of the [Rust 1.100 agent skill](../../README.md), this subskill gives Claude Code, Codex and other coding agents 514 reference pages. It covers every error code the compiler documents, grouped by subject, and the codes it no longer emits. Its catalog is [INDEX.md](INDEX.md); it installs with the parent skill, as described in [Install](../../README.md#install).
+![Rust 1.100 agent skill: Language + Library, Cargo + Clippy, Errors + Unsafe](../../.github/readme-banner.svg)
 
-## What's inside
+This subskill of the [Rust 1.100 agent skill](../../README.md) is structured as 514 reference pages for AI coding agents. Scripts will be added as they are developed or contributed.
 
-| Starting point | Used when |
-| --- | --- |
-| [Error codes: patterns and matching](patterns/INDEX.md) | An error code is reported because a `match`, `let` or parameter pattern is rejected. 28 pages. |
-| [Error codes: constants, statics, `unsafe` and literals](constants-and-literals/INDEX.md) | An error code is reported because constant evaluation fails, `unsafe` is missing or a literal or comment is malformed. 16 pages. |
-| [Error codes: types, casts, calls and fields](types-and-expressions/INDEX.md) | An error code is reported because types do not match, a cast is invalid, a method or field does not exist or a call has the wrong arguments. 56 pages. |
-| [Error codes: traits, implementations and trait objects](traits/INDEX.md) | An error code is reported because a trait bound, `impl` block, associated item or trait object is rejected. 82 pages. |
-| [Error codes: crates, linking, `main` and foreign functions](crates-and-abi/INDEX.md) | An error code is reported because a crate cannot be loaded, `main` is wrong or an ABI, linkage or intrinsic is rejected. 39 pages. |
-| [Error codes: attributes, representation and unstable features](attributes/INDEX.md) | An error code is reported because an attribute, `repr`, `derive`, doc comment, lint level or feature gate is rejected. 41 pages. |
-| [Error codes: generics, inference and `impl Trait`](generics/INDEX.md) | An error code is reported because a type cannot be inferred or a generic parameter, argument or `impl Trait` is misplaced. 26 pages. |
-| [Error codes: lifetimes and outlives bounds](lifetimes/INDEX.md) | An error code is reported because a lifetime is missing, undeclared, too short or tied to the wrong borrow. 25 pages. |
-| [Error codes: names, imports and visibility](names-and-modules/INDEX.md) | An error code is reported because a name, import or module cannot be found, is defined twice or is private. 34 pages. |
-| [Error codes: ownership, borrowing and moves](borrowing-and-moves/INDEX.md) | An error code is reported because a value is used after a move, borrowed twice, dropped while borrowed or changed without `mut`. 31 pages. |
-| [Error codes: loops, closures, coroutines and async](control-flow/INDEX.md) | An error code is reported because `break`, `return`, `yield`, `.await` or a closure is used where it is not allowed. 19 pages. |
-| [Retired error codes](retired/INDEX.md) | An older compiler's output or an old article cites an error code that Rust 1.100 no longer emits. 117 pages. |
+## Scope
 
-## When agents load this subskill
+This subskill covers every error code the compiler documents, grouped by subject, and the retired codes.
 
-Open when a diagnostic carries a code such as E0382 or E0277 and needs its cause, example and fix.
+[INDEX.md](INDEX.md) is the full catalog.
 
-## The work behind the references
+## Skill Contents
 
-The pages copy the official text and code of Rust 1.100.1, one subject to a file.
-
-[Source provenance](../source-provenance.md) lists the upstream files and every kind of change.
+| Area | Pages | Covers |
+| --- | ---: | --- |
+| [Ownership, borrowing and moves](borrowing-and-moves/INDEX.md) | 31 | Values used after a move, borrowed twice, dropped while borrowed or changed without `mut` |
+| [Lifetimes and outlives bounds](lifetimes/INDEX.md) | 25 | Lifetimes that are missing, undeclared, too short or tied to the wrong borrow |
+| [Types, casts, calls and fields](types-and-expressions/INDEX.md) | 56 | Mismatched types, invalid casts, missing methods and fields, and wrong arguments |
+| [Generics, inference and `impl Trait`](generics/INDEX.md) | 26 | Types that cannot be inferred, and misplaced generic parameters, arguments and `impl Trait` |
+| [Traits, implementations and trait objects](traits/INDEX.md) | 82 | Rejected trait bounds, `impl` blocks, associated items and trait objects |
+| [Patterns and matching](patterns/INDEX.md) | 28 | Rejected patterns in `match`, `let` and parameters |
+| [Loops, closures, coroutines and async](control-flow/INDEX.md) | 19 | `break`, `return`, `yield`, `.await` and closures in the wrong place |
+| [Names, imports and visibility](names-and-modules/INDEX.md) | 34 | Names, imports and modules that are missing, private or defined twice |
+| [Constants, statics, `unsafe` and literals](constants-and-literals/INDEX.md) | 16 | Failed constant evaluation, missing `unsafe`, and malformed literals and comments |
+| [Attributes, representation and unstable features](attributes/INDEX.md) | 41 | Rejected attributes, `repr`, `derive`, doc comments, lint levels and feature gates |
+| [Crates, linking, `main` and foreign functions](crates-and-abi/INDEX.md) | 39 | Crates that fail to load, a wrong `main`, and rejected ABIs, linkage and intrinsics |
+| [Retired error codes](retired/INDEX.md) | 117 | Codes that older compilers report, for reading old output and articles |
 
 ## Contributing
 
-Pull requests need an approved issue first, as [CONTRIBUTING](../../.github/CONTRIBUTING.md) explains.
+Contributions follow the parent skill's process, as described in [CONTRIBUTING](../../.github/CONTRIBUTING.md).
 
-## Sources and license
+## Sources and License
 
-Skill reference documentation is interpreted content for use in open source projects. Check against [official documentation sources](https://doc.rust-lang.org/1.100.1/error_codes/error-index.html) when dealing with defects or issues that may come up from interpreting this skill's references.
+The reference pages copy the text and code of the [official documentation](https://doc.rust-lang.org/1.100.1/error_codes/error-index.html) and arrange it by subject, as [source provenance](../source-provenance.md) records. Report errors by opening an issue.
 
-Licensed under **Apache-2.0**; see [LICENSE](../../LICENSE). Part of the [Agent Kaizen](https://github.com/LevyBytes/agent-kaizen) skill library.
+Rust 1.100 Agent Skill is dual-licensed under [MIT](../../LICENSE-MIT) or [Apache-2.0](../../LICENSE-APACHE), at your option.
+Copyright (c) 2026 David Levy (LevyBytes) and the Rust 1.100 Agent Skill contributors. Required notices are in [NOTICE](../../NOTICE).
+
+This skill is part of my [Agent Kaizen](https://github.com/LevyBytes/agent-kaizen) skill library, which supports my [SAVMI](https://github.com/LevyBytes/agent-kaizen/blob/HEAD/docs/KAIZEN_SYSTEM.md) framework.
