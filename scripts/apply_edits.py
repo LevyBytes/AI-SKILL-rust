@@ -96,7 +96,11 @@ def plan(edits, root):
     """The changes the edits make, and what is wrong with those that do not fit. Reads files and writes none."""
     root, changes, problems = Path(root).resolve(), {}, []
     for i, e in enumerate(edits, 1):
-        path = (root / e["file"]).resolve()
+        try:
+            path = (root / e["file"]).resolve()
+        except RuntimeError:  # before Python 3.13; later the reading fails
+            problems.append(f"edit {i}, {e['file']}: cannot be read (its links lead in a circle)")
+            continue
         if not path.is_relative_to(root):
             raise Refusal(f"edit {i}: {e['file']} is outside {root}")
         if path not in changes:
@@ -198,17 +202,17 @@ def equal_lines(want, have):
 def write(changes):
     """Write every file or none. The new texts go to temporary files first; then each one changes places with its file.
     When one fails, all change back. Returns the old files that could not be deleted at the end."""
-    ready = []
+    ready, begun = [], []
     try:
         for c in changes:
             ready.append(str(beside(c.path, c.after, c.path)))
             give_name(ready[-1], ready[-1] + NEW)  # a file system that cannot do this must say so before any file has moved
             ready[-1] += NEW
         for c, name in zip(changes, ready):
+            begun.append((c, name + OLD))
             exchange(c.path, c.before, name)
     except BaseException as error:
-        moved = [(c, name + OLD) for c, name in zip(changes, ready) if os.path.lexists(name + OLD)]
-        left = [problem for c, old in reversed(moved) if (problem := change_back(c, old))]
+        left = [problem for c, old in reversed(begun) if (problem := change_back(c, old))]
         if left:
             raise Unfinished("\n".join([str(error) or type(error).__name__, *left])) from error
         raise
@@ -308,7 +312,13 @@ def create(path, data, like=None):
 
 
 def change_back(change, old):
-    """Give a changed file its old text again. Returns what went wrong, or None."""
+    """Give a changed file its old text again, when that is still aside. Returns what went wrong, or None."""
+    try:
+        os.lstat(old)
+    except FileNotFoundError:
+        return None  # it was never changed, or is back already
+    except OSError as error:
+        return f"{change.path} cannot be looked at ({error}); when its text is not the one from before the edits, that one is in {old}"
     try:
         exchange(change.path, change.after, old)
         remove(old + OLD)
@@ -359,7 +369,7 @@ def main():
     except Unfinished as error:
         print(f"apply_edits stopped halfway: {error}", file=sys.stderr)
         return 3
-    except (Refusal, OSError, UnicodeDecodeError) as error:
+    except (Refusal, OSError, UnicodeDecodeError, RuntimeError) as error:
         print(f"apply_edits cannot run, no file was changed: {error}", file=sys.stderr)
         return 2
     for c in changes:

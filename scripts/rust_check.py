@@ -24,11 +24,11 @@ revert check (revert_check.py) took a fix out of the code at the same time.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import os
 import shutil
 import sys
 import threading
-import time
 from pathlib import Path
 
 sys.dont_write_bytecode = True  # no __pycache__ in the skill's folder
@@ -219,27 +219,26 @@ def run_step(step, a, project, about, log, printed):
     return good, messages
 
 
-def log_folder(a, about):
-    base = a.log_dir or cargo.target_folder(about) / "rust-check"
-    folder = base.resolve() / f"{time.strftime('%Y%m%d-%H%M%S')}-{os.getpid()}"
-    folder.mkdir(parents=True)
-    if not a.log_dir:
-        for old in sorted(d for d in base.iterdir() if d.is_dir())[:-KEPT_LOGS]:
-            shutil.rmtree(old, ignore_errors=True)
-    return folder
+def clear_logs(base):
+    """Keep the logs of the last runs, and those of a run that has not ended."""
+    for old in sorted(d for d in base.iterdir() if d.is_dir())[:-KEPT_LOGS]:
+        with contextlib.suppress(OSError):
+            if not holds.is_running(old):
+                shutil.rmtree(old, ignore_errors=True)
 
 
 class Watch(threading.Thread):
     """Looks out for a revert check of the project while the steps run. It takes a fix out for a while, so a result from that
     time would be about other code. Looking leaves nothing in the project, and any number of rounds can run side by side."""
 
-    def __init__(self, folder):
+    def __init__(self, folders):
         super().__init__(daemon=True)
-        self.folder, self.seen, self.over = folder, False, threading.Event()
+        self.folders, self.seen, self.over = folders, None, threading.Event()
 
     def look(self):
-        """Whether a fix is out of the code, or was since the start."""
-        self.seen = self.seen or holds.without_fix(self.folder)
+        """The folder whose fix is out of the code, or was since the start. None when there is no such folder."""
+        if found := next((f for f in self.folders if holds.without_fix(f)), None):
+            self.seen = found  # and never None again: the thread and the steps look at the same time
         return self.seen
 
     def run(self):
@@ -266,21 +265,28 @@ def check(argv):
         if folder and holds.without_fix(folder):  # the code without the fix can have a broken Cargo.toml
             refuse(folder)
         raise
-    watch = Watch(holds.held_by(about, project))
-    if watch.look():
-        refuse(watch.folder)
+    watch = Watch(holds.folders(about))
+    if folder := watch.look():
+        refuse(folder)
     if not about["packages"]:
         raise cargo.Refusal("the workspace has no packages")
     a = arguments(argv, saved_arguments(about))
-    logs = log_folder(a, about)
+    base = (a.log_dir or cargo.target_folder(about) / "rust-check").resolve()
+    with holds.log_folder(base) as logs:
+        if not a.log_dir:
+            clear_logs(base)
+        return run_steps(a, project, about, watch, logs)
+
+
+def run_steps(a, project, about, watch, logs):
     count = len(a.package or about["packages"])
     print(f"checking {cargo.shown(project)}, {count} package{'s' * (count != 1)}", flush=True)
     failed, below, printed = [], [], set()
     watch.start()
     for number, step in enumerate(a.steps, 1):
         good, messages = run_step(step, a, project, about, logs / f"{number}-{step}.log", printed)
-        if watch.look():
-            print(f"\nlogs: {cargo.shown(logs)}\nRESULT: none, because a revert check of {watch.folder} took a fix out of the code while the "
+        if folder := watch.look():
+            print(f"\nlogs: {cargo.shown(logs)}\nRESULT: none, because a revert check of {folder} took a fix out of the code while the "
                   "steps ran; wait until it has ended and run them again")
             return 2
         if messages:
@@ -303,7 +309,7 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     try:
         return check(sys.argv[1:])
-    except (cargo.Refusal, OSError) as error:
+    except (cargo.Refusal, OSError, RuntimeError) as error:
         print(f"rust_check cannot run: {error}", file=sys.stderr)
         return 2
 

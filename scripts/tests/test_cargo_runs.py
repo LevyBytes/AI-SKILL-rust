@@ -58,6 +58,21 @@ class Output(unittest.TestCase):
                    "---- b stdout ----", "Couldn't run the test: x", "failures:", "    a", "    b", summary(failed=2))
         self.assertEqual(run.unstarted, [], "a test can print such lines too")
 
+    def test_a_doctest_that_does_not_compile(self):
+        start = (FINISHED, "   Doc-tests demo", "", "running 1 test", "test src/lib.rs - f (line 1) ... FAILED", "", "failures:", "")
+        own, end = "---- src/lib.rs - f (line 1) stdout ----", ("", "failures:", "    src/lib.rs - f (line 1)", "", summary(failed=1))
+        errors = ("error[E0433]: cannot find module `missing`", " --> src/lib.rs:2:1", "", "error: aborting due to 1 previous error", "")
+        why, says = "For more information about this error, try `rustc --explain E0433`.", "Couldn't compile the test."
+        for lines in ((own, *errors, says), (own, *errors, why, says), (*errors, why, says + "Test executable failed (exit code: 101).")):
+            run = read(*start, *lines, *end)  # the last one is how --nocapture shows it
+            self.assertEqual(len(run.uncompiled), 1, lines)
+            self.assertIn("E0433", run.uncompiled[0])
+        for lines in ((own, "Test executable failed (exit code: 101).", "", "stdout:", says), (own, "Test executable failed (exit code: 101).", says),
+                      (own, "Test compiled successfully, but it's marked `compile_fail`.")):
+            self.assertEqual(read(*start, *lines, *end).uncompiled, [], "a doctest can print that line itself")
+        unit = (FINISHED, "     Running tests/a.rs", "running 1 test", "test a ... FAILED", "failures:", "---- a stdout ----", *errors, says)
+        self.assertEqual(read(*unit, *end).uncompiled, [], "a test can print such lines too")
+
     def test_how_many_programs_started(self):
         run = read(FINISHED, "     Running tests/a.rs", summary(passed=1), "     Running tests/own.rs", "   Doc-tests demo", summary(), code=0)
         self.assertEqual((run.tests.started, run.tests.programs), (3, 2))

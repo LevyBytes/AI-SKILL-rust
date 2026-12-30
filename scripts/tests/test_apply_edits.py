@@ -3,6 +3,7 @@ import json
 import os
 import random
 import sys
+import tempfile
 import threading
 import time
 import unittest
@@ -15,6 +16,16 @@ from support import Folder  # noqa: E402
 import apply_edits as edits  # noqa: E402
 
 ROOT = hasattr(os, "geteuid") and os.geteuid() == 0
+
+
+def can_rename_new():
+    """Whether this system has the step that rename_new() needs. Windows does without it."""
+    with tempfile.TemporaryDirectory() as folder:
+        Path(folder, "a").touch()
+        return os.name != "nt" and edits.rename_new(Path(folder, "a"), Path(folder, "b"))
+
+
+needs_rename_new = unittest.skipUnless(can_rename_new(), "this system cannot rename without the risk of overwriting, or needs no such step")
 
 
 def edit(file, old, new, **more):
@@ -157,6 +168,36 @@ class Apply(Folder):
             edits.write(changes)
         self.assertEqual(a.read_bytes(), b"one\n")
 
+    @unittest.skipIf(os.name == "nt" or ROOT, "this account can look into every folder")
+    def test_a_folder_that_closes_halfway_is_no_clean_end(self):
+        self.put("one/a.rs", "one\n"), self.put("b.rs", "two\n")
+        changes = edits.plan([edit("one/a.rs", "one", "1"), edit("b.rs", "two", "2")], self.folder)[0]
+        folder = self.folder / "one"
+        self.addCleanup(folder.chmod, 0o700)
+        with self.second_file_fails(lambda: folder.chmod(0)), self.assertRaises(edits.Unfinished) as caught:
+            edits.write(changes)
+        folder.chmod(0o700)
+        kept = next(p for p in folder.iterdir() if p.name.endswith(edits.NEW + edits.OLD))
+        self.assertEqual(((folder / "a.rs").read_bytes(), kept.read_bytes()), (b"1\n", b"one\n"))
+        self.assertIn(str(kept), str(caught.exception))
+        self.assertNotIn("b.rs", str(caught.exception))
+
+    def test_a_link_that_leads_to_itself(self):
+        self.put("a.rs", "one\n")
+        try:
+            os.symlink("loop.rs", self.folder / "loop.rs")
+        except OSError:
+            self.skipTest("this account cannot make links")
+        status, out = self.apply(edit("a.rs", "one", "1"), edit("loop.rs", "x", "y"))
+        self.assertEqual((status, (self.folder / "a.rs").read_bytes()), (1, b"one\n"), out)
+        self.assertIn("edit 2, loop.rs: cannot be read", out)
+        for script, *arguments in (("apply_edits.py", "edits.json", "--root", "loop.rs"), ("rust_check.py", "fmt", "--project", "loop.rs"),
+                                   ("revert_check.py", "edits.json", "--filter", "x", "--project", "loop.rs"),
+                                   ("crate_source.py", "demo", "--project", "loop.rs")):
+            status, out = self.run_script(script, *arguments)
+            self.assertNotIn("Traceback", out)
+            self.assertEqual(status, 1 if script == "apply_edits.py" and "cannot be read" in out else 2, out)
+
     def test_putting_back_leaves_newer_work_alone(self):
         changes, a = self.two_changes(), self.folder / "a.rs"
         with self.second_file_fails(lambda: a.write_bytes(b"newer work\n")), self.assertRaises(edits.Unfinished) as caught:
@@ -259,7 +300,7 @@ class Apply(Folder):
         self.assertEqual(self.apply(edit("a.rs", "one", "1"))[0], 0)
         self.assertEqual((a.stat().st_uid, a.stat().st_gid), (1234, 2345))
 
-    @unittest.skipIf(os.name == "nt", "Windows renames without hard links")
+    @needs_rename_new
     def test_a_file_system_without_hard_links(self):
         changes = self.two_changes()
         with mock.patch.object(edits.os, "link", side_effect=PermissionError("not supported")):
@@ -269,7 +310,7 @@ class Apply(Folder):
                 edits.give_name(self.folder / "a.rs", self.folder / "b.rs")
         self.assertEqual(self.names(), ["a.rs", "b.rs"])
 
-    @unittest.skipIf(os.name == "nt", "Windows renames without hard links")
+    @needs_rename_new
     def test_without_hard_links_a_file_that_appears_late_stays(self):
         self.put("a.rs", "planned\n")
 
@@ -281,7 +322,7 @@ class Apply(Folder):
                 edits.give_name(self.folder / "a.rs", self.folder / "b.rs")
         self.assertEqual([(self.folder / n).read_bytes() for n in ("a.rs", "b.rs")], [b"planned\n", b"new work\n"])
 
-    @unittest.skipIf(os.name == "nt", "Windows renames without hard links")
+    @needs_rename_new
     def test_without_hard_links_the_name_gets_a_finished_file(self):
         self.put("a.rs", "planned\n")
         opened, real = [], open

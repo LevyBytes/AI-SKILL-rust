@@ -1,6 +1,6 @@
 """Keep a project to one revert check at a time, and keep the copies that put its files back.
 
-Used by revert_check.py; it has no command line of its own. Both live in the folder .revert-check in the project: cargo clean
+Used by the other scripts; it has no command line of its own. Both live in the folder .revert-check in the project: cargo clean
 does not touch it, --restore finds it without cargo, and Git ignores it. It is there only during a check, after a check that
 was cut off, or while it holds the copy of a file that someone changed during a check.
 
@@ -10,9 +10,12 @@ was cut off, or while it holds the copy of a file that someone changed during a 
              which do not see each other's locks
   0.fixed    the first file's bytes before the check; 0.undone, its bytes without the fix
   kept-...   texts from before a check, for files that someone changed during it
+
+log_folder() and is_running() keep the logs of a running check, of either script, from being deleted.
 """
 from __future__ import annotations
 
+import contextlib
 import errno
 import json
 import os
@@ -55,23 +58,59 @@ def lock(handle):
         raise
 
 
+@contextlib.contextmanager
+def log_folder(base):
+    """A new folder in `base` for the logs of one check. The file lock in it is locked until the check ends, in whatever way,
+    so that nothing deletes logs that are still being written."""
+    folder = base / f"{time.strftime('%Y%m%d-%H%M%S')}-{os.getpid()}"
+    folder.mkdir(parents=True)
+    with open(folder / "lock", "ab") as handle:
+        with contextlib.suppress(OSError):  # a disk without locks, or is_running() looks at this very moment
+            lock(handle)
+        yield folder
+
+
+def is_running(folder):
+    """Whether the check that made a log folder is still running."""
+    try:
+        with open(os.path.join(folder, "lock"), "rb") as handle:
+            lock(handle)
+    except (FileNotFoundError, NotADirectoryError):
+        return False
+    except BlockingIOError:
+        return True
+    return False
+
+
 def find(project):
     """The nearest folder with a record: the project's own, or one above it. Needs no cargo, so it can meet the record of a
     check that has nothing to do with this project."""
     return next((f for f in (project, *project.parents) if os.path.isfile(f / FOLDER / RECORD)), None)
 
 
-def held_by(about, project):
-    """The folder that a check of this project holds: the workspace's, or the project's own when it lies outside of that.
-    `about` is what cargo metadata says."""
+def folders(about):
+    """The folders that a check of a workspace holds, in the same order for every check: the workspace's, and that of each
+    member outside of it, because cargo tests them all. `about` is what cargo metadata says."""
     root = Path(about["workspace_root"]).resolve()
-    return root if project.is_relative_to(root) else project
+    members = [Path(p["manifest_path"]).resolve().parent for p in about["packages"] if p["id"] in about["workspace_members"]]
+    return list(dict.fromkeys([root, *(m for m in members if not m.is_relative_to(root))]))
+
+
+def held_by(about, project):
+    """The one of these folders that keeps the copies for a check of this project."""
+    root, *others = folders(about)
+    return root if project.is_relative_to(root) else next((f for f in others if project.is_relative_to(f)), root)
 
 
 def without_fix(root):
     """Whether files of the folder are without their fix now: a check has changed them, or was cut off before they were back."""
+    return files_out(root / FOLDER)
+
+
+def files_out(folder):
+    """The same, for the folder that holds the record."""
     try:
-        return bool(json.loads(edits.patiently((root / FOLDER / RECORD).read_bytes))["files"])
+        return bool(json.loads(edits.patiently((folder / RECORD).read_bytes))["files"])
     except (FileNotFoundError, NotADirectoryError):
         return False
     except (PermissionError, ValueError, KeyError, TypeError):
@@ -258,6 +297,9 @@ class Hold:
 
     def move(self, aside):
         """Take the folder with the lock and the record away in one step."""
-        if without_fix(self.root):
+        if files_out(self.folder):
             raise OSError("the next check has the project already")
         os.rename(self.folder, aside)
+        if files_out(aside):  # it came after that look, and was cut off, or its open lock would have kept the folder here
+            os.rename(aside, self.folder)
+            raise OSError("the next check had the project already")
