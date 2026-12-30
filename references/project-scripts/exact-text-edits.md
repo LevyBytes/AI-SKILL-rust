@@ -51,7 +51,7 @@ Correct the list and run it again; nothing has to be undone first. Status 2 mean
 
 ## When something interrupts the writing
 
-Each old file moves aside and is compared before the new one takes its name, so work that another program saves at the last moment is not overwritten. When a file cannot be written, the files before it get their old text back. Status 3 means that this failed for a file, for example because someone changed it in between. The message names the file and the one beside it, ending in `.before`, that holds the old text. If the script itself is killed while it writes, look for such files too.
+Each old file moves aside and is compared before the new one takes its name, so work that another program saves at the last moment is not overwritten. All old files are compared once more before they are deleted. Only what a program writes even later, into a file that it has kept open, is lost with the old file. When a file cannot be written, the files before it get their old text back. Status 3 means that this failed for a file, for example because someone changed it in between. The message names the file and the one beside it, ending in `.before`, that holds the old text. If the script itself is killed while it writes, look for such files too.
 
 Some drives have no way to give a file a name without the risk of overwriting another file, such as the shared folders of some virtual machines. There the script says so and changes nothing.
 

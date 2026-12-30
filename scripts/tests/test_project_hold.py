@@ -75,6 +75,37 @@ class Holding(support.Folder):
         self.assertFalse(self.inner.exists())
         self.assertIn("nothing to put back", self.restore()[1])
 
+    def test_a_stop_while_the_files_that_are_back_get_a_newer_time(self):
+        other = self.put("project/src/b.rs", "fixed\n")
+        hold = self.undo("src/a.rs", "src/b.rs")
+        other.write_bytes(b"new work\n")
+
+        def make_newer(paths, _):
+            self.assertEqual(paths, [self.path])
+            self.path.unlink()  # it moves aside for a moment
+            raise KeyboardInterrupt
+        with mock.patch.object(revert_check, "make_newer", make_newer), mock.patch("builtins.print"), self.assertRaises(KeyboardInterrupt):
+            revert_check.put_back(hold, self.folder)
+        hold.handle.close()
+        self.assertEqual(json.loads((self.inner / holds.RECORD).read_text())["files"], {"0": "src/a.rs"})
+        status, out = self.restore()
+        self.assertEqual((status, self.path.read_bytes(), other.read_bytes()), (0, b"fixed\n", b"new work\n"), out)
+        self.assertEqual(len([p for p in self.inner.rglob("b.rs")]), 1, "the text from before the check is kept once")
+
+    def test_a_newer_time_that_ends_halfway(self):
+        hold, real = self.undo(), edits.write
+
+        def write(changes):
+            if changes[0].before != changes[0].after:
+                return real(changes)
+            self.path.unlink()
+            raise edits.Unfinished("a.rs was not put back")
+        with mock.patch.object(edits, "write", write), mock.patch("builtins.print"), self.assertRaises(edits.Unfinished):
+            revert_check.put_back(hold, self.folder)
+        hold.release()
+        status, out = self.restore()
+        self.assertEqual((status, self.path.read_bytes()), (0, b"fixed\n"), out)
+
     def test_a_new_check_waits_for_the_restore(self):
         self.put("project/Cargo.toml", support.package("demo"))
         self.put("project/src/lib.rs", "\n")
@@ -141,8 +172,11 @@ class Holding(support.Folder):
             if changes[0].path == self.path:
                 raise PermissionError("in use")
             real(changes)
+        named = []
         with mock.patch.object(edits, "write", write):
-            good, problems = hold.put_back()
+            good, problems = hold.put_back(lambda files: named.append((files, hold.read()["files"])))
+        self.assertEqual(named, [(good, {"0": "src/a.rs", "1": "src/b.rs"})], "both can still need the copies")
+        self.assertEqual(hold.read()["files"], {"0": "src/a.rs"})
         hold.release()
         self.assertEqual(([p.name for p in good], len(problems)), (["b.rs"], 1))
         self.assertEqual((self.restore()[0], self.path.read_bytes()), (0, b"fixed\n"))
@@ -449,6 +483,37 @@ class Holding(support.Folder):
         with mock.patch.object(holds, "lock", side_effect=OSError(errno.ENOLCK, "No locks available")):
             with holds.log_folder(self.folder / "rust-check") as logs:
                 self.assertEqual(os.listdir(logs), ["lock"])
+
+    def test_someone_who_looks_at_a_log_folder_while_its_check_begins(self):
+        real, tries = holds.lock, []
+
+        def lock(handle):
+            tries.append(None)
+            if len(tries) < 4:
+                raise BlockingIOError
+            real(handle)
+        check = holds.log_folder(self.folder / "rust-check")
+        with mock.patch.object(holds, "lock", lock):
+            logs = check.__enter__()
+        self.assertTrue(holds.is_running(logs))
+        check.__exit__(None, None, None)
+        self.assertFalse(holds.is_running(logs))
+
+    def test_a_check_that_has_just_begun_counts_as_running(self):
+        """It makes its folder, then the file lock in it, and then locks that."""
+        self.put("logs/run/1-fmt.log", "x")
+        run, file = self.folder / "logs/run", self.put("logs/notes.txt", "x")
+        before = time.time() - 60
+        with mock.patch.object(holds, "STARTING", 5):
+            self.assertTrue(holds.is_running(run))
+            os.utime(run, (before, before))
+            self.assertFalse(holds.is_running(run))
+            self.put("logs/run/lock", "")
+            self.assertTrue(holds.is_running(run))
+            os.utime(run / "lock", (before, before))
+            self.assertFalse(holds.is_running(run))
+            self.assertFalse(holds.is_running(file))
+            self.assertFalse(holds.is_running(self.folder / "logs/gone"))
 
     def test_a_log_folder_is_locked_until_its_check_ends(self):
         check, logs = self.start_check("logs")

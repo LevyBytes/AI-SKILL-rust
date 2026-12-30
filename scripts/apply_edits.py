@@ -87,6 +87,8 @@ def read_edits(text):
             raise Refusal(f"edit {i} has an unknown field: {', '.join(sorted(extra))}")
         if not e["old"]:
             raise Refusal(f'edit {i} has an empty "old"')
+        if "\0" in e["file"]:
+            raise Refusal(f"edit {i} has a file name with a NUL character")
         if type(e.get("count", 1)) is not int or e.get("count", 1) < 1:
             raise Refusal(f'edit {i}: "count" must be a whole number of at least 1')
     return edits
@@ -211,6 +213,9 @@ def write(changes):
         for c, name in zip(changes, ready):
             begun.append((c, name + OLD))
             exchange(c.path, c.before, name)
+        for c, old in begun:  # a program that has the file open can write into it after it has moved aside
+            if Path(old).read_bytes() != c.before:
+                raise OSError(f"{c.path} changed in the meantime")
     except BaseException as error:
         left = [problem for c, old in reversed(begun) if (problem := change_back(c, old))]
         if left:
