@@ -2,21 +2,19 @@
 
 ![Rust 1.100 agent skill: Language + Library, Cargo + Clippy, Errors + Unsafe](.github/readme-banner.svg)
 
-Gives Claude Code, Codex and other coding agents the official Rust 1.100.1 documentation as 13,870 reference pages in 19 areas: The Rust Programming Language, Rust by Example, the Reference, the Rustonomicon, the complete std, core and alloc API with vendor intrinsics, Cargo, rustc options, lints and targets, error codes, Clippy, rustdoc, editions, style, nightly features, release notes, embedded Rust and the compiler development guide. The text and code are copied word for word from the release's source, so an agent checks a signature, rule or flag against the exact version.
-
-**Status: early draft.** The reference pages, long examples and images are in place; scripts and evaluations will be added over time.
+Gives Claude Code, Codex and other coding agents the official Rust 1.100.1 documentation as 13,870 reference pages in 19 areas: The Rust Programming Language, Rust by Example, the Reference, the Rustonomicon, the complete std, core and alloc API with vendor intrinsics, Cargo, rustc options, lints and targets, error codes, Clippy, rustdoc, editions, style, nightly features, release notes, embedded Rust and the compiler development guide. The text and code are copied word for word from the release's source, so an agent checks a signature, rule or flag against the exact version. Four scripts do the chores that come back in every project: check rounds with the result taken from cargo itself, exact edits, a look into a dependency's source, and proof that a test guards a fix.
 
 ## Install
 
 ### Quick install
 
-This needs [Node.js](https://nodejs.org/en/download) 22.20 or newer and uses the open source [skills CLI](https://github.com/vercel-labs/skills):
+This needs [Node.js](https://nodejs.org/en/download) 22.20 or newer and [Git](https://git-scm.com/downloads), and uses the open source [skills CLI](https://github.com/vercel-labs/skills):
 
 ```sh
 npx skills add LevyBytes/AI-SKILL-rust
 ```
 
-It asks which of your agents should get the skill, and whether to install it for the current project or your whole account. The CLI sends anonymous install counts to [skills.sh](https://www.skills.sh/). Setting `DISABLE_TELEMETRY=1` turns that off, along with the CLI's security audit check.
+It asks which of your agents should get the skill, and whether to install it for the current project or your whole account. The CLI sends anonymous usage data to [skills.sh](https://www.skills.sh/), such as the repository, the skill and the agents you chose, and asks it for the skill's security audit results. Setting `DISABLE_TELEMETRY=1` turns off both.
 
 ### One copy for every agent
 
@@ -216,11 +214,13 @@ This is a standard [Agent Skills](https://agentskills.io/) folder. The shared co
 | --- | --- | --- |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills` | `claude-code` |
 | [Codex](https://developers.openai.com/codex/skills) | `~/.agents/skills` | `codex` |
-| [Google Antigravity](https://antigravity.google/docs/skills) | `~/.agents/skills` | `antigravity` |
+| [Google Antigravity](https://antigravity.google/docs/skills) app and CLI | `~/.agents/skills` | `antigravity-cli` |
 | [GitHub Copilot](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) | `~/.agents/skills` | `github-copilot` |
 | [Cursor](https://cursor.com/docs/skills) | `~/.agents/skills` | `cursor` |
 | [Pi](https://pi.dev/docs/latest/skills) | `~/.agents/skills` | `pi` |
 | [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/blob/HEAD/packages/skill/skill-filesystem/README.md) | `~/.agents/skills` | none of its own; installing for `codex` fills the folder it reads |
+
+The standalone Antigravity IDE is not in the table, because the shared copy does not reach it: it loads skills for your whole account from `~/.gemini/config/skills`. To install it there, add `--agent antigravity --global` to the quick install command.
 
 The skill is used with Claude Code and Codex. For the other agents, the folder comes from each agent's own documentation, and the skill has not been tried in them yet.
 
@@ -231,7 +231,7 @@ Ask your agent about Rust as usual; it loads the skill when a task matches. You 
 - "The compiler reports E0382 on a value I pass to a function twice. What are my options?"
 - "Which `HashMap` entry method inserts a default only when the key is missing?"
 - "When are temporaries in a `match` scrutinee dropped, and what changed in the 2024 edition?"
-- "How do I declare an optional dependency and expose it as a Cargo feature?"
+- "Run this project's checks and tell me what fails."
 
 ## What's inside
 
@@ -242,6 +242,7 @@ Ask your agent about Rust as usual; it loads the skill when a task matches. You 
 | Build, check and document | [The Cargo Book](references/cargo/INDEX.md) (623), [Clippy documentation](references/clippy/INDEX.md) (992), [The rustdoc Book](references/rustdoc/INDEX.md) (120), [The rustc Book](references/compiler/INDEX.md) (619), [Compiler error codes](references/error-codes/INDEX.md) (514) |
 | Track versions and nightly | [The Rust Unstable Book](references/unstable-features/INDEX.md) (203), [Rust release notes](references/releases/INDEX.md) (306) |
 | Work on specialized targets | [The Embedded Rust Book](references/embedded/INDEX.md) (94), [Rust Compiler Development Guide](references/compiler-development/INDEX.md) (741) |
+| Run scripts on a project | [Project scripts](references/project-scripts/INDEX.md) |
 
 ## Subskills
 
@@ -321,13 +322,17 @@ Ask your agent about Rust as usual; it loads the skill when a task matches. You 
 
 [Rust Compiler Development Guide](references/compiler-development/README.md) covers building, testing, debugging and contributing to `rustc`, bootstrapping, queries, the AST, HIR, THIR and MIR, type checking, trait solving, borrow checking, code generation and debug information. 741 pages.
 
+### Project scripts: checks, edits, dependency source and test proof
+
+[Project scripts](references/project-scripts/README.md) holds four Python scripts: `rust_check.py` runs a project's checks and prints one short result; `apply_edits.py` replaces exact text in several files or in none; `crate_source.py` opens a dependency in the version the project uses; `revert_check.py` shows that a test fails without its fix.
+
 ## Version limits
 
-The pages describe Rust 1.100.1 (November 2026). Each API entry keeps its "Stable since" version or feature gate, so an answer can be checked against an older toolchain. Crates outside the Rust release, such as `serde` or `tokio`, are not covered.
+The pages describe Rust 1.100.1 (November 2026). Each API entry keeps its "Stable since" version or feature gate, so an answer can be checked against an older toolchain. Crates outside the Rust release, such as `serde` or `tokio`, have no pages here; `crate_source.py` opens their source in the version a project uses. The scripts need Python 3.10 or newer.
 
 ## When agents load this skill
 
-Use when writing, reviewing, debugging or learning Rust 1.100: ownership, borrowing, lifetimes, traits, generics, closures, async, macros, modules or `unsafe`; std, core and alloc APIs, `no_std` and SIMD intrinsics; exact language and layout rules; Cargo manifests, dependencies, features, workspaces, build scripts and commands; `rustc` options, lints, target triples and compiler errors such as E0382, E0277 or E0499; Clippy lints, rustfmt style, rustdoc and doctests; editions and migration; nightly features and `-Z` flags; FFI, embedded microcontrollers, procedural macros, release history, or work on the compiler itself. Not for documentation of third-party crates on docs.rs.
+Use when writing, reviewing, debugging or learning Rust 1.100: ownership, borrowing, lifetimes, traits, generics, closures, async, macros, modules or `unsafe`; std, core and alloc APIs, `no_std` and SIMD intrinsics; exact language and layout rules; Cargo manifests, dependencies, features, workspaces, build scripts and commands; `rustc` options, lints, target triples and compiler errors such as E0382, E0277 or E0499; Clippy lints, rustfmt style, rustdoc and doctests; editions and migration; nightly features and `-Z` flags; FFI, embedded microcontrollers, procedural macros, release history, or work on the compiler itself; or when running a project's format, Clippy and test checks, making exact edits in several files, or reading a dependency's source. Not for documentation of third-party crates on docs.rs.
 
 ## The work behind the references
 

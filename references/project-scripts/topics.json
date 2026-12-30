@@ -1,0 +1,7 @@
+{"schema_version": 1, "owner": "references/project-scripts", "topics": [
+  {"topic": "Check rounds with `rust_check.py`", "file": "check-rounds.md", "summary": "Open when checking a project's format, lints, build, tests or documentation, on Windows, Linux or in WSL, or when finding a test that fails now and then.", "keywords": ["rust_check.py"]},
+  {"topic": "Exact edits in several files with `apply_edits.py`", "file": "exact-text-edits.md", "summary": "Open when one change touches several places or files and each old text is known exactly.", "keywords": ["apply_edits.py"]},
+  {"topic": "A dependency's source with `crate_source.py`", "file": "dependency-source.md", "summary": "Open when the answer is in a dependency's code: a signature, an edge case or a feature, in the version the project uses.", "keywords": ["crate_source.py"]},
+  {"topic": "Show that a test guards a fix with `revert_check.py`", "file": "test-that-guards-a-fix.md", "summary": "Open when a fix has a test and it is not shown yet that the test fails without the fix.", "keywords": ["revert_check.py"]},
+  {"topic": "What the project scripts need, start and write", "file": "what-the-scripts-need-and-touch.md", "summary": "Open when judging a script before running it: its requirements, the programs it starts, the files it writes, its network use and its tests.", "keywords": []}
+]}

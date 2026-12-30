@@ -18,5 +18,6 @@
   {"topic": "Rust release notes", "file": "releases/INDEX.md", "summary": "Open when finding the version that stabilized, changed or removed something, from 0.1 to 1.100.1.", "keywords": []},
   {"topic": "The Embedded Rust Book", "file": "embedded/INDEX.md", "summary": "Open when programming a microcontroller with `no_std`: peripherals, HALs, interrupts, static guarantees or C interoperability.", "keywords": []},
   {"topic": "Rust Compiler Development Guide", "file": "compiler-development/INDEX.md", "summary": "Open when building, testing, debugging or contributing to `rustc` itself: queries, HIR, MIR, the trait solver, borrow checker or bootstrap.", "keywords": []},
+  {"topic": "Project scripts", "file": "project-scripts/INDEX.md", "summary": "Open when a script can do a chore on a Rust project: check rounds, exact edits, looking into a dependency, or testing a test.", "keywords": ["rust_check.py", "apply_edits.py", "crate_source.py", "revert_check.py"]},
   {"topic": "Source provenance", "file": "source-provenance.md", "summary": "Open when checking which upstream files, commits and licenses the pages come from.", "keywords": []}
 ]}
