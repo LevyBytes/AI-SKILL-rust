@@ -97,7 +97,9 @@ class Terminal:
                 raise AssertionError("the program did not end")
             time.sleep(0.02)
         if not WINDOWS:
-            self.reader.join(2)
+            self.reader.join(30)  # on a busy computer the last output can come late
+            if self.reader.is_alive():
+                raise AssertionError("the program has ended, and its terminal is still open")
         return self.code
 
     def close(self):

@@ -61,7 +61,7 @@ That is also why the lock files stay. A waiting build has them open. Without the
 | --- | --- |
 | `Cargo is working in it` | Wait for the build, or stop it. An editor with rust-analyzer builds after each save, so close the project there. |
 | `a program is running from it` | End that program and run the command again. |
-| `a check writes its logs there now` | Wait until that run of `rust_check.py` or `revert_check.py` has ended, and run the command again. |
+| `a check writes its logs there now` | Wait until that run of `rust_check.py` or `revert_check.py` has ended, and run the command again. In its first 5 seconds a run counts as running, also when it has ended already. |
 | `NOT DELETED:` with the system's own reason, such as `Access is denied` | Another program has the file open, such as a debugger, a virus scanner, or a terminal that stands in that folder. Close it and run the command again. |
 | `it is read-only, and the same file has another name outside this folder` | A build linked one of your own files into its output. Deleting this name would mean changing your file, so the script leaves it. |
 | `a link has taken the place of this folder` | Someone or something put a link there while the script ran, and following it could delete files elsewhere. Find out what it was, then run the command again. |

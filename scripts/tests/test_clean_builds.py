@@ -379,6 +379,15 @@ class Deleting(Case):
         code, text = self.delete(self.folder / "target/rust-check")
         self.assertEqual((code, (self.folder / "target/rust-check").exists()), (0, False), text)
 
+    def test_the_logs_of_a_check_that_has_just_begun(self):
+        self.make()
+        self.put("target/rust-check/20191231-235959-1/lock", "")
+        with mock.patch.object(output.holds, "STARTING", 5):
+            code, text = self.delete(self.folder / "target/rust-check")
+        self.assertEqual(code, 1, text)
+        self.assertIn("SKIPPED: a check writes its logs there now", text)
+        self.assertEqual(self.delete(self.folder / "target/rust-check")[0], 0)
+
     def test_a_check_that_starts_after_the_review(self):
         self.make()
         self.put("target/rust-check/20191231-235959-1/1-fmt.log", "x")
@@ -810,7 +819,7 @@ class Terminals(Case):
             if "finished" not in plain:
                 self.assertRegex(plain, f"^{self.BAR}$")
             shares.append(int(re.search(r"(\d+)%", plain)[1]))
-        self.assertEqual(len(names), items)
+        self.assertEqual(len(names), items, f"the output ends with {terminal.output[-300:]}")
         self.assertEqual(shares, sorted(shares))
         self.assertRegex(writes[-1], rf"^(\x1b\[36m)?\[=+\] 100%  {items:,} of {items:,} items  finished")
 
