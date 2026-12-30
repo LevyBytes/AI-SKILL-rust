@@ -16,6 +16,8 @@ import time
 from collections import Counter
 from dataclasses import dataclass, field
 
+import project_hold as holds
+
 WINDOWS = os.name == "nt"
 LOCKS = (".cargo-lock", ".cargo-build-lock", ".cargo-artifact-lock")  # which of them a profile folder has depends on Cargo
 TAG = b"Signature: 8a477f597d28d172789f06886806bc55"  # the first line of any CACHEDIR.TAG
@@ -26,6 +28,7 @@ OUTPUT = {".fingerprint", "build", "deps", "examples", "incremental"}  # what Ca
 # folder of their own beside their build output, so the name of the folder alone says nothing.
 NAMED = {"doc": r"\.lock|settings\.html|search-index\.js", "package": r".+\.crate", "cargo-timings": r"cargo-timing.*\.html",
          "rust-check": r"\d{8}-\d{6}(-\d+)?", "revert-check": r"\d{8}-\d{6}(-\d+)?"}
+CHECKS = ("rust-check", "revert-check")  # the logs of this skill's own scripts, one folder for each run
 FLYCHECK = re.compile(r"flycheck\d+")  # rust-analyzer's output of the checks it runs
 SUFFIXES = (".dll.lib", ".dll.exp", ".dll.a", ".exe", ".pdb", ".dll", ".lib", ".exp", ".rlib", ".rmeta", ".so", ".dylib", ".dSYM",
             ".dwp", ".wasm", ".js", ".efi", ".d", ".a")
@@ -230,18 +233,20 @@ def find_part(path):
 
 
 def stem(name):
-    """The crate or program that a finished file belongs to. planner-cli.exe and planner_cli.pdb have the same."""
-    end = next((s for s in SUFFIXES if name.endswith(s)), "")
-    return name[:len(name) - len(end)].replace("-", "_")
+    """The name of a finished file without its ending."""
+    return name[:len(name) - len(next((s for s in SUFFIXES if name.endswith(s)), ""))]
 
 
 def with_record(names, library=""):
-    """Those of the names that come from one build by the look of it: a finished file, and the .d file of the same name that
-    Cargo writes beside it. A .d file alone can be anyone's. `library` is what a library can have before its name."""
+    """Those of the names that come from one build by the look of it: a finished file, the .d file that Cargo writes beside it
+    under exactly the same name, and what the compiler adds with _ for each -, such as planner_cli.pdb for planner-cli.exe.
+    Any other .d file can be anyone's. `library` is what a library can have before its name."""
     same = {}
     for name in names:
         same.setdefault(stem(name).removeprefix(library), []).append(name)
-    return {name for group in same.values() if len(group) > 1 and any(n.endswith(".d") for n in group) for name in group}
+    built = {s for s, group in same.items() if len({n.endswith(".d") for n in group}) == 2}
+    added = {s.replace("-", "_") for s in built}
+    return {n for s, group in same.items() for n in group if s in built or s in added and not n.endswith(".d")}
 
 
 class Reader:
@@ -262,6 +267,9 @@ class Reader:
                 self.read_output(part.path)
             else:
                 self.walk(part.path)
+            if part.kind in CHECKS:  # asked after the reading, so a check whose logs were read has ended or is found here
+                self.content.problems += [f"a check writes its logs there now: {shown(e.path)}" for e in entries(part.path)
+                                          if holds.is_running(e.path)]
         except OSError as error:
             problem = f"cannot be read: {shown(error.filename or part.path)}"
             self.content.problems.append(problem)
@@ -293,7 +301,7 @@ class Reader:
             info = None if is_folder(e) or is_link(e) else os.stat(e.path)
             if e.name in finished or info and self.links[identity(info)]:
                 self.take(e)
-                if info and (e.name.endswith(".exe") if WINDOWS else stem(e.name) == e.name.replace("-", "_") and info.st_mode & 0o111):
+                if info and (e.name.endswith(".exe") if WINDOWS else stem(e.name) == e.name and info.st_mode & 0o111):
                     self.content.programs.append(e.name)
             else:
                 self.keep(e)

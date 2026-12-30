@@ -20,6 +20,8 @@ from terminals import COLUMNS, Terminal
 import build_output as output
 import clean_builds
 import live_terminal
+import revert_check
+import rust_check
 from live_terminal import Progress, printable, size_text
 
 WINDOWS = os.name == "nt"
@@ -337,6 +339,59 @@ class Deleting(Case):
         with mock.patch.object(output.Reader, "read", read), self.assertRaises(clean_builds.Stopped):
             clean_builds.read_all([part], clean_builds.Screen(io.StringIO()), After(0))
         self.assertTrue(ended.wait(5))
+
+    def test_after_a_stop_the_script_ends_even_when_a_disk_never_answers(self):
+        script = ("import io, sys, threading; sys.path.insert(0, sys.argv[1]); import clean_builds as c\n"
+                  "c.output.Reader.read = lambda *_: threading.Event().wait()\n"
+                  "try:\n    c.read_all([None] * 9, c.Screen(io.StringIO()), lambda: True)\nexcept c.Stopped:\n    print('stopped')\n")
+        done = subprocess.run([sys.executable, "-B", "-c", script, SCRIPTS], capture_output=True, timeout=20, creationflags=HIDDEN)
+        self.assertEqual((done.returncode, done.stdout.split(), done.stderr), (0, [b"stopped"], b""))
+
+    def test_after_a_stop_no_reader_takes_another_part(self):
+        go, read = threading.Event(), []
+        self.addCleanup(go.set)
+        with mock.patch.object(output.Reader, "read", lambda _, part: read.append(part) or go.wait(20)):
+            with self.assertRaises(clean_builds.Stopped):
+                clean_builds.read_all([None] * 50, clean_builds.Screen(io.StringIO()), After(0))
+            go.set()
+            time.sleep(0.3)
+        self.assertLessEqual(len(read), clean_builds.READERS)
+
+    def test_every_part_is_read_once_and_an_error_is_not_lost(self):
+        read, parts = [], [str(i) for i in range(50)]
+        with mock.patch.object(output, "in_use", lambda _: None), mock.patch.object(output, "out_of_sight", lambda _: None):
+            with mock.patch.object(output.Reader, "read", lambda _, part: read.append(part) or output.Content(newest=int(part.path))):
+                contents = clean_builds.read_all([mock.Mock(path=p) for p in parts], clean_builds.Screen(io.StringIO()))
+            self.assertEqual([c.newest for c in contents], list(range(50)))
+            self.assertEqual(sorted(p.path for p in read), sorted(parts))
+            with mock.patch.object(output.Reader, "read", side_effect=MemoryError), self.assertRaises(MemoryError):
+                clean_builds.read_all([mock.Mock(path=p) for p in parts], clean_builds.Screen(io.StringIO()))
+
+    def test_the_logs_of_a_check_that_is_running(self):
+        self.make()
+        old = self.put("target/rust-check/20191231-235959-1/1-fmt.log", "x")
+        check, logs = self.start_check("target/rust-check")
+        code, text = self.delete(self.folder / "target/rust-check")
+        self.assertEqual(code, 1, text)
+        self.assertIn(f"SKIPPED: a check writes its logs there now: {logs}", text)
+        self.assertEqual((old.read_text(), (logs / "1-fmt.log").read_text()), ("x", "the output so far"))
+        check.communicate()
+        code, text = self.delete(self.folder / "target/rust-check")
+        self.assertEqual((code, (self.folder / "target/rust-check").exists()), (0, False), text)
+
+    def test_a_check_that_starts_after_the_review(self):
+        self.make()
+        self.put("target/rust-check/20191231-235959-1/1-fmt.log", "x")
+        real, checks = clean_builds.review, []
+
+        def review(*arguments):
+            checks.append(self.start_check("target/rust-check"))
+            return real(*arguments)
+        with mock.patch.object(clean_builds, "review", review):
+            code, text = self.delete(self.folder / "target/rust-check")
+        self.assertEqual(code, 1, text)
+        self.assertIn("a check writes its logs there now", text)
+        self.assertEqual((checks[0][1] / "1-fmt.log").read_text(), "the output so far")
 
     @unittest.skipUnless(os.path.isdir("/proc/self/fd"), "Linux")
     def test_no_folder_stays_open(self):
@@ -838,6 +893,28 @@ class WithCargo(Case):
         code, text = self.delete(self.folder / "target/debug/incremental")
         self.assertEqual(code, 0, text)
         self.assertNotIn("Compiling", self.cargo("build"))
+
+    @needs_cargo
+    def test_the_logs_of_our_own_scripts_while_they_run(self):
+        self.crate()
+        self.put("undo.json", '[{"file": "src/lib.rs", "old": "    a + b\\n", "new": "    a - b\\n"}]')
+        self.cargo("build")
+        inside = {k: v for k, v in os.environ.items() if k != "CARGO_TARGET_DIR"}
+        for script, step, name, *arguments in ((rust_check, "run_step", "rust-check", "check"),
+                                               (revert_check, "test", "revert-check", str(self.folder / "undo.json"), "--filter", "adds")):
+            real, answers = getattr(script, step), []
+
+            def during(*given, real=real, answers=answers, name=name):
+                answers.append(self.delete(self.folder / "target" / name))
+                return real(*given)
+            with (self.subTest(name), mock.patch.object(script, step, during), mock.patch.dict(os.environ, inside, clear=True),
+                  contextlib.redirect_stdout(io.StringIO()) as said):
+                self.assertEqual(script.check([*arguments, "--project", str(self.folder)]), 0, said.getvalue())
+                self.assertTrue(answers)
+                for code, text in answers:
+                    self.assertEqual(code, 1, text)
+                    self.assertIn("SKIPPED: a check writes its logs there now", text)
+                self.assertEqual(self.delete(self.folder / "target" / name)[0], 0)
 
     def start_cargo(self, *arguments):
         started = subprocess.Popen(["cargo", *arguments], cwd=self.folder, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,

@@ -25,12 +25,13 @@ import contextlib
 import errno
 import functools
 import os
+import queue
 import shlex
 import shutil
 import stat
 import sys
+import threading
 import time
-from concurrent.futures import ThreadPoolExecutor, wait
 from pathlib import Path
 
 sys.dont_write_bytecode = True  # no __pycache__ in the skill's folder
@@ -132,30 +133,43 @@ def find_builds(roots, excluded, screen, say):
 
 def read_all(parts, screen, stop=None):
     """What each part holds, read by several threads at once, because the disk answers faster that way."""
-    running, seen, halted = output.running_programs(), [0], []
+    running, seen, halted, answers, todo = output.running_programs(), [0], [], {}, queue.SimpleQueue()
+    for item in enumerate(parts):
+        todo.put(item)
 
     def step():
         seen[0] += 1
         if halted:
             raise Stopped
 
-    pool = ThreadPoolExecutor(READERS)
+    def work():
+        with contextlib.suppress(queue.Empty):
+            while not halted:
+                number, part = todo.get_nowait()
+                try:
+                    answers[number] = output.Reader(step, running).read(part)
+                except Exception as error:
+                    answers[number] = error
+
+    # As daemons, because Python waits at its end for every other thread, also for one whose disk never answers.
+    readers = [threading.Thread(target=work, daemon=True) for _ in parts[:READERS]]
     try:
-        tasks = [pool.submit(output.Reader(step, running).read, part) for part in parts]
-        left = set(tasks)
+        for reader in readers:
+            reader.start()
+        left = readers
         while left:
-            left = wait(left, timeout=0.1).not_done
-            done = len(tasks) - len(left)
-            screen.status(f"reading: {done} of {plural(len(tasks), 'part')}, {plural(seen[0], 'name')}")
+            left[0].join(0.1)
+            left = [r for r in left if r.is_alive()]
+            screen.status(f"reading: {len(answers)} of {plural(len(parts), 'part')}, {plural(seen[0], 'name')}")
             if stop and stop():
                 raise Stopped
-    except BaseException:
-        halted.append(True)
-        raise
     finally:
-        pool.shutdown(wait=False, cancel_futures=True)  # after a stop nobody waits for a disk that does not answer
+        halted.append(True)
         screen.clear()
-    contents = [task.result() for task in tasks]
+    contents = [answers[number] for number in range(len(parts))]
+    for content in contents:
+        if isinstance(content, Exception):
+            raise content
     for part, content in zip(parts, contents):  # one after the other: parts of one build folder share their locks
         if reason := output.out_of_sight(part.path) or output.in_use(part):
             for c in (content, content.inner):
@@ -656,7 +670,7 @@ def main(argv=None):
     a = parser().parse_args(argv)
     try:
         return delete_parts(a) if a.command == "delete" else list_builds(a)
-    except (Refusal, OSError) as error:
+    except (Refusal, OSError, RuntimeError) as error:
         print(f"clean_builds cannot do this: {error}", file=sys.stderr)
         return 2
     except ScreenGone:

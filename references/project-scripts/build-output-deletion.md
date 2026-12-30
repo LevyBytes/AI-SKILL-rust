@@ -34,7 +34,7 @@ DELETING 31.4 GB in 1 folder for good, without the recycle bin. Press any key to
 
 ## Stop it
 
-Press any key, or Ctrl+C. The script looks for a key before every single item, and all the time while it reads folders, so it stops at once and in between two files, never in the middle of one. Shift, Ctrl and Alt alone do not count.
+Press any key, or Ctrl+C. The script looks for a key before every single item, and all the time while it reads folders, so it stops at once and in between two files, never in the middle of one. During the review it does not wait for a disk that no longer answers. Shift, Ctrl and Alt alone do not count.
 
 After a stop, only what stands above the progress line is gone. The build folder still works: Cargo's own records are deleted first, so at the next build it sees what is missing and compiles that again. Give the same command again to finish.
 
@@ -42,7 +42,7 @@ Where no key press can arrive, the script refuses to delete anything: with redir
 
 ## While Cargo is busy
 
-During the deletion the script holds the same locks as Cargo. A build that you start meanwhile prints `Blocking waiting for file lock` and goes on when the part is done. A part that a build is using is skipped, and so is one from which a program is running.
+During the deletion the script holds the same locks as Cargo. A build that you start meanwhile prints `Blocking waiting for file lock` and goes on when the part is done. A part that a build is using is skipped, and so is one from which a program is running. The logs in `rust-check` and `revert-check` are skipped as long as one of the scripts that write them is running.
 
 That is also why the lock files stay. A waiting build has them open. Without them in the folder, the next build would not notice the waiting one, and both would write to the same files. The [list](old-build-output.md) leaves out a profile that holds nothing else.
 
@@ -61,6 +61,7 @@ That is also why the lock files stay. A waiting build has them open. Without the
 | --- | --- |
 | `Cargo is working in it` | Wait for the build, or stop it. An editor with rust-analyzer builds after each save, so close the project there. |
 | `a program is running from it` | End that program and run the command again. |
+| `a check writes its logs there now` | Wait until that run of `rust_check.py` or `revert_check.py` has ended, and run the command again. |
 | `NOT DELETED:` with the system's own reason, such as `Access is denied` | Another program has the file open, such as a debugger, a virus scanner, or a terminal that stands in that folder. Close it and run the command again. |
 | `it is read-only, and the same file has another name outside this folder` | A build linked one of your own files into its output. Deleting this name would mean changing your file, so the script leaves it. |
 | `a link has taken the place of this folder` | Someone or something put a link there while the script ran, and following it could delete files elsewhere. Find out what it was, then run the command again. |

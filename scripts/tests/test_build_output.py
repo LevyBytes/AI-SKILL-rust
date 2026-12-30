@@ -151,8 +151,9 @@ class Reading(Case):
             with self.subTest(old=old):
                 build = self.make("old" if old else "new", old=old)
                 name = build.name
-                for extra in ("planner.pdb", "libplanner.rlib", "libplanner.d", "planner-tool.d", "planner_tool.pdb"):
+                for extra in ("planner.pdb", "libplanner.rlib", "libplanner.d", "planner-tool.exe", "planner-tool.d", "planner_tool.pdb"):
                     self.put(f"{name}/debug/{extra}", "x")
+                (build / "debug/libplanner.rlib").chmod(0o755)  # a library is no program, whatever its access rights are
                 kept = {"data.sqlite": "x" * 10, "bundle/setup.msi": "x" * 20, "planner.log": "x", "other.dll": "x", "deps.txt": "x",
                         "planner-tool/settings.json": "x", "notes.d": "x", "letters.d": "x", "letters.txt": "x"}
                 for path, text in kept.items():
@@ -165,7 +166,7 @@ class Reading(Case):
                 going = self.names([p for p, _, _ in content.files], build / "debug")
                 self.assertIn("planner_tool.pdb", going)
                 self.assertFalse([p for p in going if p.split("/")[0] in ("bundle", "data.sqlite", ".cargo-lock")])
-                self.assertEqual(content.programs, ["planner.exe" if WINDOWS else "planner"])
+                self.assertEqual(content.programs, ["planner-tool.exe", "planner.exe"] if WINDOWS else ["planner"])
 
     def test_a_finished_file_without_a_d_file_is_known_by_its_other_name(self):
         build = self.make()
@@ -269,6 +270,18 @@ class Reading(Case):
                 self.assertEqual(self.names([p for p, _ in self.read(build, "debug/incremental").kept], build),
                                  ["debug/incremental/notes.md", "debug/incremental/planner-1a2b/notes.md"])
 
+    def test_d_files_with_nearly_the_same_name_as_something_else(self):
+        build = self.make()
+        mine = [f"{folder}{name}" for folder in ("", "deps/", "examples/")
+                for name in ("my-notes.d", "my_notes.d", "week-plan.d", "week_plan.txt", "year_plan.d", "other.dll", "other.pdb")]
+        made = [f"{folder}{name}" for folder in ("", "deps/", "examples/")
+                for name in ("day-plan.exe", "day-plan.d", "day_plan.pdb", "year-plan.exe", "year-plan.d")]
+        for name in mine + made + ["week_plan.exe", "week_plan.d"]:
+            self.put(f"target/debug/{name}", "x")
+        content = self.read(build)
+        self.assertEqual(self.names([p for p, _ in content.kept], build / "debug"), sorted(mine))
+        self.assertLess({*made, "week_plan.exe", "week_plan.d"}, set(self.names([p for p, _, _ in content.files], build / "debug")))
+
     def test_a_running_program(self):
         build = self.make()
         program = build / "debug/build/planner/0123456789abcdef/out" / ("wait.exe" if WINDOWS else "wait")
@@ -326,6 +339,30 @@ class Locks(Case):
                 finally:
                     other.communicate()
                 self.assertIsNone(output.in_use(part))
+
+    def test_a_check_that_writes_its_logs(self):
+        build = self.make()
+        for name in ("rust-check", "revert-check"):
+            with self.subTest(name):
+                self.put(f"target/{name}/20261227-081500-4312/1-fmt.log", "from before there was a lock")
+                self.put(f"target/{name}/20261227-081501-4313/lock", "")
+                self.put(f"target/{name}/notes.txt", "x")
+                self.assertEqual(self.read(build, name).problems, [])
+                check, logs = self.start_check(f"target/{name}")
+                self.assertEqual(self.read(build, name).problems, [f"a check writes its logs there now: {logs}"])
+                self.kill_check(check, logs)
+                self.assertEqual(self.read(build, name).problems, [])
+
+    def test_a_check_that_starts_while_its_folder_is_read(self):
+        build, checks = self.make(), []
+        self.put("target/rust-check/20261227-081500-4312/1-fmt.log", "x")
+
+        def step():
+            if not checks:
+                checks.append(self.start_check("target/rust-check"))
+        content = output.Reader(step).read(self.parts(build)["rust-check"])
+        self.assertEqual(content.problems, [f"a check writes its logs there now: {checks[0][1]}"])
+
 
     def test_builds_on_the_other_side_of_wsl(self):
         for path in ("\\\\?\\UNC\\wsl.localhost\\Ubuntu\\home\\me\\target", "\\\\wsl$\\Ubuntu\\home\\me\\target"):
