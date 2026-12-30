@@ -257,7 +257,7 @@ def check(argv):
     if not project.is_dir():
         raise cargo.Refusal(f"{project} is not a folder")
     if early.wsl:
-        return cargo.run_in_wsl(__file__, early, argv)
+        return cargo.run_in_wsl(__file__, early, argv, parser())
     try:
         about = cargo.metadata(project, "--no-deps", toolchain=early.toolchain)
     except cargo.Refusal:

@@ -120,7 +120,7 @@ class Apply(Folder):
 
     def test_refused_input(self):
         self.put("a.rs", "one\n")
-        for bad, said in ((edit("../a.rs", "one", "1"), "is outside"), (edit("a.rs", "", "1"), 'empty "old"'),
+        for bad, said in ((edit("a\0.rs", "one", "1"), "edit 1 has a file name with a NUL character"), (edit("../a.rs", "one", "1"), "is outside"), (edit("a.rs", "", "1"), 'empty "old"'),
                           (edit("a.rs", "one", "1", cuont=2), "unknown field: cuont"), ({"file": "a.rs"}, "needs"),
                           (edit("a.rs", "one", "1", count=0), "at least 1"), (edit("a.rs", "one", "1", count=True), "at least 1")):
             status, out = self.apply(bad)
@@ -219,6 +219,19 @@ class Apply(Folder):
         with mock.patch.object(edits.os, "rename", rename), self.assertRaisesRegex(OSError, "changed in the meantime"):
             edits.write(changes)
         self.assertEqual((a.read_bytes(), self.names()), (b"last moment\n", ["a.rs", "b.rs"]))
+
+    @unittest.skipIf(os.name == "nt", "Windows moves no file that another program has open for writing")
+    def test_work_that_goes_into_the_old_file_after_it_has_moved(self):
+        changes, a, real = self.two_changes(), self.folder / "a.rs", edits.exchange
+        with open(a, "r+b") as still_open:
+            def exchange(path, expected, new):
+                real(path, expected, new)
+                if path.name == "b.rs" and expected == b"two\n":
+                    still_open.write(b"late\n")
+                    still_open.flush()
+            with mock.patch.object(edits, "exchange", exchange), self.assertRaisesRegex(OSError, "a.rs changed in the meantime"):
+                edits.write(changes)
+        self.assertEqual((a.read_bytes(), (self.folder / "b.rs").read_bytes(), self.names()), (b"late\n", b"two\n", ["a.rs", "b.rs"]))
 
     def test_a_file_that_appears_again_is_not_overwritten(self):
         changes, a = self.two_changes(), self.folder / "a.rs"

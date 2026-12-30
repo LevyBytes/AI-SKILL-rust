@@ -48,7 +48,8 @@ def parser():
 def make_newer(paths, folder):
     """Cargo compiles a changed file only when it looks newer than the last build. Source files on a Windows drive under
     WSL, or on a network drive, get their time from another clock than the target folder; when that clock is behind,
-    wait until it has caught up and save the file again. Returns what is wrong when that is not possible."""
+    wait until it has caught up and save the file again. Returns what is wrong when that is not possible. An error means that
+    a file is not in its place."""
     try:
         handle, mark = tempfile.mkstemp(dir=folder, prefix="clock-")
         os.close(handle)
@@ -61,6 +62,8 @@ def make_newer(paths, folder):
                 time.sleep(behind + 0.02)
                 data = path.read_bytes()
                 edits.write([edits.Change(path, data, data.decode("utf-8", "surrogateescape"))])
+    except edits.Unfinished:
+        raise
     except OSError as error:
         return f"the files could not be made newer than the last build ({error})"
     return None
@@ -104,13 +107,13 @@ def answer(run, tests):
 
 def put_back(hold, clock):
     """Put the files back, say so, and return whether all is as it was."""
-    good, problems = hold.put_back()
-    late = make_newer(good, clock)
+    late = []
+    good, problems = hold.put_back(lambda files: late.append(make_newer(files, clock)))
     names = ", ".join(path.relative_to(hold.root).as_posix() for path in good)
     for text in [*([f"put back: {names}"] if good else []), *problems]:
         print(text, flush=True)
-    if late:
-        print(f"note: {late}; save the files again before the next build")
+    if late[0]:
+        print(f"note: {late[0]}; save the files again before the next build")
     return not problems
 
 
@@ -136,7 +139,7 @@ def check(argv):
     a = parser().parse_intermixed_args(options)
     project = a.project.resolve()
     if a.wsl:
-        return cargo.run_in_wsl(__file__, a, argv, [a.undo])
+        return cargo.run_in_wsl(__file__, a, argv, parser(), files=True)
     if a.restore:
         return restore(project)
     if not a.undo or not (a.filter or a.test):

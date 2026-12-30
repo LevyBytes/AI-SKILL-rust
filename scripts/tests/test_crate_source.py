@@ -136,6 +136,14 @@ class Items(Folder):
         self.assertEqual(self.listed("pub unsafe auto trait Marker {}\nauto trait Hidden {}\npub auto trait Plain {}\npub gen fn numbers() -> u32 {}\n"),
                          ["pub unsafe auto trait Marker", "pub auto trait Plain", "pub gen fn numbers() -> u32"])
 
+    def test_exported_macros_wherever_they_stand(self):
+        code = ("#[macro_export]\nmacro_rules! r#try { () => {} }\nconst _: () = {\n    #[macro_export]\n    macro_rules! in_a_const { () => {} }\n"
+                "    macro_rules! hidden { () => {} }\n    pub fn local() {}\n};\nfn body() {\n    #[macro_export]\n    macro_rules! in_a_function { () => {} }\n}\n"
+                "macro_rules! template {\n    () => {\n        #[macro_export]\n        macro_rules! made_later { () => {} }\n    };\n}\n"
+                "pub macro newer() {\n    #[macro_export]\n    macro_rules! made_later { () => {} }\n}\npub fn r#type() {}\n")
+        self.assertEqual(self.listed(code), ["macro_rules! r#try", "macro_rules! in_a_const", "macro_rules! in_a_function", "pub macro newer()", "pub fn r#type()"])
+        self.assertEqual(self.listed(code, pattern="try"), ["macro_rules! r#try"])
+
     def test_the_exact_name_comes_first(self):
         names = {"app": "app", "direct": "foo_bar", "deeper": "foo-bar"}
         about = {"packages": [{"id": i, "name": n, "version": "1.0.0"} for i, n in names.items()], "workspace_members": ["app"],

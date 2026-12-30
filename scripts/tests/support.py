@@ -7,6 +7,7 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 SCRIPTS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SCRIPTS))
@@ -40,6 +41,9 @@ class Folder(unittest.TestCase):
     def setUp(self):
         self.folder = Path(tempfile.mkdtemp(prefix="rust-scripts-")).resolve()
         self.addCleanup(shutil.rmtree, self.folder, ignore_errors=True)
+        ended = mock.patch.object(project_hold, "STARTING", 0, create=True)  # a check that has ended is not taken for one that begins
+        ended.start()
+        self.addCleanup(ended.stop)
 
     def put(self, name, text):
         path = self.folder / name

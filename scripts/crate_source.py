@@ -34,7 +34,7 @@ import cargo_runs as cargo  # noqa: E402
 WORDS = r'(?:(?:default|const|async|gen|safe|unsafe|auto|extern(?:\s*"[^"]*")?)\s+)*'
 NAMED = r"(?P<kind>fn|struct|enum|union|trait|type|const|static|mod|macro)\s+\w+"
 START = r"(?:^|(?<=[;{}\]]))[ \t]*"  # an item starts a line, or follows another item or an attribute
-ITEM = rf"(?P<macro>macro_rules!\s*\w+)|(?P<pub>pub(?:\s*\([^)]*\))?\s+)?{WORDS}(?:{NAMED}|(?P<impl>impl)\b)"
+ITEM = rf"(?P<macro>macro_rules!\s*(?:r#)?\w+)|(?P<pub>pub(?:\s*\([^)]*\))?\s+)?{WORDS}(?:{NAMED}|(?P<impl>impl)\b)"
 TOKEN = re.compile(rf"[{{}}]|{START}(?P<item>{ITEM})", re.M)
 NOISE = re.compile(r"""//[^\n]*|/\*|\b(?:b|c)?r(?P<hashes>#*)"|"|'(?:[^'\\\n]|\\(?:u\{[^}\n]*\}|x..|[^\n]))'""")
 STRING = re.compile(r'[^"\\]*(?:\\.[^"\\]*)*"?', re.S)
@@ -200,7 +200,10 @@ def items(files, pattern, private):
             heading = tidy(plain[start:end])
             named = [s for s in scopes if s]
             holder = named[-1] if named and named[-1].kind in ("impl", "trait") else None
-            public = is_public(found, kind, code, holder) and all(s.kind in ("impl", "trait", "mod") for s in named)
+            if kind == "macro_rules":  # an exported one belongs to the crate wherever it stands, but not when another macro makes it
+                public = is_public(found, kind, code, holder) and all(s.kind not in ("macro_rules", "macro") for s in named)
+            else:
+                public = is_public(found, kind, code, holder) and all(s.kind in ("impl", "trait", "mod") for s in named)
             if kind != "impl" and (private or public) and (pattern is None or pattern.search(heading)):
                 line += code.count("\n", counted, start)
                 counted = start

@@ -384,12 +384,12 @@ def split(argv):
     return argv[:at], argv[at + 1:]
 
 
-def run_in_wsl(script, a, argv, paths=()):
+def run_in_wsl(script, a, argv, parser, files=False):
     """Start the same script with the same arguments inside WSL and return its exit status: 2 when it could not start."""
     if os.name != "nt" or not shutil.which("wsl.exe"):
         raise Refusal("--wsl needs Windows with WSL")
     base = ["wsl.exe", "-d", a.wsl, *(["-u", a.wsl_user] if a.wsl_user else []), "--exec"]
-    command = [*base, "bash", "-lc", WSL_START, "start", marked(script), *wsl_arguments(argv, a.project, paths)]
+    command = [*base, "bash", "-lc", WSL_START, "start", marked(script), *wsl_arguments(argv, a.project, parser, files)]
     env = {**os.environ, "WSL_UTF8": "1"}  # for the messages of wsl.exe itself
     code = subprocess.run(command, stdin=subprocess.DEVNULL, creationflags=HIDDEN, env=env).returncode
     wait_for_clock(base)
@@ -400,17 +400,21 @@ def marked(path):
     return "p:" + str(Path(path).resolve()).replace("\\", "/")
 
 
-def wsl_arguments(argv, project, paths=()):
-    """The arguments for the run inside WSL, each marked as a path or as text; the options for Windows are left out."""
+def wsl_arguments(argv, project, parser, files=False):
+    """The arguments for the run inside WSL, each marked as a path or as text; the options for Windows are left out. `files`
+    says whether an argument that belongs to no option is a file. The parser knows which options take the next argument."""
     (options, program), kept = split(argv), []
+    takes = {name for action in parser._actions if action.nargs != 0 for name in action.option_strings}
     rest = iter(options)
     for x in rest:
         name, given, value = x.partition("=")
         if name in ("--wsl", "--wsl-user", "--project", "--log-dir"):
             value = value if given else next(rest)
             kept += ["t:" + name, marked(value)] if name == "--log-dir" else []
+        elif x in takes:
+            kept += ["t:" + x, "t:" + next(rest)]
         else:
-            kept.append(marked(x) if x in paths else "t:" + x)
+            kept.append(marked(x) if files and not x.startswith("-") else "t:" + x)
     return [*kept, "t:--project", marked(project), *("t:" + x for x in (["--", *program] if program else []))]
 
 

@@ -14,6 +14,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import support  # noqa: E402,F401
 
 import cargo_runs as cargo  # noqa: E402
+import revert_check  # noqa: E402
+import rust_check  # noqa: E402
 
 
 def message(level, text, rendered=None):
@@ -188,25 +190,30 @@ class Programs(support.Folder):
 
 class Wsl(support.Folder):
     def test_paths_are_marked_and_windows_options_left_out(self):
-        argv = ["test", "--wsl", "Ubuntu", "--wsl-user=me", "--project", "old", "undo.json", "-p", "core", "--", "--wsl"]
-        got = cargo.wsl_arguments(argv, Path("here"), ["undo.json"])
+        argv = ["--wsl", "Ubuntu", "--wsl-user=me", "--project", "old", "undo.json", "-p", "core", "--", "--wsl"]
+        got = cargo.wsl_arguments(argv, Path("here"), revert_check.parser(), files=True)
         here = str(Path("here").resolve()).replace("\\", "/")
         undo = str(Path("undo.json").resolve()).replace("\\", "/")
-        self.assertEqual(got, ["t:test", f"p:{undo}", "t:-p", "t:core", "t:--project", f"p:{here}", "t:--", "t:--wsl"])
+        self.assertEqual(got, [f"p:{undo}", "t:-p", "t:core", "t:--project", f"p:{here}", "t:--", "t:--wsl"])
+        same = ["--test", "undo.json", "--release", "undo.json", "--filter", "undo.json", "-pundo.json", "--features=undo.json", "--timeout", "5"]
+        got = cargo.wsl_arguments(same, Path("here"), revert_check.parser(), files=True)
+        self.assertEqual(got[:-2], [f"p:{undo}" if i == 3 else f"t:{x}" for i, x in enumerate(same)], "only the edits are a file")
+        steps = ["fmt", "--set", "fmt", "test"]
+        self.assertEqual(cargo.wsl_arguments(steps, Path("here"), rust_check.parser())[:-2], [f"t:{x}" for x in steps])
 
     @unittest.skipUnless(shutil.which("bash") and os.name != "nt", "needs bash and its own way of starting programs")
     def test_every_argument_arrives_as_it_was_given(self):
         given = ["p:foo", "t:foo", "win:foo", "", "a b", "$HOME", "*", "line\nbreak", "\\", "'\""]
         script = self.put("show_arguments.py", "import json, sys; print(json.dumps(sys.argv[1:]))")
         start = 'wslpath() { echo "/translated$2"; }; ' + cargo.WSL_START
-        marked = [f"t:{script}", *cargo.wsl_arguments(["x", "--", *given], Path("/here"))]
+        marked = [f"t:{script}", *cargo.wsl_arguments(["x", "--", *given], Path("/here"), rust_check.parser())]
         done = subprocess.run(["bash", "-c", start, "start", *marked], capture_output=True, text=True)
         self.assertEqual(json.loads(done.stdout), ["x", "--project", "/translated/here", "--", *given], done.stderr)
 
     def test_a_log_folder_is_a_path_and_a_filter_is_not(self):
         logs = str(Path("logs").resolve()).replace("\\", "/")
         for given in (["--log-dir", logs], [f"--log-dir={logs}"]):
-            got = cargo.wsl_arguments([*given, "--filter", "None"], Path("here"))
+            got = cargo.wsl_arguments([*given, "--filter", "None"], Path("here"), rust_check.parser())
             self.assertEqual(got[:4], ["t:--log-dir", f"p:{logs}", "t:--filter", "t:None"])
 
     @unittest.skipUnless(os.name == "nt", "--wsl is for Windows")
@@ -214,7 +221,7 @@ class Wsl(support.Folder):
         for code, status in ((0, 0), (1, 1), (2, 2), (127, 2), (4294967295, 2)):
             with mock.patch.object(cargo.subprocess, "run", return_value=mock.Mock(returncode=code, stdout=b"")), \
                     mock.patch.object(cargo.shutil, "which", return_value="wsl.exe"):
-                found = cargo.run_in_wsl(__file__, mock.Mock(wsl="x", wsl_user=None, project="."), [])
+                found = cargo.run_in_wsl(__file__, mock.Mock(wsl="x", wsl_user=None, project="."), [], rust_check.parser())
             self.assertEqual(found, status)
 
     def test_linux_paths_are_shown_in_the_form_windows_opens(self):

@@ -31,6 +31,7 @@ FOLDER = ".revert-check"
 RECORD = "run.json"
 MADE_HERE = re.compile(r"(?:lock|run\.json|\.gitignore|\d+\.(?:fixed|undone))(?:\.\w+\.tmp)?")
 SHOWN = 1.0  # seconds that the record names the changed files at least; rust_check.py looks for them every 0.2 s
+STARTING = 5.0  # seconds in which a new log folder counts as that of a running check, which may not have locked it yet
 
 
 class Busy(ValueError):
@@ -65,21 +66,29 @@ def log_folder(base):
     folder = base / f"{time.strftime('%Y%m%d-%H%M%S')}-{os.getpid()}"
     folder.mkdir(parents=True)
     with open(folder / "lock", "ab") as handle:
-        with contextlib.suppress(OSError):  # a disk without locks, or is_running() looks at this very moment
-            lock(handle)
+        for _ in range(100):
+            try:
+                lock(handle)
+            except BlockingIOError:  # is_running() has it for a moment
+                time.sleep(0.01)
+                continue
+            except OSError:
+                pass  # a disk without locks
+            break
         yield folder
 
 
 def is_running(folder):
-    """Whether the check that made a log folder is still running."""
+    """Whether the check that made a log folder is still running, or has just begun."""
+    file = os.path.join(folder, "lock")
     try:
-        with open(os.path.join(folder, "lock"), "rb") as handle:
+        with open(file, "rb") as handle:
             lock(handle)
-    except (FileNotFoundError, NotADirectoryError):
-        return False
     except BlockingIOError:
         return True
-    return False
+    except (FileNotFoundError, NotADirectoryError):
+        file = folder
+    return os.path.isdir(folder) and abs(time.time() - os.stat(file).st_mtime) < STARTING
 
 
 def find(project):
@@ -219,9 +228,10 @@ class Hold:
         edits.remove(self.folder / name)
         edits.create(self.folder / name, data, like)
 
-    def put_back(self):
+    def put_back(self, afterwards=lambda files: None):
         """Give every file in the record its text from before the check. A file that someone changed in the meantime keeps the
-        change, and the text from before the check is kept too. Returns the files that are as they were, and what is not right."""
+        change, and the text from before the check is kept too. Returns the files that are as they were, and what is not right.
+        `afterwards` gets these files while the record still names them, because it may write them once more."""
         good, problems, waiting = [], [], {}
         kept = self.folder / f"kept-{time.strftime('%Y%m%d-%H%M%S')}-{os.getpid()}"
         for name in self.record["files"].values():
@@ -251,10 +261,17 @@ class Hold:
             except OSError as error:
                 waiting[i] = name
                 problems.append(f"{path} could not be put back ({error}); try again with --restore, or copy {self.folder / f'{i}.fixed'}")
-        if self.since is not None:
-            time.sleep(max(0.0, self.since + SHOWN - time.monotonic()))  # or a round of checks that runs now could miss it
-        self.write(waiting)
+        self.shorten({i: name for i, name in self.record["files"].items() if i in waiting or self.root / name in good})
+        afterwards(good)
+        self.shorten(waiting)
         return good, problems
+
+    def shorten(self, files):
+        """Take the files out of the record that need nothing any more."""
+        if files != self.record["files"]:
+            if self.since is not None:
+                time.sleep(max(0.0, self.since + SHOWN - time.monotonic()))  # or a round of checks that runs now could miss it
+            self.write(files)
 
     def copy(self, name):
         path = self.folder / name
