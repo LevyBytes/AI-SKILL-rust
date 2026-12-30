@@ -1,32 +1,37 @@
 # The Style Guide: how rustfmt formats code
 
-Part of the [Rust 1.100 agent skill](../../README.md), this subskill gives Claude Code, Codex and other coding agents 51 reference pages. It covers indentation, items, statements, expressions, types and `Cargo.toml`, with the reasons behind the choices. Its catalog is [INDEX.md](INDEX.md); it installs with the parent skill, as described in [Install](../../README.md#install).
+![Rust 1.100 agent skill: Language + Library, Cargo + Clippy, Errors + Unsafe](../../.github/readme-banner.svg)
 
-## What's inside
+This subskill of the [Rust 1.100 agent skill](../../README.md) is structured as 51 reference pages for AI coding agents. Scripts will be added as they are developed or contributed.
 
-| Starting point | Used when |
-| --- | --- |
-| [General formatting rules](introduction/INDEX.md) | Choosing indentation, line width, blank lines, trailing commas, sorting, or the layout of comments and attributes. 8 pages. |
-| [Formatting items](items/INDEX.md) | Laying out a function signature, struct, enum, trait, `impl`, `where` clause or the order and grouping of `use` lines. 14 pages. |
-| [Formatting statements](statements/INDEX.md) | Breaking a long `let` or `let ... else`, or deciding whether a macro call or expression ends in `;`. 4 pages. |
-| [Formatting expressions](expressions/INDEX.md) | Laying out blocks, closures, literals, calls, method chains, `if`, `match` arms or operators. 19 pages. |
+## Scope
 
-## When agents load this subskill
+This subskill covers indentation, items, statements, expressions, types and `Cargo.toml`, with the reasons behind the choices.
 
-Open when formatting Rust source or `Cargo.toml` by hand, or when checking what `rustfmt` produces and why.
+[INDEX.md](INDEX.md) is the full catalog.
 
-## The work behind the references
+## Skill Contents
 
-The pages copy the official text and code of Rust 1.100.1, one subject to a file.
-
-[Source provenance](../source-provenance.md) lists the upstream files and every kind of change.
+| Area | Pages | Covers |
+| --- | ---: | --- |
+| [General formatting rules](introduction/INDEX.md), [guiding principles](guiding-principles-and-rationale.md) | 9 | Indentation, line width, blank lines, trailing commas, sorting, comments, attributes, and the reasons behind the rules |
+| [Items](items/INDEX.md) | 14 | Function signatures, structs, enums, traits, `impl`, `where` clauses and the order of `use` lines |
+| [Statements](statements/INDEX.md) | 4 | Long `let` and `let ... else` statements, and when a macro call or expression ends in `;` |
+| [Expressions](expressions/INDEX.md) | 19 | Blocks, closures, literals, calls, method chains, `if`, `match` arms and operators |
+| [Types and bounds](types-and-bounds.md) | 1 | Spacing and breaking long types, `+` bounds and `use<..>` bounds |
+| [Names and other advice](names-and-other-advice.md) | 1 | `snake_case`, `UpperCamelCase`, `SCREAMING_SNAKE_CASE`, and expressions in place of mutable variables |
+| [`Cargo.toml` conventions](cargo-toml-conventions.md) | 1 | Key order, arrays, and the description and license of a manifest |
+| [Style editions](rust-style-editions.md), [nightly syntax](nightly.md) | 2 | The formatting each edition uses by default, and formatting script frontmatter |
 
 ## Contributing
 
-Pull requests need an approved issue first, as [CONTRIBUTING](../../.github/CONTRIBUTING.md) explains.
+Contributions follow the parent skill's process, as described in [CONTRIBUTING](../../.github/CONTRIBUTING.md).
 
-## Sources and license
+## Sources and License
 
-Skill reference documentation is interpreted content for use in open source projects. Check against [official documentation sources](https://doc.rust-lang.org/1.100.1/style-guide/) when dealing with defects or issues that may come up from interpreting this skill's references.
+The reference pages copy the text and code of the [official documentation](https://doc.rust-lang.org/1.100.1/style-guide/) and arrange it by subject, as [source provenance](../source-provenance.md) records. Report errors by opening an issue.
 
-Licensed under **Apache-2.0**; see [LICENSE](../../LICENSE). Part of the [Agent Kaizen](https://github.com/LevyBytes/agent-kaizen) skill library.
+Rust 1.100 Agent Skill is dual-licensed under [MIT](../../LICENSE-MIT) or [Apache-2.0](../../LICENSE-APACHE), at your option.
+Copyright (c) 2026 David Levy (LevyBytes) and the Rust 1.100 Agent Skill contributors. Required notices are in [NOTICE](../../NOTICE).
+
+This skill is part of my [Agent Kaizen](https://github.com/LevyBytes/agent-kaizen) skill library, which supports my [SAVMI](https://github.com/LevyBytes/agent-kaizen/blob/HEAD/docs/KAIZEN_SYSTEM.md) framework.

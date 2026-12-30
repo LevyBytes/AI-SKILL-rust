@@ -1,35 +1,37 @@
 # The rustdoc Book: doc comments, doctests and intra-doc links
 
-Part of the [Rust 1.100 agent skill](../../README.md), this subskill gives Claude Code, Codex and other coding agents 120 reference pages. It covers what to document, the `#[doc]` attribute, doctests, linking by name, rustdoc lints, search, and stable and unstable options. Its catalog is [INDEX.md](INDEX.md); it installs with the parent skill, as described in [Install](../../README.md#install).
+![Rust 1.100 agent skill: Language + Library, Cargo + Clippy, Errors + Unsafe](../../.github/readme-banner.svg)
 
-## What's inside
+This subskill of the [Rust 1.100 agent skill](../../README.md) is structured as 120 reference pages for AI coding agents. Scripts will be added as they are developed or contributed.
 
-| Starting point | Used when |
-| --- | --- |
-| [First steps with rustdoc](what-is-rustdoc/INDEX.md) | Running `rustdoc` or `cargo doc` for the first time, on a crate or a Markdown file. 4 pages. |
-| [Command-line arguments](command-line-arguments/INDEX.md) | Looking up a stable `rustdoc` flag: output, dependencies, doctests, themes or injected HTML. 16 pages. |
-| [Reading and searching rustdoc output](how-to-read-rustdoc-output/INDEX.md) | Navigating a generated page, changing its settings or searching by name or type signature. 8 pages. |
-| [Writing documentation](how-to-write-documentation/INDEX.md) | Writing doc comments: structure, Markdown, links, examples, re-exports and `#[doc]` attributes. 39 pages. |
-| [Rustdoc's own lints](rustdoc-specific-lints/INDEX.md) | Rustdoc warns about a link, code block, HTML tag or missing documentation, or such a check should be enabled. 14 pages. |
-| [Advanced features](advanced-features/INDEX.md) | Documenting items of other platforms, showing a type's `repr`, or making docs easier to search. 4 pages. |
-| [Unstable features](unstable-features/INDEX.md) | Using nightly-only rustdoc: `#[doc(cfg)]`, JSON output, coverage or another `-Z unstable-options` flag. 32 pages. |
+## Scope
 
-## When agents load this subskill
+This subskill covers what to document, the `#[doc]` attribute, doctests, linking by name, rustdoc lints, search, and stable and unstable options.
 
-Open when writing doc comments, doctests or intra-doc links, or when running `rustdoc`.
+[INDEX.md](INDEX.md) is the full catalog.
 
-## The work behind the references
+## Skill Contents
 
-The pages copy the official text and code of Rust 1.100.1, one subject to a file.
-
-[Source provenance](../source-provenance.md) lists the upstream files and every kind of change.
+| Area | Pages | Covers |
+| --- | ---: | --- |
+| [First steps](what-is-rustdoc/INDEX.md) | 4 | Running `rustdoc` and `cargo doc` on a crate or a Markdown file |
+| [Writing documentation](how-to-write-documentation/INDEX.md) | 39 | Structure, Markdown, links, examples, re-exports and `#[doc]` attributes |
+| [Command-line arguments](command-line-arguments/INDEX.md), [deprecated passes](deprecated-features.md) | 17 | Output, dependencies, doctests, themes and injected HTML |
+| [Reading and searching the output](how-to-read-rustdoc-output/INDEX.md) | 8 | Moving through a generated page, its settings, and searching by name or type signature |
+| [Lints](rustdoc-specific-lints/INDEX.md) | 14 | Checks for links, code blocks, HTML tags and missing documentation |
+| [Advanced features](advanced-features/INDEX.md), [scraped examples](scraped-examples.md) | 5 | Items of other platforms, a type's `repr`, search aliases, and real calls taken from `examples/` |
+| [Unstable features](unstable-features/INDEX.md) | 32 | `#[doc(cfg)]`, JSON output, coverage and other nightly options |
+| [Further reading](references.md) | 1 | API guidelines, documentation RFCs and the issue tracker |
 
 ## Contributing
 
-Pull requests need an approved issue first, as [CONTRIBUTING](../../.github/CONTRIBUTING.md) explains.
+Contributions follow the parent skill's process, as described in [CONTRIBUTING](../../.github/CONTRIBUTING.md).
 
-## Sources and license
+## Sources and License
 
-Skill reference documentation is interpreted content for use in open source projects. Check against [official documentation sources](https://doc.rust-lang.org/1.100.1/rustdoc/) when dealing with defects or issues that may come up from interpreting this skill's references.
+The reference pages copy the text and code of the [official documentation](https://doc.rust-lang.org/1.100.1/rustdoc/) and arrange it by subject, as [source provenance](../source-provenance.md) records. Report errors by opening an issue.
 
-Licensed under **Apache-2.0**; see [LICENSE](../../LICENSE). Part of the [Agent Kaizen](https://github.com/LevyBytes/agent-kaizen) skill library.
+Rust 1.100 Agent Skill is dual-licensed under [MIT](../../LICENSE-MIT) or [Apache-2.0](../../LICENSE-APACHE), at your option.
+Copyright (c) 2026 David Levy (LevyBytes) and the Rust 1.100 Agent Skill contributors. Required notices are in [NOTICE](../../NOTICE).
+
+This skill is part of my [Agent Kaizen](https://github.com/LevyBytes/agent-kaizen) skill library, which supports my [SAVMI](https://github.com/LevyBytes/agent-kaizen/blob/HEAD/docs/KAIZEN_SYSTEM.md) framework.

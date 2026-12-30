@@ -2,249 +2,15 @@
 
 ![Rust 1.100 agent skill: Language + Library, Cargo + Clippy, Errors + Unsafe](.github/readme-banner.svg)
 
-Gives Claude Code, Codex and other coding agents the official Rust 1.100.1 documentation as 13,870 reference pages in 19 areas: The Rust Programming Language, Rust by Example, the Reference, the Rustonomicon, the complete std, core and alloc API with vendor intrinsics, Cargo, rustc options, lints and targets, error codes, Clippy, rustdoc, editions, style, nightly features, release notes, embedded Rust and the compiler development guide. The text and code are copied word for word from the release's source, so an agent checks a signature, rule or flag against the exact version. Four scripts do the chores that come back in every project: check rounds with the result taken from cargo itself, exact edits, a look into a dependency's source, and proof that a test guards a fix.
+Rust 1.100.1 official documentation and five project scripts, structured as 13,879 reference pages in 20 subskills for AI coding agents. Scripts will be added as they are developed or contributed.
 
-## Install
+## Scope
 
-### Quick install
+This skill covers the Rust language, the `std`, `core` and `alloc` APIs, Cargo, `rustc`, Clippy, rustdoc, editions, style, error codes, nightly features, release notes, unsafe Rust, embedded Rust and work on the compiler itself. It also covers Python scripts that run a project's checks, make exact edits, open a dependency's source, show that a test guards a fix and clear old build output.
 
-This needs [Node.js](https://nodejs.org/en/download) 22.20 or newer and [Git](https://git-scm.com/downloads), and uses the open source [skills CLI](https://github.com/vercel-labs/skills):
+## Skill Contents
 
-```sh
-npx skills add LevyBytes/AI-SKILL-rust
-```
-
-It asks which of your agents should get the skill, and whether to install it for the current project or your whole account. The CLI sends anonymous usage data to [skills.sh](https://www.skills.sh/), such as the repository, the skill and the agents you chose, and asks it for the skill's security audit results. Setting `DISABLE_TELEMETRY=1` turns off both.
-
-### One copy for every agent
-
-These commands make a skills folder, copy this skill into it, and link it into the folders Claude Code and Codex load skills from. Linking saves storage space: every agent and project uses the one copy in the skills folder instead of keeping a duplicate of its own, and an update to that copy reaches all of them. The example keeps the skills folder at `D:\dev\SKILLS` on Windows and `~/dev/SKILLS` on Linux, and names it with an environment variable, `DEVSKILLS`; any folder works. Copying the repository needs [Git](https://git-scm.com/downloads).
-
-<details>
-<summary>Windows directions - expand for commands</summary>
-
-These commands run in PowerShell.
-
-[`install_skill.py`](https://github.com/LevyBytes/AI-skill-drafting/blob/HEAD/scripts/install_skill.py), from the skill-drafting skill, does every step in this section in one run. It needs Python 3.12 or newer and Git. It prints each step as it goes; without `--apply` it prints the plan and changes nothing.
-
-This downloads `install_skill.py` into the current folder:
-
-```powershell
-Invoke-WebRequest -UseBasicParsing -Uri "https://raw.githubusercontent.com/LevyBytes/AI-skill-drafting/HEAD/scripts/install_skill.py" -OutFile install_skill.py
-```
-
-This installs the skill: it saves `DEVSKILLS` as `D:\dev\SKILLS` for your Windows account when it is not saved yet, makes the folders, copies the repository into `SKILLS\rust` and links it into `~/.claude/skills` and `~/.agents/skills`. Open a new terminal afterwards so it has `DEVSKILLS`:
-
-```powershell
-python install_skill.py --repository https://github.com/LevyBytes/AI-SKILL-rust --skills-root "D:\dev\SKILLS" --apply
-```
-
-To run each step yourself instead:
-
-This saves `DEVSKILLS` for your Windows account, so every terminal opened from now on has it:
-
-```powershell
-setx DEVSKILLS "D:\dev\SKILLS"
-```
-
-This sets `DEVSKILLS` in the current terminal too, since `setx` reaches only terminals opened afterwards:
-
-```powershell
-$env:DEVSKILLS = "D:\dev\SKILLS"
-```
-
-This makes the `dev` folder on drive D:, and changes nothing if it already exists:
-
-```powershell
-New-Item -ItemType Directory -Force -Path "D:\dev"
-```
-
-This makes the `SKILLS` folder inside `dev`, at the path `DEVSKILLS` holds:
-
-```powershell
-New-Item -ItemType Directory -Force -Path $env:DEVSKILLS
-```
-
-This copies the skill's repository into a folder of the skill's own name, `rust`, without the repository's `AI-SKILL-` prefix:
-
-```powershell
-git clone https://github.com/LevyBytes/AI-SKILL-rust "$env:DEVSKILLS\rust"
-```
-
-Linking takes four commands, which make the agents' skills folders and link the skill into them. [`link_skills.py`](https://github.com/LevyBytes/AI-skill-drafting/blob/HEAD/scripts/link_skills.py), from the skill-drafting skill, does all four in one run, and these two commands use it instead.
-
-This copies the skill-drafting skill, which holds the script, into `SKILLS` the same way:
-
-```powershell
-git clone https://github.com/LevyBytes/AI-skill-drafting "$env:DEVSKILLS\skill-drafting"
-```
-
-This links the skill into `~/.claude/skills` and `~/.agents/skills`, making either folder when it is missing. The script reads the skills folder from `DEVSKILLS`, needs Python 3.12 or newer, and links every skill in `SKILLS` when `--skill` is left out:
-
-```powershell
-python "$env:DEVSKILLS\skill-drafting\scripts\link_skills.py" --skill rust --apply
-```
-
-Without the script, these four commands do the same by hand:
-
-This makes Claude Code's personal skills folder, `~/.claude/skills`, and changes nothing if it already exists:
-
-```powershell
-New-Item -ItemType Directory -Force -Path "$HOME\.claude\skills"
-```
-
-This links the skill into it as a directory junction, a Windows folder link that needs no administrator rights, so Claude Code loads the copy in `SKILLS`:
-
-```powershell
-New-Item -ItemType Junction -Path "$HOME\.claude\skills\rust" -Target "$env:DEVSKILLS\rust"
-```
-
-This makes Codex's personal skills folder, `~/.agents/skills`, and changes nothing if it already exists:
-
-```powershell
-New-Item -ItemType Directory -Force -Path "$HOME\.agents\skills"
-```
-
-This links the skill into it the same way, so Codex loads the same copy:
-
-```powershell
-New-Item -ItemType Junction -Path "$HOME\.agents\skills\rust" -Target "$env:DEVSKILLS\rust"
-```
-
-</details>
-
-<details>
-<summary>Linux directions - expand for commands</summary>
-
-These commands run in bash.
-
-[`install_skill.py`](https://github.com/LevyBytes/AI-skill-drafting/blob/HEAD/scripts/install_skill.py), from the skill-drafting skill, does every step in this section in one run. It needs Python 3.12 or newer and Git. It prints each step as it goes; without `--apply` it prints the plan and changes nothing.
-
-This downloads `install_skill.py` into the current folder:
-
-```sh
-curl -fsSLO https://raw.githubusercontent.com/LevyBytes/AI-skill-drafting/HEAD/scripts/install_skill.py
-```
-
-This installs the skill: it saves `DEVSKILLS` as `~/dev/SKILLS` in your shell's startup file when it is not saved yet, makes the folders, copies the repository into `SKILLS/rust` and links it into `~/.claude/skills` and `~/.agents/skills`. Open a new terminal afterwards so it has `DEVSKILLS`:
-
-```sh
-python3 install_skill.py --repository https://github.com/LevyBytes/AI-SKILL-rust --skills-root ~/dev/SKILLS --apply
-```
-
-To run each step yourself instead:
-
-This saves `DEVSKILLS` in `~/.bashrc`, so every terminal opened from now on has it:
-
-```sh
-echo 'export DEVSKILLS="$HOME/dev/SKILLS"' >> ~/.bashrc
-```
-
-This sets `DEVSKILLS` in the current terminal too, since bash reads `~/.bashrc` only when a terminal starts:
-
-```sh
-export DEVSKILLS="$HOME/dev/SKILLS"
-```
-
-This makes the `dev` folder in your home folder, and changes nothing if it already exists:
-
-```sh
-mkdir -p ~/dev
-```
-
-This makes the `SKILLS` folder inside `dev`, at the path `DEVSKILLS` holds:
-
-```sh
-mkdir -p "$DEVSKILLS"
-```
-
-This copies the skill's repository into a folder of the skill's own name, `rust`, without the repository's `AI-SKILL-` prefix:
-
-```sh
-git clone https://github.com/LevyBytes/AI-SKILL-rust "$DEVSKILLS/rust"
-```
-
-Linking takes four commands, which make the agents' skills folders and link the skill into them. [`link_skills.py`](https://github.com/LevyBytes/AI-skill-drafting/blob/HEAD/scripts/link_skills.py), from the skill-drafting skill, does all four in one run, and these two commands use it instead.
-
-This copies the skill-drafting skill, which holds the script, into `SKILLS` the same way:
-
-```sh
-git clone https://github.com/LevyBytes/AI-skill-drafting "$DEVSKILLS/skill-drafting"
-```
-
-This links the skill into `~/.claude/skills` and `~/.agents/skills`, making either folder when it is missing. The script reads the skills folder from `DEVSKILLS`, needs Python 3.12 or newer, and links every skill in `SKILLS` when `--skill` is left out:
-
-```sh
-python3 "$DEVSKILLS/skill-drafting/scripts/link_skills.py" --skill rust --apply
-```
-
-Without the script, these four commands do the same by hand:
-
-This makes Claude Code's personal skills folder, `~/.claude/skills`, and changes nothing if it already exists:
-
-```sh
-mkdir -p ~/.claude/skills
-```
-
-This links the skill into it as a symbolic link, so Claude Code loads the copy in `SKILLS`:
-
-```sh
-ln -s "$DEVSKILLS/rust" ~/.claude/skills/rust
-```
-
-This makes Codex's personal skills folder, `~/.agents/skills`, and changes nothing if it already exists:
-
-```sh
-mkdir -p ~/.agents/skills
-```
-
-This links the skill into it the same way, so Codex loads the same copy:
-
-```sh
-ln -s "$DEVSKILLS/rust" ~/.agents/skills/rust
-```
-
-</details>
-
-## Supported agents
-
-This is a standard [Agent Skills](https://agentskills.io/) folder. The shared copy above is linked into both folders in this table, so every agent listed can find it.
-
-| Agent | Loads the skill from | Name for `npx skills add --agent` |
-| --- | --- | --- |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills` | `claude-code` |
-| [Codex](https://developers.openai.com/codex/skills) | `~/.agents/skills` | `codex` |
-| [Google Antigravity](https://antigravity.google/docs/skills) app and CLI | `~/.agents/skills` | `antigravity-cli` |
-| [GitHub Copilot](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) | `~/.agents/skills` | `github-copilot` |
-| [Cursor](https://cursor.com/docs/skills) | `~/.agents/skills` | `cursor` |
-| [Pi](https://pi.dev/docs/latest/skills) | `~/.agents/skills` | `pi` |
-| [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/blob/HEAD/packages/skill/skill-filesystem/README.md) | `~/.agents/skills` | none of its own; installing for `codex` fills the folder it reads |
-
-The standalone Antigravity IDE is not in the table, because the shared copy does not reach it: it loads skills for your whole account from `~/.gemini/config/skills`. To install it there, add `--agent antigravity --global` to the quick install command.
-
-The skill is used with Claude Code and Codex. For the other agents, the folder comes from each agent's own documentation, and the skill has not been tried in them yet.
-
-## Use
-
-Ask your agent about Rust as usual; it loads the skill when a task matches. You can also call it by name with `/rust` in Claude Code or `$rust` in Codex.
-
-- "The compiler reports E0382 on a value I pass to a function twice. What are my options?"
-- "Which `HashMap` entry method inserts a default only when the key is missing?"
-- "When are temporaries in a `match` scrutinee dropped, and what changed in the 2024 edition?"
-- "Run this project's checks and tell me what fails."
-
-## What's inside
-
-| Questions about | Areas |
-| --- | --- |
-| Learn and write Rust | [The Rust Programming Language](references/book/INDEX.md) (543), [Rust by Example](references/by-example/INDEX.md) (203), [The Rust Reference](references/language/INDEX.md) (509), [The Rustonomicon](references/unsafe-rust/INDEX.md) (128), [The Rust Edition Guide](references/editions/INDEX.md) (86), [The Rust Style Guide](references/style/INDEX.md) (51) |
-| Call the library | [Standard library (`std`)](references/std/INDEX.md) (1,145), [Core library (`core`)](references/core/INDEX.md) (6,187), [Allocation library (`alloc`)](references/alloc/INDEX.md) (709), [`proc_macro` and `test` crates](references/compiler-crates/INDEX.md) (97) |
-| Build, check and document | [The Cargo Book](references/cargo/INDEX.md) (623), [Clippy documentation](references/clippy/INDEX.md) (992), [The rustdoc Book](references/rustdoc/INDEX.md) (120), [The rustc Book](references/compiler/INDEX.md) (619), [Compiler error codes](references/error-codes/INDEX.md) (514) |
-| Track versions and nightly | [The Rust Unstable Book](references/unstable-features/INDEX.md) (203), [Rust release notes](references/releases/INDEX.md) (306) |
-| Work on specialized targets | [The Embedded Rust Book](references/embedded/INDEX.md) (94), [Rust Compiler Development Guide](references/compiler-development/INDEX.md) (741) |
-| Run scripts on a project | [Project scripts](references/project-scripts/INDEX.md) |
-
-## Subskills
+The pages describe Rust 1.100.1 (November 2026), and each API entry keeps its "Stable since" version or feature gate, so an answer can be checked against an older toolchain.
 
 ### The Rust Programming Language: ownership, traits, async and projects
 
@@ -272,7 +38,7 @@ Ask your agent about Rust as usual; it loads the skill when a task matches. You 
 
 ### std: files, networking, processes, threads and collections
 
-[Standard library (`std`)](references/std/README.md) covers the items std itself defines, among them `fs`, `io`, `net`, `process`, `thread`, `env`, `time`, `sync` and `HashMap`, plus every keyword and built-in attribute, and routes to the modules it re-exports from `core` and `alloc`. 1,145 pages.
+[Standard library (`std`)](references/std/README.md) covers the items std itself defines, among them `fs`, `io`, `net`, `process`, `thread`, `env`, `time`, `sync` and `HashMap`, plus every keyword and built-in attribute, and routes to the modules it re-exports from `core` and `alloc`. 1,144 pages.
 
 ### core: primitives, Option, Result, iterators and SIMD intrinsics
 
@@ -304,7 +70,7 @@ Ask your agent about Rust as usual; it loads the skill when a task matches. You 
 
 ### Error codes: cause, example and fix for each E code
 
-[Compiler error codes](references/error-codes/README.md) covers every error code the compiler documents, grouped by subject, and the codes it no longer emits. 514 pages.
+[Compiler error codes](references/error-codes/README.md) covers every error code the compiler documents, grouped by subject, and the retired codes. 514 pages.
 
 ### The Unstable Book: feature gates and -Z flags
 
@@ -322,28 +88,313 @@ Ask your agent about Rust as usual; it loads the skill when a task matches. You 
 
 [Rust Compiler Development Guide](references/compiler-development/README.md) covers building, testing, debugging and contributing to `rustc`, bootstrapping, queries, the AST, HIR, THIR and MIR, type checking, trait solving, borrow checking, code generation and debug information. 741 pages.
 
-### Project scripts: checks, edits, dependency source and test proof
+### Project scripts: checks, edits, dependency source, test proof and cleanup
 
-[Project scripts](references/project-scripts/README.md) holds four Python scripts: `rust_check.py` runs a project's checks and prints one short result; `apply_edits.py` replaces exact text in several files or in none; `crate_source.py` opens a dependency in the version the project uses; `revert_check.py` shows that a test fails without its fix.
+[Project scripts](references/project-scripts/README.md) holds five Python scripts: `rust_check.py` runs a project's checks and prints one short result; `apply_edits.py` replaces exact text in several files as one change; `crate_source.py` opens a dependency in the version the project uses; `revert_check.py` shows that a test fails without its fix; `clean_builds.py` lists what builds left on the disk and deletes the parts you choose, with every file named and any key to stop it. The scripts run on Python 3.10 or later with its standard library. 9 pages.
 
-## Version limits
+## Example Queries
 
-The pages describe Rust 1.100.1 (November 2026). Each API entry keeps its "Stable since" version or feature gate, so an answer can be checked against an older toolchain. Crates outside the Rust release, such as `serde` or `tokio`, have no pages here; `crate_source.py` opens their source in the version a project uses. The scripts need Python 3.10 or newer.
+- "The compiler reports E0382 on a value I pass to a function twice. What are my options?"
+- "Which `HashMap` entry method inserts a default only when the key is missing?"
+- "When are temporaries in a `match` scrutinee dropped, and what changed in the 2024 edition?"
+- "Run this project's checks and tell me what fails."
 
-## When agents load this skill
+The skill loads automatically when a request matches its scope. It can also be called by name: `/rust` in Claude Code, `$rust` in Codex.
 
-Use when writing, reviewing, debugging or learning Rust 1.100: ownership, borrowing, lifetimes, traits, generics, closures, async, macros, modules or `unsafe`; std, core and alloc APIs, `no_std` and SIMD intrinsics; exact language and layout rules; Cargo manifests, dependencies, features, workspaces, build scripts and commands; `rustc` options, lints, target triples and compiler errors such as E0382, E0277 or E0499; Clippy lints, rustfmt style, rustdoc and doctests; editions and migration; nightly features and `-Z` flags; FFI, embedded microcontrollers, procedural macros, release history, or work on the compiler itself; or when running a project's format, Clippy and test checks, making exact edits in several files, or reading a dependency's source. Not for documentation of third-party crates on docs.rs.
+## Installation
 
-## The work behind the references
+### Installation with npx
 
-The books, API documentation, error codes and release notes come from the source archive of Rust 1.100.1 and keep the authors' wording and code. The work here is structure: one file for each topic or subtopic, at most 100 lines long, methods filed under their type by what they do, one page for a method that many number types share, long examples moved to source files, links resolved between pages, and a trigger for every page. Every paragraph, list item, table cell and code block of the books was compared with its upstream source, and the library pages with the official HTML of the same release. [Source provenance](references/source-provenance.md) lists the sources and every kind of change.
+**Requirements:** [Node.js](https://nodejs.org/en/download) 22.20 or later, and [Git](https://git-scm.com/downloads).
+
+```sh
+npx skills add LevyBytes/AI-SKILL-rust
+```
+
+The [skills CLI](https://github.com/vercel-labs/skills) prompts for the agents and for project or account installation. It sends anonymous usage data to [skills.sh](https://www.skills.sh/). Set `DISABLE_TELEMETRY=1` to disable this.
+
+### Shared Installation
+
+One copy of the skill is stored in a central folder and linked into each agent's skills folder, so all agents and projects use the same copy.
+
+Links also enable and disable skills on demand, so context is optimized for each task. Agents load the name and description of every linked skill into context; linking the skills a task needs keeps that context focused.
+
+- **Enable:** link the skill into an agent's skills folder. In Claude Code and Codex, a link in a project's `.claude/skills` or `.agents/skills` folder enables it for that project.
+- **Disable:** remove the link. The skill stays in the central folder, ready to be linked again.
+
+The examples use `D:\SKILLS` on Windows and `~/SKILLS` on Linux, stored in the environment variable `$env:SKILLS` (`$SKILLS` on Linux). Any folder and variable name can be used.
+
+A scripted installation is available from my [skill-drafting](https://github.com/LevyBytes/AI-skill-drafting) skill, which holds agent skills to a higher standard than the [Agent Skills specification](https://agentskills.io/specification) and links one copy to all your agents to save storage space and share improvements. One command saves the variable, creates the folders, clones the skill and links it into `~/.claude/skills` and `~/.agents/skills`. A second command links it for Google Antigravity. `--skills-root` sets the folder and `--variable` sets the variable name.
+
+<details>
+<summary>Windows directions - expand for commands</summary>
+
+#### Scripted Installation
+
+**Requirements:** Python 3.12 or later, and Git.
+
+1. Download [`install_skill.py`](https://github.com/LevyBytes/AI-skill-drafting/blob/HEAD/scripts/install_skill.py):
+
+   ```powershell
+   Invoke-WebRequest -UseBasicParsing -Uri "https://raw.githubusercontent.com/LevyBytes/AI-skill-drafting/HEAD/scripts/install_skill.py" -OutFile install_skill.py
+   ```
+
+2. Preview the plan:
+
+   ```powershell
+   python install_skill.py --repository https://github.com/LevyBytes/AI-SKILL-rust --skills-root "D:\SKILLS" --variable SKILLS
+   ```
+
+3. Install the skill:
+
+   ```powershell
+   python install_skill.py --repository https://github.com/LevyBytes/AI-SKILL-rust --skills-root "D:\SKILLS" --variable SKILLS --apply
+   ```
+
+4. Link the skill for Google Antigravity:
+
+   ```powershell
+   python install_skill.py --repository https://github.com/LevyBytes/AI-SKILL-rust --skills-root "D:\SKILLS" --variable SKILLS --into "$HOME\.gemini\config\skills" --apply
+   ```
+
+5. Open a new terminal to load `SKILLS`.
+
+#### Manual Installation
+
+**Requirements:** Git.
+
+1. Save `SKILLS` for the Windows account:
+
+   ```powershell
+   setx SKILLS "D:\SKILLS"
+   ```
+
+2. Set `SKILLS` in the current terminal:
+
+   ```powershell
+   $env:SKILLS = "D:\SKILLS"
+   ```
+
+3. Create the `SKILLS` folder:
+
+   ```powershell
+   New-Item -ItemType Directory -Force -Path $env:SKILLS
+   ```
+
+4. Clone the skill:
+
+   ```powershell
+   git clone https://github.com/LevyBytes/AI-SKILL-rust "$env:SKILLS\rust"
+   ```
+
+5. Create the Claude Code skills folder:
+
+   ```powershell
+   New-Item -ItemType Directory -Force -Path "$HOME\.claude\skills"
+   ```
+
+6. Link the skill for Claude Code:
+
+   ```powershell
+   New-Item -ItemType Junction -Path "$HOME\.claude\skills\rust" -Target "$env:SKILLS\rust"
+   ```
+
+7. Create the skills folder shared by the other agents:
+
+   ```powershell
+   New-Item -ItemType Directory -Force -Path "$HOME\.agents\skills"
+   ```
+
+8. Link the skill for the other agents:
+
+   ```powershell
+   New-Item -ItemType Junction -Path "$HOME\.agents\skills\rust" -Target "$env:SKILLS\rust"
+   ```
+
+9. Create the Google Antigravity skills folder:
+
+   ```powershell
+   New-Item -ItemType Directory -Force -Path "$HOME\.gemini\config\skills"
+   ```
+
+10. Link the skill for Google Antigravity:
+
+    ```powershell
+    New-Item -ItemType Junction -Path "$HOME\.gemini\config\skills\rust" -Target "$env:SKILLS\rust"
+    ```
+
+#### Enabling and Disabling the Skill
+
+- Disable the skill in Claude Code:
+
+  ```powershell
+  (Get-Item "$HOME\.claude\skills\rust").Delete()
+  ```
+
+- Disable the skill in the other agents:
+
+  ```powershell
+  (Get-Item "$HOME\.agents\skills\rust").Delete()
+  ```
+
+- Disable the skill in Google Antigravity:
+
+  ```powershell
+  (Get-Item "$HOME\.gemini\config\skills\rust").Delete()
+  ```
+
+- Enable the skill again with the link commands in steps 6, 8 and 10 of Manual Installation.
+
+</details>
+
+<details>
+<summary>Linux directions - expand for commands</summary>
+
+#### Scripted Installation
+
+**Requirements:** Python 3.12 or later, and Git.
+
+1. Download [`install_skill.py`](https://github.com/LevyBytes/AI-skill-drafting/blob/HEAD/scripts/install_skill.py):
+
+   ```sh
+   curl -fsSLO https://raw.githubusercontent.com/LevyBytes/AI-skill-drafting/HEAD/scripts/install_skill.py
+   ```
+
+2. Preview the plan:
+
+   ```sh
+   python3 install_skill.py --repository https://github.com/LevyBytes/AI-SKILL-rust --skills-root ~/SKILLS --variable SKILLS
+   ```
+
+3. Install the skill:
+
+   ```sh
+   python3 install_skill.py --repository https://github.com/LevyBytes/AI-SKILL-rust --skills-root ~/SKILLS --variable SKILLS --apply
+   ```
+
+4. Link the skill for Google Antigravity:
+
+   ```sh
+   python3 install_skill.py --repository https://github.com/LevyBytes/AI-SKILL-rust --skills-root ~/SKILLS --variable SKILLS --into ~/.gemini/config/skills --apply
+   ```
+
+5. Open a new terminal to load `SKILLS`.
+
+#### Manual Installation
+
+**Requirements:** Git.
+
+1. Save `SKILLS` in `~/.bashrc`:
+
+   ```sh
+   echo 'export SKILLS="$HOME/SKILLS"' >> ~/.bashrc
+   ```
+
+2. Set `SKILLS` in the current terminal:
+
+   ```sh
+   export SKILLS="$HOME/SKILLS"
+   ```
+
+3. Create the `SKILLS` folder:
+
+   ```sh
+   mkdir -p "$SKILLS"
+   ```
+
+4. Clone the skill:
+
+   ```sh
+   git clone https://github.com/LevyBytes/AI-SKILL-rust "$SKILLS/rust"
+   ```
+
+5. Create the Claude Code skills folder:
+
+   ```sh
+   mkdir -p ~/.claude/skills
+   ```
+
+6. Link the skill for Claude Code:
+
+   ```sh
+   ln -s "$SKILLS/rust" ~/.claude/skills/rust
+   ```
+
+7. Create the skills folder shared by the other agents:
+
+   ```sh
+   mkdir -p ~/.agents/skills
+   ```
+
+8. Link the skill for the other agents:
+
+   ```sh
+   ln -s "$SKILLS/rust" ~/.agents/skills/rust
+   ```
+
+9. Create the Google Antigravity skills folder:
+
+   ```sh
+   mkdir -p ~/.gemini/config/skills
+   ```
+
+10. Link the skill for Google Antigravity:
+
+    ```sh
+    ln -s "$SKILLS/rust" ~/.gemini/config/skills/rust
+    ```
+
+#### Enabling and Disabling the Skill
+
+- Disable the skill in Claude Code:
+
+  ```sh
+  rm ~/.claude/skills/rust
+  ```
+
+- Disable the skill in the other agents:
+
+  ```sh
+  rm ~/.agents/skills/rust
+  ```
+
+- Disable the skill in Google Antigravity:
+
+  ```sh
+  rm ~/.gemini/config/skills/rust
+  ```
+
+- Enable the skill again with the link commands in steps 6, 8 and 10 of Manual Installation.
+
+</details>
+
+## Supported Agents
+
+| Agent | Skills folder |
+| --- | --- |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills` |
+| [Codex](https://developers.openai.com/codex/skills) | `~/.agents/skills` |
+| [Google Antigravity](https://antigravity.google/docs/skills) | `~/.gemini/config/skills` |
+| [GitHub Copilot](https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) | `~/.agents/skills` |
+| [Grok Build](https://docs.grok.com/build/agents-window/skills) (formerly Cursor) | `~/.agents/skills` |
+| [Pi](https://pi.dev/docs/latest/skills) | `~/.agents/skills` |
+| [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/blob/HEAD/packages/skill/skill-filesystem/README.md) | `~/.agents/skills` |
+
+## Skill Conformance
+
+This skill meets the [Agent Skills specification](https://agentskills.io/specification), the open standard originally developed by Anthropic, and exceeds its format requirements.
 
 ## Contributing
 
-Pull requests are accepted from approved contributors only. To propose a fix or a feature, first open an issue that describes the change your pull request would make, such as a page that differs from the Rust 1.100.1 documentation or an index entry that leads to the wrong page, and the official page it should match. The maintainer reviews the issue and your GitHub account, then approves or declines. New maintainers are approved the same way. See [CONTRIBUTING](.github/CONTRIBUTING.md).
+Pull requests are accepted from approved contributors. Open an issue that describes the proposed change; the maintainer reviews the issue and the GitHub account before approval. See [CONTRIBUTING](.github/CONTRIBUTING.md). This is to deal with the unsolicited advertisements and bot spam that now permeate the GitHub community.
 
-## Sources and license
+## Sources and License
 
-Skill reference documentation is interpreted content for use in open source projects. Check against [official documentation sources](https://doc.rust-lang.org/1.100.1/) when dealing with defects or issues that may come up from interpreting this skill's references.
+The reference pages copy the text and code of the [official documentation](https://doc.rust-lang.org/1.100.1/) and arrange it by subject, as [source provenance](references/source-provenance.md) records. Report errors by opening an issue.
 
-Licensed under **Apache-2.0**; see [LICENSE](LICENSE). Part of the [Agent Kaizen](https://github.com/LevyBytes/agent-kaizen) skill library.
+The Embedded Rust Book pages are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), as [NOTICE](NOTICE) records. Rust and Cargo are trademarks of the Rust Foundation.
+
+Rust 1.100 Agent Skill is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.
+Copyright (c) 2026 David Levy (LevyBytes) and the Rust 1.100 Agent Skill contributors. Required notices are in [NOTICE](NOTICE).
+
+This skill is part of my [Agent Kaizen](https://github.com/LevyBytes/agent-kaizen) skill library, which supports my [SAVMI](https://github.com/LevyBytes/agent-kaizen/blob/HEAD/docs/KAIZEN_SYSTEM.md) framework.

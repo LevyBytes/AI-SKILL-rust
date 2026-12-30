@@ -1,39 +1,41 @@
 # The Rustonomicon: unsafe Rust and FFI
 
-Part of the [Rust 1.100 agent skill](../../README.md), this subskill gives Claude Code, Codex and other coding agents 128 reference pages. It covers data layout, aliasing, variance, drop check, transmutes, uninitialized memory, unwinding, `Send` and `Sync`, atomics, FFI, and building `Vec`, `Arc` and `Mutex` from scratch. Its catalog is [INDEX.md](INDEX.md); it installs with the parent skill, as described in [Install](../../README.md#install).
+![Rust 1.100 agent skill: Language + Library, Cargo + Clippy, Errors + Unsafe](../../.github/readme-banner.svg)
 
-## What's inside
+This subskill of the [Rust 1.100 agent skill](../../README.md) is structured as 128 reference pages for AI coding agents. Scripts will be added as they are developed or contributed.
 
-| Starting point | Used when |
-| --- | --- |
-| [Meet Safe and Unsafe](meet-safe-and-unsafe/INDEX.md) | Asking what `unsafe` means, which actions count as undefined behavior, or how a module keeps unsafe code sound. 6 pages. |
-| [Data Representation in Rust](data-layout/INDEX.md) | Needing a type's size, alignment, padding or enum layout, or choosing a `repr` attribute. 12 pages. |
-| [Ownership and Lifetimes](ownership/INDEX.md) | Needing the exact rules of aliasing, lifetimes, variance, drop checking or `PhantomData`. 30 pages. |
-| [Type Conversions](type-conversions/INDEX.md) | Converting types by coercion, the dot operator, `as` or `transmute`. 6 pages. |
-| [Working With Uninitialized Memory](uninitialized-memory/INDEX.md) | Initializing variables late, writing arrays through `MaybeUninit`, or asking when a value is dropped. 5 pages. |
-| [Ownership Based Resource Management (OBRM)](ownership-based-resource-management/INDEX.md) | Writing constructors, destructors or proxy types, or a leaked value must stay harmless. 7 pages. |
-| [Unwinding](unwinding/INDEX.md) | Unsafe code may panic halfway, or asking what a panic leaves behind. 5 pages. |
-| [Concurrency and Parallelism](concurrency/INDEX.md) | Implementing `Send` and `Sync` by hand, choosing atomic orderings, or telling data races from race conditions. 9 pages. |
-| [Example: Implementing Vec](implementing-vec/INDEX.md) | Writing a growable array from raw allocation, with iterators, `Drain` and zero-sized types. 16 pages. |
-| [Implementing Arc and Mutex](implementing-arc-and-mutex/INDEX.md) | Writing an atomically reference-counted pointer, with its clone, drop and memory orderings. 10 pages. |
-| [Foreign Function Interface](ffi/INDEX.md) | Calling C from Rust or Rust from C, handling callbacks, linking, nullable pointers, unwinding or opaque types. 19 pages. |
+## Scope
 
-## When agents load this subskill
+This subskill covers data layout, aliasing, variance, drop check, transmutes, uninitialized memory, unwinding, `Send` and `Sync`, atomics, FFI, and building `Vec`, `Arc` and `Mutex` from scratch.
 
-Open when writing or reviewing `unsafe` code: aliasing, variance, drop check, uninitialized memory, `Send` and `Sync`, FFI or a hand-written `Vec` and `Arc`.
+[INDEX.md](INDEX.md) is the full catalog.
 
-## The work behind the references
+## Skill Contents
 
-The pages copy the official text and code of Rust 1.100.1, one subject to a file.
-
-[Source provenance](../source-provenance.md) lists the upstream files and every kind of change.
+| Area | Pages | Covers |
+| --- | ---: | --- |
+| [Safe and unsafe](meet-safe-and-unsafe/INDEX.md), [about the Rustonomicon](the-rustonomicon.md) | 7 | What `unsafe` means, undefined behavior, and keeping unsafe code sound within a module |
+| [Data layout](data-layout/INDEX.md) | 12 | Size, alignment, padding, enum layout and `repr` attributes |
+| [Ownership and lifetimes](ownership/INDEX.md) | 30 | Aliasing, lifetimes, variance, drop checking and `PhantomData` |
+| [Type conversions](type-conversions/INDEX.md) | 6 | Coercions, the dot operator, `as` and `transmute` |
+| [Uninitialized memory](uninitialized-memory/INDEX.md) | 5 | Late initialization, `MaybeUninit` arrays and drop flags |
+| [Resource management](ownership-based-resource-management/INDEX.md) | 7 | Constructors, destructors, proxy types and leaked values |
+| [Unwinding](unwinding/INDEX.md) | 5 | Exception safety in unsafe code and what a panic leaves behind |
+| [Concurrency](concurrency/INDEX.md) | 9 | `Send` and `Sync`, atomic orderings, data races and race conditions |
+| [Implementing `Vec`](implementing-vec/INDEX.md) | 16 | A growable array from raw allocation, with iterators, `Drain` and zero-sized types |
+| [Implementing `Arc` and `Mutex`](implementing-arc-and-mutex/INDEX.md) | 10 | An atomically reference-counted pointer, with its clone, drop and memory orderings |
+| [Foreign function interface](ffi/INDEX.md) | 19 | Calls between C and Rust, callbacks, linking, nullable pointers, unwinding and opaque types |
+| [Code beneath `std`](beneath-std.md), [panic handler](panic-handler.md) | 2 | `#![no_std]` programs with their own entry point and panic behavior |
 
 ## Contributing
 
-Pull requests need an approved issue first, as [CONTRIBUTING](../../.github/CONTRIBUTING.md) explains.
+Contributions follow the parent skill's process, as described in [CONTRIBUTING](../../.github/CONTRIBUTING.md).
 
-## Sources and license
+## Sources and License
 
-Skill reference documentation is interpreted content for use in open source projects. Check against [official documentation sources](https://doc.rust-lang.org/1.100.1/nomicon/) when dealing with defects or issues that may come up from interpreting this skill's references.
+The reference pages copy the text and code of the [official documentation](https://doc.rust-lang.org/1.100.1/nomicon/) and arrange it by subject, as [source provenance](../source-provenance.md) records. Report errors by opening an issue.
 
-Licensed under **Apache-2.0**; see [LICENSE](../../LICENSE). Part of the [Agent Kaizen](https://github.com/LevyBytes/agent-kaizen) skill library.
+Rust 1.100 Agent Skill is dual-licensed under [MIT](../../LICENSE-MIT) or [Apache-2.0](../../LICENSE-APACHE), at your option.
+Copyright (c) 2026 David Levy (LevyBytes) and the Rust 1.100 Agent Skill contributors. Required notices are in [NOTICE](../../NOTICE).
+
+This skill is part of my [Agent Kaizen](https://github.com/LevyBytes/agent-kaizen) skill library, which supports my [SAVMI](https://github.com/LevyBytes/agent-kaizen/blob/HEAD/docs/KAIZEN_SYSTEM.md) framework.

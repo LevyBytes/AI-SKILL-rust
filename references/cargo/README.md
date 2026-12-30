@@ -1,34 +1,35 @@
 # The Cargo Book: manifests, dependencies, features and commands
 
-Part of the [Rust 1.100 agent skill](../../README.md), this subskill gives Claude Code, Codex and other coding agents 623 reference pages. It covers the guide, the manifest and configuration reference, dependency resolution, features, workspaces, profiles, build scripts, registries, SemVer rules, unstable features, every command, and the changelog from Cargo 1.30. Its catalog is [INDEX.md](INDEX.md); it installs with the parent skill, as described in [Install](../../README.md#install).
+![Rust 1.100 agent skill: Language + Library, Cargo + Clippy, Errors + Unsafe](../../.github/readme-banner.svg)
 
-## What's inside
+This subskill of the [Rust 1.100 agent skill](../../README.md) is structured as 623 reference pages for AI coding agents. Scripts will be added as they are developed or contributed.
 
-| Starting point | Used when |
-| --- | --- |
-| [Cargo guide](cargo-guide/INDEX.md) | Learning everyday Cargo work: creating a package, adding dependencies, laying out files, testing, setting up CI, publishing a crate or making builds faster. 28 pages. |
-| [Cargo reference](cargo-reference/INDEX.md) | Exact behavior of Cargo matters: a `Cargo.toml` field, a `config.toml` key, an environment variable, dependency resolution, features, profiles, build scripts, registries, SemVer rules, lints or nightly flags. 306 pages. |
-| [Cargo commands](cargo-commands/INDEX.md) | Running a `cargo` subcommand or looking up one of its flags, defaults, examples or return codes. 99 pages. |
-| [Cargo FAQ](faq/INDEX.md) | Asking why Cargo behaves or was designed in a certain way: rebuilds, version conflicts, the lock file in Git, offline use or disk space. 11 pages. |
-| [Cargo changelog](changelog/INDEX.md) | Finding the Cargo version that added, changed or fixed something. 167 pages. |
-| [Glossary of Cargo terms](appendix-glossary/INDEX.md) | A word in the Cargo documentation, such as crate, package, target, feature or registry, needs its exact meaning. 8 pages. |
+## Scope
 
-## When agents load this subskill
+This subskill covers the guide, the manifest and configuration reference, dependency resolution, features, workspaces, profiles, build scripts, registries, SemVer rules, unstable features, every command, and the changelog from Cargo 1.30.
 
-Open when a `Cargo.toml`, dependency, feature, workspace, profile, build script, registry or `cargo` subcommand is involved.
+[INDEX.md](INDEX.md) is the full catalog.
 
-## The work behind the references
+## Skill Contents
 
-The pages copy the official text and code of Rust 1.100.1, one subject to a file.
-
-[Source provenance](../source-provenance.md) lists the upstream files and every kind of change.
+| Area | Pages | Covers |
+| --- | ---: | --- |
+| [Cargo guide](cargo-guide/INDEX.md), [installation](installation.md), [first steps](first-steps-with-cargo.md), [about the Cargo Book](the-cargo-book.md) | 31 | Installing Cargo, creating a package, adding dependencies, file layout, tests, CI, publishing a crate and faster builds |
+| [Cargo reference](cargo-reference/INDEX.md) | 306 | `Cargo.toml` fields, `config.toml` keys, environment variables, dependency resolution, features, profiles, build scripts, registries, SemVer rules, lints and nightly flags |
+| [Cargo commands](cargo-commands/INDEX.md) | 99 | Every `cargo` subcommand with its flags, defaults, examples and exit codes |
+| [Cargo FAQ](faq/INDEX.md), [Git authentication](git-authentication.md) | 12 | Rebuilds, version conflicts, the lock file in Git, offline use, disk space and private repositories |
+| [Glossary](appendix-glossary/INDEX.md) | 8 | The exact meaning of crate, package, target, feature, registry and other terms |
+| [Cargo changelog](changelog/INDEX.md) | 167 | What each Cargo version added, changed or fixed, from 1.30 |
 
 ## Contributing
 
-Pull requests need an approved issue first, as [CONTRIBUTING](../../.github/CONTRIBUTING.md) explains.
+Contributions follow the parent skill's process, as described in [CONTRIBUTING](../../.github/CONTRIBUTING.md).
 
-## Sources and license
+## Sources and License
 
-Skill reference documentation is interpreted content for use in open source projects. Check against [official documentation sources](https://doc.rust-lang.org/1.100.1/cargo/) when dealing with defects or issues that may come up from interpreting this skill's references.
+The reference pages copy the text and code of the [official documentation](https://doc.rust-lang.org/1.100.1/cargo/) and arrange it by subject, as [source provenance](../source-provenance.md) records. Report errors by opening an issue.
 
-Licensed under **Apache-2.0**; see [LICENSE](../../LICENSE). Part of the [Agent Kaizen](https://github.com/LevyBytes/agent-kaizen) skill library.
+Rust 1.100 Agent Skill is dual-licensed under [MIT](../../LICENSE-MIT) or [Apache-2.0](../../LICENSE-APACHE), at your option.
+Copyright (c) 2026 David Levy (LevyBytes) and the Rust 1.100 Agent Skill contributors. Required notices are in [NOTICE](../../NOTICE).
+
+This skill is part of my [Agent Kaizen](https://github.com/LevyBytes/agent-kaizen) skill library, which supports my [SAVMI](https://github.com/LevyBytes/agent-kaizen/blob/HEAD/docs/KAIZEN_SYSTEM.md) framework.

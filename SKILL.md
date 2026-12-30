@@ -1,10 +1,10 @@
 ---
 name: rust
-description: "Use when writing, reviewing, debugging or learning Rust 1.100: ownership, borrowing, lifetimes, traits, generics, closures, async, macros, modules or `unsafe`; std, core and alloc APIs, `no_std` and SIMD intrinsics; exact language and layout rules; Cargo manifests, dependencies, features, workspaces, build scripts and commands; `rustc` options, lints, target triples and compiler errors such as E0382, E0277 or E0499; Clippy lints, rustfmt style, rustdoc and doctests; editions and migration; nightly features and `-Z` flags; FFI, embedded microcontrollers, procedural macros, release history, or work on the compiler itself; or when running a project's format, Clippy and test checks, making exact edits in several files, or reading a dependency's source. Not for documentation of third-party crates on docs.rs."
-license: Apache-2.0
+description: "Use when writing, reviewing, debugging or learning Rust 1.100: ownership, borrowing, lifetimes, traits, generics, closures, async, macros, modules or `unsafe`; std, core and alloc APIs, `no_std` and SIMD intrinsics; exact language and layout rules; Cargo manifests, dependencies, features, workspaces, build scripts and commands; `rustc` options, lints, target triples and compiler errors such as E0382, E0277 or E0499; Clippy lints, rustfmt style, rustdoc and doctests; editions and migration; nightly features and `-Z` flags; FFI, embedded microcontrollers, procedural macros, release history, or work on the compiler itself; or when running a project's format, Clippy and test checks, making exact edits in several files, reading a dependency's source, or clearing old build output that fills the disk. Not for documentation of third-party crates on docs.rs."
+license: MIT OR Apache-2.0
 metadata:
   skill-type: "collection"
-  last-updated: "2026-12-27"
+  last-updated: "2026-12-28"
 ---
 
 # Context Router
@@ -17,6 +17,10 @@ Pages copy the official documentation of Rust 1.100.1 word for word, except thos
 - Open when one change touches several places or files and each old text is known exactly. [Exact edits in several files with `apply_edits.py`](references/project-scripts/exact-text-edits.md).
 - Open when the answer is in a dependency's code: a signature, an edge case or a feature, in the version the project uses. [A dependency's source with `crate_source.py`](references/project-scripts/dependency-source.md).
 - Open when a fix has a test and it is not shown yet that the test fails without the fix. [Show that a test guards a fix with `revert_check.py`](references/project-scripts/test-that-guards-a-fix.md).
+- Open when Rust build folders fill the disk, or when old `target` folders should be found, measured and cleared: debug, release, any profile, documentation or only the incremental caches. [Find old build output with `clean_builds.py`](references/project-scripts/old-build-output.md).
+- Open when deleting the build output that was listed: what the screen shows, stopping and going on, messages, exit status, or how it differs from `cargo clean`. [Delete build output with `clean_builds.py delete` and stop it with any key](references/project-scripts/build-output-deletion.md).
+- Open when checking what makes a folder a build folder, what each part of it is and costs to build again, or why a file stayed. [What `clean_builds.py` takes for build output, and what it leaves alone](references/project-scripts/build-output-parts.md).
+- Open when a `target` folder grows too fast, or before several checkouts share one `CARGO_TARGET_DIR`. [Keep Rust build folders small](references/project-scripts/small-build-folders.md).
 - Open when judging a script before running it: its requirements, the programs it starts, the files it writes, its network use and its tests. [What the project scripts need, start and write](references/project-scripts/what-the-scripts-need-and-touch.md).
 
 **Learn and write Rust**

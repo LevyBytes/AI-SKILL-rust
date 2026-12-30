@@ -1,40 +1,36 @@
 # The Embedded Rust Book: no_std on microcontrollers
 
-Part of the [Rust 1.100 agent skill](../../README.md), this subskill gives Claude Code, Codex and other coding agents 94 reference pages. It covers hardware setup, QEMU, memory-mapped registers, HALs, exceptions and interrupts, static guarantees, concurrency, C interoperability and design patterns. Its catalog is [INDEX.md](INDEX.md); it installs with the parent skill, as described in [Install](../../README.md#install).
+![Rust 1.100 agent skill: Language + Library, Cargo + Clippy, Errors + Unsafe](../../.github/readme-banner.svg)
 
-The prose and images come from The Embedded Rust Book of the Rust Embedded Resources team and are licensed under CC BY-SA 4.0, unlike the rest of this skill.
+This subskill of the [Rust 1.100 agent skill](../../README.md) is structured as 94 reference pages for AI coding agents. Scripts will be added as they are developed or contributed.
 
-## What's inside
+## Scope
 
-| Starting point | Used when |
-| --- | --- |
-| [Introduction and setup](introduction/INDEX.md) | Preparing a machine and board for embedded Rust, or asking what `no_std` and the tools are for. 14 pages. |
-| [Getting Started](getting-started/INDEX.md) | Writing, building, emulating, flashing and debugging a first microcontroller program, then registers, panics and interrupts. 27 pages. |
-| [Peripherals](peripherals/INDEX.md) | Accessing memory-mapped hardware safely: register structs, volatile reads and one owner per peripheral. 8 pages. |
-| [Static Guarantees](static-guarantees/INDEX.md) | The compiler should refuse wrong pin or peripheral configurations through types. 5 pages. |
-| [Concurrency on microcontrollers](concurrency/INDEX.md) | Main code and interrupt handlers share data, or choosing between critical sections, atomics, mutexes and frameworks. 10 pages. |
-| [Collections without the standard library](collections/INDEX.md) | A `no_std` program needs vectors, strings or maps. 3 pages. |
-| [HAL Design Patterns](design-patterns/INDEX.md) | Writing or reviewing a hardware abstraction layer crate. 6 pages. |
-| [Tips for embedded C developers](tips-for-embedded-c-developers/INDEX.md) | Bringing C habits such as `#ifdef`, macros, `volatile` or packed structs to Rust. 10 pages. |
-| [Interoperability with C](interoperability/INDEX.md) | An embedded project mixes C or C++ with Rust in either direction. 5 pages. |
-| [Optimization and math on embedded targets](optimization-and-math/INDEX.md) | Choosing optimization levels for size or speed, or calling math functions without `std`. 4 pages. |
+This subskill covers hardware setup, QEMU, memory-mapped registers, HALs, exceptions and interrupts, static guarantees, concurrency, C interoperability and design patterns.
 
-## When agents load this subskill
+[INDEX.md](INDEX.md) is the full catalog.
 
-Open when programming a microcontroller with `no_std`: peripherals, HALs, interrupts, static guarantees or C interoperability.
+## Skill Contents
 
-## The work behind the references
-
-The pages copy the official text and code of Rust 1.100.1, one subject to a file.
-
-[Source provenance](../source-provenance.md) lists the upstream files and every kind of change.
+| Area | Pages | Covers |
+| --- | ---: | --- |
+| [Introduction and setup](introduction/INDEX.md) | 14 | The hardware, `no_std`, and installing the tools |
+| [Getting started](getting-started/INDEX.md) | 27 | Writing, emulating, flashing and debugging a first program, then registers, panics and interrupts |
+| [Peripherals](peripherals/INDEX.md), [static guarantees](static-guarantees/INDEX.md) | 13 | Memory-mapped registers, volatile access, one owner per peripheral, and pin states checked by types |
+| [Concurrency](concurrency/INDEX.md) | 10 | Data shared with interrupt handlers: critical sections, atomics, mutexes and frameworks |
+| [Collections](collections/INDEX.md), [optimization and math](optimization-and-math/INDEX.md) | 7 | Vectors, strings and maps in `no_std` programs, optimizing for size or speed, and math functions |
+| [HAL design patterns](design-patterns/INDEX.md), [portability](portability.md) | 7 | Hardware abstraction layer crates, and drivers that run on several vendors' microcontrollers |
+| [Tips for C developers](tips-for-embedded-c-developers/INDEX.md), [interoperability with C](interoperability/INDEX.md) | 15 | What replaces `#ifdef`, macros, `volatile` and packed structs, and mixing C or C++ with Rust |
+| [Glossary](appendix-a-glossary.md) | 1 | BSP, PAC, SVD, USART and other abbreviations |
 
 ## Contributing
 
-Pull requests need an approved issue first, as [CONTRIBUTING](../../.github/CONTRIBUTING.md) explains.
+Contributions follow the parent skill's process, as described in [CONTRIBUTING](../../.github/CONTRIBUTING.md).
 
-## Sources and license
+## Sources and License
 
-Skill reference documentation is interpreted content for use in open source projects. Check against [official documentation sources](https://doc.rust-lang.org/1.100.1/embedded-book/) when dealing with defects or issues that may come up from interpreting this skill's references.
+The reference pages copy the text and code of the [official documentation](https://doc.rust-lang.org/1.100.1/embedded-book/) and arrange it by subject, as [source provenance](../source-provenance.md) records. Report errors by opening an issue.
 
-This area is licensed under **CC BY-SA 4.0**; see [the license](https://creativecommons.org/licenses/by-sa/4.0/) and [NOTICE](../../NOTICE). Its code samples are also available under **Apache-2.0**; see [LICENSE](../../LICENSE). Part of the [Agent Kaizen](https://github.com/LevyBytes/agent-kaizen) skill library.
+This area is licensed under **CC BY-SA 4.0**; see [the license](https://creativecommons.org/licenses/by-sa/4.0/) and [NOTICE](../../NOTICE). Its code samples are also available under **Apache-2.0**; see [LICENSE-APACHE](../../LICENSE-APACHE).
+
+This skill is part of my [Agent Kaizen](https://github.com/LevyBytes/agent-kaizen) skill library, which supports my [SAVMI](https://github.com/LevyBytes/agent-kaizen/blob/HEAD/docs/KAIZEN_SYSTEM.md) framework.

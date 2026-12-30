@@ -1,40 +1,41 @@
 # alloc: Vec, String, Box, Rc, Arc and ordered collections
 
-Part of the [Rust 1.100 agent skill](../../README.md), this subskill gives Claude Code, Codex and other coding agents 709 reference pages. It covers `Vec`, `String`, `Box`, `Rc`, `Arc`, `Cow`, `BTreeMap`, `VecDeque`, `BinaryHeap`, `LinkedList` and allocation. Its catalog is [INDEX.md](INDEX.md); it installs with the parent skill, as described in [Install](../../README.md#install).
+![Rust 1.100 agent skill: Language + Library, Cargo + Clippy, Errors + Unsafe](../../.github/readme-banner.svg)
 
-## What's inside
+This subskill of the [Rust 1.100 agent skill](../../README.md) is structured as 709 reference pages for AI coding agents. Scripts will be added as they are developed or contributed.
 
-| Starting point | Used when |
-| --- | --- |
-| [`std::collections` part of `alloc`: `VecDeque`, `BTreeMap`, `BTreeSet`, `BinaryHeap` and `LinkedList`](collections/INDEX.md) | Storing data in a queue, a sorted map or set, a priority queue or a linked list, or handling a `TryReserveError`. 243 pages. |
-| [`std::vec` module](vec/INDEX.md) | Using `std::vec`, including `Vec`, `ExtractIf`, `Splice` and `PeekMut`: a contiguous growable array type with heap-allocated contents, written `Vec<T>`. 78 pages. |
-| [`std::sync` part of `alloc`: `Arc`, `Weak` and `UniqueArc`](sync/INDEX.md) | A value needs several owners across threads, or a reference that does not keep it alive. 70 pages. |
-| [`std::rc` module: `Rc`, `Weak` and `UniqueRc`](rc/INDEX.md) | A value needs several owners within one thread, or a reference that does not keep it alive. 68 pages. |
-| [`std::string` module](string/INDEX.md) | Using `std::string`, including `String`, `ToString`, `Drain` and `FromUtf16Error`: a UTF-8–encoded, growable string. 57 pages. |
-| [`std::io` part of `alloc`: `Read`, `BufRead` and buffered readers and writers](io/INDEX.md) | Reading from any source, buffering input or output, going over lines, or creating and unwrapping an `io::Error`. 56 pages. |
-| [`std::boxed` module: `Box` and `ThinBox`](boxed/INDEX.md) | A value is owned through a pointer to the heap, or the layout and aliasing rules of `Box` matter. 51 pages. |
-| [`alloc::ffi::c_str` module](ffi-c-str/INDEX.md) | Using `alloc::ffi::c_str`, including `CString`, `IntoStringError`, `NulError` and `FromVecWithNulError`: `CString` and its related types. 20 pages. |
-| [`std::borrow::Cow` enum, with its methods and its trait implementations](cow-enum/INDEX.md) | Working with `Cow`, a clone-on-write smart pointer. 12 pages. |
-| [`std::fmt` module: format strings](fmt/INDEX.md) | Writing or reading the `{}` syntax of `format!`, `println!` and `write!`: arguments, width, precision, flags and traits. 12 pages. |
-| [`std::slice` part of `alloc`: slice methods that allocate](slice/INDEX.md) | A slice is sorted stably, copied into a vector, repeated, joined or concatenated. 12 pages. |
-| [`std::str` part of `alloc`: `str` methods that allocate](str/INDEX.md) | A new string is made from a string slice: other case, replaced text or repetition. 9 pages. |
+## Scope
 
-## When agents load this subskill
+This subskill covers `Vec`, `String`, `Box`, `Rc`, `Arc`, `Cow`, `BTreeMap`, `VecDeque`, `BinaryHeap`, `LinkedList` and allocation.
 
-Open when using `Vec`, `String`, `Box`, `Rc`, `Arc`, `Cow`, `BTreeMap`, `VecDeque` or `format!`.
+[INDEX.md](INDEX.md) is the full catalog.
 
-## The work behind the references
+## Skill Contents
 
-The pages copy the official text and code of Rust 1.100.1, one subject to a file.
-
-[Source provenance](../source-provenance.md) lists the upstream files and every kind of change.
+| Area | Pages | Covers |
+| --- | ---: | --- |
+| [`Vec`](vec/INDEX.md), [`vec!`](vec-macro.md) | 79 | The growable array: adding, removing, draining, splicing and iterating by value |
+| [`String`](string/INDEX.md), [`str` methods that allocate](str/INDEX.md), [`format!`](format-macro.md) | 67 | Owned UTF-8 text, changing case, replacing and repeating text, and building strings from values |
+| [Collections](collections/INDEX.md) | 243 | `VecDeque`, `BTreeMap`, `BTreeSet`, `BinaryHeap` and `LinkedList`, and allocation errors with `TryReserveError` |
+| [`Box`](boxed/INDEX.md) | 51 | Owning a value on the heap, `ThinBox`, and the layout and aliasing rules of `Box` |
+| [`Rc`](rc/INDEX.md), [`Arc`](sync/INDEX.md) | 138 | Shared ownership within one thread and across threads, with `Weak`, `UniqueRc` and `UniqueArc` |
+| [`Cow`](cow-enum/INDEX.md), [`ToOwned`](borrow-module-and-to-owned.md) | 13 | Clone-on-write values, and making owned data from borrowed data |
+| [Slice methods that allocate](slice/INDEX.md) | 12 | Stable sorting, copying into a vector, repeating, joining and concatenating |
+| [Format strings](fmt/INDEX.md) | 12 | The `{}` syntax of `format!`, `println!` and `write!`: arguments, width, precision, flags and traits |
+| [Readers and writers](io/INDEX.md) | 56 | `Read`, `BufRead`, buffered input and output, reading lines and `io::Error` |
+| [C strings](ffi-c-str/INDEX.md), [`alloc::ffi`](ffi-module-and-c-strings.md) | 21 | `CString`, its conversions and errors, and passing text between Rust and C |
+| [Byte strings](bstr/INDEX.md), [async wakers](task/INDEX.md) | 9 | `ByteString` for text that is mostly UTF-8, and `Wake`, `LocalWake` and waker functions |
+| [Allocation functions](allocation/INDEX.md), [the `alloc` crate](alloc-crate.md), [intrinsics](intrinsics-module.md) | 8 | The global allocator, allocation failure, and using `alloc` in `no_std` code |
 
 ## Contributing
 
-Pull requests need an approved issue first, as [CONTRIBUTING](../../.github/CONTRIBUTING.md) explains.
+Contributions follow the parent skill's process, as described in [CONTRIBUTING](../../.github/CONTRIBUTING.md).
 
-## Sources and license
+## Sources and License
 
-Skill reference documentation is interpreted content for use in open source projects. Check against [official documentation sources](https://doc.rust-lang.org/1.100.1/alloc/) when dealing with defects or issues that may come up from interpreting this skill's references.
+The reference pages copy the text and code of the [official documentation](https://doc.rust-lang.org/1.100.1/alloc/) and arrange it by subject, as [source provenance](../source-provenance.md) records. Report errors by opening an issue.
 
-Licensed under **Apache-2.0**; see [LICENSE](../../LICENSE). Part of the [Agent Kaizen](https://github.com/LevyBytes/agent-kaizen) skill library.
+Rust 1.100 Agent Skill is dual-licensed under [MIT](../../LICENSE-MIT) or [Apache-2.0](../../LICENSE-APACHE), at your option.
+Copyright (c) 2026 David Levy (LevyBytes) and the Rust 1.100 Agent Skill contributors. Required notices are in [NOTICE](../../NOTICE).
+
+This skill is part of my [Agent Kaizen](https://github.com/LevyBytes/agent-kaizen) skill library, which supports my [SAVMI](https://github.com/LevyBytes/agent-kaizen/blob/HEAD/docs/KAIZEN_SYSTEM.md) framework.

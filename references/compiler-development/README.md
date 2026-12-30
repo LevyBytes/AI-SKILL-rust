@@ -1,37 +1,38 @@
 # The rustc development guide: working on the compiler
 
-Part of the [Rust 1.100 agent skill](../../README.md), this subskill gives Claude Code, Codex and other coding agents 741 reference pages. It covers building, testing, debugging and contributing to `rustc`, bootstrapping, queries, the AST, HIR, THIR and MIR, type checking, trait solving, borrow checking, code generation and debug information. Its catalog is [INDEX.md](INDEX.md); it installs with the parent skill, as described in [Install](../../README.md#install).
+![Rust 1.100 agent skill: Language + Library, Cargo + Clippy, Errors + Unsafe](../../.github/readme-banner.svg)
 
-## What's inside
+This subskill of the [Rust 1.100 agent skill](../../README.md) is structured as 741 reference pages for AI coding agents. Scripts will be added as they are developed or contributed.
 
-| Starting point | Used when |
-| --- | --- |
-| [Getting started with compiler contributions](getting-started/INDEX.md) | Making a first contribution to the Rust compiler: choosing work, finding people who can help and opening a pull request. 4 pages. |
-| [Building and debugging `rustc`](building-and-debugging-rustc/INDEX.md) | Building, testing, debugging or profiling the Rust compiler from its source tree. 165 pages. |
-| [Contributing to Rust](contributing-to-rust/INDEX.md) | Following the project's procedures: pull requests, Git, reviews, new features, stabilization, editions and conventions. 96 pages. |
-| [Bootstrapping](bootstrapping/INDEX.md) | Asking how the Rust compiler builds itself in stages, or changing and debugging the `bootstrap` tool. 15 pages. |
-| [High-level compiler architecture](high-level-compiler-architecture/INDEX.md) | Asking how `rustc` is organized as a whole: compilation phases, crates, queries, memory, parallelism, rustdoc and experimental backends. 76 pages. |
-| [Source code representation: AST, HIR, THIR and MIR](source-code-representation/INDEX.md) | Asking which intermediate form a compiler stage works on and how it is built. 46 pages. |
-| [Supporting infrastructure](supporting-infrastructure/INDEX.md) | Adding a command-line flag, driving `rustc` as a library, or writing its errors and lints. 45 pages. |
-| [Analysis: types, traits and borrow checking](analysis/INDEX.md) | Compiler work concerns the type system, trait solving, lifetimes, patterns or checks on MIR. 201 pages. |
-| [From MIR to binaries, with glossary and background](mir-to-binaries/INDEX.md) | Work concerns MIR optimization, const evaluation, LLVM, linking or debug info, or a compiler term is unknown. 92 pages. |
+## Scope
 
-## When agents load this subskill
+This subskill covers building, testing, debugging and contributing to `rustc`, bootstrapping, queries, the AST, HIR, THIR and MIR, type checking, trait solving, borrow checking, code generation and debug information.
 
-Open when building, testing, debugging or contributing to `rustc` itself: queries, HIR, MIR, the trait solver, borrow checker or bootstrap.
+[INDEX.md](INDEX.md) is the full catalog.
 
-## The work behind the references
+## Skill Contents
 
-The pages copy the official text and code of Rust 1.100.1, one subject to a file.
-
-[Source provenance](../source-provenance.md) lists the upstream files and every kind of change.
+| Area | Pages | Covers |
+| --- | ---: | --- |
+| [Getting started](getting-started/INDEX.md), [about the guide](about-this-guide.md) | 5 | Choosing work, finding people who can help, opening a first pull request, and other sources |
+| [Building and debugging `rustc`](building-and-debugging-rustc/INDEX.md) | 165 | Building, testing, debugging and profiling the compiler from its source tree |
+| [Contributing to Rust](contributing-to-rust/INDEX.md) | 96 | Pull requests, Git, reviews, new features, stabilization, editions and conventions |
+| [Bootstrapping](bootstrapping/INDEX.md) | 15 | How the compiler builds itself in stages, and the `bootstrap` tool |
+| [Compiler architecture](high-level-compiler-architecture/INDEX.md) | 76 | Compilation phases, crates, queries, memory, parallelism, rustdoc and experimental backends |
+| [Source code representation](source-code-representation/INDEX.md) | 46 | The AST, HIR, THIR and MIR, and how each one is built |
+| [Supporting infrastructure](supporting-infrastructure/INDEX.md) | 45 | Adding command-line flags, driving `rustc` as a library, and writing errors and lints |
+| [Analysis](analysis/INDEX.md) | 201 | The type system, trait solving, lifetimes, patterns, borrow checking and checks on MIR |
+| [From MIR to binaries](mir-to-binaries/INDEX.md) | 92 | MIR optimization, const evaluation, LLVM, linking and debug information, with a glossary and background reading |
 
 ## Contributing
 
-Pull requests need an approved issue first, as [CONTRIBUTING](../../.github/CONTRIBUTING.md) explains.
+Contributions follow the parent skill's process, as described in [CONTRIBUTING](../../.github/CONTRIBUTING.md).
 
-## Sources and license
+## Sources and License
 
-Skill reference documentation is interpreted content for use in open source projects. Check against [official documentation sources](https://rustc-dev-guide.rust-lang.org/) when dealing with defects or issues that may come up from interpreting this skill's references.
+The reference pages copy the text and code of the [official documentation](https://rustc-dev-guide.rust-lang.org/) and arrange it by subject, as [source provenance](../source-provenance.md) records. Report errors by opening an issue.
 
-Licensed under **Apache-2.0**; see [LICENSE](../../LICENSE). Part of the [Agent Kaizen](https://github.com/LevyBytes/agent-kaizen) skill library.
+Rust 1.100 Agent Skill is dual-licensed under [MIT](../../LICENSE-MIT) or [Apache-2.0](../../LICENSE-APACHE), at your option.
+Copyright (c) 2026 David Levy (LevyBytes) and the Rust 1.100 Agent Skill contributors. Required notices are in [NOTICE](../../NOTICE).
+
+This skill is part of my [Agent Kaizen](https://github.com/LevyBytes/agent-kaizen) skill library, which supports my [SAVMI](https://github.com/LevyBytes/agent-kaizen/blob/HEAD/docs/KAIZEN_SYSTEM.md) framework.

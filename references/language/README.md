@@ -1,40 +1,44 @@
 # The Rust Reference: syntax, semantics and layout
 
-Part of the [Rust 1.100 agent skill](../../README.md), this subskill gives Claude Code, Codex and other coding agents 509 reference pages. It covers lexical structure and grammar, macros, items, attributes, expressions, patterns, the type system, type layout, destructors and temporaries, name resolution, inline assembly, const evaluation, ABI and linkage, with the rule identifiers the Reference assigns. Its catalog is [INDEX.md](INDEX.md); it installs with the parent skill, as described in [Install](../../README.md#install).
+![Rust 1.100 agent skill: Language + Library, Cargo + Clippy, Errors + Unsafe](../../.github/readme-banner.svg)
 
-## What's inside
+This subskill of the [Rust 1.100 agent skill](../../README.md) is structured as 509 reference pages for AI coding agents. Scripts will be added as they are developed or contributed.
 
-| Starting point | Used when |
-| --- | --- |
-| [Statements and expressions](statements-and-expressions/INDEX.md) | Code inside a function body is in question: how an operator, call, block, loop, `if`, `match`, `let` or `;` is evaluated and which type it has. 85 pages. |
-| [Type system](type-system/INDEX.md) | A type, its memory layout, a bound, a coercion, variance, an elided lifetime or the moment a value is dropped is in question. 85 pages. |
-| [Items](items/INDEX.md) | Declaring something at module level and its syntax or rules are in question: `mod`, `use`, `fn`, `struct`, `enum`, `union`, `const`, `static`, `trait`, `impl` or `extern`. 76 pages. |
-| [Attributes](attributes/INDEX.md) | A `#[...]` or `#![...]` line is in question: which built-in attribute does something, its accepted arguments, and where it may stand, as with `derive`, `inline`, `must_use` or `non_exhaustive`. 44 pages. |
-| [Appendices: grammar summary, syntax index, macro follow sets and glossary](appendices/INDEX.md) | A complete grammar rule, the name of an unknown symbol, a formal rule for `macro_rules` matchers or a short definition of a term is needed. 43 pages. |
-| [Names](names/INDEX.md) | The compiler cannot find a name, finds the wrong one, or calls it private: namespaces, scopes, preludes, paths, name resolution and visibility. 37 pages. |
-| [Inline assembly](inline-assembly/INDEX.md) | Writing or reviewing `asm!`, `naked_asm!` or `global_asm!`: operands, register classes, clobbers, options, directives and the rules that avoid undefined behavior. 26 pages. |
-| [Lexical structure](lexical-structure/INDEX.md) | Asking how source text is split into tokens: keywords, identifiers, comments, literals, lifetimes, punctuation and reserved prefixes. 25 pages. |
-| [Macros](macros/INDEX.md) | Writing or calling a macro: `macro_rules!` matchers, repetitions, fragment specifiers, scope and `$crate`, or procedural macros with `proc_macro`. 21 pages. |
-| [Patterns](patterns/INDEX.md) | A pattern in `match`, `let` or a parameter is refused or binds in an unexpected way: `ref`, `@`, `..`, ranges, slices, or-patterns, refutability and binding modes. 20 pages. |
-| [Conditional compilation](conditional-compilation/INDEX.md) | Code should exist only for some platforms, features or builds: `#[cfg(...)]`, `cfg_attr`, `cfg!`, `cfg_select!` and options such as `target_os`. 12 pages. |
-| [Unsafety](unsafety/INDEX.md) | Writing or reviewing `unsafe` code: which operations need the keyword, and what counts as undefined behavior. 7 pages. |
+## Scope
 
-## When agents load this subskill
+This subskill covers lexical structure and grammar, macros, items, attributes, expressions, patterns, the type system, type layout, destructors and temporaries, name resolution, inline assembly, const evaluation, ABI and linkage, with the rule identifiers the Reference assigns.
 
-Open when exact language rules decide the question: syntax, grammar, type layout, temporaries and drop order, name resolution, attributes or const evaluation.
+[INDEX.md](INDEX.md) is the full catalog.
 
-## The work behind the references
+## Skill Contents
 
-The pages copy the official text and code of Rust 1.100.1, one subject to a file.
-
-[Source provenance](../source-provenance.md) lists the upstream files and every kind of change.
+| Area | Pages | Covers |
+| --- | ---: | --- |
+| [Lexical structure](lexical-structure/INDEX.md), [notation](notation.md) | 26 | Keywords, identifiers, comments, literals, lifetimes, punctuation, reserved prefixes, and reading the grammar rules |
+| [Macros](macros/INDEX.md) | 21 | `macro_rules!` matchers, repetitions, fragment specifiers, scope and `$crate`, and procedural macros |
+| [Crates and source files](crates-and-source-files.md), [`main` functions](main-functions-and-no-main.md), [crate names](the-crate-name-attribute.md), [conditional compilation](conditional-compilation/INDEX.md) | 15 | How a source file becomes a crate, allowed `main` signatures, `#[cfg(...)]`, `cfg_attr`, `cfg!` and `cfg_select!` |
+| [Items](items/INDEX.md) | 76 | `mod`, `use`, `fn`, `struct`, `enum`, `union`, `const`, `static`, `trait`, `impl` and `extern` |
+| [Attributes](attributes/INDEX.md) | 44 | Each built-in attribute, the arguments it takes and where it can stand |
+| [Statements and expressions](statements-and-expressions/INDEX.md) | 85 | How operators, calls, blocks, loops, `if`, `match` and `let` are evaluated and typed |
+| [Patterns](patterns/INDEX.md) | 20 | `ref`, `@`, `..`, ranges, slices, or-patterns, refutability and binding modes |
+| [Type system](type-system/INDEX.md), [special types and traits](special-types-and-traits/INDEX.md) | 88 | Types, memory layout, bounds, coercions, variance, lifetime elision, destructors, and the types the compiler treats specially |
+| [Names](names/INDEX.md) | 37 | Namespaces, scopes, preludes, paths, name resolution and visibility |
+| [Memory model](memory-model.md), [allocation and variables](memory-allocation-and-variables.md), [global allocator](the-global-allocator-attribute.md) | 3 | What a byte can hold, where values are stored, initialization, and the `global_allocator` attribute |
+| [Constant evaluation](constant-evaluation/INDEX.md) | 5 | What constants, `const fn` and array lengths can use |
+| [Linkage](crate-types-and-linkage.md), [C runtimes](static-and-dynamic-c-runtimes.md), [mixed codebases](mixed-rust-and-foreign-codebases.md), [ABI](application-binary-interface/INDEX.md), [Windows subsystem](the-windows-subsystem-attribute.md) | 8 | Crate types, static and dynamic C libraries, linking with C and C++, symbol names and sections, and Windows programs without a console |
+| [Inline assembly](inline-assembly/INDEX.md) | 26 | `asm!`, `naked_asm!` and `global_asm!`: operands, registers, clobbers, options and directives |
+| [Unsafety](unsafety/INDEX.md), [panic](panic/INDEX.md) | 10 | Operations that need `unsafe`, undefined behavior, panic strategies, panic handlers and unwinding |
+| [Appendices](appendices/INDEX.md), [about the Reference](about-the-reference.md), [using the Reference](how-to-use-this-book.md) | 45 | The complete grammar, a syntax index, macro follow sets, a glossary, and the conventions of the text |
 
 ## Contributing
 
-Pull requests need an approved issue first, as [CONTRIBUTING](../../.github/CONTRIBUTING.md) explains.
+Contributions follow the parent skill's process, as described in [CONTRIBUTING](../../.github/CONTRIBUTING.md).
 
-## Sources and license
+## Sources and License
 
-Skill reference documentation is interpreted content for use in open source projects. Check against [official documentation sources](https://doc.rust-lang.org/1.100.1/reference/) when dealing with defects or issues that may come up from interpreting this skill's references.
+The reference pages copy the text and code of the [official documentation](https://doc.rust-lang.org/1.100.1/reference/) and arrange it by subject, as [source provenance](../source-provenance.md) records. Report errors by opening an issue.
 
-Licensed under **Apache-2.0**; see [LICENSE](../../LICENSE). Part of the [Agent Kaizen](https://github.com/LevyBytes/agent-kaizen) skill library.
+Rust 1.100 Agent Skill is dual-licensed under [MIT](../../LICENSE-MIT) or [Apache-2.0](../../LICENSE-APACHE), at your option.
+Copyright (c) 2026 David Levy (LevyBytes) and the Rust 1.100 Agent Skill contributors. Required notices are in [NOTICE](../../NOTICE).
+
+This skill is part of my [Agent Kaizen](https://github.com/LevyBytes/agent-kaizen) skill library, which supports my [SAVMI](https://github.com/LevyBytes/agent-kaizen/blob/HEAD/docs/KAIZEN_SYSTEM.md) framework.
