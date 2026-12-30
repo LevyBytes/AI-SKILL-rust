@@ -132,6 +132,30 @@ class Items(Folder):
             "src/lib.rs:1: pub fn visible()", "src/lib.rs:5: pub const unsafe fn both()", 'src/lib.rs:8: pub unsafe extern "C" fn raw()',
             "src/lib.rs:11: pub struct Late", "src/lib.rs:14: macro_rules! out", "src/lib.rs:16: pub mod inner"])
 
+    def test_items_of_nightly_rust(self):
+        self.assertEqual(self.listed("pub unsafe auto trait Marker {}\nauto trait Hidden {}\npub auto trait Plain {}\npub gen fn numbers() -> u32 {}\n"),
+                         ["pub unsafe auto trait Marker", "pub auto trait Plain", "pub gen fn numbers() -> u32"])
+
+    def test_the_exact_name_comes_first(self):
+        names = {"app": "app", "direct": "foo_bar", "deeper": "foo-bar"}
+        about = {"packages": [{"id": i, "name": n, "version": "1.0.0"} for i, n in names.items()], "workspace_members": ["app"],
+                 "resolve": {"nodes": [{"id": "app", "deps": [{"pkg": "direct"}]}, {"id": "direct", "deps": [{"pkg": "deeper"}]},
+                                       {"id": "deeper", "deps": []}]}}
+        for wanted, found in (("foo-bar", "deeper"), ("foo_bar", "direct"), ("foo-bar@1.0.0", "deeper")):
+            package, others = crate_source.choose(about, wanted)
+            self.assertEqual((package["id"], others), (found, []))
+        about["packages"].pop()
+        self.assertEqual(crate_source.choose(about, "foo-bar")[0]["id"], "direct")
+
+    def test_a_link_that_leads_to_itself(self):
+        self.put("src/lib.rs", "\n")
+        try:
+            os.symlink("loop.rs", self.folder / "src/loop.rs")
+        except OSError:
+            self.skipTest("this account cannot make links")
+        left_out = []
+        self.assertEqual(([name for name, _ in crate_source.source_files(self.folder, None, None, left_out)], left_out), (["src/lib.rs"], []))
+
     def test_only_build_folders_are_left_out(self):
         for name in ("src/target/apple.rs", "target/debug/build/out.rs", "deep/build/out.rs", ".git/x.rs"):
             self.put(name, "\n")
@@ -224,6 +248,12 @@ class Versions(Folder):
 
     def test_the_usage_says_that_the_project_must_be_trusted(self):
         self.assertRegex(" ".join(self.run_script("crate_source.py", "--help")[1].split()), "only on a project that you would build")
+
+    def test_nothing_is_written_into_the_target_folder(self):
+        target = self.folder / "app/target"
+        target.mkdir()
+        self.assertEqual(self.source("the-dep")[0], 0)
+        self.assertEqual(os.listdir(target), [])
 
     def test_no_lock_file_is_written(self):
         (self.folder / "app/Cargo.lock").unlink()

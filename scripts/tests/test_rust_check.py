@@ -1,5 +1,9 @@
 """Check rounds on real crates: the last line and the exit status must tell the truth."""
+import contextlib
+import io
+import os
 import sys
+import threading
 import time
 import unittest
 from pathlib import Path
@@ -43,6 +47,24 @@ class SavedArguments(unittest.TestCase):
             with self.assertRaises(cargo.Refusal) as caught:
                 self.read(argv, saved)
             self.assertIn(said, str(caught.exception))
+
+
+class Watching(unittest.TestCase):
+    def test_a_revert_check_that_was_seen_stays_seen(self):
+        """The steps and the thread look at the same time, and the steps get their answer last, from before the check began."""
+        watch, looks = rust_check.Watch([Path("project")]), threading.Event()
+
+        def without_fix(_):
+            if threading.current_thread() is watch:
+                looks.wait(5)
+                return True
+            looks.set()
+            watch.join(5)
+            return False
+        with mock.patch.object(holds, "without_fix", without_fix):
+            watch.start()
+            self.assertTrue(watch.look())
+            self.assertTrue(watch.look())
 
 
 @needs_cargo
@@ -156,6 +178,38 @@ class Rounds(Folder):
                 status = rust_check.check(["fmt", "clippy", "--project", str(self.folder)])
             self.assertEqual((status, seen), (2, ["fmt"]))
             self.assertIn("RESULT: none", printed.call_args[0][0])
+
+    def test_a_log_folder_of_ones_own_is_never_cleared(self):
+        self.crate()
+        for i in range(3):
+            self.put(f"mine/20200101-00000{i}-1/1-fmt.log", "x")
+        with mock.patch.object(rust_check, "KEPT_LOGS", 1), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(rust_check.check(["check", "--project", str(self.folder), "--log-dir", str(self.folder / "mine")]), 0)
+        self.assertEqual(len(os.listdir(self.folder / "mine")), 4)
+
+    def test_the_logs_of_a_long_check_outlive_twenty_newer_ones(self):
+        self.crate()
+        check, logs = self.start_check("target/rust-check")
+        ended = self.put("target/rust-check/20200101-000001-1/1-fmt.log", "x")
+        with mock.patch.object(rust_check, "KEPT_LOGS", 1), contextlib.redirect_stdout(io.StringIO()), \
+                mock.patch.dict(os.environ, {"CARGO_TARGET_DIR": str(self.folder / "target")}):
+            self.assertEqual(rust_check.check(["check", "--project", str(self.folder)]), 0)
+        self.assertEqual(((logs / "1-fmt.log").read_text(), ended.exists()), ("the output so far", False))
+
+    def test_a_revert_check_of_a_member_outside_the_workspace_folder(self):
+        self.put("ws/Cargo.toml", '[workspace]\nmembers = ["one", "../outside"]\nresolver = "2"\n')
+        self.put("ws/one/Cargo.toml", package("one"))
+        self.put("ws/one/src/lib.rs", GOOD)
+        self.put("outside/Cargo.toml", package("outside", more='workspace = "../ws"\n'))
+        self.put("outside/src/lib.rs", GOOD)
+        self.assertEqual(self.check("fmt", "--project", "ws")[0], 0)
+        hold = holds.Hold(self.folder / "outside")
+        self.addCleanup(hold.handle.close)
+        hold.save(edits.plan([{"file": "src/lib.rs", "old": "a + b", "new": "a - b"}], self.folder / "outside")[0])
+        for project in ("ws", "ws/one", "outside"):
+            status, out, _ = self.check("fmt", "--project", project)
+            self.assertEqual(status, 2, out)
+            self.assertIn(f"--restore --project {self.folder / 'outside'}", out)
 
     def test_a_round_leaves_nothing_in_the_project(self):
         self.crate()

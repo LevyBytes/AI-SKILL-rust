@@ -4,11 +4,13 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SCRIPTS))
+import project_hold  # noqa: E402
 
 needs_cargo = unittest.skipUnless(shutil.which("cargo"), "cargo is not on PATH")
 PACKAGE = '[package]\nname = "{name}"\nversion = "{version}"\nedition = "2021"\n'
@@ -19,6 +21,17 @@ TEST = ("\n#[cfg(test)]\nmod tests {\n    use super::*;\n\n    #[test]\n    fn a
 
 def package(name, version="0.1.0", more=""):
     return PACKAGE.format(name=name, version=version) + more
+
+
+CHECK = """import pathlib, sys
+sys.path.insert(0, sys.argv[1])
+import project_hold
+project_hold.time.strftime = lambda *_: "20200101-000000"
+with project_hold.log_folder(pathlib.Path(sys.argv[2])) as logs:
+    (logs / "1-fmt.log").write_text("the output so far")
+    print(logs, flush=True)
+    sys.stdin.read()
+"""
 
 
 class Folder(unittest.TestCase):
@@ -37,6 +50,21 @@ class Folder(unittest.TestCase):
     def crate(self, lib=GOOD + TEST, more=""):
         self.put("Cargo.toml", package("demo", more=more))
         self.put("src/lib.rs", lib)
+
+    def start_check(self, name):
+        """A script that writes its logs below the folder `name`, and does not end by itself. Returns it and its log folder."""
+        check = subprocess.Popen([sys.executable, "-B", "-c", CHECK, SCRIPTS, self.folder / name], stdin=subprocess.PIPE,
+                                 stdout=subprocess.PIPE, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        self.addCleanup(check.communicate)
+        return check, Path(check.stdout.readline().decode().strip())
+
+    def kill_check(self, check, logs):
+        """Kill it, and wait until the system has freed its lock, which can take Windows a moment."""
+        check.kill()
+        check.wait()
+        end = time.monotonic() + 10
+        while project_hold.is_running(logs) and time.monotonic() < end:
+            time.sleep(0.02)
 
     def run_script(self, name, *arguments, stdin=None, env=None):
         """Exit status and output of a script, run as a user runs it, from the test's folder."""

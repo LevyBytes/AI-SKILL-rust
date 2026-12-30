@@ -51,6 +51,56 @@ class Verdicts(Folder):
         self.assertEqual(status, 2)
         self.assertIn("does not compile", out)
 
+    def test_a_doctest_that_does_not_compile_is_no_answer(self):
+        for edition in ("2021", "2024"):
+            self.crate("/// ```\n/// assert_eq!(demo::add(1, 2), 3);\n/// ```\n" + GOOD)
+            self.put("Cargo.toml", package("demo").replace("2021", edition))
+            self.before = self.lib.read_bytes()
+            for more in ([], ["--", "--nocapture"]):
+                status, out = self.verdict(undo("pub fn add", "fn add"), "--filter", "add", *more)
+                self.assertEqual(status, 2, out)
+                self.assertIn("a doctest does not compile", out)
+                self.assertIn("private", out)
+            status, out = self.verdict(undo(), "--filter", "add")
+            self.assertEqual(status, 0, out)
+
+    def test_a_member_outside_the_workspace_folder(self):
+        self.put("ws/Cargo.toml", '[workspace]\nmembers = ["one", "../outside"]\nresolver = "2"\n')
+        self.put("ws/one/Cargo.toml", package("one"))
+        self.put("ws/one/src/lib.rs", GOOD + TEST)
+        self.put("outside/Cargo.toml", package("outside", more='workspace = "../ws"\n'))
+        self.put("outside/src/lib.rs", GOOD + TEST)
+        self.put("undo.json", json.dumps(undo()))
+
+        def check(project):
+            return self.run_script("revert_check.py", "undo.json", "--filter", "adds", "--project", project)
+        for held, project in (("ws", "outside"), ("outside", "ws/one"), ("outside", "outside/src")):
+            hold = holds.Hold(self.folder / held)
+            status, out = check(project)
+            hold.release()
+            self.assertEqual(status, 2, out)
+            self.assertIn("is running", out)
+        hold = holds.Hold(self.folder / "outside")
+        hold.write({"0": "src/lib.rs"})
+        hold.handle.close()
+        status, out = check("ws/one")
+        self.assertEqual(status, 2, out)
+        self.assertIn(f"--restore --project {self.folder / 'outside'}", out)
+        shutil.rmtree(self.folder / "outside" / holds.FOLDER)
+        for project in ("ws/one", "outside"):
+            status, out = check(project)
+            self.assertEqual(status, 0, out)
+            self.assertIn(f"put back: {'one/' * (project != 'outside')}src/lib.rs", out)
+        self.assertEqual([p.name for name in ("ws", "outside") for p in (self.folder / name).iterdir() if p.name == holds.FOLDER], [])
+        records = []
+
+        def compare(*_):
+            records.extend(json.loads((self.folder / name / holds.FOLDER / holds.RECORD).read_text())["project"] for name in ("ws", "outside"))
+            return 0
+        with mock.patch.object(revert_check, "compare", compare):
+            revert_check.check(["undo.json", "--filter", "adds", "--project", str(self.folder / "outside/src")])
+        self.assertEqual(records, [".", "src"], "both are held, and the one with the copies knows where the check was started")
+
     def test_no_test_and_edits_that_do_not_fit(self):
         self.assertIn("no test matched", self.verdict(undo("// kept\n", ""), "--filter", "nosuch")[1])
         status, out = self.verdict(undo("    a * b\n"))
@@ -124,7 +174,7 @@ class Verdicts(Folder):
         self.put("undo.json", json.dumps(undo()))
 
         def test(*_):
-            shutil.rmtree(self.folder / "target")
+            shutil.rmtree(self.folder / "target", ignore_errors=sys.platform == "win32")  # the open lock file stays there
             raise KeyboardInterrupt
         with mock.patch.object(revert_check, "test", test), mock.patch("builtins.print"), self.assertRaises(KeyboardInterrupt):
             revert_check.check([str(self.folder / "undo.json"), "--filter", "adds", "--project", str(self.folder)])

@@ -26,6 +26,8 @@ FAILURE = re.compile(r"---- (.+) stdout ----$")
 PROGRAM = re.compile(r"\s+(?:Running (.+)|(Doc-tests .+))$")
 UNSTARTED = re.compile(r"\s+could not execute process `")  # cargo's words when the system could not start a program at all
 UNSTARTED_DOCTEST = "Couldn't run the test:"  # and rustdoc's
+UNCOMPILED_DOCTEST = "Couldn't compile the test."  # rustdoc's words too, right after the last line of the compiler
+COMPILER_END = re.compile(r"error: aborting due to |For more information about (?:this|an) error, try `rustc --explain ")
 KNOWN = re.compile(r"error: (?:could not compile|(?:doc)?test failed|\d+ targets? failed|test run failed)")
 DIFFERENCE = re.compile(r"Diff in (?:\\\\\?\\)?(.+?)(?::\d+| at line \d+):$")
 HEADING = re.compile(r"\s+(?:Running|Doc-tests|Compiling|Checking|Documenting|Finished|Blocking) ")
@@ -88,6 +90,7 @@ class Run:
     errors: list[str] = field(default_factory=list)  # errors that cargo words itself
     tests: Tests = field(default_factory=Tests)
     unstarted: list[str] = field(default_factory=list)  # why a test program, or the runner for it, could not be started
+    uncompiled: list[str] = field(default_factory=list)  # what the compiler said about each doctest that does not compile
     unformatted: dict[str, None] = field(default_factory=dict)  # files that cargo fmt would change
     waited: bool = False  # for another cargo command
     last: deque[str] = field(default_factory=lambda: deque(maxlen=60))  # the last lines of the output
@@ -118,10 +121,11 @@ def environment(project):
 
 
 def metadata(project, *options, toolchain=None):
-    """cargo metadata as a dictionary. With --no-deps it reads the manifests only and writes nothing."""
+    """cargo metadata as a dictionary. With --no-deps or --frozen it writes nothing: cargo's notes about the compiler, which
+    would go into the target folder, are switched off."""
     command = [*cargo_program(toolchain), "metadata", "--format-version", "1", *options]
-    done = subprocess.run(command, cwd=project, env=environment(project), stdin=subprocess.DEVNULL, capture_output=True,
-                          creationflags=HIDDEN)
+    done = subprocess.run(command, cwd=project, env={**environment(project), "CARGO_CACHE_RUSTC_INFO": "0"}, stdin=subprocess.DEVNULL,
+                          capture_output=True, creationflags=HIDDEN)
     if done.returncode:
         raise Refusal(done.stderr.decode("utf-8", "replace").strip() or f"cargo metadata ended with {done.returncode}")
     return json.loads(done.stdout)
@@ -275,6 +279,10 @@ class Reader:
 
     def read_tests(self, line):
         tests = self.run.tests
+        if self.program.startswith("Doc-tests ") and line.startswith(UNCOMPILED_DOCTEST):
+            before = [x for x in self.run.last if x.strip()]
+            if before and COMPILER_END.match(before[-1]):  # else a doctest printed it
+                self.run.uncompiled.append(str(self.failure or "\n".join(before[-12:])))  # with --nocapture it stands outside the failures
         if result := RESULT.match(line):
             tests.passed += int(result[1])
             tests.failed += int(result[2])

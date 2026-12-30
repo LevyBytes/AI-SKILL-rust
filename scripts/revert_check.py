@@ -18,6 +18,7 @@ possible: the edits do not fit, the code without the fix does not compile, or no
 from __future__ import annotations
 
 import argparse
+import contextlib
 import os
 import signal
 import sys
@@ -84,6 +85,8 @@ def test(a, project, log, changes, program):
         raise cargo.Refusal(f"the code does not compile, so the test never ran:\n{cargo.clip(detail)}")
     if run.unstarted:
         raise cargo.Refusal(f"a test program could not be started, so its tests never ran:\n{cargo.clip(detail or run.unstarted[0])}")
+    if run.uncompiled:
+        raise cargo.Refusal(f"a doctest does not compile, so it never ran:\n{cargo.clip(run.uncompiled[0])}")
     if run.ok and not tests.passed and (a.filter or tests.programs):
         raise cargo.Refusal("the test is ignored; add -- --ignored" if tests.ignored else "no test matched")
     if old := not_rebuilt(run, changes):
@@ -143,14 +146,15 @@ def check(argv):
     except cargo.Refusal as error:
         hint = "\nAn earlier check may have been cut off here; --restore puts its files back." if holds.find(project) else ""
         raise cargo.Refusal(f"{error}{hint}") from None
-    hold = holds.Hold(holds.held_by(about, project), project)
-    try:
-        if hold.record["files"]:
-            raise cargo.Refusal("an earlier check was cut off; put its files back first, with --restore --project "
-                                f"{hold.project.resolve()}")
-        return compare(a, project, program, about, hold)
-    finally:
-        hold.release()
+    own, taken = holds.held_by(about, project), {}
+    with contextlib.ExitStack() as at_the_end:
+        for folder in holds.folders(about):
+            hold = taken[folder] = holds.Hold(folder, project if folder == own else None)
+            at_the_end.callback(hold.release)
+            if hold.record["files"]:
+                raise cargo.Refusal("an earlier check was cut off; put its files back first, with --restore --project "
+                                    f"{hold.project.resolve()}")
+        return compare(a, project, program, about, taken[own])
 
 
 def compare(a, project, program, about, hold):
@@ -161,8 +165,11 @@ def compare(a, project, program, about, hold):
         raise cargo.Refusal("the edits do not fit, so nothing was changed:\n" + "\n".join(problems))
     if not changes:
         raise cargo.Refusal("the edits together change nothing")
-    logs = cargo.target_folder(about) / "revert-check" / f"{time.strftime('%Y%m%d-%H%M%S')}-{os.getpid()}"
-    logs.mkdir(parents=True)
+    with holds.log_folder(cargo.target_folder(about) / "revert-check") as logs:
+        return compare_runs(a, project, program, hold, changes, logs)
+
+
+def compare_runs(a, project, program, hold, changes, logs):
     try:
         hold.save(changes)
         edits.write(changes)
@@ -196,7 +203,7 @@ def main():
             signal.signal(getattr(signal, name), end)
     try:
         return check(sys.argv[1:])
-    except (cargo.Refusal, edits.Refusal, holds.Busy, OSError, UnicodeDecodeError) as error:
+    except (cargo.Refusal, edits.Refusal, holds.Busy, OSError, UnicodeDecodeError, RuntimeError) as error:
         print(f"revert_check has no answer: {error}", file=sys.stderr)
         return 2
 

@@ -1,4 +1,5 @@
 """Holding a project: one check at a time, and every file back whatever happens in between. No cargo needed."""
+import errno
 import json
 import os
 import shutil
@@ -291,7 +292,10 @@ class Holding(support.Folder):
         hold.put_back()
         record = json.dumps({**hold.record, "files": {"0": "src/a.rs"}})
         (self.inner / holds.RECORD).write_text(record)  # the next check has the lock by now, and has changed files
-        hold.release()
+        moved = []
+        with mock.patch.object(os, "rename", self.before(os.rename, lambda source, *_: moved.append(Path(source)))):
+            hold.release()
+        self.assertNotIn(self.inner, moved, "not even for a moment")
         self.assertEqual((self.inner / holds.RECORD).read_text(), record)
         self.assertTrue((self.inner / "0.fixed").exists())
 
@@ -332,10 +336,30 @@ class Holding(support.Folder):
             else:
                 self.fail("the check never ended")
 
+    def test_a_check_that_is_cut_off_while_the_one_before_it_ends(self):
+        """Where an open file keeps a folder in its place, the lock goes first, and the next check can come in between."""
+        mine, real, moves = self.undo(), os.rename, []
+        mine.put_back()
+
+        def rename(source, target):
+            if Path(source) == self.inner and holds.FOLDER in Path(target).name:
+                moves.append(target)
+                if len(moves) == 1:
+                    raise PermissionError(13, "a file in it is open")
+                if len(moves) == 2:
+                    self.cut_off()
+            real(source, target)
+        with mock.patch.object(os, "rename", rename):
+            mine.release()
+        self.assertEqual((len(moves), self.path.read_bytes()), (2, b"undone\n"))
+        status, out = self.restore()
+        self.assertEqual((status, self.path.read_bytes()), (0, b"fixed\n"), out)
+        self.assertEqual([p.name for p in self.root.iterdir()], ["src"])
+
     @staticmethod
     def before(real, step):
         def call(*arguments, **options):
-            step()
+            step(*arguments)
             return real(*arguments, **options)
         return call
 
@@ -420,6 +444,27 @@ class Holding(support.Folder):
         hold.put_back()
         hold.release()
         self.assertEqual(mine.read_bytes(), b"mine\n")
+
+    def test_logs_on_a_disk_without_locks(self):
+        with mock.patch.object(holds, "lock", side_effect=OSError(errno.ENOLCK, "No locks available")):
+            with holds.log_folder(self.folder / "rust-check") as logs:
+                self.assertEqual(os.listdir(logs), ["lock"])
+
+    def test_a_log_folder_is_locked_until_its_check_ends(self):
+        check, logs = self.start_check("logs")
+        self.assertTrue(holds.is_running(logs))
+        self.kill_check(check, logs)
+        self.assertFalse(holds.is_running(logs))
+        (logs / "lock").unlink()
+        self.assertFalse(holds.is_running(logs), "a log folder from before there was a lock")
+
+    def test_the_folders_of_a_workspace(self):
+        ws, outside = self.folder / "ws", self.folder / "outside"
+        about = {"workspace_root": str(ws), "workspace_members": ["one", "out"], "packages": [
+            {"id": i, "manifest_path": str(folder / "Cargo.toml")} for i, folder in (("one", ws / "one"), ("out", outside), ("dep", self.folder / "dep"))]}
+        self.assertEqual(holds.folders(about), [ws, outside])
+        for project, held in ((ws, ws), (ws / "one", ws), (outside, outside), (outside / "src", outside)):
+            self.assertEqual(holds.held_by(about, project), held)
 
     def test_a_slow_clock_is_waited_for(self):
         late = time.time() - 0.3

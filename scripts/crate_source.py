@@ -31,7 +31,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cargo_runs as cargo  # noqa: E402
 
 # The words of an item can stand on lines of their own, also because a comment between them has become spaces.
-WORDS = r'(?:(?:default|const|async|safe|unsafe|extern(?:\s*"[^"]*")?)\s+)*'
+WORDS = r'(?:(?:default|const|async|gen|safe|unsafe|auto|extern(?:\s*"[^"]*")?)\s+)*'
 NAMED = r"(?P<kind>fn|struct|enum|union|trait|type|const|static|mod|macro)\s+\w+"
 START = r"(?:^|(?<=[;{}\]]))[ \t]*"  # an item starts a line, or follows another item or an attribute
 ITEM = rf"(?P<macro>macro_rules!\s*\w+)|(?P<pub>pub(?:\s*\([^)]*\))?\s+)?{WORDS}(?:{NAMED}|(?P<impl>impl)\b)"
@@ -65,7 +65,8 @@ def packages(project, toolchain=None):
 def choose(about, wanted):
     """The package a name means. With several versions, the one the workspace itself asks for."""
     name, _, version = wanted.partition("@")
-    same = [p for p in about["packages"] if p["name"].replace("-", "_") == name.replace("-", "_")]
+    same = [p for p in about["packages"] if p["name"] == name] or [p for p in about["packages"]
+                                                                  if p["name"].replace("-", "_") == name.replace("-", "_")]
     if version:
         same = [p for p in same if p["version"] == version]
     if not same:
@@ -93,11 +94,17 @@ def source_files(folder, pattern, target, left_out):
     the crate, whose text is not the crate's; their names go to left_out."""
     def refuse(error):
         raise error
+
+    def leads_out(path):
+        try:
+            return not path.resolve().is_relative_to(inside)
+        except RuntimeError:  # its links lead in a circle, and so to no file; Python 3.13 and later say no more than that
+            return False
     inside = folder.resolve()
     for here, folders, names in os.walk(folder, onerror=refuse):
         here = Path(here)
         left_out += [f"{(here / f).relative_to(folder).as_posix()}/" for f in sorted(folders)
-                     if (here / f).is_symlink() and not (here / f).resolve().is_relative_to(inside)]
+                     if (here / f).is_symlink() and leads_out(here / f)]
         folders[:] = sorted(f for f in folders if f not in SKIPPED and here / f != target
                             and not (here / f / "CACHEDIR.TAG").is_file())
         for name in sorted(names):
@@ -105,7 +112,7 @@ def source_files(folder, pattern, target, left_out):
             path = file.relative_to(folder).as_posix()
             if not name.endswith((".rs", ".toml", ".md")) or (pattern and not fnmatch.fnmatch(path, pattern)):
                 continue
-            if not file.resolve().is_relative_to(inside):
+            if leads_out(file):
                 left_out.append(path)
             elif file.is_file():
                 yield path, file.read_text(encoding="utf-8", errors="replace")
@@ -252,7 +259,7 @@ def main():
     except re.error as error:
         print(f"crate_source cannot run: the pattern is not a regular expression: {error}", file=sys.stderr)
         return 2
-    except (cargo.Refusal, OSError) as error:
+    except (cargo.Refusal, OSError, RuntimeError) as error:
         print(f"crate_source cannot run: {error}", file=sys.stderr)
         return 2
     print()

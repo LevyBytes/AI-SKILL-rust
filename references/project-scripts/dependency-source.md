@@ -42,6 +42,8 @@ The list of public items is read from the text:
 
 ## Several versions in one project
 
+A name can be written with `-` or `_`. When a project uses two crates whose names differ only in that, the exact name counts.
+
 When a project uses several versions of a crate, the script opens the one that the workspace itself asks for and names the others. When that is not clear it stops and lists them with the crates that need each one. Then name the version:
 
 ```sh
